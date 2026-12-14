@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pancréatite aiguë · scores et examens</title>
+<meta name="claude:search" content="Fiche de révision EDN sur la pancréatite aiguë (item 353) : critères diagnostiques, examens à faire et quand, classification d'Atlanta révisée, score de Marshall, SIRS, CRP, score de Ranson, score scanographique de Balthazar et CTSI, complications locales et bilan étiologique. Tableaux colorés et frise chronologique.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* VOICE clinique, calme, fiche de révision qu'on relit la veille
+   IDEA la feuille de surveillance d'un patient : une frise H0 → J7 où chaque examen et chaque score tombe à son heure
+   PICTURE la frise colorée en haut, puis des tableaux aérés, un par question qu'on te pose en QCM
+   COLOUR blanc, orange pancréas en tête, vert / ambre / rouge pour la gravité, bleu pour l'imagerie
+   TYPE Figtree 800 titres + Source Sans 3 texte
+   LAYOUT une colonne large, tableaux pleine largeur, cartes en 2-3 colonnes, empilé sur téléphone */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10151b);--ink:light-dark(#18212b,#e8edf2);--mut:light-dark(#5a6774,#9eabb7);--line:light-dark(#e1e6ec,#28323d);--surf:light-dark(#f6f8fa,#161e27);--surf2:light-dark(#eef2f6,#1c2631);--or:light-dark(#e2631b,#ff9a5a);--orS:light-dark(#fff0e6,#3a2416);--ok:light-dark(#1f8a52,#4cc38a);--okS:light-dark(#e3f5eb,#15301f);--am:light-dark(#b97800,#f0c04d);--amS:light-dark(#fff5d9,#3a2f12);--ko:light-dark(#c62f3a,#f07272);--koS:light-dark(#fde6e7,#3a1c1e);--bl:light-dark(#2563c9,#7ca6f0);--blS:light-dark(#e7efff,#18243f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Figtree,"Segoe UI",Arial,sans-serif;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
+section{padding:34px 0 8px}
+h2{font-size:clamp(24px,3vw,30px);font-weight:800;margin-bottom:6px}
+.sub{color:var(--mut);margin:0 0 16px;max-width:75ch}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{background:var(--surf2);text-align:left;padding:12px 14px;font-family:Figtree,sans-serif;font-size:15px;vertical-align:bottom}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+td b{font-weight:700}
+.n{text-align:right;white-space:nowrap;font-weight:700}
+.mt .n{text-align:center;white-space:normal}
+.tag{display:inline-block;font:800 13px Figtree,sans-serif;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.t-ok{background:var(--okS);color:var(--ok)}.t-am{background:var(--amS);color:var(--am)}.t-ko{background:var(--koS);color:var(--ko)}.t-bl{background:var(--blS);color:var(--bl)}.t-or{background:var(--orS);color:var(--or)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.grid,.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--surf)}
+.box h3{font-size:19px;margin-bottom:6px}
+.box ul{margin:4px 0 0;padding-left:1.15em}.box li{margin:4px 0}
+.box.ok{background:var(--okS);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.box.am{background:var(--amS);border-color:color-mix(in srgb,var(--am) 35%,transparent)}
+.box.ko{background:var(--koS);border-color:color-mix(in srgb,var(--ko) 35%,transparent)}
+.box.bl{background:var(--blS);border-color:color-mix(in srgb,var(--bl) 35%,transparent)}
+.box.or{background:var(--orS);border-color:color-mix(in srgb,var(--or) 35%,transparent)}
+.note{font-size:14.5px;color:var(--mut);margin:10px 0 0}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
+.scroll a:hover{border-color:var(--or)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.2em}.stack td::before{content:attr(data-l);float:inline-start;width:7.6em;margin-inline-start:-7.8em;font-weight:700;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{padding-top:28px;padding-bottom:6px}
+.hero h1{font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1.05}
+.hero h1 span{color:var(--or)}
+.hero p{color:var(--mut);margin:8px 0 0;max-width:70ch}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:860px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.keys{grid-template-columns:minmax(0,1fr)}}
+.key{border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.key b{display:block;font:800 22px/1.15 Figtree,sans-serif;margin-bottom:4px}
+.fig{position:relative;margin-top:22px;border:1px solid var(--line);border-radius:16px;background:var(--surf);padding:8px}
+.fig svg{display:block;width:100%;height:auto}
+.fig text{font-family:"Source Sans 3",sans-serif}
+</style>
+<header class="wrap hero">
+  <h1>Pancréatite aiguë : <span>scores et examens</span></h1>
+  <p>Item 353. Tout ce qu'on dose, ce qu'on image et ce qu'on score, avec le bon moment. Base : Collège d'hépato-gastro-entérologie (CDU-HGE) et LiSA, classification d'Atlanta révisée (2012).</p>
+  <div class="keys">
+    <div class="key t-or" style="background:var(--orS)"><b>2 critères sur 3</b>douleur typique, lipase &gt; 3N, imagerie typique</div>
+    <div class="key" style="background:var(--blS)"><b>Scanner à 72-96 h</b>pas avant, sauf doute diagnostique</div>
+    <div class="key" style="background:var(--koS)"><b>Défaillance &gt; 48 h</b>= PA sévère (Atlanta) : le vrai critère de gravité</div>
+    <div class="key" style="background:var(--okS)"><b>Écho + ALAT</b>dès l'admission : chercher la lithiase</div>
+  </div>
+</header>
+
+<nav class="scroll wrap" aria-label="Sections">
+  <a href="#frise">Frise</a><a href="#diag">Diagnostic</a><a href="#examens">Examens</a><a href="#gravite">Gravité</a><a href="#marshall">Marshall</a><a href="#ranson">Ranson</a><a href="#ctsi">Balthazar / CTSI</a><a href="#compli">Complications</a><a href="#etio">Étiologie</a><a href="#pieges">Pièges</a>
+</nav>
+
+<main class="wrap">
+<section id="frise">
+  <h2>Quoi, et à quel moment</h2>
+  <p class="sub">La gravité d'une PA se juge dans le temps : chaque examen a son heure. Faire le scanner trop tôt sous-estime la nécrose.</p>
+  <div class="fig" id="tl"></div>
+</section>
+
+<section id="diag">
+  <h2>Diagnostic positif</h2>
+  <p class="sub">Il faut <b>2 des 3 critères</b> d'Atlanta. Avec douleur typique et lipase &gt; 3N, aucune imagerie n'est nécessaire pour le diagnostic.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Critère</th><th>Ce qu'il faut</th><th>À savoir</th></tr></thead><tbody>
+    <tr><td><b>Douleur</b></td><td>Épigastrique, brutale, transfixiante, irradiant dans le dos, position antalgique en chien de fusil, vomissements</td><td>Diagnostics différentiels : perforation d'ulcère, péritonite, infarctus mésentérique, IDM inférieur (ECG), rupture d'anévrisme</td></tr>
+    <tr><td><b>Lipasémie</b></td><td><span class="tag t-or">&gt; 3 × N</span> dans les 48 premières heures</td><td>Un <b>seul dosage</b> suffit. Son taux n'a <b>aucune valeur pronostique</b> : ne pas le répéter. L'amylase n'est plus recommandée.</td></tr>
+    <tr><td><b>Imagerie</b></td><td>Scanner (ou IRM, écho) montrant une PA</td><td>Utile seulement si le diagnostic est douteux : c'est alors le seul cas où l'on fait le scanner <b>dès l'admission</b>.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="examens">
+  <h2>Les examens complémentaires</h2>
+  <p class="sub">Trois buts différents : confirmer, évaluer la gravité, trouver la cause.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Examen</th><th>Quand</th><th>Pourquoi</th><th>Ce qu'on retient</th></tr></thead><tbody>
+    <tr><td><b>Lipasémie</b></td><td><span class="tag t-or">Admission</span></td><td>Diagnostic</td><td>&gt; 3N ; dosage unique</td></tr>
+    <tr><td><b>Bilan hépatique</b> (ALAT, ASAT, GGT, PAL, bilirubine)</td><td><span class="tag t-or">Admission</span> et 48 h</td><td>Cause biliaire</td><td><b>ALAT &gt; 3N dans les 48 h</b> = origine biliaire très probable ; normal n'élimine pas</td></tr>
+    <tr><td><b>Échographie abdominale</b></td><td><span class="tag t-or">Admission</span> (en urgence)</td><td>Cause biliaire</td><td>Cherche la <b>lithiase vésiculaire</b> et une dilatation de la VBP. Elle voit mal le pancréas (gaz) : inutile pour la gravité</td></tr>
+    <tr><td><b>NFS, ionogramme, urée, créatinine, glycémie</b></td><td><span class="tag t-or">Admission</span>, puis selon l'évolution</td><td>Gravité, terrain, défaillances</td><td>Créatinine pour Marshall ; hémoconcentration et urée qui monte = mauvais signe</td></tr>
+    <tr><td><b>Calcémie, triglycérides</b></td><td><span class="tag t-or">Admission</span></td><td>Cause</td><td>Hypercalcémie ; hypertriglycéridémie &gt; 11 mmol/L (10 g/L). La PA elle-même baisse la calcémie</td></tr>
+    <tr><td><b>CRP</b></td><td><span class="tag t-am">48 h</span></td><td>Gravité</td><td><b>&gt; 150 mg/L</b> = risque de PA grave / nécrose</td></tr>
+    <tr><td><b>Gaz du sang, lactates</b></td><td>Si signes de gravité</td><td>Défaillance respiratoire, choc</td><td>PaO<sub>2</sub>/FiO<sub>2</sub> pour Marshall</td></tr>
+    <tr><td><b>ECG, troponine</b></td><td><span class="tag t-or">Admission</span></td><td>Différentiel</td><td>Éliminer un IDM inférieur</td></tr>
+    <tr><td><b>Scanner abdominal injecté</b></td><td><span class="tag t-bl">72 à 96 h</span> (d'emblée seulement si doute diagnostique)</td><td>Gravité (nécrose), complications</td><td>Score de Balthazar et <b>CTSI</b>. Avant 72 h la nécrose n'est pas encore visible</td></tr>
+    <tr><td><b>Bili-IRM ou écho-endoscopie</b></td><td>Dans un second temps</td><td>Cause biliaire non prouvée, calcul résiduel de la VBP, tumeur</td><td>L'écho-endoscopie voit les micro-lithiases ; à faire si l'écho est normale et la PA inexpliquée</td></tr>
+    <tr><td><b>CPRE + sphinctérotomie</b></td><td>En urgence si indication</td><td>Traitement, pas diagnostic</td><td>Seulement si <b>angiocholite</b> associée ou obstacle biliaire persistant (ictère qui s'aggrave)</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="gravite">
+  <h2>Évaluer la gravité</h2>
+  <p class="sub">Le critère qui compte aujourd'hui, c'est la <b>défaillance d'organe persistante</b> (au-delà de 48 h). Les scores biocliniques aident à repérer tôt les patients à risque, mais restent imparfaits.</p>
+  <h3 style="font-size:21px;margin:8px 0 10px">Classification d'Atlanta révisée (2012)</h3>
+  <div class="grid">
+    <div class="box ok"><h3>PA légère</h3><ul><li>Pas de défaillance d'organe</li><li>Pas de complication locale ni systémique</li><li>La grande majorité (~80 %) ; mortalité quasi nulle</li></ul></div>
+    <div class="box am"><h3>PA modérément sévère</h3><ul><li>Défaillance d'organe <b>transitoire</b> (&lt; 48 h)</li><li>et/ou complication locale (collection, nécrose)</li><li>et/ou décompensation d'une comorbidité</li></ul></div>
+    <div class="box ko"><h3>PA sévère</h3><ul><li>Défaillance d'organe <b>persistante</b> (&gt; 48 h), une ou plusieurs</li><li>Mortalité élevée (jusqu'à 30-50 % si nécrose infectée)</li><li>Prise en charge en réanimation ou soins intensifs</li></ul></div>
+  </div>
+
+  <h3 style="font-size:21px;margin:26px 0 10px">Les marqueurs de gravité à l'admission et à 48 h</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Domaine</th><th>Marqueur</th><th>Seuil de gravité</th></tr></thead><tbody>
+    <tr><td><b>Terrain</b></td><td>Âge, obésité, comorbidités</td><td>Âge avancé, <span class="tag t-ko">IMC &gt; 30</span>, insuffisances d'organe préexistantes</td></tr>
+    <tr><td><b>Clinique</b></td><td>Défaillances d'organe (score de Marshall)</td><td><span class="tag t-ko">≥ 2 dans un organe</span>, surtout si &gt; 48 h</td></tr>
+    <tr><td><b>Clinique</b></td><td>SIRS (voir ci-dessous)</td><td><span class="tag t-ko">SIRS persistant &gt; 48 h</span></td></tr>
+    <tr><td><b>Biologie</b></td><td>CRP</td><td><span class="tag t-ko">&gt; 150 mg/L</span> à 48 h</td></tr>
+    <tr><td><b>Score bioclinique</b></td><td>Ranson</td><td><span class="tag t-ko">≥ 3</span></td></tr>
+    <tr><td><b>Imagerie</b></td><td>CTSI (Balthazar + nécrose)</td><td><span class="tag t-ko">≥ 4</span> (morbidité) ; ≥ 7 : mortalité élevée</td></tr>
+  </tbody></table></div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="box"><h3>SIRS : au moins 2 critères sur 4</h3><ul>
+      <li>Température <b>&gt; 38 °C</b> ou <b>&lt; 36 °C</b></li>
+      <li>Fréquence cardiaque <b>&gt; 90 /min</b></li>
+      <li>Fréquence respiratoire <b>&gt; 20 /min</b> ou PaCO<sub>2</sub> &lt; 32 mmHg</li>
+      <li>Leucocytes <b>&gt; 12 G/L</b> ou <b>&lt; 4 G/L</b></li></ul>
+      <p class="note">Un SIRS qui persiste au-delà de 48 h fait craindre une PA sévère.</p></div>
+    <div class="box or"><h3>Retiens la logique</h3><ul>
+      <li><b>H0</b> : terrain + défaillances + SIRS</li>
+      <li><b>48 h</b> : CRP, Ranson complet, défaillance persistante ou non</li>
+      <li><b>72-96 h</b> : scanner, CTSI</li>
+      <li>Ni la lipase ni l'amylase ne disent la gravité</li></ul></div>
+  </div>
+</section>
+
+<section id="marshall">
+  <h2>Score de Marshall modifié</h2>
+  <p class="sub">Il définit la défaillance d'organe dans Atlanta : <b>un score ≥ 2 dans un des trois organes</b>. On le refait chaque jour pour savoir si elle dure plus de 48 h.</p>
+  <div class="tbl"><table class="mt"><thead><tr><th>Organe</th><th class="n">0</th><th class="n">1</th><th class="n" style="color:var(--ko)">2</th><th class="n" style="color:var(--ko)">3</th><th class="n" style="color:var(--ko)">4</th></tr></thead><tbody>
+    <tr><td><b>Respiratoire</b><br><span class="note">PaO<sub>2</sub>/FiO<sub>2</sub> (mmHg)</span></td><td class="n">&gt; 400</td><td class="n">301-400</td><td class="n">201-300</td><td class="n">101-200</td><td class="n">≤ 101</td></tr>
+    <tr><td><b>Rénal</b><br><span class="note">créatinine (µmol/L)</span></td><td class="n">&lt; 134</td><td class="n">134-169</td><td class="n">170-310</td><td class="n">311-439</td><td class="n">&gt; 439</td></tr>
+    <tr><td><b>Cardiovasculaire</b><br><span class="note">PAS (mmHg)</span></td><td class="n">&gt; 90</td><td class="n">&lt; 90, répond au remplissage</td><td class="n">&lt; 90, ne répond pas</td><td class="n">&lt; 90 et pH &lt; 7,3</td><td class="n">&lt; 90 et pH &lt; 7,2</td></tr>
+  </tbody></table></div>
+  <p class="note">Sans gaz du sang, la saturation donne une estimation de la FiO<sub>2</sub> nécessaire. Chez l'insuffisant rénal chronique, on juge la dégradation par rapport à sa créatinine de base.</p>
+</section>
+
+<section id="ranson">
+  <h2>Score de Ranson</h2>
+  <p class="sub">11 critères, 1 point chacun : 5 à l'admission, 6 à 48 h. <b>PA grave si ≥ 3.</b> Il n'est complet qu'à 48 h, ce qui limite son intérêt. Seuils de la PA non biliaire (les plus enseignés).</p>
+  <div class="grid2">
+    <div class="tbl"><table><thead><tr><th colspan="2">À l'admission <span class="tag t-or">mémo « GA LAW » : Glucose, Age, LDH, AST, WBC</span></th></tr></thead><tbody>
+      <tr><td>Âge</td><td class="n">&gt; 55 ans</td></tr>
+      <tr><td>Leucocytes</td><td class="n">&gt; 16 G/L</td></tr>
+      <tr><td>Glycémie (hors diabète)</td><td class="n">&gt; 11 mmol/L</td></tr>
+      <tr><td>LDH</td><td class="n">&gt; 350 UI/L (1,5 N)</td></tr>
+      <tr><td>ASAT</td><td class="n">&gt; 250 UI/L (6 N)</td></tr>
+    </tbody></table></div>
+    <div class="tbl"><table><thead><tr><th colspan="2">À 48 h <span class="tag t-am">mémo « C HOBBS » : Calcium, Ht, O₂, BUN, Base, Séquestration</span></th></tr></thead><tbody>
+      <tr><td>Calcémie</td><td class="n">&lt; 2 mmol/L</td></tr>
+      <tr><td>Hématocrite</td><td class="n">baisse &gt; 10 points</td></tr>
+      <tr><td>PaO<sub>2</sub></td><td class="n">&lt; 60 mmHg</td></tr>
+      <tr><td>Urée</td><td class="n">hausse &gt; 1,8 mmol/L</td></tr>
+      <tr><td>Déficit en bases</td><td class="n">&gt; 4 mEq/L</td></tr>
+      <tr><td>Séquestration liquidienne</td><td class="n">&gt; 6 L</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="tbl" style="margin-top:14px"><table class="stack"><thead><tr><th>Ranson</th><th>Interprétation</th></tr></thead><tbody>
+    <tr><td><span class="tag t-ok">0-2</span></td><td>PA probablement non grave, mortalité très faible</td></tr>
+    <tr><td><span class="tag t-am">3-5</span></td><td>PA grave : surveillance rapprochée, soins continus ou intensifs</td></tr>
+    <tr><td><span class="tag t-ko">≥ 6</span></td><td>Mortalité très élevée</td></tr>
+  </tbody></table></div>
+  <p class="note">Autres scores que tu peux croiser : <b>Glasgow-Imrie</b> (8 critères à 48 h, grave si ≥ 3), <b>BISAP</b> (urée, troubles de conscience, SIRS, âge &gt; 60 ans, épanchement pleural ; grave si ≥ 3), <b>APACHE II</b> (réanimation, grave si ≥ 8). Moins tombables que Ranson et CTSI.</p>
+</section>
+
+<section id="ctsi">
+  <h2>Scanner : Balthazar et CTSI</h2>
+  <p class="sub">Scanner injecté à <b>72-96 h</b>. On additionne le grade de Balthazar (inflammation) et l'étendue de la nécrose (zones non rehaussées) : c'est le <b>CTSI</b>, sur 10.</p>
+  <div class="grid2">
+    <div class="tbl"><table><thead><tr><th>Balthazar</th><th>Aspect</th><th class="n">Points</th></tr></thead><tbody>
+      <tr><td><span class="tag t-ok">A</span></td><td>Pancréas normal</td><td class="n">0</td></tr>
+      <tr><td><span class="tag t-ok">B</span></td><td>Augmentation de volume du pancréas</td><td class="n">1</td></tr>
+      <tr><td><span class="tag t-am">C</span></td><td>Infiltration de la graisse péri-pancréatique</td><td class="n">2</td></tr>
+      <tr><td><span class="tag t-ko">D</span></td><td><b>Une</b> coulée péri-pancréatique</td><td class="n">3</td></tr>
+      <tr><td><span class="tag t-ko">E</span></td><td><b>≥ 2</b> coulées, ou bulles de gaz</td><td class="n">4</td></tr>
+    </tbody></table></div>
+    <div class="tbl"><table><thead><tr><th>Nécrose pancréatique</th><th class="n">Points</th></tr></thead><tbody>
+      <tr><td>Pas de nécrose</td><td class="n">0</td></tr>
+      <tr><td>&lt; 30 % de la glande</td><td class="n">2</td></tr>
+      <tr><td>30 à 50 %</td><td class="n">4</td></tr>
+      <tr><td>&gt; 50 %</td><td class="n">6</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="fig" id="ctsibar" style="margin-top:14px"></div>
+  <p class="note">CTSI = points de Balthazar (0-4) + points de nécrose (0-6). Les bulles de gaz dans une collection font évoquer une <b>infection de la nécrose</b>.</p>
+</section>
+
+<section id="compli">
+  <h2>Complications locales au scanner</h2>
+  <p class="sub">Atlanta les classe selon deux questions : y a-t-il de la nécrose ? Depuis combien de temps (seuil de <b>4 semaines</b>) ?</p>
+  <div class="tbl"><table class="stack"><thead><tr><th></th><th>Moins de 4 semaines</th><th>Plus de 4 semaines (paroi formée)</th></tr></thead><tbody>
+    <tr><td><b>PA œdémateuse</b> (sans nécrose)</td><td>Collection liquidienne aiguë péri-pancréatique</td><td><b>Pseudo-kyste</b></td></tr>
+    <tr><td><b>PA nécrosante</b></td><td>Collection nécrotique aiguë</td><td><b>Nécrose organisée</b> (walled-off necrosis)</td></tr>
+  </tbody></table></div>
+  <div class="grid" style="margin-top:16px">
+    <div class="box ko"><h3>Infection de nécrose</h3><ul><li>Plutôt après la 1re semaine</li><li>Fièvre, sepsis, aggravation secondaire</li><li>Bulles de gaz au scanner ; ponction si doute</li><li>Drainage de préférence endoscopique, retardé si possible</li></ul></div>
+    <div class="box am"><h3>Autres complications</h3><ul><li>Thrombose veineuse (splénique, porte)</li><li>Pseudo-anévrisme, hémorragie</li><li>Syndrome du compartiment abdominal (pression vésicale)</li><li>Fistule, obstruction digestive ou biliaire</li></ul></div>
+    <div class="box bl"><h3>Systémiques</h3><ul><li>SDRA, insuffisance rénale aiguë, choc</li><li>Décompensation de comorbidités</li><li>Hypocalcémie, hyperglycémie</li></ul></div>
+  </div>
+</section>
+
+<section id="etio">
+  <h2>Bilan étiologique</h2>
+  <p class="sub">Biliaire et alcool font environ 80 % des cas. On ne conclut à une PA « idiopathique » qu'après un bilan complet, écho-endoscopie comprise.</p>
+  <div class="tbl"><table class="stack"><thead><tr><th>Cause</th><th>Arguments et examens</th><th>À retenir</th></tr></thead><tbody>
+    <tr><td><b>Lithiase biliaire</b> <span class="tag t-or">~40 %</span></td><td>Femme, âge, surpoids ; <b>ALAT &gt; 3N précoce</b> ; écho : lithiase vésiculaire ; bili-IRM / écho-endoscopie si doute</td><td>Cholécystectomie à prévoir, pendant le même séjour si la PA est légère (risque de récidive)</td></tr>
+    <tr><td><b>Alcool</b> <span class="tag t-or">~40 %</span></td><td>Consommation chronique importante (souvent &gt; 5 verres/j pendant des années) ; souvent sur une pancréatite chronique</td><td>Une prise isolée ne suffit pas : chercher une autre cause</td></tr>
+    <tr><td><b>Hypertriglycéridémie</b></td><td>TG &gt; 11 mmol/L (10 g/L), sérum lactescent</td><td>Doser tôt, ils baissent avec le jeûne</td></tr>
+    <tr><td><b>Hypercalcémie</b></td><td>Calcémie élevée (hyperparathyroïdie)</td><td>À interpréter avec l'albumine</td></tr>
+    <tr><td><b>Tumeur</b></td><td>Sujet de plus de 40-50 ans sans autre cause : scanner, IRM, écho-endoscopie</td><td>Adénocarcinome, TIPMP</td></tr>
+    <tr><td><b>Médicaments</b></td><td>Chronologie : azathioprine, valproate, œstrogènes, diurétiques…</td><td>Diagnostic d'élimination</td></tr>
+    <tr><td><b>Iatrogène</b></td><td>Après CPRE</td><td>Cause fréquente en milieu hospitalier</td></tr>
+    <tr><td><b>Autres</b></td><td>Auto-immune (IgG4), génétique (sujet jeune, PA récidivantes), pancréas divisum, infections, traumatisme</td><td>Bilan de 2e intention</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="pieges" style="padding-bottom:40px">
+  <h2>Les pièges de QCM</h2>
+  <div class="grid">
+    <div class="box ko"><h3>Faux</h3><ul><li>« La lipase élevée signe une PA grave »</li><li>« Scanner systématique en urgence »</li><li>« Amylase pour le diagnostic »</li><li>« CPRE systématique dans la PA biliaire »</li><li>« Antibiotiques préventifs dans la PA nécrosante »</li></ul></div>
+    <div class="box ok"><h3>Vrai</h3><ul><li>Lipase &gt; 3N : diagnostic, pas pronostic</li><li>Scanner à 72-96 h pour la gravité</li><li>Défaillance &gt; 48 h = PA sévère</li><li>CRP &gt; 150 mg/L à 48 h = signe de gravité</li><li>IMC &gt; 30 = facteur de gravité</li></ul></div>
+    <div class="box or"><h3>Les bons réflexes</h3><ul><li>ECG devant toute douleur épigastrique</li><li>Écho abdominale dès l'admission</li><li>Bilan hépatique précoce (ALAT)</li><li>Triglycérides et calcémie dès le début</li><li>Marshall chaque jour</li></ul></div>
+  </div>
+  <p class="note">Fiche de révision à partir du Collège d'HGE et de LiSA (item 353) et de la classification d'Atlanta révisée. Vérifie les seuils sur ton édition du Collège en cas de doute.</p>
+</section>
+</main>
+
+<script>{
+const tl=document.getElementById("tl"),cb=document.getElementById("ctsibar");
+const E=[[0,"Admission (H0)","Lipase > 3N · bilan hépatique · écho abdo · NFS, iono, créat · calcémie, TG · ECG","or"],
+[1,"0 à 48 h","Terrain (âge, IMC > 30) · SIRS · Marshall chaque jour · Ranson (5 critères)","am"],
+[2,"48 h","CRP > 150 mg/L ? · Ranson complet (6 critères) · défaillance qui persiste ? → PA sévère","ko"],
+[3,"72 à 96 h","Scanner injecté : Balthazar + nécrose = CTSI","bl"],
+[4,"Après 1 sem.","Fièvre, aggravation : infection de nécrose ? · collections","ko"],
+[5,"> 4 semaines","Pseudo-kyste ou nécrose organisée · bilan de 2e intention (bili-IRM, écho-endoscopie)","ok"]];
+const col=k=>getComputedStyle(document.documentElement).getPropertyValue("--"+k).trim();
+function drawTL(){const W=tl.clientWidth-16,narrow=W<640;let s="";
+ if(!narrow){const H=230,dx=W/E.length,x0=dx/2,x1=W-dx/2;
+  s+=`<line x1="${x0}" y1="70" x2="${x1}" y2="70" stroke="${col("line")}" stroke-width="6" stroke-linecap="round"/>`;
+  E.forEach(([i,t,d,c])=>{const x=x0+i*dx,lines=wrap(d,Math.max(18,Math.floor(dx/7.6)));
+   s+=`<circle cx="${x}" cy="70" r="13" fill="${col(c)}"/><text x="${x}" y="40" text-anchor="middle" style="font:800 15px Figtree,sans-serif" fill="${col("ink")}">${t}</text>`;
+   lines.slice(0,6).forEach((l,j)=>s+=`<text x="${x}" y="${104+j*19}" text-anchor="middle" style="font-size:14.5px" fill="${col("ink")}">${l}</text>`)});
+  tl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Frise des examens et scores">${s}</svg>`}
+ else{let y=20;E.forEach(([i,t,d,c])=>{const lines=wrap(d,Math.floor((W-60)/7.4));
+   s+=`<circle cx="22" cy="${y+8}" r="10" fill="${col(c)}"/><text x="44" y="${y+13}" style="font:800 15px Figtree,sans-serif" fill="${col("ink")}">${t}</text>`;
+   lines.forEach((l,j)=>s+=`<text x="44" y="${y+36+j*19}" style="font-size:14.5px" fill="${col("ink")}">${l}</text>`);
+   if(i<E.length-1)s+=`<line x1="22" y1="${y+20}" x2="22" y2="${y+40+lines.length*19}" stroke="${col("line")}" stroke-width="4"/>`;y+=46+lines.length*19});
+  tl.innerHTML=`<svg viewBox="0 0 ${W} ${y}" role="img" aria-label="Frise des examens et scores">${s}</svg>`}}
+function wrap(t,n){const w=t.split(" "),o=[];let l="";w.forEach(x=>{if((l+" "+x).trim().length>n){o.push(l.trim());l=x}else l+=" "+x});if(l.trim())o.push(l.trim());return o.map(x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"))}
+function drawC(){const W=cb.clientWidth-16,H=96,x0=14,x1=W-14,sx=v=>x0+(x1-x0)*v/10;
+ const Z=[[0,3,"ok","0-3 : PA peu grave, mortalité ~3 %"],[4,6,"am","4-6 : PA grave, morbidité ↑ (~6 % de décès)"],[7,10,"ko","7-10 : PA très grave, mortalité ~17 %"]];
+ let s="";Z.forEach(([a,b,c,t])=>{const xa=sx(a===0?0:a-.5),xb=sx(b===10?10:b+.5);s+=`<rect x="${xa}" y="14" width="${xb-xa-2}" height="26" rx="6" fill="${col(c)}"/>`;
+  s+=`<text x="${(xa+xb)/2}" y="${W<640?62:66}" text-anchor="middle" style="font-size:${W<640?12:14.5}px;font-weight:700" fill="${col(c)}">${W<640?t.split(" :")[0]:t}</text>`});
+ for(let v=0;v<=10;v++)s+=`<text x="${sx(v)}" y="32" text-anchor="middle" style="font:800 13px Figtree,sans-serif" fill="#fff">${v}</text>`;
+ s+=`<text x="${x0}" y="${H-6}" style="font-size:13px" fill="${col("mut")}">CTSI (sur 10)</text>`;
+ cb.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Interprétation du CTSI">${s}</svg>`}
+const ro=new ResizeObserver(()=>{drawTL();drawC()});ro.observe(tl);ro.observe(cb);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{drawTL();drawC()});
+new MutationObserver(()=>{drawTL();drawC()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+}</script>
+</body>
+</html>

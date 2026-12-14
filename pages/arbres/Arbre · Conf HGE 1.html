@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arbre interactif · Conf HGE 1 (ictère, cirrhose, ascite)</title>
+<style>
+:root{--bg:#f3f6f9;--card:#fff;--ink:#16202c;--mut:#5b6b7c;--line:#dbe3ea;--acc:#c2410c;--accs:#fdeee3;
+--g:#17803d;--gs:#e8f7ee;--o:#b45309;--os:#fff1e3;--r:#b91c1c;--rs:#fdecec;--b:#1d4ed8;--bs:#eaf2fe;--v:#6d28d9;--vs:#f2ecfd;--p:#a3245f;--ps:#fdf0f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0e141b;--card:#161f2a;--ink:#e6ecf3;--mut:#9aa7b6;--line:#2a3644;--acc:#fb923c;--accs:#3a2112;
+--g:#5fd08f;--gs:#12301f;--o:#f2b45a;--os:#3a2a12;--r:#ff8a80;--rs:#3a1a18;--b:#7fb0ff;--bs:#15284a;--v:#c4a6ff;--vs:#2a1f45;--p:#f59ac4;--ps:#3a1a2a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(120deg,#5a1e07,#c2410c 60%,#f59e0b);color:#fff;padding:18px 20px}
+header .in{max-width:1400px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:21px;line-height:1.2}header p{margin:3px 0 0;font-size:13.5px;opacity:.9}
+.tabs{margin-left:auto;display:flex;gap:6px}
+.tabs button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:7px 14px;font:600 13.5px system-ui;cursor:pointer}
+.tabs button.on{background:#fff;color:#7c2d12}
+main{max-width:1400px;margin:0 auto;padding:18px 16px 60px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px;font-size:13.5px}
+.crumbs button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:4px 11px;cursor:pointer;font:inherit}
+.crumbs button:hover{border-color:var(--acc)}
+.crumbs .sep{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.step{font:700 12px system-ui;letter-spacing:.06em;color:var(--acc);text-transform:uppercase}
+.q{font-size:22px;font-weight:700;margin:6px 0 4px;line-height:1.3}
+.help{color:var(--mut);font-size:14.5px;margin:6px 0 2px}
+.help ul{margin:6px 0;padding-left:20px}.help li{margin:2px 0}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;cursor:pointer;font:inherit;color:inherit;transition:border-color .12s,background .12s}
+.opt:hover,.opt:focus-visible{border-color:var(--acc);background:var(--accs);outline:none}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accs);color:var(--acc);font-weight:700;font-size:14px}
+.opt .t{font-weight:600}.opt .s{display:block;font-size:13.5px;color:var(--mut);font-weight:400}
+.leaf{border-width:2px}
+.leaf.g{border-color:var(--g);background:linear-gradient(var(--gs),var(--gs)) top/100% 70px no-repeat,var(--card)}
+.leaf.o{border-color:var(--o);background:linear-gradient(var(--os),var(--os)) top/100% 70px no-repeat,var(--card)}
+.leaf.r{border-color:var(--r);background:linear-gradient(var(--rs),var(--rs)) top/100% 70px no-repeat,var(--card)}
+.leaf.v{border-color:var(--v);background:linear-gradient(var(--vs),var(--vs)) top/100% 70px no-repeat,var(--card)}
+.leaf.p{border-color:var(--p);background:linear-gradient(var(--ps),var(--ps)) top/100% 70px no-repeat,var(--card)}
+.leaf.b{border-color:var(--b);background:linear-gradient(var(--bs),var(--bs)) top/100% 70px no-repeat,var(--card)}
+.ttl{font-size:23px;font-weight:800;margin:2px 0 2px}
+.leaf.g .ttl{color:var(--g)}.leaf.o .ttl{color:var(--o)}.leaf.r .ttl{color:var(--r)}.leaf.v .ttl{color:var(--v)}.leaf.p .ttl{color:var(--p)}.leaf.b .ttl{color:var(--b)}
+.sub{color:var(--mut);font-size:14.5px;margin-bottom:10px}
+.sec{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.sec h3{margin:0 0 6px;font-size:15.5px;display:flex;align-items:center;gap:7px}
+.sec ul{margin:0;padding-left:20px}.sec li{margin:3px 0}
+.rk{display:inline-block;font:700 11px system-ui;color:#fff;border-radius:4px;padding:1px 5px;margin-left:4px}.rk.A{background:#d32f2f}.rk.B{background:#ef8a17}
+.tip{margin-top:14px;background:#0f3b2e;color:#e6fffa;border-radius:12px;padding:11px 14px;font-size:14.5px}.tip b{color:#5eead4}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 15px;font:600 14px system-ui;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{border-color:var(--acc)}
+.map{font-size:14.5px}
+.map ul{list-style:none;margin:0;padding-left:20px;border-left:2px solid var(--line)}
+.map>ul{padding-left:0;border:0}
+.map li{margin:4px 0;position:relative}
+.map .mq{font-weight:700}
+.map .ma{color:var(--mut);font-size:13px}
+.map a{color:var(--acc);font-weight:600;text-decoration:none;cursor:pointer}.map a:hover{text-decoration:underline}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+footer{max-width:1400px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:12.5px}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
+
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar .hint{color:var(--mut);font-size:13.5px;margin-left:auto}
+.wrapT{overflow-x:auto;padding:6px 2px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.tree{min-width:max-content;padding:10px 14px}
+.tree ul{padding-top:16px;position:relative;margin:0;display:flex;justify-content:center;padding-left:0}
+.tree li{list-style:none;position:relative;padding:16px 6px 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;border-top:2px solid var(--ln);width:50%;height:16px}
+.tree li::after{right:auto;left:50%;border-left:2px solid var(--ln)}
+.tree li:only-child::after,.tree li:only-child::before{display:none}
+.tree li:only-child{padding-top:0}
+.tree li:first-child::before,.tree li:last-child::after{border:0 none}
+.tree li:last-child::before{border-right:2px solid var(--ln);border-radius:0 8px 0 0}
+.tree li:first-child::after{border-radius:8px 0 0 0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--ln);width:0;height:16px}
+.tree>ul{padding-top:0}
+:root{--ln:#8a9aab}
+.e{display:inline-block;font-size:12px;font-weight:700;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:2px 9px;max-width:170px;line-height:1.3}
+.arr{width:2px;height:10px;background:var(--ln);margin:0 auto}
+.arr+.tip2,.ah{width:0;height:0;border:6px solid transparent;border-top:8px solid var(--ln);border-bottom:0;margin:0 auto 2px}
+.e.click{cursor:pointer;border-style:dashed;opacity:.85}.e.click:hover{border-color:var(--acc);opacity:1}.e .plus{color:var(--acc);font-weight:700}
+.nd{display:inline-block;max-width:210px;border-radius:11px;padding:8px 11px;border:2px solid var(--line);background:var(--card);text-align:left;cursor:pointer;font-size:13.5px;line-height:1.35;transition:transform .1s,box-shadow .1s}
+.nd:hover{box-shadow:0 2px 10px rgba(0,0,0,.12);transform:translateY(-1px)}
+.nd .t{display:block;font-weight:800;font-size:14px}
+.nd .s{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.nd .more{display:block;font-size:11.5px;color:var(--acc);font-weight:700;margin-top:4px}
+.nd.qn{background:var(--bg);border-color:#94a3b8}
+.nd.qn.open{border-color:var(--acc);background:var(--accs)}
+.nd.lf.g{background:var(--gs);border-color:var(--g)}.nd.lf.g .t{color:var(--g)}
+.nd.lf.o{background:var(--os);border-color:var(--o)}.nd.lf.o .t{color:var(--o)}
+.nd.lf.r{background:var(--rs);border-color:var(--r)}.nd.lf.r .t{color:var(--r)}
+.nd.lf.v{background:var(--vs);border-color:var(--v)}.nd.lf.v .t{color:var(--v)}
+.nd.lf.p{background:var(--ps);border-color:var(--p)}.nd.lf.p .t{color:var(--p)}
+.nd.lf.b{background:var(--bs);border-color:var(--b)}.nd.lf.b .t{color:var(--b)}
+.nd.sel{outline:3px solid var(--acc);outline-offset:2px}
+.nd.dim{opacity:.45}
+.panel{margin:16px auto 0;max-width:900px}
+.helpbox{margin-top:16px}
+.legend{margin:10px 2px 0}
+
+.vig{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.vig .hd2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vig .num{font:700 12px system-ui;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.vig .score{margin-left:auto;font:700 13px system-ui;background:var(--accs);color:var(--acc);border-radius:14px;padding:3px 10px}
+.vig .txt{font-size:17px;margin-top:6px;line-height:1.5}
+.ans{cursor:pointer;border:2px dashed var(--acc)!important;background:var(--card)!important;color:var(--ink)!important;font-size:13px!important;padding:6px 11px!important;max-width:190px}
+.ans:hover{background:var(--accs)!important}
+.ans.bad{border-color:var(--r)!important;background:var(--rs)!important;color:var(--r)!important;text-decoration:line-through;cursor:default}
+.ans.good{border-style:solid!important;border-color:var(--g)!important;background:var(--gs)!important;color:var(--g)!important}
+.nd.mystery{background:var(--accs);border:2px dashed var(--acc);cursor:default}
+.fb{margin-top:12px;border-radius:12px;padding:10px 14px;font-size:14.5px}
+.fb.ko{background:var(--rs);color:var(--ink);border:1px solid var(--r)}
+.fb.ok{background:var(--gs);border:1px solid var(--g)}
+.qcm{display:grid;gap:8px;margin-top:10px}
+.qcm button{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 13px;font:inherit;font-size:14.5px;cursor:pointer}
+.qcm button:hover{border-color:var(--acc)}
+.qcm button.good{border-color:var(--g);background:var(--gs);font-weight:700}
+.qcm button.bad{border-color:var(--r);background:var(--rs)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.shake{animation:shake .25s 2}
+</style></head><body>
+<header><div class="in"><div><h1>🌳 Conf HGE 1 · arbre interactif</h1><p>Item 278 (ictère) · 279 (cirrhose et complications) · 280 (ascite) · enrichi avec la conf du Pr Nault (Avicenne)</p></div><div class="tabs"><button id="mEx" class="on">🌳 Explorer</button><button id="mCa">🩺 Cas cliniques</button></div></div></header>
+<main>
+<div id="caseTop"></div><div class="bar" id="exBar"><button class="btn pri" id="bReset">↺ Repartir du début</button><button class="btn" id="bAll">Tout déplier</button><span class="hint">Case grise = question · case colorée = conduite à tenir</span></div>
+<div class="wrapT"><div class="tree" id="tree"></div></div>
+<div class="legend"><span><span class="dot" style="background:var(--g)"></span>bénin / simple</span><span><span class="dot" style="background:var(--o)"></span>à prendre en charge</span><span><span class="dot" style="background:var(--r)"></span>grave / urgence</span><span><span class="dot" style="background:var(--v)"></span>autre cause</span><span><span class="dot" style="background:var(--b)"></span>diagnostic / bilan</span></div>
+<div id="panel" class="panel"></div>
+</main><footer>Sources : LiSA 2026 items 278, 279, 280 (OIC, UNESS / CNCEM) · Collège des universitaires en hépato-gastro-entérologie (CDU-HGE) · conf « Cirrhose, ascite et ictère », J.-C. Nault et P. Nahon, hôpital Avicenne. « conf » = point ajouté depuis les diapos.</footer>
+<script>
+const BIL1=`<ul><li><b>Bilirubine totale et conjuguée</b> (non conjuguée si &gt; 70 % du total)</li><li><b>ASAT, ALAT, GGT, PAL</b></li><li><b>NFS-plaquettes</b></li><li><b>Échographie hépatobiliaire</b> : voies biliaires dilatées ?</li></ul>`;
+const ASPUNC=`<ul><li><b>Ponction exploratrice</b> devant toute ascite, <b>en urgence</b> si cirrhose ou suspicion d'infection</li><li>Fosse iliaque gauche, en pleine matité (1/3 externe ombilic – épine iliaque antéro-supérieure)</li><li><b>Protides</b> (seuil 25 g/L) + <b>gradient d'albumine</b> sérum − ascite (seuil 11 g/L)</li><li><b>PNN</b> (décompte, systématique), ascite en <b>flacons d'hémocultures</b>, cytologie si doute néoplasique</li><li>Liquide hémorragique : hématocrite (&lt; 1 % écarte un hémopéritoine)</li><li>Selon le contexte : <b>triglycérides</b> (ascite chyleuse = rupture lymphatique), <b>lipase</b></li></ul>`;
+const SUIVI_CIR={h:"🔁 Pour toute cirrhose",i:["<b>Traiter la cause</b> : arrêt total de l'alcool, antiviraux B ou C","<b>Écho-doppler tous les 6 mois</b> par un opérateur expérimenté (CHC : 1 à 5 %/an) ; pas de scanner ni d'IRM en 1re ligne","<b>Transplantation</b> : y penser tôt dès une complication sévère (délai &gt; 6 mois) ; CI : alcool actif, affection sévère, âge &gt; 65 ans ; possible si petit CHC","<b>Vaccins</b> : VHA et VHB si non immunisé, pneumocoque, grippe, COVID",]};
+
+const N={
+root:{q:"Par quoi commence la situation ?",help:"La conf HGE 1 tourne autour de 3 items liés : l'ictère (278), la cirrhose et ses complications (279), l'ascite (280).",o:[["Un ictère","item 278","ic"],["Un patient cirrhotique qui se complique","item 279","ci"],["Une ascite","item 280","as"],["Une suspicion de cirrhose","fibrose, foie dysmorphique, bilan perturbé","cd"]]},
+
+ic:{q:"Quelle bilirubine augmente ?",help:"Ictère = bilirubine &gt; 50 µmol/L. Bilan de 1re intention :"+BIL1,o:[["Non conjuguée","> 70 % du total","inc"],["Conjuguée + PAL et GGT ↑","cholestase","icc"],["Mixte, PAL < 2 N","pense insuffisance hépatique","imx"]]},
+inc:{q:"Le reste du bilan est-il normal ?",help:"Urines claires, selles normales dans les deux cas.",o:[["Oui : bilan hépatique et NFS normaux","ictère modéré, fluctuant","L_gil"],["Non : anémie ou contexte d'hémolyse","urines « coca-cola »","L_hem"]]},
+icc:{q:"Fièvre, frissons, douleur biliaire ?",help:"Triade de Charcot : <b>douleur</b> de l'hypocondre droit → <b>fièvre</b> avec frissons → <b>ictère</b>, en 24-48 h.",o:[["Oui","","L_ang"],["Non","","icd"]]},
+icd:{q:"Les voies biliaires sont-elles dilatées à l'écho ?",help:"C'est l'objectif principal de l'échographie devant un ictère à bilirubine conjuguée.",o:[["Oui, dilatées","obstacle sur la voie biliaire principale","ico"],["Non","cholestase « intrahépatique »","L_nod"]]},
+ico:{q:"Comment est le tableau ?",help:"3 causes principales d'obstacle : cancer du pancréas, cholangiocarcinome, lithiase de la VBP.",o:[["Ictère progressif, indolore, prurit, AEG","± grosse vésicule palpable","L_tum"],["Douleurs biliaires, ictère fluctuant","calculs vésiculaires","L_lit"]]},
+imx:{q:"Quel est le contexte ?",help:"Ictère mixte = le plus souvent <b>insuffisance hépatocellulaire grave</b> (cirrhose ou hépatite aiguë). Demander <b>TP, facteur V, albumine</b>.",o:[["Cirrhose connue","","L_cic"],["Alcool, ictère récent (< 3 mois)","ASAT < 10 N, fièvre modérée, PNN ↑","L_hal"],["Transaminases très élevées","> 20 N","ihf"]]},
+ihf:{q:"TP ou facteur V < 50 % ?",o:[["Non","","L_hai"],["Oui","insuffisance hépatique sévère","ihe"]]},
+ihe:{q:"Y a-t-il une encéphalopathie ?",help:"Astérixis, confusion, inversion du rythme veille-sommeil, jusqu'au coma.",o:[["Non","","L_ihs"],["Oui","","L_ihg"]]},
+
+cd:{q:"Y a-t-il des signes de décompensation ?",help:"Décompensation = <b>ascite, ictère, encéphalopathie, hémorragie digestive</b>.",o:[["Non","cirrhose compensée, souvent asymptomatique","L_cco"],["Oui","","ci"]]},
+ci:{q:"Que présente-t-il ?",help:"4 complications sévères : hémorragie digestive, encéphalopathie, infection du liquide d'ascite, syndrome hépatorénal (+ CHC à dépister).",o:[["Hématémèse ou méléna","± tachycardie, choc","L_hd"],["Confusion, astérixis","","L_eh"],["Une ascite","poussée, fièvre, douleur…","cia"],["Créatinine qui monte","oligurie","L_shr"],["Un ictère qui apparaît","","L_cic"],["Un nodule à l'écho de dépistage","","L_chc"]]},
+cia:{q:"PNN dans l'ascite > 250/mm³ ?",help:"Ponction exploratrice <b>systématique</b> à chaque poussée : l'infection est asymptomatique dans plus de 20 % des cas.",o:[["Oui","","L_isl"],["Non","","cib"]]},
+cib:{q:"L'ascite est-elle tendue ?",help:"Tendue = volumineuse, gêne respiratoire ou douleur.",o:[["Oui","","L_pev"],["Non","","L_dia"]]},
+
+as:{q:"L'ascite est-elle certaine ?",help:"Matité déclive des flancs : ≥ 1 500 mL, sensibilité et spécificité ≈ 70 %. Diagnostics différentiels : <b>globe vésical</b>, volumineux <b>kyste</b> (ovaire, rein, foie).",o:[["Oui, ascite franche","","asp"],["Doute (obésité, petit volume)","","L_ech"]]},
+asp:{q:"Taux de protides dans l'ascite ?",help:ASPUNC,o:[["< 25 g/L","ascite pauvre","asl"],["> 25 g/L","ascite riche","asr"]]},
+asl:{q:"Gradient d'albumine sérum − ascite ?",help:"Gradient ≥ 11 g/L = très spécifique d'une <b>hypertension portale</b>.",o:[["≥ 11 g/L","hypertension portale","asl2"],["< 11 g/L","","asl3"]]},
+asl2:{q:"Qu'en dit l'écho-doppler ?",o:[["Foie de cirrhose","dysmorphie, contours bosselés","L_cas"],["Thrombose de la veine porte","","L_tpo"]]},
+asl3:{q:"Quel est le contexte ?",o:[["Œdèmes massifs, protéinurie","","L_nep"],["Dénutrition protéique sévère","albumine très basse","L_den"]]},
+asr:{q:"Gradient d'albumine sérum − ascite ?",help:"Ascite riche + gradient ≥ 11 = obstacle « en amont » du foie (cœur, veines hépatiques).",o:[["< 11 g/L","atteinte du péritoine","asr2"],["≥ 11 g/L","","asc"]]},
+asr2:{q:"Quel est le contexte ?",o:[["Cancer connu, ascite cloisonnée","","L_car"],["Liquide riche en lymphocytes, contexte de tuberculose","","L_tbp"]]},
+asc:{q:"Quel est le contexte ?",o:[["Cardiopathie, signes d'insuffisance cardiaque droite","","L_icd"],["Sujet jeune, thrombophilie","","L_bud"],["Chirurgie cardiaque récente ou tuberculose","","L_per"]]},
+
+L_gil:{c:"g",t:"Syndrome de Gilbert",s:"Bénin, très fréquent (5-8 %) · rang B",x:[
+ {h:"🧪 Arguments",i:["Bilirubine <b>non conjuguée modérée et fluctuante</b>, <b>jamais &gt; 80 µmol/L</b>","ASAT, ALAT, GGT, PAL <b>normales</b>, <b>pas d'hémolyse</b>","Augmente avec le <b>jeûne</b>, la <b>fatigue</b>, une <b>infection</b>"]},
+ {h:"🧬 Mécanisme",i:["Baisse d'activité de la <b>glucuronyl-transférase (UGT1A1)</b>, autosomique récessive","Le foie conjugue moins bien (forme sévère : <b>Crigler-Najjar</b>)"]},
+ {h:"✋ Conduite",i:["<b>Rassurer</b> : ce n'est pas une maladie","<b>Pas de suivi</b>, pas d'autre examen"]}],
+ tip:"Étudiant qui jaunit pendant le Ramadan ou les partiels, bilan normal par ailleurs : c'est Gilbert."},
+L_hem:{c:"o",t:"Ictère hémolytique",s:"Bilirubine non conjuguée · rang A",x:[
+ {h:"🔎 Clinique",i:["Urines <b>claires ou « coca-cola »</b>, <b>selles normales</b>","± anémie, splénomégalie"]},
+ {h:"🧪 Bilan d'hémolyse",i:["<b>Réticulocytes ↑</b> (avec ou sans anémie)","<b>LDH ↑</b>, <b>haptoglobine ↓</b>","<b>Avis hématologique</b>"]},
+ {h:"📌 Autre cause",i:["<b>Dysérythropoïèse</b> (érythropoïèse inefficace)"]}]},
+L_ang:{c:"r",t:"Angiocholite",s:"Urgence · rang A (cf. item 277)",x:[
+ {h:"🔎 Diagnostic",i:["<b>Douleur → fièvre avec frissons → ictère</b> en 24-48 h","Cholestase biologique, hyperleucocytose, CRP ↑","<b>Hémocultures</b>, lipase, créatinine","Échographie : calculs, voie biliaire dilatée"]},
+ {h:"🚨 Gravité",i:["Sepsis, choc, insuffisance rénale, troubles de conscience"]},
+ {h:"💊 Traitement",i:["<b>Antibiothérapie IV probabiliste</b> active sur les entérobactéries et les anaérobies","<b>Drainage biliaire</b> : CPRE + sphinctérotomie, <b>en urgence</b> si sepsis grave ou échec","Puis cholécystectomie si lithiase"]}]},
+L_tum:{c:"r",t:"Obstacle tumoral",s:"Cancer du pancréas, cholangiocarcinome, ampullome · rang B",x:[
+ {h:"🔎 Arguments",i:["Ictère <b>progressif, sans douleur ni fièvre</b>","<b>Prurit</b>, urines foncées, selles décolorées, AEG","<b>Grosse vésicule</b> palpable = obstacle <b>sous</b> l'abouchement du canal cystique"]},
+ {h:"🧪 Examens",i:["<b>TDM avec injection</b> (± bili-IRM)","<b>Écho-endoscopie</b> : bilan local et biopsie"]},
+ {h:"⚠️ Cholestase prolongée",i:["Carence en vitamines A, D, E, <b>K</b> : <b>TP bas avec facteur V normal</b> → vitamine K","Ostéoporose, <b>xanthélasma</b>, cirrhose biliaire secondaire"]},
+ {h:"📋 Autres obstacles (conf)",i:["Adénopathie compressive, sténose post-opératoire, cholangite sclérosante, pancréatite chronique"]}]},
+L_lit:{c:"o",t:"Lithiase de la voie biliaire principale",s:"Rang B",x:[
+ {h:"🔎 Arguments",i:["<b>Douleurs biliaires</b> typiques, ictère <b>fluctuant</b>","Calculs vésiculaires à l'écho"]},
+ {h:"🧪 Examens",i:["Écho, puis <b>bili-IRM</b> ou <b>écho-endoscopie</b> pour voir le calcul"]},
+ {h:"💊 Traitement",i:["<b>CPRE + sphinctérotomie</b> pour extraire le calcul","Puis <b>cholécystectomie</b>"]}],
+ tip:"Si fièvre et frissons s'ajoutent : c'est une angiocholite, on bascule en urgence."},
+L_nod:{c:"b",t:"Cholestase sans dilatation des voies biliaires",s:"Bilan de 2e intention · rang B",x:[
+ {h:"🔍 Chercher",i:["<b>Médicaments</b> (interrogatoire), <b>contexte septique</b>, hépatite virale aiguë","<b>Anticorps anti-mitochondries (M2)</b> → <b>cholangite biliaire primitive</b> : femme d'âge mûr, prurit","<b>Cholangio-IRM</b> → <b>cholangite sclérosante primitive</b> : homme jeune avec une MICI"]},
+ {h:"🧪 Si rien n'est trouvé",i:["<b>Biopsie hépatique</b> : cholangite séronégative, cholestase hépatocytaire, surcharge, granulomes…"]}]},
+L_cic:{c:"o",t:"Ictère chez un cirrhotique",s:"Chercher le facteur aggravant · rang A",x:[
+ {h:"🔍 Causes à chercher",i:["<b>Hépatite alcoolique</b> aiguë","Poussée d'hépatite <b>virale</b> ou <b>auto-immune</b>","<b>Carcinome hépatocellulaire</b>","<b>Infection bactérienne</b> (dont infection du liquide d'ascite)"]},
+ {h:"🧪 Bilan",i:["TP, facteur V, albumine, créatinine, NFS","Écho-doppler (CHC, thrombose porte)","<b>Ponction d'ascite</b> si ascite, hémocultures, ECBU, radio de thorax"]},
+ SUIVI_CIR]},
+L_hal:{c:"o",t:"Hépatite alcoolique aiguë",s:"Souvent sur cirrhose · rang B",x:[
+ {h:"🔎 Arguments",i:["Ictère <b>récent (&lt; 3 mois)</b>, fièvre modérée","Bilirubine &gt; 50 µmol/L, <b>ASAT &gt; ALAT</b> mais &lt; 10 N","TP bas, <b>hyperleucocytose à PNN</b>, syndrome inflammatoire"]},
+ {h:"📊 Gravité",i:["<b>Score de Maddrey</b> (TP + bilirubine)"]},
+ {h:"💊 Conduite",i:["<b>Arrêt total et définitif de l'alcool</b>, prévention du sevrage","Forme sévère : <b>avis spécialisé</b>"]}]},
+L_hai:{c:"b",t:"Hépatite aiguë non sévère",s:"TP et facteur V > 50 % · cf. item 167",x:[
+ {h:"🔍 Bilan étiologique",i:["Virus (A, B, E…), <b>médicaments</b>, toxiques, auto-immune…"]},
+ {h:"📈 Surveillance",i:["<b>TP et facteur V</b> répétés : le passage sous 50 % change tout"]}]},
+L_ihs:{c:"r",t:"Insuffisance hépatique aiguë sévère",s:"TP ou facteur V < 50 %, pas d'encéphalopathie · rang A",x:[
+ {h:"🚨 Conduite",i:["<b>Hospitalisation</b>, contact avec un <b>centre de transplantation</b>","Surveillance <b>neurologique</b> et du TP rapprochée","Bilan étiologique en urgence (paracétamol ?)"]}],
+ tip:"Le passage à l'encéphalopathie la rend « grave » : mortalité spontanée d'environ 80 %."},
+L_ihg:{c:"r",t:"Insuffisance hépatique aiguë grave",s:"Avec encéphalopathie · rang A",x:[
+ {h:"🚨 Conduite",i:["<b>Réanimation</b> spécialisée, <b>transfert vers un centre de transplantation</b>","Mortalité spontanée <b>≈ 80 %</b>"]},
+ {h:"⚠️ Complications à surveiller",i:["<b>Œdème cérébral</b> (seulement dans l'IH aiguë)","Hypoglycémie, hyponatrémie, acidose, hyperlactatémie","Insuffisance rénale, infections, détresse respiratoire, vasoplégie"]}]},
+
+L_cco:{c:"b",t:"Cirrhose compensée",s:"Diagnostic et suivi · rang A/B",x:[
+ {h:"🧪 Confirmer",i:["<b>Écho-doppler</b> : contours bosselés, parenchyme nodulaire, dysmorphie (<b>segment I et lobe gauche hypertrophiés</b>, segment IV et foie droit atrophiés), signes d'HTP (splénomégalie, voies de dérivation, ascite)","<b>Élastométrie</b> (à jeun ≥ 2 h) : <b>&gt; 13 kPa évocateur</b>, <b>&gt; 20 kPa = HTP endoscopique</b> (seuils variables selon la cause)","Tests sanguins : Fib-4, FibroTest®…","<b>Biopsie</b> seulement si discordance : invasive, <b>20 % de faux négatifs</b> (transjugulaire si ascite ou troubles de l'hémostase)"]},
+ {h:"🏛️ Définition",i:["Désorganisation diffuse de l'architecture : <b>fibrose annulaire</b> autour de <b>nodules de régénération</b>"]},
+ {h:"🔍 Bilan étiologique de 1re intention",i:["Sérologies <b>VHB, VHC</b>, glycémie, cholestérol, triglycérides","<b>Ferritine + coefficient de saturation</b> (à jeun), électrophorèse des protéines"]},
+ {h:"📊 Child-Pugh (1 / 2 / 3 points)",i:["Ascite : absente / modérée / importante","Encéphalopathie : absente / modérée / coma","Bilirubine : &lt; 35 / 35-50 / &gt; 50 µmol/L","Albumine : &gt; 35 / 28-35 / &lt; 28 g/L","TP : &gt; 50 / 40-50 / &lt; 40 %","<b>A = 5-6 · B = 7-9 · C = 10-15</b> · MELD : bilirubine, INR, créatinine"]},
+ {h:"💊 Traitement de la cause (conf)",i:["Alcool : <b>arrêt</b> · VHB : <b>entécavir ou ténofovir</b> · VHC : antiviraux directs","Syndrome métabolique : perte de poids, diabète, lipides, HTA","Cholangite biliaire primitive : <b>acide ursodésoxycholique</b>"]},
+ {h:"🩺 Varices",i:["<b>FOGD de dépistage</b>, sauf si plaquettes normales et élastométrie &lt; 20 kPa","Varices sans saignement : <b>bêtabloquant non cardiosélectif</b> (ou ligatures si contre-indication)"]},
+ SUIVI_CIR]},
+L_hd:{c:"r",t:"Hémorragie digestive sur hypertension portale",s:"Urgence · soins intensifs · rang A",x:[
+ {h:"🚑 Réanimation",i:["2 voies veineuses, remplissage","<b>Transfusion si Hb &lt; 7 g/dL</b>, cible 7-8","<b>Pas</b> de sonde gastrique, <b>pas</b> de plasma pour corriger le TP"]},
+ {h:"💊 Avant l'endoscopie, d'emblée",i:["<b>Vasoactif IV</b> : terlipressine ou somatostatine/octréotide, 2 à 5 jours","<b>Antibioprophylaxie : C3G</b> (céfotaxime)","<b>Érythromycine IV</b> pour vider l'estomac (sauf QT long)"]},
+ {h:"🔦 Endoscopie dans les 12 h",i:["<b>Ligature</b> des varices œsophagiennes","Varices gastriques : <b>colle (cyanoacrylate)</b>","Échec : sonde de Blakemore ou <b>TIPS</b>"]},
+ {h:"📊 Causes (conf)",i:["Hypertension portale 80 % : varices œsophagiennes ≫ gastriques, gastropathie","Ulcérations 20 % (en attendant l'endoscopie : IPP)"]},
+ {h:"🛡️ Ensuite",i:["<b>Bêtabloquant non cardiosélectif + ligatures itératives</b> (prévention de la récidive)"]}],
+ tip:"Le trio systématique : vasoactif + antibiotique + endoscopie."},
+L_eh:{c:"o",t:"Encéphalopathie hépatique",s:"Rang A (diagnostic) / B (traitement)",x:[
+ {h:"🔍 Chercher le facteur déclenchant",i:["<b>Infection</b> bactérienne (ponction d'ascite !)","<b>Hémorragie digestive</b> (toucher rectal)","<b>Sédatifs</b>, insuffisance rénale, <b>hyponatrémie</b>, <b>constipation</b>","Shunt porto-systémique (TIPS)"]},
+ {h:"💊 Traitement",i:["Corriger le facteur déclenchant","<b>Lactulose</b>, <b>rifaximine</b> si échec","Troubles de conscience sévères : position demi-assise, sonde gastrique, voire intubation"]},
+ {h:"🛡️ Prévention",i:["<b>Contre-indication des psychotropes</b>","Après un épisode : lactulose ± rifaximine","<b>Transplantation</b> si encéphalopathie réfractaire"]}]},
+L_isl:{c:"r",t:"Infection du liquide d'ascite",s:"PNN > 250/mm³ · urgence · rang A/B",x:[
+ {h:"🔎 Y penser",i:["Devant <b>toute cirrhose qui s'aggrave</b> : encéphalopathie, ictère, insuffisance rénale","Douleurs, diarrhée, iléus, fièvre… mais <b>souvent apyrétique</b>","8 à 30 % des cirrhotiques hospitalisés avec ascite ; survie à 1 an 30-50 %, récidive 70 %","Translocation bactérienne : <b>BGN 65 %</b>, cocci Gram + 30 %"]},
+ {h:"🧪 Avant l'antibiotique",i:["Ascite en <b>flacons d'hémocultures</b>, <b>hémocultures</b>, <b>ECBU</b>","Germe trouvé dans ≈ 40 % des cas (entérobactéries)"]},
+ {h:"💊 Traitement",i:["Antibiotique IV anti-BGN <b>5 jours</b> : <b>céfotaxime ou ceftriaxone</b> (communautaire), pipéracilline-tazobactam (nosocomiale)","<b>Albumine 20 % à J1 et J3</b> (prévient le syndrome hépatorénal)"]},
+ {h:"📈 Contrôle",i:["<b>Ponction à 48 h</b> : les PNN doivent baisser d'au moins 25 %","Plusieurs milliers de PNN : chercher une <b>perforation</b>"]},
+ {h:"🛡️ Après",i:["Prévention secondaire : <b>norfloxacine</b>"]}]},
+L_pev:{c:"o",t:"Ascite tendue",s:"Rang B",x:[
+ {h:"💉 Ponction évacuatrice",i:["Pas plus de <b>6 à 8 L</b> par ponction","<b>Albumine 20 % : 1 flacon pour 2 L</b> retirés (LiSA) ; la conf retient <b>albumine IV au-delà de 4 L</b>"]},
+ {h:"💊 Ensuite",i:["<b>Régime hyposodé</b> + <b>diurétiques</b> (voir ascite non tendue)","Ascite réfractaire : avis spécialisé"]}]},
+L_dia:{c:"g",t:"Ascite de cirrhose non compliquée",s:"Traitement au long cours · rang B",x:[
+ {h:"🧂 Régime",i:["<b>Hyposodé large</b> : 80-120 mmol/j (≈ 5 g de sel), à garder"]},
+ {h:"💊 Diurétiques",i:["<b>Spironolactone</b> (sauf insuffisance rénale), ± <b>furosémide</b>","Effets indésirables : hyperkaliémie (spiro), hypokaliémie (furo), hyponatrémie, gynécomastie, insuffisance rénale fonctionnelle","Diminuer jusqu'à l'arrêt quand l'ascite est contrôlée"]},
+ {h:"📈 Efficacité",i:["Poids, périmètre abdominal, diurèse, <b>natriurèse</b>, ionogramme"]}]},
+L_shr:{c:"r",t:"Syndrome hépatorénal",s:"Cirrhose avancée · rang A",x:[
+ {h:"🔎 Définition",i:["Insuffisance rénale <b>fonctionnelle</b>, souvent TP &lt; 50 % et ascite importante","<b>Non corrigée</b> par l'albumine, l'arrêt des diurétiques et des néphrotoxiques","Mécanisme : vasodilatation splanchnique → hypovolémie efficace → vasoconstriction rénale"]},
+ {h:"✅ Critères (conf)",i:["Cirrhose + ascite, <b>créatinine &gt; 133 µmol/L</b>","Pas de choc, pas d'hypovolémie, pas de néphrotoxique récent","<b>Pas d'amélioration après 2 jours</b> d'arrêt des diurétiques et de remplissage","Protéinurie &lt; 0,5 g/j, pas d'hématurie, <b>écho rénale normale</b>, natriurèse effondrée"]},
+ {h:"📊 IRA du cirrhotique",i:["68 % pré-rénales : 2/3 répondent au remplissage (infection, hémorragie), 1/3 = SHR","32 % organiques, &lt; 1 % obstructives"]},
+ {h:"💊 Traitement",i:["<b>Vasoconstricteur (terlipressine) + albumine</b>","Effet souvent transitoire : la <b>transplantation</b> est le seul traitement durable"]}]},
+L_chc:{c:"v",t:"Nodule sur foie de cirrhose",s:"CHC jusqu'à preuve du contraire · rang B",x:[
+ {h:"🧪 Examens",i:["<b>TDM injectée et/ou IRM</b>","Typique : <b>wash-in artériel</b> puis <b>wash-out portal</b> → diagnostic sans biopsie","Sinon : <b>biopsie</b> écho-guidée du nodule + du foie non tumoral"]},
+ {h:"🛡️ Dépistage",i:["<b>Écho + AFP tous les 6 mois</b> chez tout cirrhotique"]}]},
+
+L_ech:{c:"b",t:"Doute sur l'ascite",s:"Rang A",x:[
+ {h:"🧪 Examen",i:["<b>Écho-doppler abdominale</b> en 1re intention : détecte de très petits volumes","Montre aussi les signes de cirrhose et d'hypertension portale","<b>Guide la ponction</b> (obésité, petite ascite, ascite cloisonnée)"]},
+ {h:"📌 Plus tard",i:["TDM ou IRM pour la cause, surtout sans cirrhose"]}]},
+L_cas:{c:"o",t:"Ascite de la cirrhose",s:"Protides < 25 g/L, gradient ≥ 11 · 1re cause en France",x:[
+ {h:"🔎 Profil",i:["Ascite <b>volumineuse</b>, peu douloureuse, <b>œdèmes des membres inférieurs</b>","Signes d'insuffisance hépatique et d'hypertension portale"]},
+ {h:"⚠️ Toujours",i:["<b>PNN</b> : &gt; 250/mm³ = infection","Risque d'<b>étranglement</b> ou de rupture d'une hernie ombilicale"]},
+ {h:"💊 Traitement",i:["Régime hyposodé + spironolactone ± furosémide, ponction si tendue"]}]},
+L_nep:{c:"v",t:"Syndrome néphrotique",s:"Protides < 25, gradient < 11 · cf. item 259",x:[
+ {h:"🔎 Arguments",i:["<b>Œdèmes importants</b>, prise de poids","<b>Protéinurie abondante</b> (&gt; 3 g), hypoalbuminémie"]}]},
+L_car:{c:"r",t:"Carcinose péritonéale",s:"Protides > 25, gradient < 11 · 2e cause en France",x:[
+ {h:"🔎 Profil",i:["<b>Cancer connu</b>, douleurs, <b>signes occlusifs</b>","Ascite plutôt <b>modérée</b>, parfois <b>cloisonnée</b>"]},
+ {h:"🧪 Examens",i:["<b>Cytologie</b> du liquide","<b>TDM thoraco-abdomino-pelvienne injectée</b>","FOGD, coloscopie, examen gynécologique pour le primitif","<b>Cœlioscopie</b> si doute"]}]},
+L_tpo:{c:"v",t:"Thrombose de la veine porte",s:"Protides < 25, gradient ≥ 11 · conf",x:[
+ {h:"🔎 Diagnostic",i:["<b>Écho-doppler</b> puis scanner injecté (tronc porte non perméable)","Sur cirrhose : chercher un <b>CHC</b> (thrombose tumorale)"]},
+ {h:"📌 Conduite",i:["Avis spécialisé, discuter l'anticoagulation"]}]},
+L_den:{c:"v",t:"Dénutrition protéique sévère",s:"Protides < 25, gradient < 11 · conf",x:[
+ {h:"🔎 Arguments",i:["<b>Hypoalbuminémie</b> profonde + signes de dénutrition sévère"]}]},
+L_tbp:{c:"r",t:"Tuberculose péritonéale",s:"Protides > 25, gradient < 11 · conf",x:[
+ {h:"🔎 Arguments",i:["Ascite <b>riche en lymphocytes</b>, fièvre, AEG","Terrain : migrant, immunodépression, contage"]},
+ {h:"🧪 Examens",i:["<b>BK dans l'ascite</b> (examen direct, culture)","<b>Cœlioscopie</b> avec biopsies si doute"]}]},
+L_icd:{c:"v",t:"Insuffisance cardiaque droite",s:"Protides > 25, gradient ≥ 11 · cf. item 234",x:[
+ {h:"🔎 Arguments",i:["Cardiopathie connue, <b>turgescence jugulaire</b>, reflux hépato-jugulaire, œdèmes","<b>BNP</b>, <b>ETT</b>, veines sus-hépatiques dilatées à l'écho"]}]},
+L_bud:{c:"r",t:"Syndrome de Budd-Chiari",s:"Protides > 25, gradient ≥ 11",x:[
+ {h:"🔎 Arguments",i:["<b>Femme jeune</b>, douleur de l'hypocondre droit","<b>Sujet jeune</b>, <b>thrombophilie</b> (affection prothrombotique)","<b>Obstruction des veines hépatiques</b> à l'écho-doppler ou au scanner"]},
+ {h:"📌 Conduite",i:["Avis spécialisé, bilan de thrombophilie"]}]},
+L_per:{c:"v",t:"Péricardite constrictive",s:"Protides > 25, gradient ≥ 11",x:[
+ {h:"🔎 Arguments",i:["<b>Chirurgie cardiaque</b> récente ou <b>tuberculose</b>","Signes d'insuffisance cardiaque droite, ETT, imagerie du péricarde"]}]}
+};
+const BRANCH={root:"Situation",ic:"Ictère",inc:"Non conjuguée",icc:"Cholestase",icd:"Écho",ico:"Obstacle",imx:"Mixte",ihf:"TP / FV",ihe:"Encéphalopathie",cd:"Suspicion de cirrhose",ci:"Cirrhose",cia:"Ascite du cirrhotique",cib:"Tendue ?",as:"Ascite",asp:"Ponction",asl:"Gradient",asr:"Gradient",asl2:"Doppler",asl3:"Contexte",asr2:"Contexte",asc:"Contexte"};
+
+let open=new Set(["root"]),all=false,sel=null;
+const $=s=>document.querySelector(s);
+const kids=id=>{const n=N[id];if(n.o)return n.o.map(o=>({lab:o[0],sub:o[1],to:o[2]}));if(n.next)return [{lab:"puis",to:n.next}];return []};
+function parentMap(){const P={};const w=id=>kids(id).forEach(k=>{if(!(k.to in P)){P[k.to]=id;w(k.to)}});w("root");return P}
+const PAR=parentMap();
+function box(id){const n=N[id];const isQ=!!n.q;const hasK=kids(id).length>0;const op=all||open.has(id);
+ let cls="nd "+(isQ?"qn":"lf "+n.c)+(op&&hasK?" open":"")+(sel===id?" sel":"");
+ let inner=isQ?`<span class="t">${n.q}</span>${n.help&&n.help.includes("<ul>")?`<span class="more">ℹ️ critères</span>`:""}`:`<span class="t">${n.t}</span><span class="s">${n.s}</span><span class="more">voir la conduite à tenir</span>`;
+ if(isQ&&!op)inner+=`<span class="s">▸ cliquer pour répondre</span>`;
+ return `<div class="${cls}" data-id="${id}" tabindex="0">${inner}</div>`}
+function sub(id){const op=all||open.has(id);const ks=kids(id);if(!ks.length||!op)return "";
+ const anyOpen=!all&&ks.some(k=>open.has(k.to)&&kids(k.to).length);
+ return "<ul>"+ks.map(k=>{const lab=`${k.lab}${k.sub?`<br><span style="font-weight:400">${k.sub}</span>`:""}`;
+  if(anyOpen&&!open.has(k.to))return `<li><span class="e click" data-id="${k.to}" tabindex="0" title="Choisir cette branche">${lab}<br><span class="plus">＋ ouvrir</span></span></li>`;
+  return `<li><span class="e">${lab}</span><div class="arr"></div><div class="ah"></div>${box(k.to)}${sub(k.to)}</li>`}).join("")+"</ul>"}
+function center(){const el=sel&&document.querySelector(`.nd[data-id="${sel}"]`);const w=$(".wrapT");if(el&&w){const r=el.getBoundingClientRect(),R=w.getBoundingClientRect();w.scrollLeft+=r.left+r.width/2-(R.left+R.width/2)}}
+function draw(){$("#tree").innerHTML=`<ul><li>${box("root")}${sub("root")}</li></ul>`;
+ document.querySelectorAll(".nd,.e.click").forEach(el=>{el.onclick=()=>clickNode(el.dataset.id);el.onkeydown=e=>{if(e.key==="Enter")clickNode(el.dataset.id)}});
+ $("#bAll").textContent=all?"Replier":"Tout déplier";requestAnimationFrame(center)}
+function closeSub(id){kids(id).forEach(k=>{open.delete(k.to);closeSub(k.to)})}
+function clickNode(id){const n=N[id];sel=id;
+ if(!all){const p=PAR[id];if(p!==undefined)kids(p).forEach(k=>{if(k.to!==id){open.delete(k.to);closeSub(k.to)}});
+  if(kids(id).length){if(open.has(id)&&n.q){open.delete(id);closeSub(id)}else open.add(id)}}
+ draw();showPanel(id);
+ if(!n.q){$("#panel").scrollIntoView({behavior:"smooth",block:"start"})}
+ }
+function showPanel(id){const n=N[id];let h="";
+ if(n.q){h=n.help?`<div class="card helpbox"><div class="step">Pour répondre</div><div class="q" style="font-size:18px">${n.q}</div><div class="help">${n.help}</div></div>`:""}
+ else{h=`<div class="card leaf ${n.c}"><div class="step">Conduite à tenir</div><div class="ttl">${n.t}</div><div class="sub">${n.s}</div>`+
+   n.x.map(s=>`<div class="sec"><h3>${s.h}</h3><ul>${s.i.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")+(n.tip?`<div class="tip">🧠 ${n.tip}</div>`:"")+
+   `<div class="actions"><button class="btn" id="up">↑ Revenir à l'arbre</button></div></div>`}
+ $("#panel").innerHTML=h;const u=$("#up");if(u)u.onclick=()=>$(".wrapT").scrollIntoView({behavior:"smooth"})}
+$("#bReset").onclick=()=>{open=new Set(["root"]);all=false;sel=null;$("#panel").innerHTML="";draw();window.scrollTo({top:0,behavior:"smooth"})};
+$("#bAll").onclick=()=>{all=!all;if(!all)open=new Set(["root"]);draw()};
+const COL={g:"var(--g)",o:"var(--o)",r:"var(--r)",v:"var(--v)",p:"var(--p)",b:"var(--b)"};
+
+const RX={L_gil:"Rassurer · pas de suivi ni d'autre examen",L_hem:"Réticulocytes, LDH, haptoglobine · avis hématologique",L_ang:"Hémocultures · antibiotique IV · drainage biliaire par CPRE (en urgence si sepsis grave)",L_tum:"TDM injectée + écho-endoscopie avec biopsie · vitamine K si TP bas",L_lit:"Bili-IRM ou écho-endoscopie · CPRE + sphinctérotomie puis cholécystectomie",L_nod:"Médicaments ? · anticorps anti-mitochondries · cholangio-IRM · biopsie si rien",L_cic:"Chercher le facteur aggravant : hépatite alcoolique, virus, CHC, infection (ponction d'ascite)",L_hal:"Arrêt total de l'alcool · score de Maddrey · avis spécialisé si sévère",L_hai:"Bilan étiologique · surveiller TP et facteur V",L_ihs:"Hospitaliser · contacter un centre de transplantation · surveillance neurologique",L_ihg:"Réanimation · transfert en centre de transplantation (mortalité ≈ 80 %)",L_cco:"Élastométrie + écho-doppler · bilan étiologique · FOGD · écho + AFP tous les 6 mois",L_hd:"Transfusion si Hb < 7 · vasoactif + C3G + érythromycine · endoscopie < 12 h (ligature)",L_eh:"Chercher et corriger le facteur déclenchant · lactulose (± rifaximine)",L_isl:"Prélèvements puis céfotaxime 5 j + albumine J1-J3 · ponction de contrôle à 48 h",L_pev:"Ponction évacuatrice + albumine 20 % (1 flacon / 2 L) · puis régime et diurétiques",L_dia:"Régime hyposodé (≈ 5 g de sel) · spironolactone ± furosémide · surveiller le ionogramme",L_shr:"Arrêt diurétiques et néphrotoxiques · terlipressine + albumine · discuter la greffe",L_chc:"TDM ou IRM injectée (wash-in / wash-out) · biopsie si atypique",L_ech:"Écho-doppler abdominale en 1re intention",L_cas:"PNN systématiques · régime hyposodé + diurétiques · traiter la cause de la cirrhose",L_nep:"Protéinurie, albuminémie · bilan néphrologique",L_car:"Cytologie du liquide · TDM thoraco-abdomino-pelvienne injectée",L_icd:"ETT · traiter l'insuffisance cardiaque",L_bud:"Écho-doppler des veines hépatiques · bilan de thrombophilie · avis spécialisé",L_per:"ETT et imagerie du péricarde · chercher une tuberculose",L_tpo:"Écho-doppler + scanner injecté · chercher un CHC · avis spécialisé (anticoagulation ?)",L_den:"Albuminémie, état nutritionnel · renutrition",L_tbp:"BK dans l'ascite · cœlioscopie avec biopsies si doute"};
+const GRP=[["L_gil","L_hem"],["L_ang","L_tum","L_lit","L_nod"],["L_cic","L_hal","L_hai","L_ihs","L_ihg"],["L_hd","L_eh","L_isl","L_pev","L_dia","L_shr","L_chc","L_cco"],["L_ech","L_cas","L_nep","L_car","L_icd","L_bud","L_per","L_tpo","L_den","L_tbp"]];
+const EXTRA=["Plasma frais congelé pour corriger le TP avant tout geste","Ponction-biopsie hépatique percutanée en urgence","Restriction hydrique stricte et furosémide IV à forte dose"];
+const CASES=[
+{v:"Karim, 22 ans, étudiant, a les yeux jaunes pendant ses partiels (il saute des repas). Bilirubine 48 µmol/L, <b>non conjuguée à 90 %</b>. ASAT, ALAT, GGT, PAL et NFS normales.",p:["root","ic","inc","L_gil"]},
+{v:"Mme L., 30 ans, fatigue, urines très foncées « coca-cola », selles normales. Hb 9 g/dL, <b>réticulocytes ↑, LDH ↑, haptoglobine effondrée</b>, bilirubine non conjuguée.",p:["root","ic","inc","L_hem"]},
+{v:"M. P., 75 ans, douleur de l'hypocondre droit hier, puis <b>fièvre à 39,5 °C avec frissons</b>, et ce matin un ictère. PAL et GGT ↑, bilirubine conjuguée.",p:["root","ic","icc","L_ang"]},
+{v:"M. R., 68 ans, ictère <b>progressif et indolore</b> depuis 3 semaines, prurit, −6 kg, apyrétique. Vésicule palpable. L'écho montre des voies biliaires <b>dilatées</b>.",p:["root","ic","icc","icd","ico","L_tum"]},
+{v:"Mme S., 52 ans, apyrétique, plusieurs <b>crises douloureuses</b> de l'hypocondre droit, ictère qui va et vient. Écho : calculs vésiculaires, voie biliaire principale <b>dilatée</b>.",p:["root","ic","icc","icd","ico","L_lit"]},
+{v:"Mme T., 55 ans, <b>prurit</b> depuis 6 mois, PAL 4 N, GGT ↑, bilirubine conjuguée. Écho : voies biliaires <b>non dilatées</b>. Aucun médicament.",p:["root","ic","icc","icd","L_nod"]},
+{v:"M. V., 45 ans, 10 verres par jour. Ictère <b>depuis 3 semaines</b>, 38 °C, ASAT 5 N &gt; ALAT, PNN 15 000, TP 45 %, bilirubine mixte, PAL à peine augmentées.",p:["root","ic","imx","L_hal"]},
+{v:"Julie, 19 ans, ictère après une intoxication volontaire au paracétamol. <b>ALAT 60 N</b>, <b>TP 30 %, facteur V 35 %</b>, confuse avec un astérixis.",p:["root","ic","imx","ihf","ihe","L_ihg"]},
+{v:"M. B., 35 ans, de retour du Maroc, ictère et nausées. <b>ALAT 30 N</b>, <b>TP 80 %</b>, bilirubine mixte, parfaitement conscient.",p:["root","ic","imx","ihf","L_hai"]},
+{v:"M. C., 58 ans, cirrhose alcoolique, <b>hématémèse abondante</b>. FC 120/min, PA 95/60, Hb 6,5 g/dL.",p:["root","ci","L_hd"]},
+{v:"Mme D., 63 ans, cirrhose virale C, ramenée par sa fille : <b>confuse</b>, inverse jour et nuit, <b>astérixis</b>. Constipée depuis 5 jours.",p:["root","ci","L_eh"]},
+{v:"M. E., 60 ans, cirrhose avec ascite, 38,2 °C et douleurs abdominales diffuses. Ponction : <b>PNN 650/mm³</b>.",p:["root","ci","cia","L_isl"]},
+{v:"M. F., 66 ans, cirrhose, ventre énorme qui le gêne pour respirer. Ponction : <b>PNN 40/mm³</b>.",p:["root","ci","cia","cib","L_pev"]},
+{v:"M. G., 57 ans, cirrhose alcoolique sevrée, ascite modérée qui revient, non gênante. Ponction : <b>PNN 30/mm³</b>.",p:["root","ci","cia","cib","L_dia"]},
+{v:"M. H., 62 ans, cirrhose Child C, ascite importante, TP 35 %. <b>Créatinine 250 µmol/L</b> qui ne baisse pas malgré l'arrêt des diurétiques et l'albumine.",p:["root","ci","L_shr"]},
+{v:"M. I., 59 ans, cirrhose virale B, échographie de dépistage : <b>nodule de 2 cm</b> qui n'était pas là il y a 6 mois.",p:["root","ci","L_chc"]},
+{v:"M. J., 55 ans, diabétique et obèse, Fib-4 élevé, <b>élastométrie à 25 kPa</b>. Pas d'ascite, pas d'ictère, jamais saigné.",p:["root","cd","L_cco"]},
+{v:"M. K., 50 ans, alcool, ascite franche. Ponction : <b>protides 12 g/L, gradient d'albumine 18 g/L</b>, PNN 80/mm³.",p:["root","as","asp","asl","asl2","L_cas"]},
+{v:"Mme M., 64 ans, opérée d'un cancer de l'ovaire il y a 2 ans, douleurs et ballonnement. Ascite cloisonnée : <b>protides 42 g/L, gradient 6 g/L</b>.",p:["root","as","asp","asr","asr2","L_car"]},
+{v:"M. N., 72 ans, cardiopathie ischémique, <b>turgescence jugulaire</b>, œdèmes. Ascite : <b>protides 32 g/L, gradient 15 g/L</b>.",p:["root","as","asp","asr","asc","L_icd"]},
+{v:"Mme O., 28 ans, <b>syndrome des antiphospholipides</b>, douleur de l'hypocondre droit et ascite récente : <b>protides 30 g/L, gradient 14 g/L</b>.",p:["root","as","asp","asr","asc","L_bud"]},
+{v:"M. Q., 40 ans, œdèmes massifs, +8 kg. Ascite : <b>protides 8 g/L, gradient 6 g/L</b>. Protéinurie à 7 g/24 h.",p:["root","as","asp","asl","asl3","L_nep"]},
+{v:"<b>Conf ·</b> M. A., 57 ans, fonctionnaire, 2 verres de vin par repas, 89 kg pour 1,69 m, asymptomatique. Médecine du travail : <b>ASAT 115, ALAT 65, GGT 298</b>. Écho : foie dysmorphique. Élastométrie à 22 kPa.",p:["root","cd","L_cco"]},
+{v:"<b>Conf ·</b> Le même, perdu de vue, revient 5 ans plus tard : <b>confus, désorienté, astérixis</b>, ictérique, apyrétique, PA 90/60.",p:["root","ci","L_eh"]},
+{v:"<b>Conf ·</b> Au toucher rectal, il a du <b>méléna</b> ; Hb 6,4 g/dL, PA 90/60, marbrures.",p:["root","ci","L_hd"]},
+{v:"<b>Conf ·</b> À J6 de l'hospitalisation : ascite, douleurs abdominales, diarrhée, 38 °C, désorienté. Ponction : <b>PNN 900/mm³</b>.",p:["root","ci","cia","L_isl"]},
+{v:"<b>Conf ·</b> À J15, insuffisance hépatique qui s'aggrave, <b>créatinine 280 µmol/L</b>, natriurèse effondrée, écho rénale normale, rien après 2 jours d'arrêt des diurétiques et d'albumine.",p:["root","ci","L_shr"]},
+{v:"M. Y., 35 ans, arrivé du Mali il y a un an, fièvre, amaigrissement, ascite : <b>protides 45 g/L, gradient 7 g/L</b>, liquide riche en lymphocytes.",p:["root","as","asp","asr","asr2","L_tbp"]},
+{v:"M. Z., 50 ans, ascite récente : <b>protides 18 g/L, gradient 14 g/L</b>. Foie d'aspect normal, mais le doppler ne voit pas de flux dans la veine porte.",p:["root","as","asp","asl","asl2","L_tpo"]},
+{v:"Mme X., 82 ans, en EHPAD, cachectique, albumine 15 g/L, sans protéinurie. Ascite : <b>protides 9 g/L, gradient 5 g/L</b>.",p:["root","as","asp","asl","asl3","L_den"]},
+{v:"Mme W., 48 ans, IMC 41, ventre augmenté de volume : impossible de trouver une matité nette des flancs.",p:["root","as","L_ech"]}
+];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function newRun(){C={order:shuffle(CASES.map((_,i)=>i)),k:0,good:0,tot:0};startCase()}
+function startCase(){const c=CASES[C.order[C.k]];C.c=c;C.step=1;C.bad=new Set();C.fb="";C.leafDone=false;C.qcm=null;drawCase()}
+function choices(leaf){const g=GRP.find(x=>x.includes(leaf))||[];let pool=shuffle(g.filter(x=>x!==leaf)).map(x=>RX[x]);
+ if(pool.length<3)pool=pool.concat(shuffle(Object.keys(RX).filter(x=>x!==leaf&&!g.includes(x))).map(x=>RX[x]).slice(0,1),EXTRA.slice(0,3));
+ return shuffle([RX[leaf]].concat(pool.slice(0,3)))}
+function caseBox(id,i){const n=N[id],cur=i===C.step-1&&!n.q;
+ if(n.q)return `<div class="nd qn open"><span class="t">${n.q}</span></div>`;
+ if(cur&&!C.leafDone)return `<div class="nd mystery"><span class="t">❓ Ta conduite à tenir ?</span><span class="s">réponds en dessous</span></div>`;
+ return `<div class="nd lf ${n.c}"><span class="t">${n.t}</span><span class="s">${n.s}</span></div>`}
+function caseSub(i){const p=C.c.p;if(i>=C.step)return"";const id=p[i];const n=N[id];
+ if(!n.q){if(i+1<=C.step&&n.next)return `<ul><li><span class="e">puis</span><div class="arr"></div><div class="ah"></div>${caseBox(p[i+1],i+1)}${caseSub(i+1)}</li></ul>`;return""}
+ const ks=kids(id);const nextId=p[i+1];
+ if(i+1===C.step&&N[nextId].q!==undefined||i+1===C.step&&!N[nextId].q&&false){}
+ if(i+1===C.step&&!(C.step<p.length&&!N[p[C.step]].q&&C.ansDone)){/* current choice */}
+ if(i+1===C.step&&!C.chosen)return "<ul>"+ks.map(k=>`<li><span class="e ans${C.bad.has(k.to)?" bad":""}" data-to="${k.to}">${k.lab}${k.sub?`<br><span style="font-weight:400">${k.sub}</span>`:""}</span></li>`).join("")+"</ul>";
+ return "<ul>"+ks.map(k=>k.to===nextId?`<li><span class="e ans good">${k.lab}</span><div class="arr"></div><div class="ah"></div>${caseBox(k.to,i+1)}${caseSub(i+1)}</li>`:`<li><span class="e" style="opacity:.4">${k.lab}</span></li>`).join("")+"</ul>"}
+function drawCase(){const c=C.c,p=c.p;const cur=p[C.step-1];
+ C.chosen=false;
+ // determine if we're waiting for a choice at node p[C.step-1] (question) or at a leaf
+ const waitingLeaf=C.step<=p.length-1&&!N[p[C.step]].q&&N[p[C.step-1]].q===undefined;
+ $("#caseTop").innerHTML=`<div class="vig"><div class="hd2"><span class="num">Cas ${C.k+1} / ${C.order.length}</span><span class="score">Score : ${C.good} / ${C.tot}</span></div><div class="txt">${c.v}</div></div>`;
+ $("#tree").innerHTML=`<ul><li>${caseBox("root",0)}${caseSubFull()}</li></ul>`;
+ document.querySelectorAll(".ans[data-to]").forEach(el=>el.onclick=()=>pick(el));
+ renderCasePanel();requestAnimationFrame(()=>{const m=document.querySelector(".ans:not(.bad):not(.good),.nd.mystery");const w=$(".wrapT");if(m&&w){const r=m.getBoundingClientRect(),R=w.getBoundingClientRect();w.scrollLeft+=r.left+r.width/2-(R.left+R.width/2)}})}
+function caseSubFull(){return renderLevel(0)}
+function renderLevel(i){const p=C.c.p;const id=p[i];const n=N[id];
+ if(i>=C.step)return "";
+ if(!n.q){ if(n.next&&i+1<C.step) return `<ul><li><span class="e">puis</span><div class="arr"></div><div class="ah"></div>${caseBox(p[i+1],i+1)}${renderLevel(i+1)}</li></ul>`; return ""}
+ const ks=kids(id);
+ if(i+1===C.step)return "<ul>"+ks.map(k=>`<li><span class="e ans${C.bad.has(k.to)?" bad":""}" data-to="${k.to}">${k.lab}${k.sub?`<br><span style="font-weight:400">${k.sub}</span>`:""}</span></li>`).join("")+"</ul>";
+ return "<ul>"+ks.map(k=>k.to===p[i+1]?`<li><span class="e ans good">${k.lab}</span><div class="arr"></div><div class="ah"></div>${caseBox(k.to,i+1)}${renderLevel(i+1)}</li>`:`<li><span class="e" style="opacity:.35">${k.lab}</span></li>`).join("")+"</ul>"}
+function pick(el){const to=el.dataset.to,p=C.c.p;if(C.bad.has(to))return;
+ if(to===p[C.step]){if(!C.bad.size){C.good++}C.tot++;C.fb=`<div class="fb ok">✅ Bien vu${C.bad.size?" (après correction)":""}.</div>`;C.bad=new Set();C.step++;C.leafDone=false;C.qcm=null;drawCase()}
+ else{C.bad.add(to);const n=N[p[C.step-1]];C.fb=`<div class="fb ko">❌ Pas cette branche. Relis le cas${n.help?" et les critères :":"."}${n.help?`<div class="help" style="color:inherit">${n.help}</div>`:""}</div>`;drawCase();const b=document.querySelector(`.ans[data-to="${to}"]`);if(b)b.classList.add("shake")}}
+C_stepDone=null;
+function renderCasePanel(){const p=C.c.p;const id=p[C.step-1];const n=N[id];let h=C.fb||"";
+ if(!n.q){ // at a leaf (current)
+  if(!C.leafDone){if(!C.qcm)C.qcm=choices(id);
+   h+=`<div class="card"><div class="step">Avant de voir la réponse</div><div class="q" style="font-size:19px">Que fais-tu ?</div><div class="qcm">${C.qcm.map((t,i)=>`<button data-i="${i}">${t}</button>`).join("")}</div></div>`}
+  else{h+=leafCard(id);
+   const last=C.step===p.length;
+   h+=`<div class="actions" style="justify-content:center">${last?`<button class="btn pri" id="nextCase">${C.k+1<C.order.length?"Cas suivant →":"Voir mon score"}</button>`:`<button class="btn pri" id="goOn">Continuer →</button>`}</div>`}}
+ $("#panel").innerHTML=h;
+ document.querySelectorAll(".qcm button").forEach(b=>b.onclick=()=>{const ok=C.qcm[+b.dataset.i]===RX[id];C.tot++;if(ok)C.good++;
+  document.querySelectorAll(".qcm button").forEach(x=>{x.disabled=true;if(C.qcm[+x.dataset.i]===RX[id])x.classList.add("good")});if(!ok)b.classList.add("bad");
+  setTimeout(()=>{C.leafDone=true;C.fb=ok?`<div class="fb ok">✅ C'est ça.</div>`:`<div class="fb ko">❌ Non : la bonne réponse est surlignée en vert ci-dessus, et détaillée ci-dessous.</div>`;drawCase()},900)});
+ const g=$("#goOn");if(g)g.onclick=()=>{C.step++;C.leafDone=false;C.qcm=null;C.fb="";drawCase()};
+ const nc=$("#nextCase");if(nc)nc.onclick=()=>{C.k++;if(C.k<C.order.length)startCase();else endRun();window.scrollTo({top:0,behavior:"smooth"})}}
+function leafCard(id){const n=N[id];return `<div class="card leaf ${n.c}" style="margin-top:12px"><div class="step">Conduite à tenir</div><div class="ttl">${n.t}</div><div class="sub">${n.s}</div>`+n.x.map(s=>`<div class="sec"><h3>${s.h}</h3><ul>${s.i.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")+(n.tip?`<div class="tip">🧠 ${n.tip}</div>`:"")+`</div>`}
+function endRun(){const pc=Math.round(100*C.good/Math.max(1,C.tot));$("#caseTop").innerHTML=`<div class="vig"><div class="num">Terminé</div><div class="txt" style="font-size:22px;font-weight:800">${C.good} / ${C.tot} bonnes réponses du premier coup (${pc} %)</div><div class="actions"><button class="btn pri" id="again">Recommencer une série</button><button class="btn" id="toEx">Revenir à l'arbre</button></div></div>`;
+ $("#tree").innerHTML="";$("#panel").innerHTML="";$(".wrapT").style.display="none";$("#again").onclick=()=>{$(".wrapT").style.display="";newRun()};$("#toEx").onclick=()=>setMode("ex")}
+function setMode(m){mode=m;$("#mEx").classList.toggle("on",m==="ex");$("#mCa").classList.toggle("on",m==="ca");$("#exBar").style.display=m==="ex"?"":"none";$(".wrapT").style.display="";
+ if(m==="ex"){$("#caseTop").innerHTML="";$("#panel").innerHTML="";draw()}else newRun();window.scrollTo(0,0)}
+$("#mEx").onclick=()=>setMode("ex");$("#mCa").onclick=()=>setMode("ca");
+draw();
+</script></body></html>

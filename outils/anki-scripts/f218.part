@@ -1,0 +1,71 @@
+<body>
+<div class="banner"><div><h1>Item 218 · Éosinophilie</h1><div class="sub">Définition, causes (médicaments, atopie, helminthes, cancers), urgences, bilan</div></div><div class="sub">Pilly Étudiant 2023 · p. 309-314</div></div>
+<div class="legend"><span class="pill A">A</span>rang A <span class="pill B">B</span>rang B · Parasitoses digestives : 172 · Migrants : 174 · Voyage : 175 · Asthme : 188</div>
+
+<div class="grid">
+
+<div class="card blue">
+<h2><span class="pill A">A</span><span>Définition</span></h2>
+<div class="key">Éosinophiles &gt; 0,5 G/L, confirmés sur une 2<sup>e</sup> NFS</div>
+<ul>
+<li><b>Modérée</b> : 0,5 à 1,5 G/L · <b>hyperéosinophilie</b> : &gt; 1,5 G/L</li>
+<li>Causes par fréquence : <b>allergiques</b> (médicaments, atopie) &gt; <b>parasitaires</b> &gt; néoplasiques, systémiques</li>
+<li>Parmi les parasitoses, <b>seules les helminthoses</b> (vers) donnent une éosinophilie</li>
+<li><span class="pill B">B</span> Danger d'une éosinophilie chronique, quelle qu'en soit la cause : <b>fibrose endomyocardique</b> (endocardite de Löffler), <b>thromboses</b>, atteintes digestives, pulmonaires, cutanées, neurologiques</li>
+</ul>
+</div>
+
+<div class="card red">
+<h2><span class="pill A">A</span><span>Urgences : hospitaliser</span></h2>
+<ul>
+<li><b>Hyperinfestation à <i>Strongyloides</i></b> (anguillulose maligne de l'immunodéprimé)</li>
+<li><b>DRESS</b> : éruption + hyperéosinophilie + fièvre + adénopathies + atteinte viscérale (<b>hépatite fulminante</b>, <b>néphropathie interstitielle</b>)</li>
+<li><b>GEPA</b> (granulomatose éosinophilique avec polyangéite)</li>
+<li>Signes de gravité : hyperéosinophilie &gt; 1,5 G/L depuis &gt; 6 mois, invasion larvaire, lyse parasitaire, atteinte <b>cardiaque, respiratoire, rénale, neurologique</b></li>
+</ul>
+<div class="small">Traitement en urgence : corticoïdes à forte dose, ivermectine, avis spécialisé.</div>
+</div>
+
+<div class="card green full">
+<h2><span class="pill A">A</span><span>Helminthoses responsables d'éosinophilie</span></h2>
+<table>
+<tr><th style="width:18%">Origine</th><th style="width:22%">Parasitose</th><th>Indice</th><th style="width:28%">Diagnostic</th></tr>
+<tr><td rowspan="5"><b>Cosmopolites</b> (France possible)</td><td><b>Toxocarose</b></td><td>Chien, chat, terre · foie, œil, poumon</td><td><b>Sérologie</b></td></tr>
+<tr><td>Trichinellose</td><td>Viande (sanglier, cheval) mal cuite · myalgies</td><td>Sérologie, biopsie musculaire</td></tr>
+<tr><td>Distomatose (<i>Fasciola</i>)</td><td><b>Cresson</b> sauvage · atteinte hépatobiliaire</td><td>Sérologie, œufs à l'EPS</td></tr>
+<tr><td>Anisakidose</td><td>Poisson cru</td><td>Gastroscopie</td></tr>
+<tr><td>Ténia, oxyure, échinococcoses</td><td>Éosinophilie faible</td><td>Anneaux, scotch-test, imagerie</td></tr>
+<tr><td rowspan="4"><b>Tropicales</b> (voyage, même ancien)</td><td><b>Schistosomoses</b></td><td>Baignade en eau douce · hématurie (<i>S. haematobium</i>)</td><td>Sérologie, œufs dans selles ou <b>urines</b></td></tr>
+<tr><td><b>Anguillulose</b></td><td>Pieds nus · peut persister des décennies</td><td>EPS <b>Baermann</b>, sérologie</td></tr>
+<tr><td>Ascaridiose</td><td>Löffler en phase d'invasion</td><td>EPS (œufs)</td></tr>
+<tr><td><b>Filarioses</b></td><td>Loase (œil, œdèmes), lymphatiques, onchocercose</td><td>Microfilarémie de <b>jour</b> (loase) ou de <b>nuit</b> (lymphatiques), biopsie cutanée</td></tr>
+</table>
+<div class="small">L'<b>EPS n'est positif qu'après 2-3 mois</b> (maturation du ver). Les sérologies ont des réactions croisées. L'éosinophilie disparaît progressivement après traitement. Après un bilan tropical négatif : traitement présomptif <b>albendazole + ivermectine + praziquantel</b> sur avis spécialisé.</div>
+</div>
+
+<div class="card orange">
+<h2><span class="pill A">A</span><span>Causes non parasitaires</span></h2>
+<ul>
+<li><b>Médicaments</b> (antibiotiques, psychotropes, AINS, cytostatiques) : <b>2 à 8 semaines</b> après l'introduction, souvent sans signe clinique · surveiller <b>créatinine et bilan hépatique</b> jusqu'à disparition (DRESS) · déclarer à la <b>pharmacovigilance</b></li>
+<li><b>Atopie</b> : éosinophilie modérée, &lt; 1 G/L, fluctuante</li>
+<li><span class="pill B">B</span> <b>Cancers</b> : hémopathies (LA, Hodgkin, lymphome T, myéloprolifératif), tumeurs solides → scanner TAP</li>
+<li><span class="pill B">B</span> Systémiques : GEPA, PR, pemphigoïde bulleuse, <b>emboles de cholestérol</b>, <b>insuffisance surrénale</b></li>
+<li><span class="pill B">B</span> <b>Asthme + éosinophilie</b> : <b>ABPA</b> (aspergillose bronchopulmonaire allergique), <b>GEPA</b>, triade de <b>Widal</b></li>
+<li><span class="pill B">B</span> <b>Syndrome hyperéosinophilique</b> (clonal) : &gt; 1,5 G/L depuis &gt; 6 mois sans autre cause · myéloprolifératif (splénomégalie, corticorésistance, B12 et tryptase ↑) ou lymphoïde (IL-5, corticosensible, IgE ↑)</li>
+</ul>
+</div>
+
+<div class="card purple">
+<h2><span class="pill A">A</span><span>Bilan de 1<sup>re</sup> intention</span></h2>
+<ul>
+<li><b>Interrogatoire</b> : médicaments des <b>6 derniers mois</b>, automédication, voyages (même anciens), alimentation (viande, poisson cru, cresson), animaux, eau douce</li>
+<li><b>Débrouillage</b> : NFS + frottis, iono, créatinine, bilan hépatique, <b>CPK</b>, CRP, <b>radio de thorax</b>, <b>ECG</b></li>
+<li><b>Sans voyage</b> : <b>3 EPS</b> + <b>sérologie toxocarose</b></li>
+<li><b>Avec voyage tropical</b> : <b>EPS avec Baermann × 3</b>, sérologies <b>anguillulose</b> et toxocarose, IgE totales ± schistosomose, filarioses, microfilarémie diurne</li>
+<li>Asymptomatique sans voyage, bilan négatif : NFS de contrôle à <b>3-6 mois</b> · sinon avis spécialisé</li>
+</ul>
+</div>
+
+</div>
+<div class="foot">Source : Pilly Étudiant 2023, item 218 (p. 309-314)</div>
+</body></html>

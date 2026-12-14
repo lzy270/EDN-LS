@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Carte mentale ECG</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout : carte mentale sur papier millimétré ECG. Centre en grille 3×3 (desktop), branches empilées (mobile). */
+:root{
+  --paper:#fffafa; --grid:#f6cfd3; --grid2:#efb3ba; --ink:#22171a; --mute:#6f5a5f; --card:#ffffff; --line:#ecdfe1;
+  --isch:#d62839; --peri:#e07a1f; --cond:#7b3fe4; --supra:#1479c9; --vent:#b8226e; --ep:#0e9384; --meta:#c79a00; --hyp:#4a7c1f;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif; --body:"Atkinson Hyperlegible",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1a1214;--grid:#3a2328;--grid2:#4e2d33;--ink:#f3e9eb;--mute:#b8a2a7;--card:#231a1c;--line:#3a2a2e;
+  --isch:#ff5a67;--peri:#ff9f4a;--cond:#a985ff;--supra:#4fb0ff;--vent:#ff5fae;--ep:#2fd0bd;--meta:#f1c232;--hyp:#8fcf4f;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#1a1214;--grid:#3a2328;--grid2:#4e2d33;--ink:#f3e9eb;--mute:#b8a2a7;--card:#231a1c;--line:#3a2a2e;
+  --isch:#ff5a67;--peri:#ff9f4a;--cond:#a985ff;--supra:#4fb0ff;--vent:#ff5fae;--ep:#2fd0bd;--meta:#f1c232;--hyp:#8fcf4f;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.45 var(--body);
+  background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:50px 50px,50px 50px,10px 10px,10px 10px}
+.wrap{max-width:1280px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.center{grid-column:2;grid-row:2;align-self:center;text-align:center;background:var(--ink);color:var(--paper);border-radius:22px;padding:22px 18px}
+.center h1{font:800 clamp(28px,4vw,44px)/1 var(--display);margin:0 0 6px;letter-spacing:-.01em}
+.center p{margin:0;font-size:13px;opacity:.85}
+.center .rule{font:500 12px/1.5 var(--mono);margin-top:12px;text-align:left;background:color-mix(in srgb,var(--paper) 10%,transparent);border-radius:12px;padding:10px 12px}
+.center svg{display:block;margin:10px auto 0;width:100%;max-width:300px}
+.br{background:var(--card);border:2px solid var(--c);border-radius:16px;padding:0 0 12px;min-width:0;overflow:hidden}
+.br header{background:var(--c);color:#fff;padding:10px 14px 6px;display:flex;align-items:center;gap:10px}
+.br h2{font:700 19px/1.1 var(--display);margin:0;flex:1;text-wrap:balance}
+.br header svg{width:110px;height:34px;flex:none}
+.br .items{display:grid;gap:8px;padding:10px 12px 0}
+.n{border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 9%,var(--card));border-radius:0 10px 10px 0;padding:6px 10px}
+.n b{display:block;font:700 15px/1.25 var(--display);color:var(--c)}
+.n span{font-size:13.5px}
+.n em{font-style:normal;font-weight:700}
+.tip{margin:10px 12px 0;font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
+.tip strong{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:18px 0 0;font-size:13px;color:var(--mute);justify-content:center}
+.k{font:500 12px var(--mono);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
+@media (max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.center{grid-column:1/-1;grid-row:1}}
+@media (max-width:600px){.map{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="wrap">
+<div class="map" id="map">
+  <div class="center">
+    <h1>ECG</h1>
+    <p>Tout ce qu'on a vu en cardio, par famille. Une couleur = une famille.</p>
+    <svg viewBox="0 0 300 70" aria-hidden="true"><path d="" id="normtrace" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    <div class="rule">Lecture en 8 temps :<br>1 rythme (sinusal ?) · 2 FC<br>3 axe · 4 onde P · 5 PR (120-200 ms)<br>6 QRS (&lt; 120 ms) · 7 ST-T · 8 QTc<br>1 mm = 0,04 s = 0,1 mV · 1 grand carreau = 0,2 s</div>
+  </div>
+</div>
+<div class="legend"><span><span class="k">↑</span> sus-décalage</span><span><span class="k">↓</span> sous-décalage</span><span><span class="k">ms</span> millisecondes</span><span>Réflexe : toujours comparer à un ECG antérieur.</span></div>
+</div>
+
+<script>
+const B=[
+ {c:'--isch',t:'Ischémie · SCA',w:'st',pos:[1,1],it:[
+  ['SCA ST+','<em>↑ ST convexe (onde de Pardee)</em> dans ≥ 2 dérivations contiguës : ≥ 1 mm ; en V2-V3 ≥ 2 mm (homme ≥ 40 ans), 2,5 mm (&lt; 40 ans), 1,5 mm (femme). <em>Miroir</em> en face.'],
+  ['Équivalents ST+','BBG ou BBD nouveau, ↓ ST V1-V3 (= ST+ postérieur, faire V7-V9), ↓ ST diffus + ↑ aVR (tronc commun).'],
+  ['SCA sans ST+','↓ ST horizontal ou descendant, T négatives, ou <em>ECG normal</em> (refaire, troponine).'],
+  ['Évolution','Onde T géante (minutes) → ↑ ST → onde Q de nécrose (&gt; 40 ms, &gt; 1/3 du QRS) → T négatives.'],
+  ['Territoires','V1-V3 septal · V1-V4 antérieur (IVA) · DI aVL V5-V6 latéral (Cx) · DII DIII aVF inférieur (CD) · V7-V9 postérieur · V3R-V4R VD.']],
+  tip:'<strong>Piège :</strong> la troponine ne retarde jamais la reperfusion d\'un ST+.'},
+ {c:'--peri',t:'Péricarde',w:'peri',pos:[2,1],it:[
+  ['Péricardite aiguë','<em>↑ ST concave, diffus, sans miroir</em> (sauf aVR et V1) + <em>↓ PQ</em> (signe le plus spécifique). Pas d\'onde Q.'],
+  ['4 stades de Holzmann','1 ↑ ST concave · 2 retour à la ligne de base, T plates · 3 T négatives · 4 normalisation.'],
+  ['Tamponnade','<em>Microvoltage</em> + <em>alternance électrique</em> + tachycardie sinusale.']],
+  tip:'<strong>Péricardite ou ST+ ?</strong> Concave, diffus, sans miroir, ↓ PQ = péricarde. Convexe, systématisé, miroir = coronaire.'},
+ {c:'--cond',t:'Troubles de la conduction',w:'bav',pos:[3,1],it:[
+  ['BAV 1','PR &gt; 200 ms constant, chaque P est suivie d\'un QRS.'],
+  ['BAV 2 Mobitz I','Allongement progressif du PR jusqu\'à une P bloquée (Luciani-Wenckebach). Nodal, souvent bénin.'],
+  ['BAV 2 Mobitz II','PR <em>fixe</em> puis P bloquée brutalement. Infranodal → <em>pacemaker</em>.'],
+  ['BAV 3','Dissociation complète P / QRS : P régulières, QRS lents (échappement). Urgence si QRS larges.'],
+  ['BBD','QRS ≥ 120 ms, <em>rSR\' en V1</em> (oreilles de lapin), S large en DI et V6.'],
+  ['BBG','QRS ≥ 120 ms, <em>R exclusif en V6</em> (aspect en M), QS en V1, troubles de repolarisation secondaires.'],
+  ['Hémiblocs','HBAG : axe &lt; −45°, qR en DI-aVL, rS en DII-DIII-aVF (S3 &gt; S2). HBPG : axe &gt; +90°.']],
+  tip:'<strong>Retenir :</strong> Mobitz I = PR qui s\'allonge (rassurant). Mobitz II et BAV 3 = pacemaker.'},
+ {c:'--supra',t:'Rythme supraventriculaire',w:'fa',pos:[1,2],it:[
+  ['FA','<em>Pas d\'onde P</em>, trémulations de la ligne de base, <em>QRS irréguliers</em> (« irrégulièrement irrégulier »).'],
+  ['Flutter atrial','<em>Dents de scie</em> (≈ 300/min) visibles en DII-DIII-aVF, conduction 2/1 → FC ≈ 150/min régulière.'],
+  ['Tachycardie jonctionnelle (Bouveret)','QRS fins réguliers 150-250/min, P absentes ou rétrogrades. Manœuvres vagales puis adénosine/ATP.'],
+  ['WPW','<em>PR court</em> (&lt; 120 ms) + <em>onde delta</em> + QRS élargis. FA préexcitée = urgence (pas de freinateurs nodaux).']],
+  tip:'<strong>FC 150 régulière à QRS fins ?</strong> Penser flutter 2/1.'},
+ {c:'--vent',t:'Rythme ventriculaire',w:'tv',pos:[3,2],it:[
+  ['TV','<em>QRS larges réguliers</em> (&gt; 120 ms), 120-250/min. Arguments : dissociation AV, <em>capture / fusion</em>, concordance des précordiales.'],
+  ['Torsades de pointes','QRS larges <em>qui tournent autour de la ligne de base</em> sur un <em>QT long</em>. Traitement : magnésium IV.'],
+  ['FV','Activité anarchique sans QRS identifiable → arrêt cardiaque : RCP + choc.'],
+  ['ESV','QRS large prématuré, non précédé d\'une P, repos compensateur.']],
+  tip:'<strong>Règle d\'or :</strong> QRS larges réguliers = TV jusqu\'à preuve du contraire. Instable = choc synchronisé.'},
+ {c:'--ep',t:'Embolie pulmonaire',w:'s1q3',pos:[1,3],it:[
+  ['Le plus fréquent','<em>Tachycardie sinusale</em>. Un ECG normal n\'élimine rien.'],
+  ['Cœur pulmonaire aigu','<em>S1Q3T3</em> (S en DI, Q et T négative en DIII), <em>BBD</em>, axe droit, T négatives V1-V3.'],
+  ['Autres','FA ou flutter récent, ↑ ST en V1/aVR possible.']],
+  tip:'<strong>Rôle de l\'ECG :</strong> éliminer un SCA, pas diagnostiquer l\'EP.'},
+ {c:'--meta',t:'Ioniques et QT',w:'k',pos:[2,3],it:[
+  ['Hyperkaliémie','<em>T amples, pointues, symétriques</em> → aplatissement des P, élargissement des QRS → sinusoïde → FV. Urgence : gluconate de calcium.'],
+  ['Hypokaliémie','T plates, <em>onde U</em>, ↓ ST, QT (QU) allongé, risque de torsades.'],
+  ['Calcium','Hypocalcémie = QT long (ST allongé). Hypercalcémie = QT court.'],
+  ['QT long','QTc &gt; 450 ms (homme) / 460 ms (femme), à risque &gt; 500 ms. Causes : médicaments, hypoK, hypoMg, congénital.']],
+  tip:'<strong>Moyen mnémo :</strong> K⁺ monte → T monte. K⁺ baisse → U apparaît.'},
+ {c:'--hyp',t:'Hypertrophies et divers',w:'hvg',pos:[3,3],it:[
+  ['HVG','<em>Indice de Sokolow</em> : SV1 + RV5 (ou V6) &gt; 35 mm. Cornell : RaVL + SV3 &gt; 28 mm (H) / 20 mm (F). Troubles de repolarisation (« strain »).'],
+  ['HVD','Axe droit, R &gt; S en V1, S profond en V6, T négatives V1-V3.'],
+  ['Brugada','↑ ST en dôme (coved) en V1-V2 avec T négative, aspect de pseudo-BBD. Risque de mort subite.'],
+  ['Hypertrophie auriculaire','Gauche : P large &gt; 120 ms bifide en DII. Droite : P ample &gt; 2,5 mm en DII.']],
+  tip:'<strong>Sokolow :</strong> S en V1 + R en V5, plus de 35 mm.'}
+];
+function trace(kind,w,h){ // build an ECG-like polyline
+  const pts=[];const base=h*0.62;let x=0;const beat=(o)=>{
+    const P=o.p===false?0:(o.p||4),st=o.st||0,T=o.t||7,qrs=o.qrs||1,R=o.r||22,Q=o.q||2;
+    const seg=[[0,0],[4,0],[7,P],[10,0],[14,0],[15,Q*.6],[16.5*qrs/1+0,-R],[18*qrs,Q*2],[19.5*qrs,st],[23*qrs,st+(T*.5)],[26*qrs,st+T],[29*qrs,0],[34,0]];
+    seg.forEach(([dx,dy])=>pts.push([x+dx,base-dy]));x+=o.len||36};
+  if(kind==='norm'){for(let i=0;i<8;i++)beat({})}
+  else if(kind==='st'){for(let i=0;i<3;i++)beat({st:7,t:9})}
+  else if(kind==='peri'){for(let i=0;i<3;i++)beat({st:4,t:6,q:0})}
+  else if(kind==='bav'){beat({});pts.push([x+6,base],[x+9,base-4],[x+12,base]);x+=18;beat({});beat({})}
+  else if(kind==='fa'){[30,22,40,26].forEach(l=>{for(let k=0;k<l-14;k+=3)pts.push([x+k,base-((k/3)%2?1.5:-1.5)]);x+=l-14;beat({p:false,len:14})})}
+  else if(kind==='tv'){for(let i=0;i<5;i++){pts.push([x,base],[x+5,base-20],[x+12,base+12],[x+18,base]);x+=20}}
+  else if(kind==='s1q3'){for(let i=0;i<3;i++)beat({q:5,t:-5})}
+  else if(kind==='k'){for(let i=0;i<3;i++)beat({t:15,p:2})}
+  else if(kind==='hvg'){for(let i=0;i<3;i++)beat({r:30,st:-3,t:-5})}
+  const sx=w/Math.max(...pts.map(p=>p[0]));return pts.map((p,i)=>(i?'L':'M')+(p[0]*sx).toFixed(1)+' '+Math.max(1,Math.min(h-1,p[1])).toFixed(1)).join(' ')}
+document.getElementById('normtrace').setAttribute('d',trace('norm',300,70));
+const map=document.getElementById('map');
+B.forEach(b=>{const s=document.createElement('section');s.className='br';s.style.setProperty('--c',`var(${b.c})`);
+  s.style.gridColumn=b.pos[0];s.style.gridRow=b.pos[1];
+  s.innerHTML=`<header><h2>${b.t}</h2><svg viewBox="0 0 110 34" aria-hidden="true"><path d="${trace(b.w,110,34)}" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></header>
+  <div class="items">${b.it.map(([h,x])=>`<div class="n"><b>${h}</b><span>${x}</span></div>`).join('')}</div><div class="tip">${b.tip}</div>`;
+  map.appendChild(s)});
+const mq=matchMedia('(max-width:900px)');const fix=()=>map.querySelectorAll('.br').forEach(s=>{if(mq.matches){s.style.gridColumn='';s.style.gridRow=''}else{const b=B[[...map.querySelectorAll('.br')].indexOf(s)];s.style.gridColumn=b.pos[0];s.style.gridRow=b.pos[1]}});
+mq.addEventListener?mq.addEventListener('change',fix):mq.addListener(fix);fix();
+</script>
+
+</body></html>

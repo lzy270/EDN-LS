@@ -1,0 +1,318 @@
+<title>Planning partiel D2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout : un en-tête de bord (compte à rebours + progression), la journée du jour, puis 5 semaines en grille de cartes-jours */
+:root{
+  --bg:#eef1f4; --paper:#ffffff; --ink:#18212e; --muted:#5d6878; --line:#d6dce4;
+  --accent:#3b3fb6; --accent-soft:#e6e7fb;
+  --cardio:#c8323b; --cardio-soft:#fbe9ea; --pneumo:#1f6fb8; --pneumo-soft:#e5f0fa; --infectio:#1f8a5b; --infectio-soft:#e3f4ec;
+  --conf:#b4690e; --conf-soft:#fdf0dc; --done:#9aa3b0;
+  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --paper:#19202a; --ink:#e7ecf2; --muted:#9aa6b6; --line:#2b3441;
+  --accent:#9ea2ff; --accent-soft:#25285a;
+  --cardio:#ff7d84; --cardio-soft:#3a1f23; --pneumo:#79b6ff; --pneumo-soft:#18283c; --infectio:#5fd39c; --infectio-soft:#15302a;
+  --conf:#f2b05a; --conf-soft:#3a2a14; --done:#5f6a79; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --paper:#19202a; --ink:#e7ecf2; --muted:#9aa6b6; --line:#2b3441;
+  --accent:#9ea2ff; --accent-soft:#25285a;
+  --cardio:#ff7d84; --cardio-soft:#3a1f23; --pneumo:#79b6ff; --pneumo-soft:#18283c; --infectio:#5fd39c; --infectio-soft:#15302a;
+  --conf:#f2b05a; --conf-soft:#3a2a14; --done:#5f6a79; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:800}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.top{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:end}
+.top p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat b{font-family:var(--f-display);font-size:26px;font-weight:800;line-height:1}
+.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+.c-Cardio{background:var(--cardio-soft);color:var(--cardio)} .c-Pneumo{background:var(--pneumo-soft);color:var(--pneumo)} .c-Infectio{background:var(--infectio-soft);color:var(--infectio)}
+.c-conf{background:var(--conf-soft);color:var(--conf)} .c-gen{background:var(--accent-soft);color:var(--accent)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.controls button:focus-visible,.task input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.week{display:flex;flex-direction:column;gap:12px}
+.week header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.week header small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.day.today{border:2px solid var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.day.past{opacity:.62}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dh h3{font-size:17px;font-weight:800;text-transform:capitalize}
+.dh .h{font-size:12px;color:var(--muted)}
+.dprog{font-size:12px;color:var(--muted)}
+.confb{background:var(--conf-soft);color:var(--conf);border-radius:8px;padding:6px 9px;font-size:13px;font-weight:700}
+.tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.task{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:start;padding:4px 0;border-top:1px dashed var(--line)}
+.task:first-child{border-top:0}
+.task input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--accent);cursor:pointer}
+.task label{cursor:pointer;min-width:0}
+.task .min{font-size:12px;color:var(--muted)}
+.task .k{font-weight:700}
+.task.mat-Cardio .k{color:var(--cardio)} .task.mat-Pneumo .k{color:var(--pneumo)} .task.mat-Infectio .k{color:var(--infectio)}
+.task.j0{background:linear-gradient(90deg,var(--accent-soft),transparent 70%);border-radius:6px;padding-inline:4px;border-top-color:transparent}
+.task.is-done label{color:var(--done);text-decoration:line-through}
+.rest{background:transparent;border:1.5px dashed var(--line);display:flex;flex-direction:column;justify-content:center;min-height:110px;text-align:center;color:var(--muted)}
+.rest h3{color:var(--ink)}
+.exam{background:var(--ink);color:var(--bg);border:0}
+.exam h3,.exam p{color:var(--bg)}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.method div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.method h3{font-size:16px;margin-bottom:4px}
+.method p,.method ul{margin:0;font-size:14px;color:var(--muted)}
+.method ul{padding-left:18px}
+.task.late .k::after{content:" · en retard";color:var(--cardio);font-weight:700}
+.task .was{display:block;font-size:12px;color:var(--muted)}
+.sync{font-size:12px;color:var(--muted)}
+.extra{grid-column:2/4;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.extra label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.extra input{width:15px;height:15px;margin:0;accent-color:var(--accent)}
+.extra input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hidden-past .day.past,.hidden-past .week.allpast{display:none}
+@media (max-width:760px){.top{grid-template-columns:1fr}.board{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap" id="app">
+  <section class="top">
+    <div>
+      <h1>Objectif partiel du 16 novembre</h1>
+      <p>Cardio, pneumo et infectio (Pilly). 6 jours de travail par semaine, environ 7 h 30 par jour, samedi off. Coche au fur et à mesure : tes cases sont enregistrées en ligne, le planning se recale tout seul et ton Sheet « Méthode des J – EDN » se remplit en même temps.</p>
+    </div>
+    <div class="board">
+      <div class="stat"><b class="mono" id="sDays">–</b><span>jours restants</span></div>
+      <div class="stat"><b class="mono">52</b><span>items en J0</span></div>
+      <div class="stat"><b class="mono">27</b><span>rattrapages</span></div>
+      <div class="stat"><b class="mono">600</b><span>ancrages</span></div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>Progression globale</strong><span class="mono" id="pTxt">0 %</span></div>
+    <div class="bar"><i id="pBar"></i></div>
+    <div class="legend">
+      <span class="chip c-Cardio">Cardio</span><span class="chip c-Pneumo">Pneumo</span><span class="chip c-Infectio">Infectio</span><span class="chip c-conf">Conférence</span><span class="chip c-gen">J0 = 1<sup>er</sup> passage</span>
+    </div>
+    <div class="controls">
+      <button type="button" id="btnToday">Aller à aujourd'hui</button>
+      <button type="button" id="btnPast" aria-pressed="false">Masquer les jours passés</button>
+      <button type="button" id="btnSheet">Synchroniser le Sheet</button>
+      <span class="sync" id="sync" role="status">Connexion…</span>
+      <span class="sync" id="sheetSync" role="status"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="margin-bottom:10px">Comment faire chaque tâche</h2>
+    <div class="method">
+      <div><h3>J0 · 1<sup>er</sup> passage</h3><ul><li>Lire le chapitre du Collège (rang A d'abord)</li><li>Fiche : la mienne si elle existe, sinon me la demander</li><li>10-20 QCM Hypocampus et/ou EDN.i de l'item, puis cocher la case correspondante</li><li>Le Sheet se remplit tout seul</li></ul></div>
+      <div><h3>J1 · J3 · J7 · J15</h3><ul><li>Relire la fiche en t'interrogeant (≈ 12 min)</li><li>Noter 1 point faible dans le Sheet</li><li>Les cartes Anki tombent toutes seules</li></ul></div>
+      <div><h3>Rattrapage</h3><p>Items vus en septembre-octobre mais jamais revus : relecture active de la fiche + 10 QCM. Il remplace les J en retard, puis l'item reprend à J+7 et J+15.</p></div>
+      <div><h3>Ancrages et Anki</h3><p>50 ancrages en retard par jour jusqu'au 30/10, en plus de ceux du jour, et le stock est vidé. Ensuite, seulement ceux du jour. Anki tous les jours, sans exception.</p></div>
+      <div><h3>Recalage automatique</h3><p>Une tâche non cochée à la fin de sa journée passe au lendemain, avec la mention « en retard ». Si tu fais un J0 ou un rattrapage en retard, ses J suivants sont décalés d'autant. Cocher un J0 en avance ne change rien aux dates. Les ancrages, Anki et QCM d'un jour passé ne sont pas reportés.</p></div>
+      <div><h3>Lien avec le Sheet</h3><ul><li>J0 coché : date du J0 dans « Suivi items » (ligne créée si besoin)</li><li>J1 à J15 : ✓ sous la bonne date</li><li>Rattrapage : ✓ sur les J déjà passés · J+7 → J30 · J+15 → J60</li><li>Sous chaque J0 : « QCM Hypocampus faits » et « QCM EDN.i faits » → « Oui » dans les colonnes Hypocampus et EDN.i</li><li>Décocher retire ce qui avait été écrit</li></ul></div>
+      <div><h3>Jour de conférence</h3><p>Le matin : J0 et révisions de l'item (déjà placés dans le planning). L'après-midi : conf. Le soir, envoie-moi les QCM pour la correction et le résumé.</p></div>
+    </div>
+  </section>
+
+  <div id="weeks" style="display:flex;flex-direction:column;gap:28px"></div>
+</div>
+
+<script>
+const DAYS = [{"date": "2026-10-17", "kind": "off"}, {"date": "2026-10-18", "kind": "work", "tasks": [{"k": "anc", "m": 60, "t": "Ancrages Hypocampus : 50 en retard + ceux du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "j0", "m": 60, "l": "J0", "i": "209", "n": "BPCO", "mat": "Pneumo"}, {"k": "j0", "m": 60, "l": "J0", "i": "188", "n": "Asthme, rhinite", "mat": "Pneumo"}, {"k": "j0", "m": 55, "l": "J0", "i": "208", "n": "Insuffisance respiratoire chronique", "mat": "Pneumo"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "151", "n": "Méningites", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "157", "n": "Bactériémie", "mat": "Infectio"}, {"k": "j0", "m": 50, "l": "J0", "i": "75", "n": "Addiction au tabac", "mat": "Pneumo"}, {"k": "j0", "m": 40, "l": "J0", "i": "205", "n": "Hémoptysie", "mat": "Pneumo"}, {"k": "j0", "m": 40, "l": "J0", "i": "110", "n": "Troubles du sommeil", "mat": "Pneumo"}], "conf": null}, {"date": "2026-10-19", "kind": "work", "tasks": [{"k": "conf", "m": 150, "t": "Conf pneumo 1 · 14h-16h · Amphi Gutenberg"}, {"k": "anc", "m": 60, "t": "Ancrages Hypocampus : 50 en retard + ceux du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 15, "l": "J1", "i": "209", "n": "BPCO", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "188", "n": "Asthme, rhinite", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "208", "n": "Insuffisance respiratoire chronique", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "75", "n": "Addiction au tabac", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "205", "n": "Hémoptysie", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "110", "n": "Troubles du sommeil", "mat": "Pneumo"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "152", "n": "Endocardite", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "161", "n": "Infections urinaires", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "156", "n": "IOA", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "147", "n": "Fièvre aiguë", "mat": "Infectio"}], "conf": ["Pneumo", "Conf pneumo 1 · 14h-16h · Amphi Gutenberg", 2.5]}, {"date": "2026-10-20", "kind": "work", "tasks": [{"k": "anc", "m": 60, "t": "Ancrages Hypocampus : 50 en retard + ceux du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "339", "n": "SCA", "mat": "Cardio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "230", "n": "Douleur thoracique", "mat": "Cardio"}, {"k": "j0", "m": 90, "l": "J0", "i": "170", "n": "Paludisme", "mat": "Infectio"}, {"k": "j0", "m": 30, "l": "J0", "i": "171", "n": "Gale et pédiculose", "mat": "Infectio"}, {"k": "j0", "m": 45, "l": "J0", "i": "172", "n": "Parasitoses digestives", "mat": "Infectio"}, {"k": "j0", "m": 45, "l": "J0", "i": "174", "n": "Infections chez les migrants", "mat": "Infectio"}, {"k": "j0", "m": 45, "l": "J0", "i": "175", "n": "Voyage en pays tropical", "mat": "Infectio"}, {"k": "j0", "m": 45, "l": "J0", "i": "218", "n": "Éosinophilie", "mat": "Infectio"}], "conf": null}, {"date": "2026-10-21", "kind": "work", "tasks": [{"k": "anc", "m": 60, "t": "Ancrages Hypocampus : 50 en retard + ceux du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J3", "i": "209", "n": "BPCO", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J3", "i": "188", "n": "Asthme, rhinite", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J3", "i": "208", "n": "Insuffisance respiratoire chronique", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J3", "i": "75", "n": "Addiction au tabac", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J3", "i": "205", "n": "Hémoptysie", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J3", "i": "110", "n": "Troubles du sommeil", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "170", "n": "Paludisme", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "171", "n": "Gale et pédiculose", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "172", "n": "Parasitoses digestives", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "174", "n": "Infections chez les migrants", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "175", "n": "Voyage en pays tropical", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "218", "n": "Éosinophilie", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "233", "n": "Valvulopathies", "mat": "Cardio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "153", "n": "Porteurs de valve", "mat": "Infectio"}, {"k": "j0", "m": 45, "l": "J0", "i": "186", "n": "Allergies respiratoires", "mat": "Pneumo"}, {"k": "j0", "m": 60, "l": "J0", "i": "203", "n": "Dyspnée aiguë et chronique", "mat": "Pneumo"}, {"k": "j0", "m": 45, "l": "J0", "i": "204", "n": "Toux chez l’adulte", "mat": "Pneumo"}], "conf": null}, {"date": "2026-10-22", "kind": "work", "tasks": [{"k": "anc", "m": 60, "t": "Ancrages Hypocampus : 50 en retard + ceux du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 15, "l": "J1", "i": "186", "n": "Allergies respiratoires", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "203", "n": "Dyspnée aiguë et chronique", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "204", "n": "Toux chez l’adulte", "mat": "Pneumo"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "232", "n": "Fibrillation atriale", "mat": "Cardio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "224", "n": "HTA", "mat": "Cardio"}, {"k": "j0", "m": 30, "l": "J0", "i": "162", "n": "IST", "mat": "Infectio"}, {"k": "j0", "m": 90, "l": "J0", "i": "169", "n": "VIH", "mat": "Infectio"}, {"k": "j0", "m": 45, "l": "J0", "i": "166", "n": "Grippe", "mat": "Infectio"}, {"k": "j0", "m": 35, "l": "J0", "i": "366", "n": "AES", "mat": "Infectio"}, {"k": "j0", "m": 45, "l": "J0", "i": "190", "n": "Fièvre prolongée", "mat": "Infectio"}], "conf": null}, {"date": "2026-10-23", "kind": "work", "tasks": [{"k": "conf", "m": 180, "t": "Conf infectio · myco-parasito-migrants · 14h-17h"}, {"k": "anc", "m": 60, "t": "Ancrages Hypocampus : 50 en retard + ceux du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J3", "i": "170", "n": "Paludisme", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "171", "n": "Gale et pédiculose", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "172", "n": "Parasitoses digestives", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "174", "n": "Infections chez les migrants", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "175", "n": "Voyage en pays tropical", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "218", "n": "Éosinophilie", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "162", "n": "IST", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "169", "n": "VIH", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "166", "n": "Grippe", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "366", "n": "AES", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "190", "n": "Fièvre prolongée", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "221", "n": "Athérome", "mat": "Cardio"}], "conf": ["Infectio", "Conf infectio · myco-parasito-migrants · 14h-17h", 3.0]}, {"date": "2026-10-24", "kind": "off"}, {"date": "2026-10-25", "kind": "work", "tasks": [{"k": "anc", "m": 60, "t": "Ancrages Hypocampus : 50 en retard + ceux du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J7", "i": "209", "n": "BPCO", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J7", "i": "188", "n": "Asthme, rhinite", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J7", "i": "208", "n": "Insuffisance respiratoire chronique", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J+7", "i": "151", "n": "Méningites", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "157", "n": "Bactériémie", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "75", "n": "Addiction au tabac", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J7", "i": "205", "n": "Hémoptysie", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J7", "i": "110", "n": "Troubles du sommeil", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J+7", "i": "152", "n": "Endocardite", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "161", "n": "Infections urinaires", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "156", "n": "IOA", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "147", "n": "Fièvre aiguë", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "186", "n": "Allergies respiratoires", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J3", "i": "203", "n": "Dyspnée aiguë et chronique", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J3", "i": "204", "n": "Toux chez l’adulte", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J3", "i": "162", "n": "IST", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "169", "n": "VIH", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "166", "n": "Grippe", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "366", "n": "AES", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "190", "n": "Fièvre prolongée", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "222", "n": "FDR cardiovasculaire", "mat": "Cardio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "159", "n": "Tuberculose", "mat": "Infectio"}, {"k": "j0", "m": 45, "l": "J0", "i": "217", "n": "Syndrome mononucléosique", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "146", "n": "Vaccinations", "mat": "Infectio"}], "conf": null}, {"date": "2026-10-26", "kind": "work", "tasks": [{"k": "anc", "m": 60, "t": "Ancrages Hypocampus : 50 en retard + ceux du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J+7", "i": "339", "n": "SCA", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "230", "n": "Douleur thoracique", "mat": "Cardio"}, {"k": "rev", "m": 15, "l": "J1", "i": "217", "n": "Syndrome mononucléosique", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "160", "n": "Tétanos", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "154", "n": "Infections bronchopulmonaires", "mat": "Infectio"}, {"k": "j0", "m": 45, "l": "J0", "i": "220", "n": "Adénopathies superficielles", "mat": "Infectio"}, {"k": "j0", "m": 30, "l": "J0", "i": "165", "n": "Oreillons", "mat": "Infectio"}, {"k": "j0", "m": 60, "l": "J0", "i": "168", "n": "Herpès virus", "mat": "Infectio"}, {"k": "j0", "m": 45, "l": "J0", "i": "173", "n": "Zoonoses (dont rage)", "mat": "Infectio"}, {"k": "j0", "m": 75, "l": "J0", "i": "167", "n": "Hépatites virales", "mat": "Infectio"}], "conf": null}, {"date": "2026-10-27", "kind": "work", "tasks": [{"k": "anc", "m": 60, "t": "Ancrages Hypocampus : 50 en retard + ceux du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J7", "i": "170", "n": "Paludisme", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "171", "n": "Gale et pédiculose", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "172", "n": "Parasitoses digestives", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "174", "n": "Infections chez les migrants", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "175", "n": "Voyage en pays tropical", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "218", "n": "Éosinophilie", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "233", "n": "Valvulopathies", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "153", "n": "Porteurs de valve", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "220", "n": "Adénopathies superficielles", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "165", "n": "Oreillons", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "168", "n": "Herpès virus", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "173", "n": "Zoonoses (dont rage)", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "167", "n": "Hépatites virales", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "155", "n": "Infections cutanées", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "148", "n": "Infections naso-sinusiennes", "mat": "Infectio"}, {"k": "j0", "m": 75, "l": "J0", "i": "177", "n": "Prescription des anti-infectieux", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "149", "n": "Angines", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "150", "n": "Otites", "mat": "Infectio"}], "conf": null}, {"date": "2026-10-28", "kind": "work", "tasks": [{"k": "conf", "m": 150, "t": "Conf pneumo 2 · 14h-16h · salle 2.262"}, {"k": "anc", "m": 60, "t": "Ancrages Hypocampus : 50 en retard + ceux du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J7", "i": "186", "n": "Allergies respiratoires", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J7", "i": "203", "n": "Dyspnée aiguë et chronique", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J7", "i": "204", "n": "Toux chez l’adulte", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J+7", "i": "232", "n": "Fibrillation atriale", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "224", "n": "HTA", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J3", "i": "217", "n": "Syndrome mononucléosique", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "177", "n": "Prescription des anti-infectieux", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "4", "n": "Sécurité du patient, IAS", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "27", "n": "Risques fœtaux", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "145", "n": "Surveillance des maladies transmissibles", "mat": "Infectio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "223", "n": "Dyslipidémies", "mat": "Cardio"}, {"k": "catch", "m": 25, "l": "Rattrapage", "i": "225", "n": "Artériopathies", "mat": "Cardio"}], "conf": ["Pneumo", "Conf pneumo 2 · 14h-16h · salle 2.262", 2.5]}, {"date": "2026-10-29", "kind": "work", "tasks": [{"k": "anc", "m": 60, "t": "Ancrages Hypocampus : 50 en retard + ceux du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J7", "i": "162", "n": "IST", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "169", "n": "VIH", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "166", "n": "Grippe", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "366", "n": "AES", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "190", "n": "Fièvre prolongée", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "221", "n": "Athérome", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J3", "i": "220", "n": "Adénopathies superficielles", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "165", "n": "Oreillons", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "168", "n": "Herpès virus", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "173", "n": "Zoonoses (dont rage)", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "167", "n": "Hépatites virales", "mat": "Infectio"}, {"k": "j0", "m": 90, "l": "J0", "i": "231", "n": "ECG", "mat": "Cardio"}, {"k": "j0", "m": 60, "l": "J0", "i": "236", "n": "Troubles de conduction", "mat": "Cardio"}, {"k": "j0", "m": 55, "l": "J0", "i": "235", "n": "Péricardite aiguë", "mat": "Cardio"}], "conf": null}, {"date": "2026-10-30", "kind": "work", "tasks": [{"k": "conf", "m": 180, "t": "Conf infectio · viro, IST · 14h-17h · Amphi Harvey"}, {"k": "anc", "m": 60, "t": "Ancrages Hypocampus : 50 en retard + ceux du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J3", "i": "177", "n": "Prescription des anti-infectieux", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "231", "n": "ECG", "mat": "Cardio"}, {"k": "rev", "m": 15, "l": "J1", "i": "236", "n": "Troubles de conduction", "mat": "Cardio"}, {"k": "rev", "m": 15, "l": "J1", "i": "235", "n": "Péricardite aiguë", "mat": "Cardio"}, {"k": "j0", "m": 85, "l": "J0", "i": "226", "n": "TVP et embolie pulmonaire", "mat": "Cardio"}, {"k": "qcm", "m": 40, "t": "QCM Hypocampus / annales sur les items vus récemment"}], "conf": ["Infectio", "Conf infectio · viro, IST · 14h-17h · Amphi Harvey", 3.0]}, {"date": "2026-10-31", "kind": "off"}, {"date": "2026-11-01", "kind": "work", "tasks": [{"k": "anc", "m": 30, "t": "Ancrages Hypocampus du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J+7", "i": "222", "n": "FDR cardiovasculaire", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "159", "n": "Tuberculose", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "217", "n": "Syndrome mononucléosique", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "146", "n": "Vaccinations", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "160", "n": "Tétanos", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "154", "n": "Infections bronchopulmonaires", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "231", "n": "ECG", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J3", "i": "236", "n": "Troubles de conduction", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J3", "i": "235", "n": "Péricardite aiguë", "mat": "Cardio"}, {"k": "rev", "m": 15, "l": "J1", "i": "226", "n": "TVP et embolie pulmonaire", "mat": "Cardio"}, {"k": "j0", "m": 75, "l": "J0", "i": "330", "n": "Antithrombotiques", "mat": "Cardio"}, {"k": "j0", "m": 60, "l": "J0", "i": "206", "n": "Épanchement pleural", "mat": "Pneumo"}, {"k": "j0", "m": 30, "l": "J0", "i": "163", "n": "Coqueluche", "mat": "Infectio"}, {"k": "j0", "m": 60, "l": "J0", "i": "176", "n": "Diarrhées infectieuses", "mat": "Infectio"}, {"k": "qcm", "m": 40, "t": "QCM Hypocampus / annales sur les items vus récemment"}], "conf": null}, {"date": "2026-11-02", "kind": "work", "tasks": [{"k": "anc", "m": 30, "t": "Ancrages Hypocampus du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J15", "i": "209", "n": "BPCO", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J15", "i": "188", "n": "Asthme, rhinite", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J15", "i": "208", "n": "Insuffisance respiratoire chronique", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J15", "i": "75", "n": "Addiction au tabac", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J15", "i": "205", "n": "Hémoptysie", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J15", "i": "110", "n": "Troubles du sommeil", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J7", "i": "220", "n": "Adénopathies superficielles", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "165", "n": "Oreillons", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "168", "n": "Herpès virus", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "173", "n": "Zoonoses (dont rage)", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "167", "n": "Hépatites virales", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "155", "n": "Infections cutanées", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "148", "n": "Infections naso-sinusiennes", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "149", "n": "Angines", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "150", "n": "Otites", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "226", "n": "TVP et embolie pulmonaire", "mat": "Cardio"}, {"k": "rev", "m": 15, "l": "J1", "i": "330", "n": "Antithrombotiques", "mat": "Cardio"}, {"k": "rev", "m": 15, "l": "J1", "i": "206", "n": "Épanchement pleural", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "163", "n": "Coqueluche", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "176", "n": "Diarrhées infectieuses", "mat": "Infectio"}, {"k": "j0", "m": 60, "l": "J0", "i": "207", "n": "Opacités et masses intrathoraciques", "mat": "Pneumo"}, {"k": "j0", "m": 50, "l": "J0", "i": "360", "n": "Pneumothorax", "mat": "Pneumo"}], "conf": null}, {"date": "2026-11-03", "kind": "work", "tasks": [{"k": "anc", "m": 30, "t": "Ancrages Hypocampus du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J+15", "i": "151", "n": "Méningites", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+15", "i": "157", "n": "Bactériémie", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "177", "n": "Prescription des anti-infectieux", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "4", "n": "Sécurité du patient, IAS", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "27", "n": "Risques fœtaux", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "145", "n": "Surveillance des maladies transmissibles", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "223", "n": "Dyslipidémies", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J+7", "i": "225", "n": "Artériopathies", "mat": "Cardio"}, {"k": "rev", "m": 15, "l": "J1", "i": "207", "n": "Opacités et masses intrathoraciques", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "360", "n": "Pneumothorax", "mat": "Pneumo"}, {"k": "j0", "m": 55, "l": "J0", "i": "359", "n": "Détresse respiratoire aiguë", "mat": "Pneumo"}, {"k": "j0", "m": 75, "l": "J0", "i": "309", "n": "Tumeurs du poumon", "mat": "Pneumo"}, {"k": "j0", "m": 75, "l": "J0", "i": "210", "n": "Pneumopathies interstitielles diffuses", "mat": "Pneumo"}, {"k": "qcm", "m": 60, "t": "QCM Hypocampus / annales sur les items vus récemment"}], "conf": null}, {"date": "2026-11-04", "kind": "work", "tasks": [{"k": "conf", "m": 150, "t": "Conf cardio 1 · 14h-16h · Amphi Harvey"}, {"k": "anc", "m": 30, "t": "Ancrages Hypocampus du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J+15", "i": "152", "n": "Endocardite", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+15", "i": "161", "n": "Infections urinaires", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+15", "i": "156", "n": "IOA", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+15", "i": "147", "n": "Fièvre aiguë", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "170", "n": "Paludisme", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "171", "n": "Gale et pédiculose", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "172", "n": "Parasitoses digestives", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "174", "n": "Infections chez les migrants", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "175", "n": "Voyage en pays tropical", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "218", "n": "Éosinophilie", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "330", "n": "Antithrombotiques", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J3", "i": "206", "n": "Épanchement pleural", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J3", "i": "163", "n": "Coqueluche", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "176", "n": "Diarrhées infectieuses", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "359", "n": "Détresse respiratoire aiguë", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "309", "n": "Tumeurs du poumon", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "210", "n": "Pneumopathies interstitielles diffuses", "mat": "Pneumo"}], "conf": ["Cardio", "Conf cardio 1 · 14h-16h · Amphi Harvey", 2.5]}, {"date": "2026-11-05", "kind": "work", "tasks": [{"k": "anc", "m": 30, "t": "Ancrages Hypocampus du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J+15", "i": "339", "n": "SCA", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J+15", "i": "230", "n": "Douleur thoracique", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J15", "i": "186", "n": "Allergies respiratoires", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J15", "i": "203", "n": "Dyspnée aiguë et chronique", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J15", "i": "204", "n": "Toux chez l’adulte", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J7", "i": "231", "n": "ECG", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J7", "i": "236", "n": "Troubles de conduction", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J7", "i": "235", "n": "Péricardite aiguë", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J3", "i": "207", "n": "Opacités et masses intrathoraciques", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J3", "i": "360", "n": "Pneumothorax", "mat": "Pneumo"}, {"k": "j0", "m": 90, "l": "J0", "i": "234", "n": "Insuffisance cardiaque", "mat": "Cardio"}, {"k": "j0", "m": 55, "l": "J0", "i": "211", "n": "Sarcoïdose", "mat": "Pneumo"}, {"k": "j0", "m": 50, "l": "J0", "i": "331", "n": "Arrêt cardiocirculatoire", "mat": "Cardio"}, {"k": "j0", "m": 35, "l": "J0", "i": "215", "n": "Purpuras", "mat": "Infectio"}, {"k": "j0", "m": 35, "l": "J0", "i": "338", "n": "Œdème de Quincke, anaphylaxie", "mat": "Pneumo"}], "conf": null}, {"date": "2026-11-06", "kind": "work", "tasks": [{"k": "conf", "m": 180, "t": "Conf infectio · bactério 2 · 14h-17h"}, {"k": "anc", "m": 30, "t": "Ancrages Hypocampus du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J+15", "i": "233", "n": "Valvulopathies", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J+15", "i": "153", "n": "Porteurs de valve", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "162", "n": "IST", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "169", "n": "VIH", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "166", "n": "Grippe", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "366", "n": "AES", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "190", "n": "Fièvre prolongée", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "226", "n": "TVP et embolie pulmonaire", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J3", "i": "359", "n": "Détresse respiratoire aiguë", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J3", "i": "309", "n": "Tumeurs du poumon", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J3", "i": "210", "n": "Pneumopathies interstitielles diffuses", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "234", "n": "Insuffisance cardiaque", "mat": "Cardio"}, {"k": "rev", "m": 15, "l": "J1", "i": "211", "n": "Sarcoïdose", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "331", "n": "Arrêt cardiocirculatoire", "mat": "Cardio"}, {"k": "rev", "m": 15, "l": "J1", "i": "215", "n": "Purpuras", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "338", "n": "Œdème de Quincke, anaphylaxie", "mat": "Pneumo"}], "conf": ["Infectio", "Conf infectio · bactério 2 · 14h-17h", 3.0]}, {"date": "2026-11-07", "kind": "off"}, {"date": "2026-11-08", "kind": "work", "tasks": [{"k": "anc", "m": 30, "t": "Ancrages Hypocampus du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J+15", "i": "232", "n": "Fibrillation atriale", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J+15", "i": "224", "n": "HTA", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J+15", "i": "221", "n": "Athérome", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J7", "i": "330", "n": "Antithrombotiques", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J7", "i": "206", "n": "Épanchement pleural", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J7", "i": "163", "n": "Coqueluche", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "176", "n": "Diarrhées infectieuses", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "234", "n": "Insuffisance cardiaque", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J3", "i": "211", "n": "Sarcoïdose", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J3", "i": "331", "n": "Arrêt cardiocirculatoire", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J3", "i": "215", "n": "Purpuras", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "338", "n": "Œdème de Quincke, anaphylaxie", "mat": "Pneumo"}, {"k": "j0", "m": 50, "l": "J0", "i": "342", "n": "Malaise, perte de connaissance", "mat": "Cardio"}, {"k": "j0", "m": 35, "l": "J0", "i": "237", "n": "Palpitations", "mat": "Cardio"}, {"k": "j0", "m": 35, "l": "J0", "i": "357", "n": "Péritonite aiguë", "mat": "Infectio"}, {"k": "j0", "m": 25, "l": "J0", "i": "359 bis", "n": "Corps étranger des voies aériennes", "mat": "Pneumo"}, {"k": "j0", "m": 25, "l": "J0", "i": "238", "n": "Souffle cardiaque de l’enfant", "mat": "Cardio"}, {"k": "j0", "m": 35, "l": "J0", "i": "191", "n": "Fièvre chez l’immunodéprimé", "mat": "Infectio"}, {"k": "j0", "m": 25, "l": "J0", "i": "178", "n": "Risques émergents, bioterrorisme", "mat": "Infectio"}], "conf": null}, {"date": "2026-11-09", "kind": "work", "tasks": [{"k": "conf", "m": 150, "t": "Conf cardio 2 · 14h-16h · Amphi Escarpit"}, {"k": "anc", "m": 30, "t": "Ancrages Hypocampus du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J15", "i": "217", "n": "Syndrome mononucléosique", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "207", "n": "Opacités et masses intrathoraciques", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J7", "i": "360", "n": "Pneumothorax", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "342", "n": "Malaise, perte de connaissance", "mat": "Cardio"}, {"k": "rev", "m": 15, "l": "J1", "i": "237", "n": "Palpitations", "mat": "Cardio"}, {"k": "rev", "m": 15, "l": "J1", "i": "357", "n": "Péritonite aiguë", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "359 bis", "n": "Corps étranger des voies aériennes", "mat": "Pneumo"}, {"k": "rev", "m": 15, "l": "J1", "i": "238", "n": "Souffle cardiaque de l’enfant", "mat": "Cardio"}, {"k": "rev", "m": 15, "l": "J1", "i": "191", "n": "Fièvre chez l’immunodéprimé", "mat": "Infectio"}, {"k": "rev", "m": 15, "l": "J1", "i": "178", "n": "Risques émergents, bioterrorisme", "mat": "Infectio"}, {"k": "qcm", "m": 100, "t": "QCM Hypocampus / annales sur les items vus récemment"}], "conf": ["Cardio", "Conf cardio 2 · 14h-16h · Amphi Escarpit", 2.5]}, {"date": "2026-11-10", "kind": "work", "tasks": [{"k": "anc", "m": 30, "t": "Ancrages Hypocampus du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J+15", "i": "222", "n": "FDR cardiovasculaire", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J+15", "i": "159", "n": "Tuberculose", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+15", "i": "146", "n": "Vaccinations", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "220", "n": "Adénopathies superficielles", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "165", "n": "Oreillons", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "168", "n": "Herpès virus", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "173", "n": "Zoonoses (dont rage)", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "167", "n": "Hépatites virales", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J7", "i": "359", "n": "Détresse respiratoire aiguë", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J7", "i": "309", "n": "Tumeurs du poumon", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J7", "i": "210", "n": "Pneumopathies interstitielles diffuses", "mat": "Pneumo"}, {"k": "qcm", "m": 150, "t": "QCM Hypocampus / annales sur les items vus récemment"}, {"k": "fin", "m": 105, "t": "Annales mixtes chronométrées (cardio + pneumo + infectio) puis correction"}], "conf": null}, {"date": "2026-11-11", "kind": "work", "tasks": [{"k": "anc", "m": 30, "t": "Ancrages Hypocampus du jour"}, {"k": "anki", "m": 30, "t": "Anki : révisions du jour (tous les paquets)"}, {"k": "rev", "m": 10, "l": "J+15", "i": "160", "n": "Tétanos", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J+15", "i": "154", "n": "Infections bronchopulmonaires", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J15", "i": "177", "n": "Prescription des anti-infectieux", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "342", "n": "Malaise, perte de connaissance", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J3", "i": "237", "n": "Palpitations", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J3", "i": "357", "n": "Péritonite aiguë", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "359 bis", "n": "Corps étranger des voies aériennes", "mat": "Pneumo"}, {"k": "rev", "m": 10, "l": "J3", "i": "238", "n": "Souffle cardiaque de l’enfant", "mat": "Cardio"}, {"k": "rev", "m": 10, "l": "J3", "i": "191", "n": "Fièvre chez l’immunodéprimé", "mat": "Infectio"}, {"k": "rev", "m": 10, "l": "J3", "i": "178", "n": "Risques émergents, bioterrorisme", "mat": "Infectio"}, {"k": "qcm", "m": 150, "t": "QCM Hypocampus / annales sur les items vus récemment"}, {"k": "fin", "m": 120, "t": "Liste de tes points faibles : relire les fiches correspondantes"}], "conf": null}, {"date": "2026-11-12", "kind": "work", "tasks": [{"k": "conf", "m": 150, "t": "Conf pneumo 3 · imagerie, GDS, EFR · 14h-16h"}, {"k": "anc", "m": 30, "t": "Ancrages Hypocampus du jour"}, {"k": "fin", "m": 180, "t": "Révision finale Pneumo : fiches 75, 110, 186, 188, 203-211"}, {"k": "qcm", "m": 90, "t": "Annales Pneumo (série chronométrée)"}], "conf": ["Pneumo", "Conf pneumo 3 · imagerie, GDS, EFR · 14h-16h", 2.5]}, {"date": "2026-11-13", "kind": "work", "tasks": [{"k": "conf", "m": 150, "t": "Conf cardio 3 · 14h-16h · Amphi Paracelse"}, {"k": "anc", "m": 30, "t": "Ancrages Hypocampus du jour"}, {"k": "fin", "m": 180, "t": "Révision finale Cardio : fiches 221-239, 339, 342, 330, 331"}, {"k": "qcm", "m": 60, "t": "Annales Cardio (série chronométrée)"}], "conf": ["Cardio", "Conf cardio 3 · 14h-16h · Amphi Paracelse", 2.5]}, {"date": "2026-11-14", "kind": "off"}, {"date": "2026-11-15", "kind": "work", "tasks": [{"k": "anc", "m": 30, "t": "Ancrages Hypocampus du jour"}, {"k": "fin", "m": 180, "t": "Révision finale Infectio : fiches 4 à 366, priorité rang A"}, {"k": "fin", "m": 90, "t": "Relecture des « pièges » de toutes les fiches + points faibles notés"}, {"k": "qcm", "m": 60, "t": "Annales Infectio"}], "conf": null}, {"date": "2026-11-16", "kind": "exam"}];
+const LAST='2026-11-15';
+const OFF=new Set(DAYS.filter(d=>d.kind==='off').map(d=>d.date));
+const META={}; DAYS.forEach(d=>META[d.date]=d);
+const add=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const diff=(a,b)=>Math.round((new Date(a+'T12:00:00Z')-new Date(b+'T12:00:00Z'))/864e5);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const fmtS=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+const mins=m=>m>=60?Math.floor(m/60)+' h'+(m%60?(' '+String(m%60).padStart(2,'0')):''):m+' min';
+const todayISO=(()=>{const t=new Date();return new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)})();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TASKS=[];
+DAYS.forEach(d=>(d.tasks||[]).forEach((t,i)=>{if(t.k==='conf')return;TASKS.push(Object.assign({},t,{plan:d.date,key:t.i?(t.i+'-'+t.l):(d.date+'-'+t.k+'-'+i),old:d.date+'-'+i}))}));
+const BASE={}; TASKS.forEach(t=>{if(t.k==='j0'||t.k==='catch')BASE[t.i]=t});
+const fix=d=>{while(OFF.has(d))d=add(d,1);if(d>LAST)d=LAST;return d};
+let done={},sheetLog={};
+// Reprise des anciennes coches (version précédente, enregistrées dans ce navigateur)
+(function init(){
+  const s=store.get('pl-done'); if(s){try{done=JSON.parse(s)||{}}catch(e){}}
+  if(!Object.keys(done).length) TASKS.forEach(t=>{if(store.get('pl-'+t.old)==='1')done[t.key]=t.plan<todayISO?t.plan:todayISO});
+})();
+function layout(){
+  TASKS.forEach(t=>{
+    t.late=false;
+    if(done[t.key]){t.date=done[t.key];return}
+    if(!t.i){t.date=t.plan;return}
+    const b=BASE[t.i];
+    if(t===b){t.date=t.plan<todayISO?todayISO:t.plan;t.late=t.plan<todayISO;t.date=fix(t.date);return}
+    let delay=0;
+    if(b){const bd=done[b.key]; if(bd) delay=Math.max(0,diff(bd,b.plan)); else if(b.plan<todayISO) delay=diff(todayISO,b.plan);}
+    let d=add(t.plan,delay); if(d<todayISO){d=todayISO;t.late=true}
+    t.date=fix(d);
+  });
+}
+const weeksEl=document.getElementById('weeks');
+const weekStarts=[['2026-10-17','Semaine 1','Pneumo 1, puis myco-parasito'],['2026-10-24','Semaine 2','Fin du stock d’ancrages, viro et IST'],['2026-10-31','Semaine 3','Cardio ECG et conduction, bactério 2'],['2026-11-07','Semaine 4','Derniers J0, puis révisions'],['2026-11-14','Dernier week-end','Repos, révision finale, partiel']];
+function weekOf(d){let w=0;weekStarts.forEach((s,i)=>{if(d>=s[0])w=i});return w}
+function render(){
+  layout();
+  const by={}; TASKS.forEach(t=>(by[t.date]=by[t.date]||[]).push(t));
+  const order={j0:0,catch:1,rev:2};
+  weeksEl.textContent='';
+  const groups=weekStarts.map(()=>[]); DAYS.forEach(d=>groups[weekOf(d.date)].push(d));
+  let all=0,ok=0;
+  groups.forEach((list,wi)=>{
+    const sec=document.createElement('section');sec.className='week';
+    const hrs=list.reduce((a,d)=>a+(by[d.date]||[]).reduce((b,t)=>b+t.m,0),0);
+    sec.innerHTML=`<header><h2>${weekStarts[wi][1]}</h2><small>${weekStarts[wi][2]} · <span class="mono">${mins(hrs)}</span> de travail</small></header>`;
+    const grid=document.createElement('div');grid.className='grid';
+    list.forEach(d=>{
+      const card=document.createElement('article');card.className='day';card.id='d'+d.date;
+      if(d.date<todayISO)card.classList.add('past');
+      if(d.date===todayISO)card.classList.add('today');
+      if(d.kind==='off'){card.classList.add('rest');card.innerHTML=`<h3>${fmt(d.date)}</h3><p>Repos complet. Rien du tout.</p>`;grid.append(card);return}
+      if(d.kind==='exam'){card.classList.add('exam');card.innerHTML=`<h3>${fmt(d.date)}</h3><p>Partiel cardio, pneumo, infectio. Petit-déj, carte d'étudiant, confiance.</p>`;grid.append(card);return}
+      const ts=(by[d.date]||[]).slice().sort((a,b)=>(a.late===b.late?0:a.late?-1:1));
+      const load=ts.reduce((a,t)=>a+t.m,0);
+      let html=`<div class="dh"><h3>${fmt(d.date)}</h3><span class="h mono">${mins(load)}</span></div>`;
+      if(d.conf)html+=`<div class="confb">${esc(d.conf[1])}</div>`;
+      html+=`<ul class="tasks">`;let dd=0;
+      ts.forEach(t=>{
+        const c=!!done[t.key]; all++; if(c){ok++;dd++}
+        let cls='task'+(c?' is-done':'')+(t.late&&!c?' late':''),txt;
+        if(t.i){cls+=' mat-'+t.mat+(t.k==='j0'?' j0':'');txt=`<span class="k">${esc(t.l)} · ${esc(t.i)}</span> ${esc(t.n)}`}else txt=esc(t.t);
+        if(t.date!==t.plan)txt+=`<span class="was">prévu ${fmtS(t.plan)}</span>`;
+        const id='c'+t.key.replace(/[^\w-]/g,'_');
+        let ex='';
+        if(t.k==='j0')ex=`<div class="extra">${[['hypo','QCM Hypocampus faits'],['edni','QCM EDN.i faits']].map(([x,lab])=>{const k=t.i+'-'+x,xid='c'+k.replace(/[^\w-]/g,'_');return `<label for="${xid}"><input type="checkbox" id="${xid}" data-res="${esc(k)}" data-item="${esc(t.i)}"${done[k]?' checked':''}>${lab}</label>`}).join('')}</div>`;
+        html+=`<li class="${cls}"><input type="checkbox" id="${id}" data-key="${esc(t.key)}"${c?' checked':''}><label for="${id}">${txt}</label><span class="min mono">${mins(t.m)}</span>${ex}</li>`;
+      });
+      html+=`</ul><div class="dprog mono">${ts.length?dd+'/'+ts.length+' fait':'Rien de prévu'}</div>`;
+      card.innerHTML=html;grid.append(card);
+    });
+    sec.append(grid);weeksEl.append(sec);
+    if(list.every(d=>d.date<todayISO))sec.classList.add('allpast');
+  });
+  const pc=all?Math.round(ok*100/all):0;
+  document.getElementById('pBar').style.width=pc+'%';document.getElementById('pTxt').textContent=`${pc} % · ${ok}/${all} tâches`;
+}
+const syncEl=document.getElementById('sync');
+let ref=null,timer=null,chain=Promise.resolve();
+function save(){
+  store.set('pl-done',JSON.stringify(done));
+  if(!ref)return;
+  clearTimeout(timer);syncEl.textContent='Enregistrement…';
+  timer=setTimeout(()=>{timer=null;const body={done:Object.assign({},done),sheet:Object.assign({},sheetLog),updated:new Date().toISOString()};
+    chain=chain.then(()=>ref.set(body)).then(()=>{syncEl.textContent='Enregistré en ligne'},e=>{syncEl.textContent=e&&e.code==='invalid_argument'?'Lecture seule : tes coches restent sur cet appareil':'Pas enregistré en ligne, réessaie plus tard'})},700);
+}
+weeksEl.addEventListener('change',e=>{
+  const cb=e.target;
+  if(cb.matches('input[data-res]')){const k=cb.dataset.res;if(cb.checked)done[k]=todayISO;else delete done[k];save();
+    queueSheet({key:k,i:cb.dataset.item,k:'res',col:k.endsWith('-hypo')?'U':'V',n:''},cb.checked);return}
+  if(!cb.matches('input[data-key]'))return;
+  const k=cb.dataset.key,y=scrollY,fid=cb.id;
+  if(cb.checked)done[k]=todayISO;else delete done[k];
+  render();scrollTo(0,y);const f=document.getElementById(fid);if(f)f.focus({preventScroll:true});
+  save();
+  const task=TASKS.find(x=>x.key===k); if(task&&task.i) queueSheet(task,cb.checked);
+  if(task&&task.k==='j0'&&!cb.checked)['hypo','edni'].forEach(x=>{const rk=task.i+'-'+x;if(done[rk]){delete done[rk];queueSheet({key:rk,i:task.i,k:'res',n:''},false)}});
+  if(task&&task.k==='j0'&&!cb.checked){render();scrollTo(0,y)}
+});
+// ---- Google Sheet « Méthode des J – EDN » ----
+const SHEET='1nq8mYB43WHRw2EDdaX5b9--YT2mTXWRiZlOW4aX9PbM',TAB="'Suivi items'",GS='Google Sheets';
+const COL={J1:'G',J3:'I',J7:'K',J15:'M','J+7':'O','J+15':'Q'};
+const SPEC={Cardio:'Cardiologie',Pneumo:'Pneumologie',Infectio:'Maladies infectieuses'};
+const LET='ABCDEFGHIJKLMNOPQRSTUV';
+const shEl=document.getElementById('sheetSync');
+let mcpP=null; const getMcp=()=>mcpP||(mcpP=(window.claude?window.claude.use('mcp'):Promise.resolve(null)).catch(()=>null));
+let sq=Promise.resolve(),pending=0;
+const norm=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
+const frDate=iso=>{const p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0]};
+const parseFr=s=>{const m=/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/.exec(String(s||'').trim());if(!m)return null;const y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')};
+function errMsg(e){const c=e&&e.code;
+  if(c==='server_not_connected')return 'Sheet non relié : ajoute Google Sheets dans Réglages → Connecteurs';
+  if(c==='needs_reauth')return 'Sheet : reconnecte Google Sheets dans Réglages → Connecteurs';
+  if(c==='not_in_manifest'||c==='approval_required'||c==='consent_required')return 'Sheet : accès non autorisé pour cette page';
+  if(c==='not_granted'||c==='capability_disabled')return 'Sheet indisponible ici';
+  return 'Sheet pas à jour : clique « Synchroniser le Sheet »'}
+async function syncTask(mcp,t,checked){
+  if(!checked){const cells=sheetLog[t.key];delete sheetLog[t.key];
+    if(cells&&cells.length)await mcp.callTool(GS,'batch_clear_values',{spreadsheetId:SHEET,ranges:cells.map(c=>TAB+'!'+c)});return}
+  const r=await mcp.callTool(GS,'get_values',{spreadsheetId:SHEET,range:TAB+'!A5:V404'},{cache:false});
+  const rows=((r.payload||{}).values)||[];
+  const id=norm(t.i),hit=[];
+  rows.forEach((row,ix)=>{if(String(row[0]||'').split('/').some(x=>norm(x)===id))hit.push(ix)});
+  const cell=(ix,c)=>(rows[ix]||[])[LET.indexOf(c)]||'';
+  const writes=[];
+  if(t.k==='j0'){
+    if(!hit.length){let ix=rows.findIndex(row=>!row||!String(row[0]||'').trim());if(ix<0)ix=rows.length;const n=ix+5;
+      writes.push(['A'+n+':C'+n,[t.i,t.n,SPEC[t.mat]||'']],['E'+n,[frDate(done[t.key]||todayISO)]]);}
+    else hit.forEach(ix=>{if(!cell(ix,'E'))writes.push(['E'+(ix+5),[frDate(done[t.key]||todayISO)]])});
+  }else if(t.k==='res'){
+    if(!hit.length)throw {code:'missing',message:'Item '+t.i+' pas encore dans le Sheet : coche d’abord son J0'};
+    hit.forEach(ix=>{if(!cell(ix,t.col))writes.push([t.col+(ix+5),['Oui']])});
+  }else{
+    if(!hit.length)throw {code:'missing',message:'Item '+t.i+' absent du Sheet : ajoute sa ligne'};
+    const cols=t.k==='catch'?['G','I','K','M']:[COL[t.l]];
+    hit.forEach(ix=>cols.forEach(c=>{if(!c||cell(ix,c))return;
+      if(t.k==='catch'){const due=parseFr(cell(ix,LET[LET.indexOf(c)-1]));if(!due||due>todayISO)return}
+      writes.push([c+(ix+5),['✓']])}));
+  }
+  const cells=[];
+  for(const [rg,vals] of writes){await mcp.callTool(GS,'update_values',{spreadsheetId:SHEET,range:TAB+'!'+rg,values:[vals]});
+    if(rg.includes(':')){const n=rg.slice(1).split(':')[0];cells.push('A'+n,'B'+n,'C'+n)}else cells.push(rg)}
+  sheetLog[t.key]=cells;
+}
+function queueSheet(t,checked){
+  pending++;shEl.textContent='Sheet : mise à jour…';
+  sq=sq.then(async()=>{const mcp=await getMcp();if(!mcp)throw {code:'not_granted'};await syncTask(mcp,t,checked);save()})
+    .then(()=>{if(--pending===0)shEl.textContent='Sheet à jour'},e=>{pending--;shEl.textContent=e&&e.code==='missing'?e.message:errMsg(e)});
+}
+document.getElementById('btnSheet').addEventListener('click',()=>{
+  const todo=TASKS.filter(t=>t.i&&done[t.key]&&!sheetLog[t.key]);
+  TASKS.filter(t=>t.k==='j0').forEach(t=>['hypo','edni'].forEach(x=>{const k=t.i+'-'+x;if(done[k]&&!sheetLog[k])todo.push({key:k,i:t.i,k:'res',col:x==='hypo'?'U':'V',n:''})}));
+  if(!todo.length){shEl.textContent='Sheet déjà à jour';return}
+  todo.forEach(t=>queueSheet(t,true));
+});
+render();
+(async()=>{
+  const db=window.claude&&await window.claude.use('db').catch(()=>null);
+  if(!db){syncEl.textContent='Coches enregistrées sur cet appareil seulement';return}
+  ref=db.doc('progress/main');
+  let first=true;
+  ref.onSnapshot(s=>{
+    if(s.metadata.hasPendingWrites||timer)return;
+    if(s.exists){const sd=s.data()||{};sheetLog=Object.assign({},sd.sheet||{});const d=sd.done||{};const n={};Object.keys(d).forEach(k=>{if(typeof d[k]==='string')n[k]=d[k]});done=n;store.set('pl-done',JSON.stringify(done));const y=scrollY;render();scrollTo(0,y);syncEl.textContent='Synchronisé'}
+    else if(first){if(Object.keys(done).length)save();else syncEl.textContent='Synchronisé'}
+    first=false;
+  },()=>{syncEl.textContent='Synchro interrompue : recharge la page'});
+})();
+const left=Math.max(0,Math.round((new Date('2026-11-16T08:00:00')-new Date())/864e5));
+document.getElementById('sDays').textContent=left;
+function goToday(){const el=document.getElementById('d'+todayISO)||[...document.querySelectorAll('.day')].find(c=>c.id.slice(1)>=todayISO);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+document.getElementById('btnToday').addEventListener('click',goToday);
+const bp=document.getElementById('btnPast');
+function setPast(v){bp.setAttribute('aria-pressed',v);document.getElementById('app').classList.toggle('hidden-past',v);store.set('pl-hidepast',v?'1':'0')}
+bp.addEventListener('click',()=>setPast(bp.getAttribute('aria-pressed')!=='true'));
+setPast(store.get('pl-hidepast')==='1');
+</script>

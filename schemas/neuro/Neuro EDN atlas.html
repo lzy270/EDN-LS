@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Atlas interactif de neurologie pour réviser l'EDN : vascularisation cérébrale, voies longues, tronc et nerfs crâniens. Vraies coupes d'IRM et de scanner avec un voile coloré par structure, angio-IRM réelle du polygone de Willis, cerveau et crâne en 3D, QCM d'entraînement.">
+<title>Neuro EDN atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday study, clinical and calm
+   IDEA a neuroanatomy atlas plate beside a radiology lightbox
+   PICTURE large clickable plates (Willis, territories, pathways) and a black imaging console
+   COLOUR white ground, artery red lead, vein blue support, nerve amber, CSF cyan, black for imaging
+   TYPE Figtree 800 titles + Source Sans 3 text
+   LAYOUT tabs on top; plate left, fiche right on laptop; stacked plate then fiche on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e141b);--ink:light-dark(#15202b,#e6edf3);--mut:light-dark(#566472,#9aa8b5);--line:light-dark(#dce3ea,#26313d);--surf:light-dark(#f4f7fa,#151d26);--surf2:light-dark(#eaf0f5,#1b2530);--art:light-dark(#d1343f,#f0646d);--artS:light-dark(#fde8e9,#3a1a1e);--vein:light-dark(#2f5fd0,#7c9ff0);--veinS:light-dark(#e6eeff,#18243f);--nerve:light-dark(#c98a00,#f0c04d);--nerveS:light-dark(#fff3d6,#3a2f12);--csf:light-dark(#0b93a6,#45c8d8);--csfS:light-dark(#dff6f8,#12343a);--ok:light-dark(#1d8a55,#4cc38a);--okS:light-dark(#dff3e8,#16301f);--ko:light-dark(#c43737,#f07272);--koS:light-dark(#fbe3e3,#3a1c1e);--ink2:light-dark(#2a3946,#c7d3de)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Figtree,"Segoe UI",Arial,sans-serif;margin:0;text-wrap:balance;letter-spacing:-.01em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--art);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:22px 0 10px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(32px,5vw,46px);font-weight:800;line-height:1.05}
+.top p{margin:6px 0 0;color:var(--mut);max-width:64ch}
+.src{font-size:14px;color:var(--mut);max-width:34ch}
+.tabsh{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:thin}
+.tab{flex:none;border:0;background:none;padding:10px 15px;border-radius:10px;cursor:pointer;font-weight:700;color:var(--mut);min-height:44px}
+.tab:hover{background:var(--surf);color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+section[data-p]{padding:22px 0 40px}
+.lead{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.lead h2{font-size:clamp(26px,3.4vw,34px);font-weight:800}
+.lead p{margin:0;color:var(--mut);max-width:72ch}
+h3.sec{font-size:22px;margin:34px 0 12px}
+.plate{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.plate{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px}
+.figbox{padding:10px;overflow:hidden}
+.figbox svg{display:block;width:100%;height:auto}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.bar .lab{font-size:14px;color:var(--mut);margin-right:2px;font-weight:600}
+.pill{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;cursor:pointer;font-weight:600;font-size:15px;min-height:40px}
+.pill:hover{border-color:var(--ink)}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fiche{padding:18px;position:sticky;top:76px}
+@media(max-width:900px){.fiche{position:static}}
+.fiche .k{font-size:14px;font-weight:700;color:var(--art)}
+.fiche h4{font-size:24px;margin:2px 0 10px;line-height:1.15}
+.fiche dl{margin:0;display:grid;gap:9px}
+.fiche dt{font-size:14px;font-weight:700;color:var(--mut)}
+.fiche dd{margin:1px 0 0}
+.clin{margin-top:12px;border-left:4px solid var(--art);background:var(--artS);padding:10px 12px;border-radius:0 10px 10px 0}
+.clin b:first-child{display:block;color:var(--art);font-family:Figtree,sans-serif}
+.mn{margin-top:10px;background:var(--nerveS);border-radius:10px;padding:8px 12px}
+.ref{margin-top:10px;font-size:14px;color:var(--mut)}
+svg text{font-family:"Source Sans 3",Arial,sans-serif}
+.hit{cursor:pointer}
+.hit:hover{filter:brightness(1.12)}
+.sel{stroke:var(--ink)!important;stroke-width:3px}
+.lb{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surf);stroke-width:4px;cursor:pointer}
+.lbm{font-size:12px;fill:var(--mut);paint-order:stroke;stroke:var(--surf);stroke-width:4px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th{background:var(--surf2);text-align:left;padding:9px 11px;font-family:Figtree,sans-serif;font-size:14.5px;vertical-align:bottom}
+td{padding:9px 11px;border-top:1px solid var(--line);vertical-align:top}
+td b{color:var(--ink)}
+.r{color:var(--art);font-weight:700}.b{color:var(--vein);font-weight:700}.g{color:var(--ok);font-weight:700}.o{color:var(--nerve);font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.box{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surf)}
+.box h4{font-size:18px;margin-bottom:6px}
+.box ul{margin:4px 0 0;padding-left:1.15em}.box li{margin:3px 0}
+.box.a{background:var(--artS);border-color:color-mix(in srgb,var(--art) 35%,transparent)}
+.box.v{background:var(--veinS);border-color:color-mix(in srgb,var(--vein) 35%,transparent)}
+.box.n{background:var(--nerveS);border-color:color-mix(in srgb,var(--nerve) 35%,transparent)}
+.box.c{background:var(--csfS);border-color:color-mix(in srgb,var(--csf) 35%,transparent)}
+.box.k{background:var(--okS);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.rk{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--art);border-radius:5px;padding:0 6px;margin-left:6px;vertical-align:2px;font-family:Figtree,sans-serif}
+.rk.B{background:#d9730d}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{border:0;padding:3px 8px}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--mut)}}
+</style>
+
+<header class="wrap top">
+  <div>
+    <h1>Neuro EDN · atlas</h1>
+    <p>Vascularisation, neurone et voies, tronc et nerfs crâniens, vraies coupes d'IRM annotées, imagerie, cerveau et crâne en 3D. Clique sur les planches pour ouvrir les fiches, change de séquence sur la console d'imagerie, puis entraîne-toi.</p>
+  </div>
+  <p class="src">Sources : LiSA 2026 (items 92, 93, 100, 101, 104, 105, 340, 341…) et Collège des enseignants de neurologie (CEN). Schémas simplifiés, non à l'échelle.</p>
+</header>
+
+<div class="tabsh"><div class="wrap"><nav class="tabs" id="tabs" role="tablist">
+  <button class="tab" role="tab" data-t="vasc">Vascularisation</button>
+  <button class="tab" role="tab" data-t="neur">Neurone &amp; voies</button>
+  <button class="tab" role="tab" data-t="tronc">Tronc &amp; nerfs crâniens</button>
+  <button class="tab" role="tab" data-t="atlas">Atlas IRM réel</button>
+  <button class="tab" role="tab" data-t="img">Pathologies en imagerie</button>
+  <button class="tab" role="tab" data-t="d3">Cerveau 3D</button>
+  <button class="tab" role="tab" data-t="crane">Crâne 3D</button>
+  <button class="tab" role="tab" data-t="quiz">Entraînement</button>
+</nav></div></div>
+
+<main class="wrap">
+<!-- ===================== VASCULARISATION ===================== -->
+<section data-p="vasc" hidden>
+  <div class="lead"><h2>Vascularisation cérébrale</h2><p>Polygone de Willis vu par en dessous (avant en haut). Clique sur une artère : anatomie, territoire et tableau clinique de son occlusion.</p></div>
+  <div class="plate">
+    <div class="card">
+      <div class="bar"><span class="lab">Planche</span>
+        <button class="pill" data-vw="willis" aria-pressed="true">Polygone de Willis</button>
+        <button class="pill" data-vw="lat" aria-pressed="false">Territoires · face latérale</button>
+        <button class="pill" data-vw="med" aria-pressed="false">Face médiale</button>
+        <button class="pill" data-vw="ax" aria-pressed="false">Coupe axiale</button>
+      </div>
+      <div class="figbox" id="vfig"></div>
+      <div class="legend" id="vleg"></div>
+    </div>
+    <aside class="card fiche" id="vfiche"></aside>
+  </div>
+
+  <h3 class="sec">Et sur une vraie angio-IRM</h3>
+  <div class="grid2" id="mrabox">
+    <div class="card" style="background:#05080b;border-color:#1b2530;color:#e6edf3;padding:8px">
+      <div style="position:relative;max-width:440px;margin:0 auto"><img src="data/mra_ax.jpg" alt="Angio-IRM TOF, projection axiale du polygone de Willis" style="display:block;width:100%;border-radius:8px">
+        <div style="position:absolute;inset:0;font:700 12.5px 'Source Sans 3',sans-serif;color:#ffd166;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none">
+          <span style="position:absolute;left:56%;top:10%">ACA</span><span style="position:absolute;left:15%;top:21%">ACM</span><span style="position:absolute;left:78%;top:23%">ACM</span>
+          <span style="position:absolute;left:19%;top:45%">ACI</span><span style="position:absolute;left:77%;top:46%">ACI</span>
+          <span style="position:absolute;left:33%;top:66%">ACP</span><span style="position:absolute;left:66%;top:66%">ACP</span><span style="position:absolute;left:54%;top:78%">tronc basilaire</span>
+          <span style="position:absolute;left:3%;top:46%;color:#9aa8b5">D</span><span style="position:absolute;right:3%;top:46%;color:#9aa8b5">G</span></div></div>
+      <p class="note" style="color:#9aa8b5;padding:0 6px">Projection d'en haut (MIP axial), avant en haut. Tu retrouves l'hexagone du schéma : carotides, ACM vers le dehors, ACA vers l'avant, ACP qui contournent le mésencéphale.</p>
+    </div>
+    <div class="card" style="background:#05080b;border-color:#1b2530;color:#e6edf3;padding:8px">
+      <canvas id="mrarot" style="display:block;width:100%;border-radius:8px;cursor:pointer" aria-label="Angio-IRM en rotation"></canvas>
+      <input type="range" id="mraang" min="0" max="35" value="0" aria-label="Angle de rotation" style="display:block;width:100%;accent-color:#ffd166;height:30px">
+      <p class="note" style="color:#9aa8b5;padding:0 6px">Le même examen qui tourne autour de l'axe vertical (vue de face à 0°). Clique pour arrêter ou relancer, ou fais glisser le curseur.</p>
+    </div>
+  </div>
+  <p class="note">Angio-IRM « temps de vol » (TOF) sans injection d'un volontaire sain : le sang circulant apparaît blanc, sans produit de contraste.</p>
+
+  <h3 class="sec">Tableau clinique selon le territoire <span class="rk">A</span></h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Territoire</th><th>Signes à connaître</th><th>Pour le reconnaître</th></tr></thead><tbody id="terrT"></tbody></table></div>
+  <p class="note">Base : tableau 1 de LiSA OIC-340-05-A, complété par le CEN. Infarctus : déficit focal brutal qui correspond à un territoire artériel. Hémorragie : signes d'HTIC précoces associés. Seule l'imagerie tranche.</p>
+
+  <h3 class="sec">AIT : probable, possible, différentiels <span class="rk">A</span></h3>
+  <div class="grid3">
+    <div class="box a"><h4>AIT probable</h4><p style="margin:0 0 4px">Installation rapide, souvent en moins de 2 minutes.</p><ul>
+      <li><b>Carotidien</b> : cécité monoculaire, aphasie, déficit moteur ou sensitif unilatéral (seul, il ne permet pas de trancher carotide ou vertébro-basilaire).</li>
+      <li><b>Vertébro-basilaire</b> : déficit bilatéral ou à bascule d'un épisode à l'autre, HLH ou cécité corticale (l'HLH peut aussi être carotidienne).</li></ul></div>
+    <div class="box n"><h4>AIT possible</h4><p style="margin:0 0 4px">Signes compatibles mais insuffisants s'ils sont <b>isolés</b> :</p><ul>
+      <li>vertige, diplopie, dysarthrie, trouble de déglutition, perte d'équilibre ;</li>
+      <li>trouble sensitif d'une partie d'un membre ou d'une hémiface ;</li>
+      <li>drop-attack.</li></ul><p style="margin:6px 0 0">Devient <b>probable</b> s'ils s'associent entre eux ou aux signes ci-contre.</p></div>
+    <div class="box"><h4>Diagnostics différentiels</h4><ul>
+      <li><b>Aura migraineuse</b> : marche progressive, symptômes positifs.</li>
+      <li><b>Crise épileptique</b> partielle ou déficit post-critique.</li>
+      <li><b>Hypoglycémie</b>, hyponatrémie.</li>
+      <li>VPPB, Ménière, glaucome, rétine, lipothymie, trouble somatoforme.</li></ul>
+      <p style="margin:6px 0 0">Interrogatoire « policier » : une erreur par excès ou par défaut a des conséquences.</p></div>
+  </div>
+
+  <h3 class="sec">Phase aiguë de l'infarctus : la course contre la montre <span class="rk">A</span></h3>
+  <div class="card figbox" id="clock"></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="box k"><h4>Ce qu'on fait pour tous</h4><ul>
+      <li><b>Appel au 15</b> : alerte AVC, heure de début (ou dernière fois vu normal), signes de gravité (vigilance, détresse respiratoire, instabilité hémodynamique), traitements (anticoagulants).</li>
+      <li><b>Imagerie cérébrale et des artères en urgence</b> : IRM (diffusion, FLAIR, T2*, ARM) ou à défaut scanner + angioscanner.</li>
+      <li><b>Biologie</b> : NFS-plaquettes, TP-TCA, glycémie capillaire, ionogramme, créatinine ; <b>ECG + troponine</b>.</li>
+      <li><b>ACSOS</b> : lutter contre hypo/hypertension, hypoxémie, hyperthermie, hyperglycémie. Surveillance NIHSS, Glasgow, pupilles, déglutition (à jeun tant qu'elle n'est pas testée).</li>
+      <li>Hospitalisation en <b>unité neurovasculaire</b>.</li></ul></div>
+    <div class="box a"><h4>Recanalisation</h4><ul>
+      <li><b>Thrombolyse IV (rt-PA, altéplase)</b> jusqu'à <b>4 h 30</b> du début, après élimination d'une hémorragie et des contre-indications (taille de l'infarctus, sévérité, antécédents, PA non contrôlée…).</li>
+      <li><b>Thrombectomie mécanique</b> si <b>occlusion proximale</b> (ACI, M1, tronc basilaire) jusqu'à la <b>6e heure</b> (HAS), associée à la thrombolyse ou seule si elle est contre-indiquée.</li>
+      <li>Heure de début inconnue : <b>mismatch diffusion-FLAIR</b> (diffusion positive, FLAIR encore normal) = infarctus probablement de moins de 4 h 30.</li>
+      <li>Pénombre persistante (mismatch en perfusion) : délais étendus au cas par cas.</li>
+      <li>Antithrombotiques : dès l'arrivée, ou après l'imagerie de contrôle à 24 h si thrombolyse.</li>
+      <li><b>Craniectomie décompressive</b> : infarctus sylvien « malin », moins de 60 ans, NIHSS &gt; 16 et troubles de vigilance. Fosse postérieure : craniectomie + DVE si compression du tronc ou hydrocéphalie.</li></ul></div>
+  </div>
+
+  <h3 class="sec">Causes <span class="rk">A</span></h3>
+  <div class="grid2">
+    <div class="box"><h4>Infarctus cérébral</h4><div id="causes"></div>
+      <p class="note">Avant 50 ans : penser <b>dissection</b> (~20 % des infarctus du sujet jeune) : triade inconstante déficit brutal + céphalée ou cervicalgie + Claude Bernard-Horner ou paralysie d'un nerf crânien.</p></div>
+    <div class="box"><h4>Hémorragie intraparenchymateuse</h4><ul>
+      <li><b>Microangiopathie hypertensive</b> : la plus fréquente, topographie <b>profonde</b> (putamen, thalamus, pont, cervelet).</li>
+      <li><b>Angiopathie amyloïde</b> : sujet âgé, hématomes <b>lobaires</b>, récidives.</li>
+      <li><b>Malformation vasculaire</b> (MAV, cavernome) : sujet volontiers jeune.</li>
+      <li><b>Tumeur</b> (souvent révélatrice), TVC, toxiques, endocardite, troubles de l'hémostase.</li>
+      <li>15 % surviennent <b>sous anticoagulant</b> : facteur favorisant et de mauvais pronostic plus qu'une cause.</li></ul>
+      <p class="note">Toute hémorragie cérébrale a une cause : angioscanner ou ARM à la recherche d'une malformation.</p></div>
+  </div>
+
+  <h3 class="sec">Thrombose veineuse cérébrale <span class="rk B">B</span></h3>
+  <div class="plate">
+    <div class="card figbox" id="sinusfig"></div>
+    <div class="box v"><h4>À retenir</h4><ul>
+      <li>Occlusion d'un sinus (longitudinal supérieur, latéral, droit) ou d'une veine corticale : moins de 2 % des AVC.</li>
+      <li><b>Triade</b> : céphalées (HTIC), déficit focal aigu ou subaigu, crises épileptiques. Déficits ou crises <b>à bascule</b> : très évocateur. Parfois troubles de vigilance.</li>
+      <li>Infarctus veineux souvent <b>hémorragiques</b>, ne respectant pas les territoires artériels.</li>
+      <li>Terrain : post-partum, contraception, thrombophilie, infection de voisinage (otite → sinus latéral), méningite, traumatisme.</li>
+      <li>Imagerie : <b>scanner injecté</b> = signe du <b>delta vide</b> ; scanner sans injection : thrombus spontanément dense (signe de la corde) ; IRM : thrombus en <b>hyposignal T2*</b>, absence de flux en angio-IRM veineuse.</li>
+      <li>Traitement : <b>anticoagulation</b> même s'il existe une hémorragie, traitement de la cause.</li></ul></div>
+  </div>
+
+  <h3 class="sec">Pronostic <span class="rk B">B</span></h3>
+  <div class="grid3">
+    <div class="box"><h4>Mortalité</h4><p style="margin:0">20 % à 1 mois, 40 % à 1 an ; plus élevée à la phase aiguë des hémorragies.</p></div>
+    <div class="box"><h4>Survivants</h4><p style="margin:0">⅓ dépendants, ⅓ séquelles mais autonomes, ⅓ récupèrent leur état antérieur. Récidive : 30 % à 5 ans.</p></div>
+    <div class="box"><h4>Après l'AVC</h4><p style="margin:0">Troubles cognitifs fréquents, dépression ou anxiété (~30 %), spasticité, douleurs neuropathiques, épilepsie vasculaire, troubles vésico-sphinctériens.</p></div>
+  </div>
+</section>
+
+<!-- ===================== NEURONE & VOIES ===================== -->
+<section data-p="neur" hidden>
+  <div class="lead"><h2>Neurone et voies : où est la lésion ?</h2><p>Du corps cellulaire au muscle : chaque étage donne un syndrome différent. Clique sur une partie du neurone, puis place une lésion sur les voies longues.</p></div>
+  <div class="plate">
+    <div class="card"><div class="figbox" id="neufig"></div><p class="note" style="padding:0 14px 12px">Motoneurone périphérique : corps dans la corne antérieure, axone myélinisé par les cellules de Schwann, jonction neuromusculaire, fibre musculaire. Dans le SNC, la myéline vient des oligodendrocytes.</p></div>
+    <aside class="card fiche" id="neufiche"></aside>
+  </div>
+
+  <h3 class="sec">Les quatre grands syndromes déficitaires <span class="rk">A</span></h3>
+  <div class="tbl"><table class="stack"><thead><tr><th></th><th>Central (pyramidal)</th><th>Neurogène périphérique</th><th>Myasthénique</th><th>Myogène</th></tr></thead><tbody id="synT"></tbody></table></div>
+  <p class="note">LiSA OIC-092-01-A. Aucun trouble sensitif dans les syndromes myasthénique et myogène : leur présence oriente vers le nerf ou le SNC.</p>
+
+  <h3 class="sec">Voies longues : place une lésion <span class="rk">A</span></h3>
+  <div class="plate">
+    <div class="card">
+      <div class="bar" id="lvlbar"><span class="lab">Niveau</span></div>
+      <div class="figbox" id="pathfig"></div>
+      <div class="legend"><span><i style="background:#e07a1f"></i>Faisceau pyramidal (moteur)</span><span><i style="background:#2f8fd8"></i>Lemniscale (tact fin, proprioception)</span><span><i style="background:#1d9a5b"></i>Spino-thalamique (douleur, température)</span></div>
+    </div>
+    <aside class="card fiche" id="lvlfiche"></aside>
+  </div>
+
+  <h3 class="sec">Coupe de moelle et syndromes médullaires</h3>
+  <div class="plate">
+    <div class="card">
+      <div class="bar" id="medbar"><span class="lab">Syndrome</span></div>
+      <div class="figbox" id="medfig"></div>
+    </div>
+    <aside class="card fiche" id="medfiche"></aside>
+  </div>
+
+  <h3 class="sec">Racines : repères qui tombent</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Racine</th><th>Motricité</th><th>Réflexe</th><th>Sensibilité</th></tr></thead><tbody id="racT"></tbody></table></div>
+</section>
+
+<!-- ===================== TRONC & NERFS ===================== -->
+<section data-p="tronc" hidden>
+  <div class="lead"><h2>Tronc cérébral, nerfs crâniens et vision</h2><p>Règle d'or du tronc : <b>nerf crânien du côté de la lésion, voie longue de l'autre côté</b>. Le cervelet, lui, donne des signes du même côté.</p></div>
+
+  <h3 class="sec" style="margin-top:6px">Voies visuelles : clique sur un site lésionnel <span class="rk">A</span></h3>
+  <div class="plate">
+    <div class="card"><div class="figbox" id="visfig"></div><p class="note" style="padding:0 14px 12px">Vue de dessus : l'œil gauche est à gauche. Les champs visuels sont représentés comme le patient les voit (champ gauche à gauche).</p></div>
+    <aside class="card fiche" id="visfiche"></aside>
+  </div>
+
+  <h3 class="sec">Syndromes alternes et du tronc</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Syndrome</th><th>Lésion · artère</th><th>Du côté de la lésion</th><th>Côté opposé</th></tr></thead><tbody id="altT"></tbody></table></div>
+
+  <h3 class="sec">Les 12 paires crâniennes</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Nerf</th><th>Origine · sortie du crâne</th><th>Fonction</th><th>Atteinte typique</th></tr></thead><tbody id="ncT"></tbody></table></div>
+
+  <h3 class="sec">Paralysie faciale : centrale ou périphérique ? <span class="rk">A</span></h3>
+  <div class="plate">
+    <div class="card figbox" id="pffig"></div>
+    <div class="grid2" style="grid-template-columns:minmax(0,1fr)">
+      <div class="box n"><h4>Périphérique (nerf VII)</h4><ul>
+        <li>Toute l'hémiface, <b>front compris</b> ; lagophtalmie, signe de Charles Bell.</li>
+        <li>Selon le niveau : hyperacousie (stapédien), agueusie des 2/3 antérieurs (corde du tympan), œil sec.</li>
+        <li>Causes : a frigore (de loin la plus fréquente), zona du ganglion géniculé (Ramsay Hunt), traumatisme du rocher, Lyme, VIH, sarcoïdose, diabète, tumeur parotidienne, Guillain-Barré (diplégie).</li></ul></div>
+      <div class="box a"><h4>Centrale (cortex ou faisceau géniculé)</h4><ul>
+        <li>Face <b>inférieure</b> controlatérale, <b>front épargné</b> (innervation corticale bilatérale du facial supérieur).</li>
+        <li>Dissociation automatico-volontaire : le sourire spontané peut être conservé.</li>
+        <li>Souvent avec une hémiparésie du même côté que la paralysie faciale : penser AVC.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ATLAS IRM RÉEL ===================== -->
+<section data-p="atlas" hidden>
+<style>
+.avgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}
+.avc{background:#000;border-radius:10px;overflow:hidden}
+.avc canvas{display:block;width:100%;cursor:crosshair;touch-action:none}
+.avc input{display:block;width:calc(100% - 16px);margin:2px 8px 6px;accent-color:#ffd166;height:26px}
+.avq{background:#0b1117;border-radius:10px;padding:10px;color:#e6edf3}
+.avq h4{font-size:15px;margin:0 0 6px;color:#9aa8b5}
+.avq button{background:#0e141b;color:#e6edf3;border:1px solid #2b3743;border-radius:999px;padding:6px 10px;margin:0 4px 6px 0;font-weight:600;font-size:14px;cursor:pointer;min-height:36px}
+.avq button:hover{border-color:#ffd166}
+.dk .pill{background:#0e141b;color:#e6edf3;border-color:#2b3743}
+.dk .pill[aria-pressed=true]{background:#e6edf3;color:#0e141b}
+.dk .pill:disabled{opacity:.4;cursor:default}
+.dk select,.dk input[type=range]{accent-color:#ffd166}
+.dk select{font:inherit;font-size:15px;min-height:40px;border-radius:10px;border:1px solid #2b3743;background:#0e141b;color:#e6edf3;padding:0 8px;max-width:100%}
+#atip{position:fixed;z-index:60;background:#0e141b;color:#fff;font-size:13px;font-weight:700;padding:4px 8px;border-radius:6px;pointer-events:none;border:1px solid #ffd166}
+@media(max-width:560px){.avgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <div class="lead"><h2>Atlas IRM réel</h2><p>De vraies coupes, pas des dessins. Le voile coloré montre chaque structure par-dessus l'IRM : clique n'importe où, les trois plans se recalent et la fiche s'ouvre (territoire artériel et clinique). Convention radiologique : la droite du patient est à gauche de l'image.</p></div>
+  <div class="plate">
+    <div class="card dk" style="background:#05080b;border-color:#1b2530;color:#e6edf3">
+      <div class="bar" id="avol" style="border-color:#1b2530"><span class="lab" style="color:#9aa8b5">Image</span></div>
+      <div class="bar" id="aovl" style="border-color:#1b2530"><span class="lab" style="color:#9aa8b5">Voile</span>
+        <button class="pill" data-ov="none" aria-pressed="false">Aucun</button>
+        <button class="pill" data-ov="lobes" aria-pressed="true">Lobes et systèmes</button>
+        <button class="pill" data-ov="detail" aria-pressed="false">Structure par structure</button>
+        <input type="range" id="aop" min="10" max="85" value="45" aria-label="Opacité du voile" style="width:110px">
+        <button class="pill" id="anm" aria-pressed="true">Noms</button>
+        <button class="pill" id="acr" aria-pressed="true">Croix</button>
+      </div>
+      <div class="bar" style="border-color:#1b2530"><select id="ago" aria-label="Aller à une structure"></select><span class="lab" id="aload" style="color:#ffd166"></span></div>
+      <div class="avgrid" id="agrid">
+        <div class="avc"><canvas id="av-ax" aria-label="Coupe axiale"></canvas><input type="range" id="as-ax" min="0" max="100" aria-label="Niveau de la coupe axiale"></div>
+        <div class="avc"><canvas id="av-co" aria-label="Coupe coronale"></canvas><input type="range" id="as-co" min="0" max="100" aria-label="Niveau de la coupe coronale"></div>
+        <div class="avc"><canvas id="av-sa" aria-label="Coupe sagittale"></canvas><input type="range" id="as-sa" min="0" max="100" aria-label="Niveau de la coupe sagittale"></div>
+        <div class="avq" id="aquick"><h4>Les incontournables de l'EDN</h4>
+          <button data-q="144G">Capsule interne (bras post.)</button><button data-q="143G">Genou capsulaire</button><button data-q="9G">Putamen</button><button data-q="6G">Tête du caudé</button><button data-q="27G">Thalamus</button><button data-q="12G">Pallidum interne</button><button data-q="45G">Noyau subthalamique</button><button data-q="105G">Hippocampe</button><button data-q="16G">Amygdale</button><button data-q="108G">Insula</button><button data-q="66G">Gyrus précentral</button><button data-q="76G">Lobule paracentral</button><button data-q="69G">Broca</button><button data-q="84G">Temporal sup. (Wernicke)</button><button data-q="81G">Gyrus angulaire</button><button data-q="94G">Gyrus lingual (calcarine)</button><button data-q="53D">Corps calleux</button><button data-q="98D">Cingulaire antérieur</button><button data-q="50G">Corps mamillaires</button><button data-q="114G">Substance noire</button><button data-q="117G">Pied du pédoncule</button><button data-q="122D">Pied du pont</button><button data-q="125G">Bulbe (tegmentum)</button><button data-q="121G">Hémisphère cérébelleux</button><button data-q="62D">Vermis</button><button data-q="129D">4e ventricule</button><button data-q="119D">Aqueduc</button><button data-q="140G">Radiations optiques</button></div>
+      </div>
+      <div class="legend" id="aleg" style="border-color:#1b2530;color:#9aa8b5"></div>
+    </div>
+    <aside class="card fiche" id="afiche"><div class="k">Atlas</div><h4>Chargement…</h4></aside>
+  </div>
+  <div id="atip" hidden></div>
+  <p class="note">Atlas : template ICBM 2009 (moyenne de 152 IRM, McConnell Brain Imaging Centre) segmenté par l'Allen Human Reference Atlas (Ding et al., 2016, CC BY 4.0) ; capsules interne et externe ajoutées entre les noyaux gris. IRM T1/T2 et scanner : vrais examens de sujets sains issus des images d'exemple de NiiVue (Rorden ; Philips Medical). Usage pédagogique.</p>
+</section>
+
+<!-- ===================== IMAGERIE ===================== -->
+<section data-p="img" hidden>
+  <div class="lead"><h2>IRM et scanner : la console</h2><p>Choisis une pathologie, fais défiler les coupes (molette, glisser ou curseur) et passe d'une séquence à l'autre : l'image se redessine avec le bon signal. Convention radiologique : <b>la gauche du patient est à droite de l'image</b>.</p></div>
+  <div class="plate">
+    <div class="card" style="background:#05080b;border-color:#1b2530;color:#e6edf3">
+      <div class="bar" id="seqbar" style="border-color:#1b2530"><span class="lab" style="color:#9aa8b5">Séquence</span></div>
+      <div class="bar" style="border-color:#1b2530;flex-wrap:nowrap;gap:10px;align-items:center">
+        <div id="loc" style="width:64px;flex:none;cursor:pointer" title="Clique sur un trait pour changer de coupe"></div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;gap:6px;align-items:center"><button class="pill" id="zdn" aria-label="Coupe plus basse" style="background:#0e141b;color:#e6edf3;border-color:#2b3743;min-width:44px">▼</button>
+          <input type="range" id="zsl" min="0" max="6" step="1" value="3" aria-label="Niveau de coupe" style="flex:1;min-width:0;accent-color:#ffd166;height:32px">
+          <button class="pill" id="zup" aria-label="Coupe plus haute" style="background:#0e141b;color:#e6edf3;border-color:#2b3743;min-width:44px">▲</button></div>
+          <div style="font-size:14px;color:#e6edf3;font-weight:700;margin-top:2px" id="zlab"></div>
+          <div style="font-size:13px;color:#9aa8b5" id="zhint"></div>
+        </div>
+      </div>
+      <div class="figbox" style="padding:6px;touch-action:pan-x" id="mri" title="Molette ou glisser vers le haut / bas pour faire défiler les coupes"></div>
+      <div class="bar" style="border-top:1px solid #1b2530;border-bottom:0"><button class="pill" id="lblbtn" aria-pressed="false" style="background:#0e141b;color:#e6edf3;border-color:#2b3743">Repères anatomiques</button><span class="lab" id="seqcap" style="color:#9aa8b5"></span></div>
+    </div>
+    <aside class="card fiche" id="mrifiche"></aside>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="bar" id="patbar"><span class="lab">Pathologie</span></div></div>
+
+  <h3 class="sec">Ce qui est blanc, ce qui est noir <span class="rk B">B</span></h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Séquence</th><th>LCR</th><th>Substance blanche / grise</th><th>Sang aigu</th><th>Œdème, ischémie</th><th>À quoi elle sert</th></tr></thead><tbody id="seqT"></tbody></table></div>
+  <p class="note">Scanner en unités Hounsfield : air −1000, graisse ≈ −100, eau et LCR ≈ 0 à 15, substance blanche ≈ 25-30, substance grise ≈ 35-40, sang frais ≈ 60-80, os et calcifications &gt; 100 (jusqu'à +1000).</p>
+
+  <h3 class="sec">Chronologie des signaux</h3>
+  <div class="grid2">
+    <div class="box a"><h4>Infarctus cérébral</h4><div id="chrIsch"></div></div>
+    <div class="box"><h4>Hématome intraparenchymateux</h4><div id="chrHem"></div></div>
+  </div>
+
+  <h3 class="sec">Quel examen, dans quelle situation ?</h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Situation</th><th>Examen de 1re intention</th><th>Ce qu'on cherche</th></tr></thead><tbody id="indT"></tbody></table></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="box n"><h4>Contre-indications et précautions</h4><ul>
+      <li><b>IRM</b> : pacemaker ou défibrillateur non compatible, corps étranger métallique intra-oculaire, clips vasculaires ferromagnétiques, neurostimulateur, implant cochléaire non compatible ; claustrophobie (prémédication).</li>
+      <li><b>Gadolinium</b> : insuffisance rénale sévère (fibrose néphrogénique), grossesse (éviter).</li>
+      <li><b>Iode (scanner injecté)</b> : allergie documentée, insuffisance rénale (hydratation, créatinine), metformine (selon la fonction rénale).</li>
+      <li><b>Scanner</b> : irradiant, éviter chez la femme enceinte hors urgence.</li></ul></div>
+    <div class="box c"><h4>Pièges classiques</h4><ul>
+      <li>Scanner <b>normal</b> à la phase très précoce d'un infarctus : n'élimine rien, il sert d'abord à éliminer une hémorragie.</li>
+      <li>Hématome sous-dural <b>isodense</b> vers 1 à 3 semaines : chercher l'effet de masse.</li>
+      <li>HSA : scanner très sensible les premières heures, puis la sensibilité baisse : <b>PL</b> si le scanner est normal (xanthochromie).</li>
+      <li>Hypersignal diffusion = aussi abcès, encéphalite, crise récente, CJD : il faut l'ADC et le contexte.</li>
+      <li>Lésions de SEP : hypersignaux <b>FLAIR/T2</b> ovoïdes ; la prise de gadolinium signe une lésion active.</li></ul></div>
+  </div>
+</section>
+
+<!-- ===================== ENTRAINEMENT ===================== -->
+
+<!-- ===================== 3D ===================== -->
+<section data-p="d3" hidden>
+  <div class="lead"><h2>Cerveau en 3D</h2><p>Fais tourner le cerveau (glisser), zoome (molette), clique sur une artère ou un territoire pour ouvrir sa fiche. La coupe IRM en jaune suit le curseur : c'est la même que dans la console.</p></div>
+  <div class="plate">
+    <div class="card" style="overflow:hidden">
+      <div class="bar" id="d3bar"><span class="lab">Afficher</span></div>
+      <div id="d3" style="position:relative;height:clamp(340px,62vh,600px);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--surf2) 80%,transparent),var(--surf))"></div>
+      <div class="bar" style="border-top:1px solid var(--line);border-bottom:0" id="d3views"><span class="lab">Vue</span></div>
+      <div class="bar" style="border-top:1px solid var(--line);border-bottom:0;gap:10px">
+        <span class="lab">Coupe</span><input type="range" id="z3" min="0" max="6" step="1" value="3" aria-label="Niveau de coupe" style="flex:1;min-width:120px;accent-color:#d9a400;height:32px">
+        <span style="font-size:14px;font-weight:700" id="z3lab"></span>
+        <label class="lab" for="d3pat" style="margin-left:6px">Pathologie</label><select id="d3pat" style="font:inherit;font-size:15px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px;max-width:100%"></select>
+      </div>
+      <div class="legend" id="d3leg"></div>
+    </div>
+    <aside class="card fiche" id="d3fiche"><div class="k">Cerveau 3D</div><h4>Chargement…</h4></aside>
+  </div>
+  <p class="note">Modèle schématique : proportions simplifiées, artères principales seulement. Gauche du patient du côté +x (la coupe est vue d'en dessous, comme une vraie IRM, quand tu choisis « Dessous »).</p>
+</section>
+<!-- ===================== CRÂNE 3D ===================== -->
+<section data-p="crane" hidden>
+<style>
+.sklm{position:absolute;transform:translate(-50%,-50%);font:700 12px "Source Sans 3",sans-serif;padding:3px 9px;border-radius:999px;border:1.5px solid #d1343f;background:rgba(255,255,255,.93);color:#15202b;cursor:pointer;white-space:nowrap;min-height:26px}
+.sklm:hover,.sklm.on{background:#d1343f;color:#fff}
+</style>
+  <div class="lead"><h2>Crâne en 3D</h2><p>Reconstruit à partir d'un vrai scanner. Fais-le tourner, retire la voûte pour voir la base de l'intérieur (les trois étages), ou coupe-le en deux. Clique sur une étiquette pour la fiche.</p></div>
+  <div class="plate">
+    <div class="card" style="overflow:hidden">
+      <div class="bar" id="skcut"><span class="lab">Affichage</span>
+        <button class="pill" data-c="none" aria-pressed="true">Crâne entier</button>
+        <button class="pill" data-c="base" aria-pressed="false">Base vue d'en haut</button>
+        <button class="pill" data-c="sag" aria-pressed="false">Coupe sagittale</button>
+        <button class="pill" id="sklm" aria-pressed="true">Repères</button>
+      </div>
+      <div id="sk3" style="height:clamp(360px,64vh,620px);background:radial-gradient(circle at 50% 38%,#2b3846,#0b1015)"></div>
+      <div class="bar" id="skview" style="border-top:1px solid var(--line);border-bottom:0"><span class="lab">Vue</span>
+        <button class="pill" data-v="oblique">Oblique</button><button class="pill" data-v="face">Face</button><button class="pill" data-v="profil">Profil gauche</button><button class="pill" data-v="arriere">Arrière</button><button class="pill" data-v="dessus">Dessus</button><button class="pill" data-v="dessous">Dessous</button>
+      </div>
+    </div>
+    <aside class="card fiche" id="skfiche"><div class="k">Crâne 3D</div><h4>Chargement…</h4></aside>
+  </div>
+  <h3 class="sec">Les trous de la base et ce qui y passe <span class="rk">A</span></h3>
+  <div class="tbl"><table class="stack"><thead><tr><th>Orifice</th><th>Étage</th><th>Contenu</th><th>En clinique</th></tr></thead><tbody>
+    <tr><td><b>Lame criblée</b> (ethmoïde)</td><td>Antérieur</td><td>Filets du nerf olfactif (I)</td><td>Fracture : anosmie, rhinorrhée de LCR, méningite</td></tr>
+    <tr><td><b>Canal optique</b></td><td>Moyen</td><td>Nerf optique (II), artère ophtalmique</td><td>Fracture : cécité monoculaire</td></tr>
+    <tr><td><b>Fissure orbitaire supérieure</b></td><td>Moyen</td><td>III, IV, V1, VI, veine ophtalmique supérieure</td><td>Ophtalmoplégie + hypoesthésie frontale ; avec le II : apex orbitaire</td></tr>
+    <tr><td><b>Foramen rond</b></td><td>Moyen</td><td>V2 (nerf maxillaire)</td><td>Hypoesthésie de la joue, de la lèvre supérieure</td></tr>
+    <tr><td><b>Foramen ovale</b></td><td>Moyen</td><td>V3 (nerf mandibulaire)</td><td>Abord percutané de la névralgie du trijumeau</td></tr>
+    <tr><td><b>Foramen épineux</b></td><td>Moyen</td><td>Artère méningée moyenne</td><td><b>Hématome extradural</b> (fracture temporale)</td></tr>
+    <tr><td><b>Canal carotidien</b></td><td>Moyen</td><td>Artère carotide interne, plexus sympathique</td><td>Dissection : Claude Bernard-Horner</td></tr>
+    <tr><td><b>Méat acoustique interne</b></td><td>Postérieur</td><td>VII, VIII, artère labyrinthique</td><td>Schwannome vestibulaire : surdité unilatérale</td></tr>
+    <tr><td><b>Foramen jugulaire</b></td><td>Postérieur</td><td>IX, X, XI, veine jugulaire interne</td><td>Syndrome du trou déchiré postérieur (Vernet)</td></tr>
+    <tr><td><b>Canal de l'hypoglosse</b></td><td>Postérieur</td><td>XII</td><td>Langue déviée du côté lésé</td></tr>
+    <tr><td><b>Foramen magnum</b></td><td>Postérieur</td><td>Bulbe, artères vertébrales, racines spinales du XI</td><td>Engagement des amygdales cérébelleuses, Chiari</td></tr>
+    <tr><td><b>Foramen stylo-mastoïdien</b></td><td>Exocrâne</td><td>VII (sortie)</td><td>Paralysie faciale périphérique (parotide)</td></tr>
+  </tbody></table></div>
+  <p class="note">Surface osseuse extraite d'un vrai scanner de crâne (Philips Medical, images d'exemple NiiVue), lissée. La tête est légèrement fléchie et le visage est en partie hors du champ du scanner. Repères placés à la main sur les coupes du même scanner.</p>
+</section>
+
+<section data-p="quiz" hidden>
+  <div class="lead"><h2>Entraînement</h2><p>QCM éclair ou cas cliniques. Correction immédiate avec l'explication.</p></div>
+  <div class="bar card" style="margin-bottom:14px" id="qmode"><span class="lab">Mode</span>
+    <button class="pill" data-m="qcm" aria-pressed="true">QCM éclair (10)</button>
+    <button class="pill" data-m="cas" aria-pressed="false">Cas cliniques (6)</button>
+    <button class="pill" data-m="img" aria-pressed="false">Imagerie (8)</button>
+  </div>
+  <div class="card" style="padding:20px" id="stage"></div>
+</section>
+</main>
+<footer class="wrap" style="padding:20px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)">Atlas de révision pour l'EDN, fondé sur LiSA 2026 et le référentiel du Collège des enseignants de neurologie. Les schémas et les images de la console « Pathologies » sont des dessins simplifiés ; l'atlas IRM, l'angio-IRM et le crâne 3D viennent de vrais examens de sujets sains.</footer>
+<script>{
+
+/* ================= DONNÉES ================= */
+const ART={
+aci:{n:"Carotide interne (ACI)",k:"Système carotidien",c:"#c0392b",f:[["Trajet","Bifurcation carotidienne (C4) → canal carotidien → sinus caverneux (siphon, au contact du VI) → bifurcation en ACA et ACM."],["Branches","Ophtalmique, communicante postérieure, choroïdienne antérieure, puis ACA et ACM."],["Territoire","Œil et deux tiers antérieurs de l'hémisphère."]],a:"Sténose du bulbe : AIT avec cécité monoculaire transitoire homolatérale ± déficit controlatéral. Occlusion : infarctus sylvien ± ACA. Dissection : cervicalgie ou céphalée + Claude Bernard-Horner homolatéral ± paralysie des nerfs crâniens bas, puis infarctus.",ref:"OIC-340-05-A, 340-06-B"},
+ophta:{n:"Artère ophtalmique",k:"Système carotidien",c:"#c0392b",f:[["Origine","Première branche intracrânienne de l'ACI ; passe par le canal optique sous le nerf optique."],["Branches","Artère centrale de la rétine, ciliaires, lacrymale."]],a:"Cécité monoculaire (amaurose transitoire = AIT carotidien). Occlusion de l'artère centrale de la rétine : baisse d'acuité brutale indolore, macula rouge cerise. Sujet âgé : toujours penser Horton.",ref:"Tableau 1, OIC-340-05-A"},
+aca:{n:"Cérébrale antérieure (ACA)",k:"Système carotidien",c:"#3f7fd9",f:[["Trajet","A1 au-dessus du chiasma → communicante antérieure → A2 dans la scissure inter-hémisphérique, autour du corps calleux."],["Branches","Récurrente de Heubner (tête du caudé, bras antérieur de la capsule), péricalleuse, calloso-marginale."],["Territoire","Face médiale des lobes frontal et pariétal jusqu'au sillon pariéto-occipital, bord supérieur de l'hémisphère, 4/5 antérieurs du corps calleux."]],a:"Déficit moteur controlatéral à <b>prédominance crurale</b> (le membre inférieur est sur la face médiale), troubles sensitifs du membre inférieur, <b>syndrome frontal</b> (aboulie, grasping), incontinence urinaire, apraxie de la main gauche (calleuse). Bilatéral : paraparésie, mutisme akinétique.",m:"ACA = « A » comme « à la jambe »."},
+acom:{n:"Communicante antérieure (AComA)",k:"Polygone de Willis",c:"#3f7fd9",f:[["Position","Relie les deux ACA en avant du chiasma."],["Rôle","Suppléance d'un hémisphère à l'autre."]],a:"Site le plus fréquent des anévrismes intracrâniens (~30-35 %) : rupture = hémorragie sous-arachnoïdienne ; séquelles frontales (troubles mnésiques, confabulations)."},
+acm:{n:"Cérébrale moyenne (ACM, sylvienne)",k:"Système carotidien",c:"#e8794f",f:[["Trajet","M1 horizontale (donne les lenticulo-striées) → bifurcation → M2 sur l'insula → branches corticales."],["Divisions","Supérieure (frontale : motricité face-bras, Broca) · inférieure (temporo-pariétale : Wernicke, radiations optiques)."],["Territoire","Face latérale de l'hémisphère, insula ; profond : noyaux gris et capsule interne."]],a:"<b>Sylvien superficiel</b> : hémiplégie à <b>prédominance brachio-faciale</b>, hémihypoesthésie, HLH controlatérale, déviation conjuguée des yeux vers la lésion ; hémisphère dominant : <b>aphasie</b> ; mineur : <b>héminégligence</b>, anosognosie. <b>Sylvien profond</b> : hémiplégie proportionnelle. <b>Total</b> : tableau massif, risque d'œdème « malin ».",m:"Le patient regarde sa lésion et tourne le dos à son hémiplégie."},
+lenticulo:{n:"Lenticulo-striées (ACM profonde)",k:"Perforantes",c:"#f2b84b",f:[["Origine","Segment M1 de l'ACM ; artères terminales, sans suppléance."],["Territoire","Putamen, pallidum, corps du caudé, capsule interne."]],a:"Infarctus profond : <b>hémiplégie proportionnelle</b> (face = bras = jambe). Lipohyalinose (HTA) : <b>lacunes</b>. Rupture de micro-anévrismes : <b>hématome profond hypertensif</b> (« artères de l'hémorragie cérébrale »).",m:"Lacune = jamais d'aphasie, de négligence ni d'HLH."},
+chorant:{n:"Choroïdienne antérieure",k:"Système carotidien",c:"#b26ad6",f:[["Origine","ACI, juste après la communicante postérieure."],["Territoire","Partie inférieure du bras postérieur de la capsule interne, bandelette optique, corps géniculé latéral, plexus choroïde de la corne temporale."]],a:"Triade : hémiplégie + hémihypoesthésie + HLH controlatérales, par un petit infarctus profond."},
+pcom:{n:"Communicante postérieure",k:"Polygone de Willis",c:"#c0392b",f:[["Trajet","De l'ACI vers l'ACP, au contact du III."]],a:"Anévrisme carotide-communicante postérieure : <b>paralysie du III avec mydriase</b>, douloureuse, ± HSA : urgence (angioscanner)."},
+acp:{n:"Cérébrale postérieure (ACP)",k:"Système vertébro-basilaire",c:"#3fb08a",f:[["Origine","Bifurcation du tronc basilaire (origine fœtale sur l'ACI dans 10-20 %)."],["Branches","Perforantes thalamiques et mésencéphaliques, branches temporales inférieures, calcarine, splénium."],["Territoire","Lobe occipital, face inférieure du temporal (hippocampe), thalamus, mésencéphale, splénium du corps calleux."]],a:"<b>HLH controlatérale</b> (souvent avec épargne maculaire), <b>hémianesthésie</b> (thalamus) puis possible syndrome de Dejerine-Roussy. Gauche : alexie sans agraphie, troubles mnésiques. Bilatéral : cécité corticale (réflexe photomoteur conservé), syndrome amnésique. Mésencéphale : Weber.",ref:"Tableau 1, OIC-340-05-A"},
+vert:{n:"Artère vertébrale",k:"Système vertébro-basilaire",c:"#3fb08a",f:[["Trajet","Branche de la sous-clavière → foramens transversaires C6-C1 → foramen magnum → s'unit à l'opposée pour former le tronc basilaire."],["Branches","PICA, artère spinale antérieure."]],a:"Dissection (traumatisme, manipulation cervicale) : cervicalgie postérieure + <b>Wallenberg</b> ou infarctus cérébelleux. Vol sous-clavier : vertiges à l'effort du bras, asymétrie tensionnelle."},
+basilaire:{n:"Tronc basilaire",k:"Système vertébro-basilaire",c:"#3fb08a",f:[["Trajet","Face antérieure du pont, sur le clivus, jusqu'à sa bifurcation en deux ACP."],["Branches","Paramédianes et circonférentielles du pont, AICA, cérébelleuses supérieures, ACP."]],a:"Thrombose : troubles de vigilance, tétraplégie, troubles oculomoteurs, <b>locked-in syndrome</b> (base du pont) ; sommet : cécité corticale, troubles de vigilance. Urgence de thrombectomie.",ref:"Tableau 1 : troubles de vigilance"},
+pica:{n:"Cérébelleuse postéro-inférieure (PICA)",k:"Système vertébro-basilaire",c:"#3fb08a",f:[["Origine","Artère vertébrale."],["Territoire","Bulbe latéral (rétro-olivaire), face inférieure du cervelet."]],a:"<b>Syndrome de Wallenberg</b> : homolatéral (Claude Bernard-Horner, anesthésie thermo-algique de l'hémiface, paralysie IX-X avec troubles de déglutition, syndrome cérébelleux, vertige) ; controlatéral : anesthésie thermo-algique de l'hémicorps. Pas de déficit moteur. Risque initial : <b>fausses routes</b>.",ref:"OIC-092-04-B, CEN"},
+aica:{n:"Cérébelleuse antéro-inférieure (AICA)",k:"Système vertébro-basilaire",c:"#3fb08a",f:[["Origine","Partie basse du tronc basilaire ; donne souvent l'artère labyrinthique."],["Territoire","Pont latéral inférieur, flocculus, oreille interne."]],a:"Comme un Wallenberg mais avec <b>surdité brutale</b> et <b>paralysie faciale périphérique</b> homolatérales (oreille interne, noyau du VII)."},
+sca:{n:"Cérébelleuse supérieure (ACS)",k:"Système vertébro-basilaire",c:"#3fb08a",f:[["Origine","Sommet du tronc basilaire, sous l'ACP (le III passe entre les deux)."],["Territoire","Face supérieure du cervelet, noyau dentelé."]],a:"Syndrome cérébelleux cinétique homolatéral, dysarthrie. Conflit vasculo-nerveux avec le V : névralgie du trijumeau."},
+spinant:{n:"Spinale antérieure",k:"Système vertébro-basilaire",c:"#3fb08a",f:[["Origine","Union d'une branche de chaque vertébrale ; renforcée par les radiculo-médullaires (Adamkiewicz, T9-L2)."],["Territoire","Bulbe médial et deux tiers antérieurs de la moelle."]],a:"Bulbe : <b>syndrome de Dejerine</b>. Moelle : syndrome spinal antérieur (paraplégie, perte thermo-algique, troubles sphinctériens, proprioception préservée), notamment après chirurgie de l'aorte."}
+};
+const TERR=[
+["Artère ophtalmique","Cécité monoculaire (transitoire = amaurose fugace)","Embole carotidien ; sujet âgé : Horton"],
+["ACA","Déficit à <b>prédominance crurale</b>, syndrome frontal, incontinence","Face médiale frontale : la jambe est représentée sur la face médiale"],
+["ACM superficielle","Déficit à <b>prédominance brachio-faciale</b> + <b>aphasie</b> (dominant) ou <b>héminégligence</b> (mineur), HLH, déviation des yeux vers la lésion","Signes corticaux : la clé du territoire superficiel"],
+["ACM profonde","<b>Hémiplégie proportionnelle</b> (face = bras = jambe)","Capsule interne : fibres très concentrées"],
+["ACM totale","Hémiplégie massive + hémianesthésie + HLH + aphasie ou négligence, troubles de vigilance","Œdème malin : craniectomie à discuter (< 60 ans)"],
+["Choroïdienne antérieure","Hémiplégie + hémihypoesthésie + HLH","Petit infarctus du bras postérieur de la capsule"],
+["ACP","<b>HLH</b> controlatérale, <b>hémianesthésie</b> (thalamus) ; gauche : alexie sans agraphie, amnésie","Bilatéral : cécité corticale, réflexe photomoteur conservé"],
+["Vertébro-basilaire","<b>Syndrome alterne</b> (Wallenberg), <b>syndrome cérébelleux</b> (vertige, nausées, vomissements, troubles de déglutition), infarctus médullaire cervical, <b>troubles de vigilance</b>","Signes bilatéraux ou à bascule, nerfs crâniens"],
+["Lacunes (petites artères)","Hémiplégie motrice pure · AVC sensitif pur · sensitivo-moteur · hémiparésie ataxique · dysarthrie-main malhabile","Infarctus profond &lt; 15-20 mm, HTA ; jamais de signe cortical"]
+];
+const CAUSES=[["Athérosclérose (macroangiopathie)",30,"Sténose &gt; 50 % en amont + facteurs de risque"],["Lacunaire (petites artères)",20,"Infarctus profond &lt; 20 mm, lipohyalinose, HTA"],["Cardiopathie emboligène",20,"Fibrillation atriale dans 50 % des cas"],["Origine indéterminée",25,"Malgré un bilan exhaustif"],["Autres causes",5,"Dissection (~20 % chez le jeune), causes rares"]];
+
+const NEU={
+soma:{n:"Corps cellulaire (motoneurone)",k:"Neuronopathie",f:[["Où","Corne antérieure de la moelle, noyaux moteurs du tronc ; pour la sensibilité, ganglion spinal."],["Signes","Déficit moteur pur, <b>amyotrophie</b> et <b>fasciculations</b>, crampes, pas de trouble sensitif ; topographie non systématisée, asymétrique."]],a:"<b>SLA</b> : atteinte associée du motoneurone central (ROT vifs dans un territoire amyotrophié). Amyotrophie spinale (SMN1), poliomyélite. Neuronopathie sensitive (ganglion) : ataxie proprioceptive non longueur-dépendante (Gougerot-Sjögren, paranéoplasique anti-Hu, cisplatine).",e:"ENMG : dénervation diffuse, conductions sensitives normales (sauf neuronopathie sensitive)."},
+racine:{n:"Racine",k:"Radiculopathie",f:[["Où","Racines antérieure (motrice) et postérieure (sensitive) à la sortie du foramen."],["Signes","Douleur radiculaire (impulsive à la toux), hypoesthésie dans un dermatome, déficit dans un myotome, réflexe correspondant aboli."]],a:"Hernie discale (L5, S1, C6, C7), arthrose, tumeur, zona. Polyradiculonévrite (Guillain-Barré) : atteinte proximale et distale, aréflexie diffuse, dissociation albumino-cytologique.",e:"IRM rachidienne ; ENMG pour le niveau."},
+axone:{n:"Axone",k:"Axonopathie",f:[["Rôle","Conduit le potentiel d'action ; transport axonal."],["Signes","Neuropathie <b>longueur-dépendante</b> : distale, symétrique, en chaussettes puis en gants, réflexes achilléens abolis, prédominance sensitive."]],a:"Diabète, alcool, carences (B1, B12), médicaments (chimiothérapies), insuffisance rénale, VIH. Mononeuropathie (canal carpien, fibulaire au col) ; mononeuropathie multiple : vascularite.",e:"ENMG : baisse des amplitudes, vitesses de conduction normales ou peu ralenties."},
+myeline:{n:"Gaine de myéline",k:"Démyélinisation",f:[["SNC","Oligodendrocytes : un oligodendrocyte myélinise plusieurs axones."],["SNP","Cellules de Schwann : une cellule par segment d'axone. Nœuds de Ranvier : conduction saltatoire."]],a:"<b>SNC</b> : sclérose en plaques (lésions de la substance blanche, dissémination dans l'espace et le temps), NMO, ADEM. <b>SNP</b> : Guillain-Barré (forme démyélinisante, aiguë), PIDC (chronique), Charcot-Marie-Tooth 1.",e:"ENMG du SNP : vitesses de conduction ralenties, latences distales allongées, blocs de conduction, ondes F allongées."},
+jonction:{n:"Jonction neuromusculaire",k:"Syndrome myasthénique",f:[["Rôle","Libération d'acétylcholine, récepteurs nicotiniques de la plaque motrice."],["Signes","Déficit <b>fluctuant</b>, <b>fatigable</b>, aggravé à l'effort et en fin de journée : ptosis, diplopie, troubles de déglutition et de phonation, atteinte proximale et axiale, respiratoire. ROT et sensibilité normaux."]],a:"<b>Myasthénie</b> (anticorps anti-RACh, anti-MuSK ; thymome à rechercher). Lambert-Eaton (présynaptique, cancer bronchique à petites cellules). Botulisme.",e:"ENMG : <b>décrément</b> en stimulation répétitive basse fréquence ; anticorps ; scanner thoracique (thymus)."},
+muscle:{n:"Fibre musculaire",k:"Syndrome myogène",f:[["Signes","Déficit <b>proximal</b> et axial, <b>symétrique</b>, ± respiratoire et cardiaque ; marche dandinante, signe de Gowers ; ROT conservés (diminués tardivement)."],["Trophicité","Amyotrophie ou pseudo-hypertrophie (mollets)."]],a:"Dystrophies (Duchenne, Steinert), myopathies inflammatoires (dermatomyosite, myosite), toxiques (statines, corticoïdes), endocriniennes (hypothyroïdie), métaboliques.",e:"CPK, ENMG : tracé myogène (potentiels brefs, polyphasiques, recrutement précoce) ; biopsie musculaire."}
+};
+const SYN=[
+["Déficit","Hémi-, para- ou tétraplégie ; extenseurs aux MS, fléchisseurs aux MI","Territoire radiculaire, tronculaire ou longueur-dépendant","Fluctuant, fatigable, oculo-bulbaire, proximal","Proximal et axial, symétrique"],
+["Réflexes","Vifs, diffusés, polycinétiques ; <b>Babinski</b> (abolis au début possible)","Diminués ou abolis","Normaux","Normaux (diminués tardivement)"],
+["Tonus","<b>Spasticité</b> (vitesse-dépendante), trépidation","Hypotonie","Normal","Hypotonie"],
+["Trophicité","Pas d'amyotrophie vraie","<b>Amyotrophie</b>, fasciculations, crampes","Normale","Amyotrophie ou pseudo-hypertrophie"],
+["Sensibilité","Selon le niveau","Souvent touchée","<b>Normale</b>","<b>Normale</b>"],
+["Marche","Fauchage","Steppage","Fatigable","Dandinante"]
+];
+const LVL=[
+{id:"cortex",n:"Cortex moteur droit",x:118,y:76,t:"Lésion corticale (ACM ou ACA)",s:"Déficit <b>controlatéral</b> (gauche), <b>non proportionnel</b> : brachio-facial (ACM) ou crural (ACA). Signes corticaux associés : aphasie (hémisphère dominant), héminégligence (mineur), HLH. Sensibilité discriminative touchée (astéréognosie). Crises focales possibles.",cut:{motor:1,lemn:1,st:1}},
+{id:"capsule",n:"Capsule interne droite",x:190,y:132,t:"Lésion capsulaire (sous-corticale)",s:"<b>Hémiplégie proportionnelle</b> gauche (face = bras = jambe) : les fibres sont concentrées. Pas de signe cortical. Lacune : hémiplégie motrice pure. Lésion étendue au thalamus : hémianesthésie.",cut:{motor:1}},
+{id:"tronc",n:"Pont droit",x:232,y:250,t:"Lésion du tronc cérébral",s:"<b>Syndrome alterne</b> : nerf crânien atteint du côté de la lésion (ici VII droit : paralysie faciale périphérique droite), voies longues de l'autre côté (hémiplégie gauche épargnant la face). Ex. Millard-Gubler.",cut:{motor:1}},
+{id:"moelle",n:"Hémimoelle gauche (C5)",x:262,y:420,t:"Brown-Séquard (hémisection gauche)",s:"<b>Homolatéral</b> (gauche) sous la lésion : syndrome pyramidal + perte de la sensibilité profonde (cordon postérieur non encore croisé). <b>Controlatéral</b> (droit) : perte thermo-algique 1-2 segments sous la lésion (le spino-thalamique a déjà croisé). Au niveau : syndrome lésionnel (radiculaire).",cut:{motor:1,lemn:1,st:1}},
+{id:"corne",n:"Corne antérieure gauche",x:258,y:478,t:"Atteinte du corps cellulaire",s:"Déficit moteur pur avec <b>amyotrophie et fasciculations</b>, aréflexie dans le myotome. Associé à un syndrome pyramidal dans le même territoire : SLA.",cut:{motor:1}},
+{id:"racine",n:"Racine gauche",x:300,y:497,t:"Radiculopathie",s:"Douleur radiculaire, hypoesthésie du dermatome, déficit du myotome, réflexe correspondant aboli (C5 bicipital, C6 stylo-radial, C7 tricipital, L4 rotulien, S1 achilléen).",cut:{motor:1,lemn:1,st:1}},
+{id:"nerf",n:"Tronc nerveux",x:356,y:503,t:"Mononeuropathie",s:"Déficit moteur et sensitif dans le territoire du nerf, en aval de la lésion (radial : main tombante ; fibulaire : steppage, inversion conservée ; médian : canal carpien).",cut:{motor:1,lemn:1,st:1}},
+{id:"pnp",n:"Polyneuropathie",x:396,y:525,t:"Atteinte longueur-dépendante",s:"Distale, symétrique, bilatérale, prédominant aux membres inférieurs : paresthésies en chaussettes, aréflexie achilléenne, puis déficit des releveurs (steppage). Diabète, alcool.",cut:{}},
+{id:"jnm",n:"Jonction neuromusculaire",x:404,y:500,t:"Syndrome myasthénique",s:"Déficit fluctuant et fatigable, ptosis et diplopie, troubles de déglutition ; réflexes et sensibilité normaux.",cut:{}},
+{id:"muscle",n:"Muscle",x:430,y:506,t:"Syndrome myogène",s:"Déficit proximal et symétrique, marche dandinante, réflexes conservés, sensibilité normale ; CPK.",cut:{}}
+];
+const MED={
+bs:{n:"Syndrome de Brown-Séquard",zones:["pcG","csG","stG","ahG","phG"],t:"Hémisection (plaie, tumeur, SEP), ici côté gauche.",a:"<b>Homolatéral</b> : syndrome pyramidal + perte de la sensibilité profonde. <b>Controlatéral</b> : perte thermo-algique sous la lésion. Le côté paralysé sent la douleur, le côté qui bouge ne la sent pas."},
+cm:{n:"Syndrome centro-médullaire",zones:["com","ahG","ahD"],t:"Syringomyélie (souvent avec Chiari I), hématomyélie, contusion cervicale en hyperextension.",a:"<b>Anesthésie thermo-algique suspendue</b> bilatérale « en pèlerine », sensibilité profonde préservée (dissociation), puis amyotrophie des mains (cornes antérieures)."},
+sa:{n:"Syndrome spinal antérieur",zones:["ahG","ahD","csG","csD","stG","stD","com"],t:"Infarctus de l'artère spinale antérieure (chirurgie aortique, dissection).",a:"Paraplégie ou tétraplégie, perte thermo-algique, troubles sphinctériens ; <b>cordons postérieurs épargnés</b> (vibration, proprioception normales)."},
+cp:{n:"Syndrome cordonal postérieur",zones:["pcG","pcD"],t:"Carence en B12 (sclérose combinée avec le pyramidal), protoxyde d'azote, carence en cuivre, tabès, compression postérieure, SEP.",a:"Ataxie proprioceptive, <b>Romberg</b> positif, perte du sens vibratoire et de position, signe de Lhermitte."},
+sla:{n:"Sclérose latérale amyotrophique",zones:["csG","csD","ahG","ahD"],t:"Dégénérescence des motoneurones central et périphérique.",a:"Amyotrophie, fasciculations <b>et</b> ROT vifs dans le même territoire, atteinte bulbaire ; sensibilité, oculomotricité et sphincters épargnés."},
+sc:{n:"Section médullaire complète",zones:["pcG","pcD","csG","csD","stG","stD","ahG","ahD","phG","phD","com"],t:"Traumatisme, compression évoluée.",a:"Phase initiale de <b>choc spinal</b> (paralysie flasque, aréflexie, rétention), puis syndrome pyramidal sous un <b>niveau sensitif</b>. Repères : C4 clavicule, T4 mamelons, T10 ombilic, L1 pli inguinal. Compression : IRM en urgence."}
+};
+const RAC=[["C5","Deltoïde, biceps","Bicipital","Moignon de l'épaule"],["C6","Biceps, long supinateur","Stylo-radial","Bord latéral de l'avant-bras, pouce"],["C7","Triceps, extenseurs du poignet","Tricipital","Médius"],["C8","Fléchisseurs des doigts, intrinsèques","Cubito-pronateur","Bord médial, 5e doigt"],["L3-L4","Quadriceps","Rotulien","Face antérieure de cuisse, face médiale de jambe (L4)"],["L5","Releveurs du pied, extenseur de l'hallux, moyen fessier","Aucun réflexe fiable","Face latérale de jambe, dos du pied, gros orteil"],["S1","Triceps sural (marche sur la pointe)","Achilléen","Plante et bord latéral du pied"]];
+
+const VIS=[
+{id:1,n:"Nerf optique droit",x:322,y:84,t:"Cécité monoculaire droite",d:{L:[],R:["TS","TI","NS","NI"]},s:"Névrite optique (SEP : douleur à la mobilisation, scotome central), NOIAA, compression. Déficit pupillaire afférent relatif."},
+{id:2,n:"Chiasma",x:260,y:132,t:"Hémianopsie bitemporale",d:{L:["TS","TI"],R:["TS","TI"]},s:"Les fibres nasales (champs temporaux) croisent au chiasma. Adénome hypophysaire (commence par les quadrants supérieurs, compression par en dessous), craniopharyngiome, méningiome."},
+{id:3,n:"Bandelette optique droite",x:302,y:174,t:"Hémianopsie latérale homonyme gauche",d:{L:["TS","TI"],R:["NS","NI"]},s:"Après le chiasma, chaque voie porte l'hémichamp opposé. Souvent incongruente au niveau de la bandelette."},
+{id:4,n:"Anse de Meyer droite (temporal)",x:406,y:258,t:"Quadranopsie supérieure gauche",d:{L:["TS"],R:["NS"]},s:"Les fibres du champ supérieur passent en avant dans le lobe temporal : lésion temporale (tumeur, AVC sylvien inférieur, chirurgie de l'épilepsie)."},
+{id:5,n:"Radiations pariétales droites",x:352,y:310,t:"Quadranopsie inférieure gauche",d:{L:["TI"],R:["NI"]},s:"Les fibres du champ inférieur passent dans le lobe pariétal."},
+{id:6,n:"Cortex occipital droit",x:300,y:432,t:"HLH gauche avec épargne maculaire",d:{L:["TS","TI"],R:["NS","NI"],spare:1},s:"Infarctus de l'ACP : la macula (pôle occipital) reçoit aussi l'ACM. Congruente. Bilatéral : cécité corticale avec réflexe photomoteur conservé."}
+];
+const ALT=[
+["<b>Weber</b>","Mésencéphale ventral (pied du pédoncule) · ACP (paramédianes)","<b>III</b> complet (ptosis, mydriase, œil en dehors)","Hémiplégie avec paralysie faciale centrale"],
+["<b>Benedikt</b>","Tegmentum mésencéphalique (noyau rouge)","III","Tremblement, mouvements anormaux ± hémiparésie"],
+["<b>Parinaud</b>","Tectum, commissure postérieure (tumeur pinéale)","Paralysie de la verticalité vers le haut, dissociation lumière-accommodation, nystagmus retractorius","—"],
+["<b>Millard-Gubler</b>","Pont ventral caudal · basilaire","<b>VII périphérique</b> ± VI","Hémiplégie épargnant la face"],
+["<b>Foville inférieur</b>","Tegmentum du pont caudal (FRPP, noyau du VI)","Paralysie du regard latéral vers la lésion + VII","Hémiplégie : le patient regarde son hémiplégie"],
+["<b>Locked-in</b>","Base du pont bilatérale · thrombose du tronc basilaire","—","Tétraplégie, diplégie faciale, anarthrie ; conscience et verticalité du regard préservées"],
+["<b>Wallenberg</b>","Bulbe latéral rétro-olivaire · PICA ou vertébrale (dissection chez le jeune)","Vertige, <b>Claude Bernard-Horner</b>, anesthésie thermo-algique de l'<b>hémiface</b>, paralysie <b>IX-X</b> (dysphagie, dysphonie, signe du rideau), syndrome cérébelleux","Anesthésie thermo-algique de l'hémicorps épargnant la face ; <b>pas de déficit moteur</b>"],
+["<b>Dejerine (bulbaire médial)</b>","Bulbe médial · spinale antérieure ou vertébrale","<b>XII</b> : langue déviée vers la lésion, atrophique","Hémiplégie épargnant la face + perte lemniscale"],
+["<b>Ophtalmoplégie internucléaire</b>","Faisceau longitudinal médian (SEP chez le jeune, AVC chez le sujet âgé)","Défaut d'adduction de l'œil du côté de la lésion","Nystagmus de l'œil abducteur ; convergence préservée"]
+];
+const NC=[
+["I · Olfactif","Lame criblée de l'ethmoïde","Odorat","Anosmie : traumatisme de l'étage antérieur, méningiome olfactif, Parkinson, viroses"],
+["II · Optique","Canal optique","Vision","Voir la planche des voies visuelles ; déficit pupillaire afférent"],
+["III · Oculomoteur","Fosse interpédonculaire · fissure orbitaire supérieure","Droits sup., inf., médial, oblique inf., releveur ; myosis (Edinger-Westphal)","Ptosis, œil en bas et en dehors, mydriase : <b>anévrisme de la communicante postérieure</b> ou engagement ; diabète : pupille épargnée"],
+["IV · Trochléaire","Face dorsale du tronc · fissure orbitaire supérieure","Oblique supérieur","Diplopie verticale en descendant les escaliers, tête penchée du côté sain ; traumatisme"],
+["V · Trijumeau","Pont · V1 fissure orbitaire sup., V2 foramen rond, V3 foramen ovale","Sensibilité de la face et de la cornée, masticateurs","Réflexe cornéen aboli, mâchoire déviée vers le côté atteint ; névralgie du trijumeau"],
+["VI · Abducens","Sillon bulbo-pontique · dans le sinus caverneux","Droit latéral","Diplopie horizontale de loin, ésotropie ; signe non localisateur d'HTIC"],
+["VII · Facial","Angle ponto-cérébelleux · méat acoustique interne → foramen stylo-mastoïdien","Mimique, stapédien, larmes, salive, goût des 2/3 antérieurs","Paralysie faciale périphérique (front compris) ; a frigore, zona, Lyme, sarcoïdose"],
+["VIII · Vestibulo-cochléaire","Angle ponto-cérébelleux · méat acoustique interne","Audition, équilibre","Surdité de perception, vertige ; schwannome vestibulaire"],
+["IX · Glosso-pharyngien","Sillon rétro-olivaire · foramen jugulaire","Sensibilité et goût du 1/3 postérieur de la langue, pharynx","Abolition du réflexe nauséeux (afférence)"],
+["X · Vague","Sillon rétro-olivaire · foramen jugulaire","Voile, pharynx, larynx (récurrent), parasympathique","Signe du rideau, luette déviée vers le côté sain, dysphonie (récurrent : thyroïdectomie)"],
+["XI · Accessoire","Moelle cervicale haute · foramen jugulaire","Sterno-cléido-mastoïdien, trapèze","Épaule tombante (curage ganglionnaire cervical)"],
+["XII · Hypoglosse","Sillon pré-olivaire · canal de l'hypoglosse","Langue","Langue déviée vers le côté lésé, atrophie, fasciculations (SLA, dissection carotidienne)"]
+];
+
+/* ---------- Imagerie ---------- */
+const SEQ=[["CT","Scanner"],["CTc","Scanner injecté"],["T1","T1"],["T1G","T1 gado"],["T2","T2"],["FLAIR","FLAIR"],["DWI","Diffusion"],["ADC","ADC"],["T2S","T2* / SWI"]];
+/* niveau de gris 0-1 par tissu et par séquence : CT, CTc, T1, T1G, T2, FLAIR, DWI, ADC, T2S */
+const TIS={
+air:[0,0,0,0,0,0,0,0,0],
+bone:[1,1,.1,.1,.08,.08,.03,.05,.05],
+fat:[.06,.06,.95,.95,.7,.72,.1,.2,.6],
+csf:[.13,.13,.07,.07,.97,.05,.04,.95,.9],
+gm:[.5,.52,.44,.44,.6,.56,.42,.45,.55],
+wm:[.42,.43,.72,.72,.37,.4,.34,.4,.45],
+deep:[.52,.54,.5,.5,.52,.5,.4,.43,.4],
+vessel:[.56,.96,.1,.85,.05,.1,.05,.3,.2],
+mca:[.9,.15,.45,.45,.3,.75,.4,.4,.02],
+isH:[.44,.46,.42,.42,.64,.56,.97,.12,.5],
+isS:[.26,.32,.3,.42,.86,.86,.82,.24,.55],
+blood:[.9,.9,.47,.47,.18,.24,.22,.2,.03],
+bcsf:[.82,.84,.22,.22,.68,.82,.22,.6,.1],
+edema:[.3,.31,.34,.34,.88,.84,.45,.76,.6],
+rim:[.5,.92,.45,.96,.55,.6,.42,.45,.45],
+pus:[.24,.24,.2,.2,.92,.74,.97,.1,.7],
+necro:[.24,.24,.2,.2,.92,.62,.16,.86,.6],
+sepO:[.39,.4,.36,.36,.86,.88,.46,.62,.5],
+sepA:[.39,.42,.36,.92,.86,.9,.6,.55,.5],
+clot:[.86,.14,.62,.3,.3,.5,.5,.4,.02],
+sdhC:[.16,.17,.3,.3,.86,.66,.2,.82,.5],
+enc:[.36,.38,.35,.48,.86,.9,.8,.34,.5],
+calc:[.95,.95,.2,.2,.1,.1,.1,.2,.02]
+};
+const PATS=[
+{id:"normal",n:"Cerveau normal",best:"T1",item:"Repères",ctx:"Coupe axiale passant par les noyaux gris centraux et les thalamus.",sig:["T1 : substance blanche plus blanche que la grise, LCR noir.","T2 : LCR blanc, substance blanche plus sombre que la grise.","FLAIR : comme un T2 mais le LCR est rendu noir : les lésions périventriculaires ressortent.","Scanner : os blanc, LCR noir, substance grise un peu plus dense que la blanche."],pg:"Sur le scanner, la différence substance grise / blanche est faible : sa disparition est un signe précoce d'infarctus."},
+{id:"isH",n:"Infarctus sylvien gauche, < 4 h 30",best:"DWI",item:"340",ctx:"Hémiplégie droite brachio-faciale et aphasie brutales, début il y a 2 heures.",sig:["<b>Diffusion</b> : hypersignal systématisé au territoire sylvien, dès les premières minutes.","<b>ADC</b> : abaissé (œdème cytotoxique) : confirme la restriction vraie.","<b>FLAIR</b> : encore normal → <b>mismatch diffusion-FLAIR</b> = infarctus de moins de 4 h 30 probable.","<b>T2*</b> : pas de saignement ; thrombus visible en hyposignal dans l'ACM (signe de susceptibilité).","<b>Scanner</b> : souvent normal ; signes précoces : hyperdensité spontanée de l'ACM (thrombus), effacement du ruban insulaire, dédifférenciation substance blanche / grise, effacement des sillons."],pg:"Le scanner précoce sert d'abord à éliminer une hémorragie : un scanner normal n'élimine pas l'infarctus. Puis angioscanner ou ARM : occlusion proximale → thrombectomie.",n2:{CT:"Hyperdensité spontanée de M1 gauche (flèche) et dédifférenciation discrète : à chercher.",CTc:"Angioscanner : l'ACM gauche n'est plus opacifiée en aval du thrombus.",FLAIR:"Normal : c'est le mismatch qui date l'infarctus."}},
+{id:"isS",n:"Infarctus sylvien gauche constitué (J3)",best:"CT",item:"340",ctx:"Même patient, 3 jours plus tard.",sig:["<b>Scanner</b> : hypodensité nette, systématisée au territoire sylvien, touchant cortex et substance blanche ; effet de masse maximal vers J3-J5.","<b>T2 / FLAIR</b> : hypersignal.","<b>Diffusion</b> : toujours en hypersignal, ADC encore bas (pseudo-normalisation vers J7-J10).","<b>T1 gado</b> : prise de contraste gyriforme possible à partir de la fin de la 1re semaine."],pg:"Infarctus étendu + troubles de vigilance chez un sujet de moins de 60 ans : œdème malin, craniectomie à discuter."},
+{id:"lac",n:"Infarctus lacunaire récent",best:"DWI",item:"340",ctx:"Hypertendu, hémiplégie motrice pure droite proportionnelle.",sig:["<b>Diffusion</b> : petit hypersignal (< 15-20 mm) du bras postérieur de la capsule interne gauche.","<b>Scanner</b> : souvent normal au début.","<b>FLAIR</b> : souvent d'autres hypersignaux de la substance blanche (leucopathie vasculaire)."],pg:"Mécanisme : lipohyalinose d'une artère perforante (HTA). Jamais d'aphasie ni d'HLH dans une lacune."},
+{id:"hem",n:"Hématome capsulo-thalamique gauche",best:"CT",item:"340",ctx:"Hypertendu de 70 ans : hémiplégie droite, céphalées, vomissements, somnolence.",sig:["<b>Scanner</b> : <b>hyperdensité spontanée</b> capsulo-thalamique gauche, entourée d'un halo hypodense (œdème) ; inondation ventriculaire possible.","<b>T2*</b> : hyposignal franc (artefact de susceptibilité) : séquence de référence en IRM.","<b>T1</b> : iso puis hyper à partir de J3 (méthémoglobine).","<b>T2</b> : hyposignal aigu (désoxyhémoglobine)."],pg:"Profond + HTA = microangiopathie. Lobaire chez le sujet âgé = angiopathie amyloïde. Jeune : chercher une malformation (angioscanner)."},
+{id:"hsa",n:"Hémorragie sous-arachnoïdienne",best:"CT",item:"341",ctx:"Céphalée brutale « en coup de tonnerre », maximale d'emblée, vomissements, raideur méningée.",sig:["<b>Scanner sans injection</b> : hyperdensité des <b>sillons, scissures sylviennes et citernes</b> ; sang déclive dans les cornes occipitales ; hydrocéphalie possible.","<b>FLAIR</b> : hypersignal des sillons (le LCR devrait être noir).","<b>T2*</b> : hyposignal des sillons.","Puis <b>angioscanner</b> : recherche de l'anévrisme (communicante antérieure, communicante postérieure, bifurcation sylvienne)."],pg:"Le scanner est très sensible les premières heures puis l'est de moins en moins : s'il est normal, <b>ponction lombaire</b> (liquide uniformément rouge, xanthochromie)."},
+{id:"hed",n:"Hématome extradural gauche",best:"CT",item:"Traumatisme crânien",ctx:"Chute de scooter, perte de connaissance brève, intervalle libre puis aggravation, mydriase gauche.",sig:["<b>Scanner</b> : collection hyperdense <b>biconvexe (lentille)</b>, contre l'os, ne franchissant <b>pas les sutures</b> ; souvent avec un trait de fracture temporal.","Effet de masse, déviation de la ligne médiane."],pg:"Artère méningée moyenne : urgence neurochirurgicale. La fenêtre osseuse montre la fracture."},
+{id:"hsd",n:"Hématome sous-dural aigu gauche",best:"CT",item:"Traumatisme crânien",ctx:"Sujet âgé sous anticoagulant, chute, troubles de vigilance.",sig:["<b>Scanner</b> : collection hyperdense <b>en croissant</b>, concave vers le cerveau, qui <b>franchit les sutures</b> mais pas la faux.","Effet de masse et déviation de la ligne médiane souvent plus marqués que l'épaisseur."],pg:"Rupture des veines en pont. Isodense vers 1-3 semaines : piège (chercher l'effacement des sillons et la déviation)."},
+{id:"hsdc",n:"Hématome sous-dural chronique gauche",best:"CT",item:"108",ctx:"Sujet âgé, alcool, chutes ; troubles cognitifs et céphalées depuis 3 semaines.",sig:["<b>Scanner</b> : collection <b>hypodense en croissant</b> sur la convexité, parfois cloisonnée ou avec niveaux de densité (resaignements).","Effet de masse."],pg:"Cause curable de troubles cognitifs et de confusion du sujet âgé (LiSA OIC-108-15-A)."},
+{id:"tvc",n:"Thrombose du sinus longitudinal supérieur",best:"CTc",item:"340",ctx:"Femme en post-partum : céphalées progressives, crise d'épilepsie, déficit du membre inférieur droit.",sig:["<b>Scanner injecté</b> : <b>signe du delta vide</b> : le thrombus ne se rehausse pas, la paroi du sinus si.","<b>Scanner sans injection</b> : sinus spontanément hyperdense (thrombus frais).","<b>T2*</b> : thrombus en hyposignal ; angio-IRM veineuse : absence de flux.","Parenchyme : infarctus veineux souvent <b>hémorragique</b>, cortico-sous-cortical, hors territoire artériel."],pg:"Anticoagulation même en présence d'une hémorragie."},
+{id:"sep",n:"Sclérose en plaques",best:"FLAIR",item:"104",ctx:"Femme de 28 ans, névrite optique il y a 1 an, paresthésies depuis 5 jours.",sig:["<b>FLAIR / T2</b> : hypersignaux <b>ovoïdes</b>, <b>périventriculaires</b>, perpendiculaires aux ventricules (doigts de Dawson), juxtacorticaux, sous-tentoriels, médullaires.","<b>T1 gado</b> : prise de contraste des lésions <b>actives</b> (récentes) ; les anciennes ne prennent pas.","Lésions d'âges différents sur la même IRM = dissémination dans le temps."],pg:"McDonald 2017 : dissémination dans l'espace = au moins 2 des 4 zones (périventriculaire, juxtacorticale/corticale, sous-tentorielle, médullaire). Les bandes oligoclonales peuvent remplacer la dissémination temporelle."},
+{id:"abces",n:"Abcès cérébral",best:"DWI",item:"Infectio",ctx:"Fièvre, céphalées, crise focale ; sinusite frontale ou endocardite.",sig:["<b>T1 gado / scanner injecté</b> : prise de contraste <b>en anneau fin et régulier</b>, œdème périphérique important.","<b>Diffusion</b> : centre en <b>hypersignal</b> (pus visqueux), ADC bas : c'est ce qui le distingue d'une tumeur nécrotique."],pg:"Ne pas faire de PL devant un processus expansif. Ponction-aspiration + antibiothérapie."},
+{id:"gbm",n:"Glioblastome",best:"T1G",item:"Tumeurs",ctx:"Sujet de 62 ans : céphalées matinales, déficit progressif sur 3 semaines, troubles du comportement.",sig:["<b>T1 gado</b> : prise de contraste <b>en anneau épais et irrégulier</b> (« en cocarde »), centre nécrotique.","<b>Diffusion</b> : centre nécrotique sans restriction (ADC élevé), contrairement à l'abcès.","<b>FLAIR</b> : œdème et infiltration tumorale, effet de masse ; peut franchir le corps calleux (« en ailes de papillon »)."],pg:"Diagnostic histologique (biopsie ou exérèse)."},
+{id:"hsv",n:"Encéphalite herpétique",best:"FLAIR",item:"Infectio",ctx:"Fièvre, confusion, troubles du comportement, crise ; LCR lymphocytaire.",sig:["<b>FLAIR / T2</b> : hypersignal temporal interne et insulaire, <b>asymétrique</b>, souvent bilatéral.","<b>Diffusion</b> : hypersignal précoce.","<b>Scanner</b> : souvent normal au début ; parfois foyers hémorragiques (T2*)."],pg:"Aciclovir IV <b>sans attendre</b> l'IRM ni la PCR HSV du LCR. Coupe ici au niveau insulaire : les lésions temporales internes se voient mieux plus bas."},
+{id:"hydro",n:"Hydrocéphalie aiguë",best:"CT",item:"HTIC",ctx:"Céphalées matinales, vomissements en jet, troubles de vigilance ; tumeur de fosse postérieure.",sig:["<b>Scanner</b> : dilatation des ventricules (cornes temporales et frontales arrondies), <b>sillons effacés</b>.","<b>FLAIR</b> : hypersignal périventriculaire = <b>résorption transépendymaire</b> (hydrocéphalie active)."],pg:"Sillons élargis avec ventricules dilatés = atrophie (ex vacuo), pas une hydrocéphalie. Urgence : dérivation ventriculaire externe."}
+];
+const SEQT=[
+["Scanner sans injection","Noir","SG un peu plus dense que la SB","<b>Blanc</b> (hyperdense)","Gris foncé (hypodense)","Urgences : hémorragie, HSA, traumatisme, os"],
+["Scanner injecté / angioscanner","Noir","Idem, vaisseaux blancs","Blanc","Hypodense ; prise de contraste si BHE rompue","Occlusion artérielle, anévrisme, dissection, delta vide, tumeurs, abcès"],
+["T1","<b>Noir</b>","<b>SB plus blanche</b> que la SG","Iso puis blanc dès J3 (méthémoglobine)","Hypo","Anatomie, sang subaigu, graisse (blanche)"],
+["T1 gadolinium","Noir","Idem","—","Prise de contraste = rupture de la BHE","Tumeurs, abcès, SEP active, méningites"],
+["T2","<b>Blanc</b>","SB plus sombre que la SG","Noir (désoxyhémoglobine)","<b>Blanc</b>","Œdème, lésions de la substance blanche"],
+["FLAIR","<b>Noir</b> (LCR supprimé)","SB plus sombre que la SG","Variable ; HSA : sillons blancs","<b>Blanc</b>","SEP, lésions périventriculaires, HSA, datation de l'infarctus"],
+["Diffusion (b1000)","Noir","Gris","Variable","<b>Blanc précoce</b> (minutes) si œdème cytotoxique","Infarctus aigu, abcès, encéphalite, maladie de Creutzfeldt-Jakob"],
+["Cartographie ADC","Blanc","Gris","Variable","<b>Noir</b> = restriction vraie","Confirme une restriction (élimine un « T2 shine-through »)"],
+["T2* / SWI","Blanc","Gris","<b>Noir</b> (susceptibilité magnétique)","—","Hémorragie, microsaignements, thrombus, calcifications"],
+["ARM (TOF)","—","—","—","—","Artères sans injection : occlusion, anévrisme"]
+];
+const CHRI=[["0 à 6 h","Normal ou signes précoces (hyperdensité de l'artère, ruban insulaire effacé)","Diffusion + / ADC bas, FLAIR souvent normal"],["6 à 24 h","Hypodensité qui apparaît","Diffusion +, FLAIR devient +"],["J1 à J7","Hypodensité nette, effet de masse maximal J3-J5","Diffusion +, ADC bas, T2/FLAIR +"],["J7 à J21","Hypodensité ; isodensité transitoire possible (« fogging »)","ADC pseudo-normalisé ; prise de contraste gyriforme"],["Séquelle","Cavité de densité LCR, rétraction","ADC élevé, cavité bordée de gliose"]];
+const CHRH=[["&lt; 24 h","Hyperdense (60-80 UH)","Oxyhémoglobine : T1 iso, T2 hyper ; T2* noir en périphérie"],["J1 à J3","Hyperdense","Désoxyhémoglobine : T1 iso, <b>T2 noir</b>"],["J3 à J7","Densité qui baisse de la périphérie vers le centre","Méthémoglobine intracellulaire : <b>T1 blanc</b>, T2 noir"],["1 à 4 semaines","Isodense vers 2-3 semaines","Méthémoglobine extracellulaire : <b>T1 et T2 blancs</b>"],["&gt; 1 mois","Hypodense, cavité","Hémosidérine : liseré <b>noir en T2* à vie</b>"]];
+const IND=[
+["Suspicion d'AVC aigu","<b>IRM</b> : diffusion, FLAIR, T2*, ARM (± perfusion) ; à défaut <b>scanner sans injection + angioscanner</b> des TSA et intracrânien","Hémorragie ou infarctus, occlusion proximale (thrombectomie), mismatch (heure inconnue)"],
+["Céphalée brutale « coup de tonnerre »","<b>Scanner sans injection</b> en urgence, idéalement avec angioscanner ; <b>PL</b> si scanner normal","HSA puis anévrisme ; sinon : vasoconstriction réversible, TVC, dissection (angioscanner), puis IRM"],
+["Traumatisme crânien avec signes de gravité","<b>Scanner sans injection</b>, fenêtres parenchymateuse et osseuse","HED, HSD, contusions, fractures, engagement"],
+["Suspicion de thrombose veineuse","IRM + angio-IRM veineuse (ou angioscanner veineux)","Thrombus, infarctus veineux hémorragique"],
+["Suspicion de SEP","<b>IRM cérébrale</b> (névrite optique, atteinte encéphalique) ou <b>médullaire</b> (myélite) avec gadolinium","Dissémination dans l'espace et le temps, diagnostics différentiels"],
+["Compression médullaire","<b>IRM médullaire en urgence</b> (myéloscanner si contre-indication)","Niveau, cause (épidurite, métastase, hernie)"],
+["Dissection artérielle","Angioscanner ou angio-IRM des TSA, T1 avec saturation de graisse","Hématome de paroi (hypersignal T1 en croissant), sténose effilée"],
+["Encéphalite","<b>IRM</b> (FLAIR, diffusion) ; aciclovir sans attendre","Atteinte temporale interne"],
+["Troubles cognitifs","IRM (scanner si contre-indication)","Atrophie hippocampique, lésions vasculaires, HSD chronique, hydrocéphalie"]
+];
+
+/* ---------- Entraînement ---------- */
+const QCM=[
+["Déficit moteur à prédominance crurale avec incontinence et aboulie : quel territoire ?",["ACA","ACM superficielle","ACP","Choroïdienne antérieure"],"La jambe est représentée sur la face médiale de l'hémisphère, territoire de l'ACA."],
+["Hémiplégie proportionnelle pure, sans aphasie ni HLH :",["Lacune capsulaire","ACM superficielle","ACA","ACP"],"Fibres concentrées dans le bras postérieur de la capsule interne ; aucun signe cortical."],
+["Fenêtre de la thrombolyse IV par rt-PA dans l'infarctus cérébral :",["4 h 30","6 heures","3 heures","24 heures"],"Thrombectomie : jusqu'à la 6e heure (HAS) si occlusion proximale."],
+["Indication de la thrombectomie mécanique :",["Occlusion proximale d'une artère intracrânienne","Toute lacune","Hémorragie profonde","AIT résolutif"],"ACI, M1, tronc basilaire ; en complément de la thrombolyse ou seule."],
+["Signe IRM qui suggère un infarctus de moins de 4 h 30 quand l'heure est inconnue :",["Mismatch diffusion-FLAIR","Hyposignal T2*","Prise de gadolinium","Hypersignal T1"],"Diffusion positive avec FLAIR encore normal."],
+["Lequel, isolé, ne suffit pas à retenir un AIT probable ?",["Vertige","Cécité monoculaire","Aphasie","Hémianopsie latérale homonyme"],"Vertige, diplopie, dysarthrie isolés = AIT « possible »."],
+["Syndrome de Wallenberg : quel signe est absent ?",["Déficit moteur","Claude Bernard-Horner","Dysphagie","Hypoesthésie thermo-algique croisée"],"Les pyramides, médiales, sont épargnées."],
+["Hémianopsie bitemporale :",["Chiasma","Bandelette optique","Nerf optique","Cortex occipital"],"Les fibres nasales croisent au chiasma."],
+["Quadranopsie supérieure gauche :",["Lobe temporal droit (anse de Meyer)","Lobe pariétal droit","Lobe temporal gauche","Chiasma"],"Les fibres du champ supérieur passent dans le lobe temporal opposé au champ."],
+["Paralysie faciale qui épargne le front :",["Centrale","Périphérique","Ramsay Hunt","A frigore"],"Le facial supérieur reçoit une innervation corticale bilatérale."],
+["Brown-Séquard gauche : la perte thermo-algique est",["À droite","À gauche","Bilatérale suspendue","Absente"],"Le spino-thalamique a déjà croisé dans la moelle."],
+["Amyotrophie et fasciculations avec ROT vifs dans le même territoire, sans trouble sensitif :",["SLA","Myasthénie","Polyneuropathie","Myopathie"],"Atteinte des motoneurones central et périphérique."],
+["Déficit fluctuant et fatigable avec ptosis, ROT normaux :",["Syndrome myasthénique","Syndrome myogène","Syndrome pyramidal","Radiculopathie"],"Jonction neuromusculaire : décrément à l'ENMG."],
+["ENMG d'une neuropathie démyélinisante :",["Vitesses de conduction ralenties, blocs","Amplitudes effondrées, vitesses normales","Tracé myogène","Décrément"],"La myéline assure la conduction saltatoire."],
+["Racine du réflexe achilléen :",["S1","L5","L4","L3"],"L5 n'a pas de réflexe fiable."],
+["Cause la plus fréquente d'infarctus cérébral du sujet de moins de 50 ans parmi :",["Dissection des artères cervicales","Angiopathie amyloïde","Lacune","Athérome intracrânien"],"Environ 20 % des infarctus du sujet jeune."],
+["Hématome lobaire récidivant chez un sujet de 80 ans :",["Angiopathie amyloïde","Microangiopathie hypertensive","MAV","Dissection"],"Topographie lobaire, sujet âgé, récidives."],
+["Signe du delta vide :",["Thrombose veineuse cérébrale","HSA","Abcès","SEP"],"Thrombus non rehaussé au sein de la paroi du sinus rehaussée."],
+["Craniectomie décompressive pour infarctus sylvien malin : critère d'âge",["Moins de 60 ans","Moins de 80 ans","Plus de 70 ans","Aucun"],"Avec NIHSS > 16 et troubles de vigilance."],
+["Mortalité des AVC à 1 an :",["40 %","20 %","10 %","60 %"],"20 % à 1 mois, 40 % à 1 an."],
+["Dissémination spatiale de McDonald 2017 :",["≥ 2 des 4 zones","≥ 3 lésions cérébrales","1 lésion prenant le contraste","≥ 9 lésions T2"],"Périventriculaire, juxtacorticale/corticale, sous-tentorielle, médullaire."],
+["Le III avec mydriase douloureuse doit faire chercher en urgence :",["Anévrisme de la communicante postérieure","Diabète","Myasthénie","SEP"],"Compression par l'extérieur : les fibres pupillaires sont périphériques."],
+["La langue dévie vers la droite et l'hémilangue droite est atrophique :",["XII droit","XII gauche","X droit","Cortex gauche"],"Atteinte périphérique du côté de la déviation."],
+["Locked-in syndrome :",["Base du pont bilatérale","Bulbe latéral","Thalamus","Cortex frontal"],"Thrombose du tronc basilaire ; conscience préservée."]
+];
+const CAS=[
+{t:"Le patient qui cherche ses mots",v:"Droitier de 68 ans, FA non anticoagulée. Depuis 1 h 30 : hémiplégie droite à prédominance brachio-faciale, aphasie non fluente, déviation des yeux vers la gauche. Glycémie normale.",q:"Conduite immédiate la plus adaptée ?",o:["IRM (ou scanner) + imagerie artérielle en urgence puis thrombolyse ± thrombectomie","Aspirine et surveillance","Scanner dans 24 h","Héparine IV sans imagerie"],e:"Infarctus sylvien gauche probable, dans les délais : imagerie en urgence pour éliminer une hémorragie et chercher une occlusion proximale, thrombolyse IV si pas de contre-indication (≤ 4 h 30), thrombectomie si occlusion proximale (≤ 6 h)."},
+{t:"Vertige et voix rauque",v:"45 ans, cervicalgie après une manipulation. Grand vertige, dysphagie, voix bitonale, ptosis et myosis gauches, hypoesthésie thermo-algique de l'hémiface gauche et de l'hémicorps droit, ataxie du membre gauche. Aucun déficit moteur.",q:"Diagnostic ?",o:["Wallenberg gauche sur dissection vertébrale","Dejerine gauche","Weber droit","Infarctus sylvien droit"],e:"Bulbe latéral gauche. Risque immédiat : fausses routes, d'où l'arrêt de l'alimentation orale."},
+{t:"Coup de tonnerre",v:"Femme de 50 ans, céphalée brutale maximale d'emblée pendant un effort, vomissements, raideur de nuque. Scanner fait à H3 : hyperdensité des citernes et des scissures sylviennes.",q:"Examen suivant ?",o:["Angioscanner cérébral","PL","IRM médullaire","EEG"],e:"HSA confirmée : chercher l'anévrisme. La PL est réservée au scanner normal."},
+{t:"Post-partum",v:"J10 du post-partum : céphalées progressives depuis 4 jours, crise convulsive, déficit du membre inférieur droit. Scanner injecté : triangle hypodense dans le sinus longitudinal supérieur cerné par une paroi rehaussée.",q:"Diagnostic et traitement ?",o:["TVC : anticoagulation même si hémorragie","HSA : clipping","Abcès : ponction","Méningiome : chirurgie"],e:"Signe du delta vide. L'anticoagulation est maintenue même en cas d'infarctus veineux hémorragique."},
+{t:"Ses yeux ne suivent plus",v:"Femme de 27 ans : en regardant à gauche, l'œil droit ne dépasse pas la ligne médiane, nystagmus de l'œil gauche ; convergence normale. Il y a 1 an : baisse d'acuité douloureuse de l'œil droit, récupérée.",q:"Diagnostic le plus probable ?",o:["SEP (ophtalmoplégie internucléaire droite)","Paralysie du III droit","Myasthénie","Wallenberg"],e:"OIN : lésion du FLM ; deux épisodes à distance dans deux sites = dissémination dans le temps et l'espace."},
+{t:"Le pied qui tombe",v:"Diabétique de 66 ans : paresthésies des pieds en chaussettes depuis des mois, achilléens abolis, puis steppage bilatéral.",q:"Mécanisme ?",o:["Polyneuropathie axonale longueur-dépendante","Atteinte du cortex moteur","Myopathie","Syndrome myasthénique"],e:"Distale, symétrique, sensitive puis motrice : axonopathie diabétique. ENMG : amplitudes diminuées."}
+];
+const IMGQ=[
+["Hyperdensité spontanée en croissant sur la convexité, franchissant les sutures :",["HSD aigu","HED","HSA","Infarctus"],"hsd"],
+["Lentille biconvexe hyperdense contre l'os temporal :",["HED","HSD chronique","Abcès","TVC"],"hed"],
+["Hypersignal diffusion avec ADC bas et FLAIR normal :",["Infarctus de moins de 4 h 30","Infarctus ancien","SEP active","HSD"],"isH"],
+["Sang dans les citernes et les sillons au scanner :",["HSA","Hydrocéphalie","Encéphalite","Lacune"],"hsa"],
+["Prise de contraste en anneau fin avec centre en hypersignal diffusion :",["Abcès","Glioblastome","SEP","Infarctus"],"abces"],
+["Hypersignaux FLAIR ovoïdes périventriculaires, certains rehaussés :",["SEP","Leucopathie vasculaire isolée","HSA","TVC"],"sep"],
+["Hyposignal T2* d'un hématome :",["Artefact de susceptibilité de l'hémoglobine dégradée","Calcification seulement","Graisse","LCR"],"hem"],
+["Dilatation ventriculaire avec sillons effacés et hypersignal FLAIR périventriculaire :",["Hydrocéphalie active","Atrophie","SEP","Infarctus"],"hydro"]
+];
+
+/* ================= OUTILS ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function fillT(id,rows){const tb=$("#"+id);if(!tb)return;const hd=[...tb.closest("table").querySelectorAll("th")].map(t=>t.textContent);
+ tb.innerHTML=rows.map(r=>"<tr>"+r.map((c,i)=>`<td data-l="${hd[i]||""}">${c}</td>`).join("")+"</tr>").join("");}
+function ficheHTML(k,n,f,a,extra){return `<div class="k">${k}</div><h4>${n}</h4><dl>${(f||[]).map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl>${a?`<div class="clin"><b>En clinique</b>${a}</div>`:""}${extra||""}`;}
+function pills(bar,items,cb,dark){const el=$(bar);items.forEach(([v,l],i)=>{const b=document.createElement("button");b.className="pill";b.textContent=l;b.dataset.v=v;b.setAttribute("aria-pressed",i?"false":"true");
+ if(dark)b.style.cssText="background:#0e141b;color:#e6edf3;border-color:#2b3743";
+ b.onclick=()=>{el.querySelectorAll(".pill").forEach(p=>{p.setAttribute("aria-pressed",p===b);if(dark){p.style.background=p===b?"#e6edf3":"#0e141b";p.style.color=p===b?"#0e141b":"#e6edf3"}});cb(v)};el.appendChild(b);
+ if(dark&&!i){b.style.background="#e6edf3";b.style.color="#0e141b"}});}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ================= VASCULARISATION ================= */
+const WIL=[
+["aci","M200,215 L200,170",9],["aci","M320,215 L320,170",9],
+["ophta","M203,160 C190,120 178,100 170,80",3.5],["ophta","M317,160 C330,120 342,100 350,80",3.5],
+["aca","M200,170 L245,122 L247,40",6],["aca","M320,170 L275,122 L273,40",6],
+["acom","M245,122 L275,122",4],
+["acm","M200,170 L110,166 L50,150",7],["acm","M320,170 L410,166 L470,150",7],
+["lenticulo","M150,168 L146,140 M135,167 L128,138 M165,169 L163,142",2],["lenticulo","M370,168 L374,140 M385,167 L392,138 M355,169 L357,142",2],
+["chorant","M201,180 C180,195 165,200 150,212",2.5],["chorant","M319,180 C340,195 355,200 370,212",2.5],
+["pcom","M200,172 L215,240",3.5],["pcom","M320,172 L305,240",3.5],
+["acp","M260,250 L215,240 L160,268 L120,322",6],["acp","M260,250 L305,240 L360,268 L400,322",6],
+["sca","M260,262 L200,280 L160,300",3.5],["sca","M260,262 L320,280 L360,300",3.5],
+["basilaire","M260,250 L260,352",9],
+["aica","M260,330 L210,338 L165,352",3],["aica","M260,330 L310,338 L355,352",3],
+["vert","M260,352 L232,388 L225,428",7],["vert","M260,352 L288,388 L295,428",7],
+["pica","M236,380 L200,392 L168,410",3],["pica","M284,380 L320,392 L352,410",3],
+["spinant","M234,372 L256,384 L260,432 M286,372 L264,384",2.2]];
+const WLB=[["aci",208,232,"ACI"],["ophta",128,74,"ophtalmique"],["aca",205,40,"ACA"],["acom",260,110,"AComA"],["acm",40,140,"ACM"],["lenticulo",106,132,"lenticulo-striées"],["chorant",88,218,"choroïdienne ant."],["pcom",222,210,"AComP"],["acp",92,336,"ACP"],["sca",150,292,"ACS"],["aica",120,362,"AICA"],["basilaire",268,300,"tronc basilaire"],["pica",120,418,"PICA"],["vert",300,420,"vertébrale"],["spinant",268,438,"spinale ant."]];
+function willisSVG(){return `<svg viewBox="0 0 520 450" role="img" aria-label="Polygone de Willis, vue inférieure">
+<text x="12" y="20" class="lbm">Vue inférieure · avant en haut</text>
+<ellipse cx="260" cy="150" rx="22" ry="12" fill="var(--nerveS)" stroke="var(--nerve)"/><text x="260" y="154" text-anchor="middle" class="lbm">chiasma</text>
+${WIL.map(([k,d,w])=>`<path class="hit" data-k="${k}" d="${d}" fill="none" stroke="${ART[k].c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}
+${WLB.map(([k,x,y,t])=>`<text class="lb" data-k="${k}" x="${x}" y="${y}" ${x>260&&k!=="acom"?'':''}>${t}</text>`).join("")}
+<circle cx="260" cy="122" r="5" fill="#fff" stroke="var(--art)" stroke-width="2.5"/><text x="292" y="127" class="lbm">site n°1 des anévrismes</text>
+</svg>`}
+const CLIP=(id,d)=>`<clipPath id="${id}"><path d="${d}"/></clipPath>`;
+const BRAIN_L="M58,196 C44,120 120,42 258,38 C388,34 474,92 480,176 C484,232 452,262 404,268 C366,272 336,262 302,274 C262,288 226,262 182,262 C128,262 66,252 58,196Z";
+function latSVG(){return `<svg viewBox="0 0 520 360" role="img" aria-label="Territoires, face latérale">
+<defs>${CLIP("cl1",BRAIN_L)}</defs><text x="12" y="20" class="lbm">Face latérale gauche · avant à gauche</text>
+<g clip-path="url(#cl1)"><rect class="hit" data-k="acm" width="520" height="360" fill="${ART.acm.c}" opacity=".85"/>
+<path class="hit" data-k="acp" d="M452,40 C430,130 412,200 352,268 C320,290 268,292 230,270 C262,262 300,250 330,236 C380,206 404,140 404,40Z M530,0 L452,40 L404,40 L404,0Z" fill="${ART.acp.c}"/>
+<path class="hit" data-k="acp" d="M440,30 L540,30 L540,360 L300,360 C360,300 420,220 440,30Z" fill="${ART.acp.c}"/>
+<path class="hit" data-k="aca" d="M0,0 H430 L425,52 C350,62 260,58 180,62 C120,68 84,92 64,112 L0,112Z" fill="${ART.aca.c}"/></g>
+<path d="${BRAIN_L}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<path d="M120,190 C170,170 230,168 300,176" fill="none" stroke="var(--ink)" stroke-width="2" opacity=".5"/><text x="214" y="166" class="lbm">scissure sylvienne</text>
+<path d="M262,44 C250,100 240,140 232,180" stroke="var(--ink)" stroke-width="1.6" fill="none" opacity=".5" stroke-dasharray="5 4"/><text x="268" y="96" class="lbm">sillon central</text>
+<path class="hit" data-k="basilaire" d="M300,270 C292,300 292,330 296,356 L326,356 C330,320 336,294 340,276Z" fill="${ART.basilaire.c}" opacity=".9"/>
+<path class="hit" data-k="sca" d="M342,272 C380,268 430,272 444,300 C450,330 400,340 360,326 C340,316 336,290 342,272Z" fill="#5fc9a3"/>
+<text x="120" y="96" class="lb" data-k="aca">ACA</text><text x="140" y="226" class="lb" data-k="acm">ACM</text><text x="412" y="196" class="lb" data-k="acp">ACP</text><text x="392" y="314" class="lb" data-k="sca">cervelet</text><text x="250" y="346" class="lb" data-k="basilaire">tronc</text>
+<text x="74" y="150" class="lbm">main, face, langage</text><text x="290" y="66" class="lbm">membre inférieur</text></svg>`}
+const BRAIN_M="M60,190 C48,112 124,40 258,38 C392,36 474,96 478,178 C482,236 444,262 396,264 C352,266 330,256 300,268 C258,284 226,258 180,258 C126,258 70,248 60,190Z";
+function medSVG(){return `<svg viewBox="0 0 520 360" role="img" aria-label="Territoires, face médiale">
+<defs>${CLIP("cl2",BRAIN_M)}</defs><text x="12" y="20" class="lbm">Face médiale droite · avant à gauche</text>
+<g clip-path="url(#cl2)"><rect class="hit" data-k="acm" width="520" height="360" fill="${ART.acm.c}" opacity=".85"/>
+<path class="hit" data-k="aca" d="M70,190 C64,120 130,54 258,52 C330,50 372,60 392,80 L350,150 C320,130 260,124 200,134 C150,144 120,170 110,200 C100,214 80,214 70,190Z" fill="${ART.aca.c}"/>
+<path class="hit" data-k="acp" d="M392,80 C440,104 466,140 466,180 C468,232 430,252 392,254 C350,256 330,250 300,256 C262,266 240,250 210,246 C240,230 270,214 300,200 L350,150Z" fill="${ART.acp.c}"/></g>
+<path d="${BRAIN_M}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<path d="M150,168 C190,128 300,124 350,152 C364,162 352,178 336,172 C300,154 220,150 176,180 C160,190 140,182 150,168Z" fill="var(--surf)" stroke="var(--ink)" stroke-width="1.5"/><text x="214" y="160" class="lbm">corps calleux</text>
+<path d="M388,92 L330,176" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 4" opacity=".6"/><text x="392" y="88" class="lbm">sillon pariéto-occipital</text>
+<path d="M368,200 C400,206 430,210 456,200" stroke="var(--ink)" stroke-width="1.6" opacity=".6" fill="none"/><text x="380" y="222" class="lbm">scissure calcarine</text>
+<path class="hit" data-k="basilaire" d="M286,262 C282,296 284,326 290,352 L318,352 C320,318 324,292 330,270Z" fill="${ART.basilaire.c}"/>
+<text x="130" y="92" class="lb" data-k="aca">ACA</text><text x="420" y="150" class="lb" data-k="acp">ACP</text><text x="90" y="236" class="lb" data-k="acm">ACM (bord)</text><text x="250" y="320" class="lb" data-k="basilaire">tronc</text></svg>`}
+function axSVG(){return `<svg viewBox="0 0 420 470" role="img" aria-label="Territoires, coupe axiale">
+<defs>${CLIP("cl3","M210,40 C320,40 380,130 380,240 C380,360 310,430 210,430 C110,430 40,360 40,240 C40,130 100,40 210,40Z")}</defs>
+<text x="10" y="20" class="lbm">Coupe axiale · avant en haut · gauche du patient à droite de l'image</text>
+<g clip-path="url(#cl3)"><rect class="hit" data-k="acm" width="420" height="470" fill="${ART.acm.c}" opacity=".85"/>
+<path class="hit" data-k="aca" d="M150,30 L270,30 L262,140 L236,160 L184,160 L158,140Z" fill="${ART.aca.c}"/>
+<path class="hit" data-k="acp" d="M136,460 L284,460 L262,330 L236,292 L184,292 L158,330Z" fill="${ART.acp.c}"/>
+<path class="hit" data-k="lenticulo" d="M130,190 C150,170 180,170 186,190 L190,262 C170,276 140,262 132,240Z M290,190 C270,170 240,170 234,190 L230,262 C250,276 280,262 288,240Z" fill="${ART.lenticulo.c}"/>
+<path class="hit" data-k="chorant" d="M178,262 L192,262 L184,292 L168,292Z M242,262 L228,262 L236,292 L252,292Z" fill="${ART.chorant.c}"/>
+<path class="hit" data-k="acp" d="M192,226 C198,214 222,214 228,226 L236,292 L184,292Z" fill="${ART.acp.c}"/></g>
+<path d="M210,40 C320,40 380,130 380,240 C380,360 310,430 210,430 C110,430 40,360 40,240 C40,130 100,40 210,40Z" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<path d="M196,170 C190,190 192,214 204,222 M224,170 C230,190 228,214 216,222" stroke="#0b93a6" stroke-width="6" fill="none" stroke-linecap="round"/>
+<text x="196" y="100" class="lb" data-k="aca">ACA</text><text x="64" y="244" class="lb" data-k="acm">ACM</text><text x="196" y="380" class="lb" data-k="acp">ACP</text>
+<text x="300" y="214" class="lbm">noyaux gris</text><text x="250" y="312" class="lbm">capsule (chor. ant.)</text><text x="168" y="258" class="lbm">thalamus</text></svg>`}
+const VLEG=[["aca","ACA"],["acm","ACM"],["lenticulo","ACM profonde"],["chorant","Choroïdienne ant."],["acp","ACP"],["basilaire","Vertébro-basilaire"]];
+function showArt(k){const a=ART[k];if(!a)return;$$("#vfig [data-k]").forEach(e=>{if(e.tagName==="text")return;const on=e.dataset.k===k;if(e.getAttribute("fill")==="none"){e.style.filter=on?"drop-shadow(0 0 4px rgba(0,0,0,.55))":"";e.style.opacity=on?1:.8}else e.classList.toggle("sel",on)});
+ $("#vfiche").innerHTML=ficheHTML(a.k,a.n,a.f,a.a,(a.m?`<div class="mn">💡 ${a.m}</div>`:"")+(a.ref?`<div class="ref">LiSA 2026 · ${a.ref}</div>`:`<div class="ref">LiSA 2026 · CEN</div>`));}
+function setView(v){const f={willis:willisSVG,lat:latSVG,med:medSVG,ax:axSVG}[v];$("#vfig").innerHTML=f();
+ $("#vfig").querySelectorAll("[data-k]").forEach(e=>e.addEventListener("click",()=>showArt(e.dataset.k)));
+ $("#vleg").innerHTML=v==="willis"?"Clique sur une artère pour ouvrir sa fiche.":VLEG.map(([k,l])=>`<span><i style="background:${ART[k].c}"></i>${l}</span>`).join("");
+ showArt(v==="willis"?"acm":v==="ax"?"lenticulo":"acm");}
+function initVasc(){$$("[data-vw]").forEach(b=>b.onclick=()=>{$$("[data-vw]").forEach(x=>x.setAttribute("aria-pressed",x===b));setView(b.dataset.vw)});
+ $$("[data-vw]")[0].setAttribute("aria-pressed","true");setView("willis");
+ fillT("terrT",TERR.map(r=>[`<b>${r[0]}</b>`,r[1],r[2]]));
+ const X=h=>40+h/24*640;
+ $("#clock").innerHTML=`<svg viewBox="0 0 720 170" role="img" aria-label="Fenêtres thérapeutiques">
+<rect x="40" y="70" width="640" height="14" rx="7" fill="var(--surf2)"/>
+<rect x="40" y="58" width="${X(4.5)-40}" height="12" rx="4" fill="var(--art)"/><text x="44" y="50" class="lb" style="fill:var(--art)">Thrombolyse IV ≤ 4 h 30</text>
+<rect x="40" y="86" width="${X(6)-40}" height="12" rx="4" fill="var(--vein)"/><text x="44" y="118" class="lb" style="fill:var(--vein)">Thrombectomie ≤ 6 h (occlusion proximale)</text>
+<rect x="${X(6)}" y="86" width="${X(24)-X(6)}" height="12" rx="4" fill="var(--vein)" opacity=".35"/><text x="${X(6)+8}" y="140" class="lbm">jusqu'à 24 h sur sélection par l'imagerie (mismatch)</text>
+${[0,4.5,6,12,24].map(h=>`<line x1="${X(h)}" x2="${X(h)}" y1="60" y2="100" stroke="var(--ink)" stroke-width="1.5"/><text x="${X(h)}" y="162" text-anchor="middle" class="lbm">${h===4.5?"4 h 30":h+" h"}</text>`).join("")}
+<text x="400" y="30" class="lbm">Heure inconnue / réveil : mismatch diffusion-FLAIR → thrombolyse possible</text></svg>`;
+ $("#causes").innerHTML=CAUSES.map(([l,p,d])=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${l}</b><span class="r">${p} %</span></div><div style="height:10px;background:var(--surf2);border-radius:6px;margin:3px 0"><div style="height:100%;width:${p/30*100}%;max-width:100%;background:var(--art);border-radius:6px"></div></div><div class="note" style="margin:0">${d}</div></div>`).join("");
+ $("#sinusfig").innerHTML=`<svg viewBox="0 0 520 300" role="img" aria-label="Sinus veineux, vue latérale">
+<text x="12" y="20" class="lbm">Sinus veineux · vue latérale · avant à gauche</text>
+<path d="M70,170 C60,90 150,34 270,34 C390,34 470,100 470,180 C470,230 440,260 400,262" fill="none" stroke="var(--line)" stroke-width="2"/>
+<path d="M90,150 C110,70 200,40 290,40 C390,40 452,100 452,180" fill="none" stroke="var(--vein)" stroke-width="9" stroke-linecap="round"/>
+<path d="M150,150 C200,110 270,104 330,130" fill="none" stroke="var(--vein)" stroke-width="4"/>
+<path d="M330,130 C370,150 410,168 452,180" fill="none" stroke="var(--vein)" stroke-width="6"/>
+<path d="M300,150 C320,140 326,134 330,130" fill="none" stroke="var(--vein)" stroke-width="5"/>
+<path d="M452,180 C440,206 404,214 380,222 C356,230 350,252 356,276" fill="none" stroke="var(--vein)" stroke-width="8" stroke-linecap="round"/>
+<circle cx="452" cy="180" r="9" fill="var(--vein)"/>
+<path d="M150,184 C170,196 200,200 230,196" fill="none" stroke="var(--vein)" stroke-width="5"/>
+<text x="196" y="30" class="lb" style="fill:var(--vein)">sinus longitudinal supérieur</text><text x="160" y="98" class="lbm">sinus longitudinal inférieur</text>
+<text x="350" y="122" class="lbm">sinus droit</text><text x="266" y="168" class="lbm">grande veine de Galien</text><text x="466" y="176" class="lbm">torcular</text>
+<text x="300" y="214" class="lbm">transverse → sigmoïde</text><text x="364" y="292" class="lbm">jugulaire interne</text><text x="120" y="214" class="lbm">sinus caverneux</text>
+<text x="30" y="270" class="lbm">TVC : SLS et sinus latéraux les plus touchés · thrombus = delta vide au scanner injecté</text></svg>`;}
+
+/* ================= NEURONE ================= */
+function neuSVG(){let my="";for(let i=0;i<5;i++){const x=258+i*46;my+=`<rect class="hit" data-k="myeline" x="${x}" y="104" width="38" height="22" rx="11" fill="var(--nerve)" opacity=".85"/>`}
+return `<svg viewBox="0 0 560 240" role="img" aria-label="Unité motrice">
+<path class="hit" data-k="soma" d="M40,40 C40,20 160,20 160,40 L160,200 C160,220 40,220 40,200Z" fill="var(--surf2)" stroke="var(--line)"/>
+<text x="100" y="36" text-anchor="middle" class="lbm">moelle</text>
+<path class="hit" data-k="soma" d="M84,140 l-10,-26 l22,8 l14,-18 l6,26 l20,10 l-22,14 l-4,22 l-18,-16 l-22,4Z" fill="var(--art)"/>
+<circle cx="102" cy="134" r="7" fill="#fff" opacity=".8"/>
+<path class="hit" data-k="racine" d="M128,128 C160,126 180,120 205,116 L240,115" stroke="#7a5cc9" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path class="hit" data-k="axone" d="M240,115 L496,115" stroke="var(--ink)" stroke-width="5" fill="none"/>
+${my}
+<path class="hit" data-k="jonction" d="M496,115 C504,104 512,100 518,98 M496,115 C504,126 512,130 518,134" stroke="var(--ink)" stroke-width="4" fill="none"/>
+<circle class="hit" data-k="jonction" cx="518" cy="98" r="6" fill="var(--csf)"/><circle class="hit" data-k="jonction" cx="518" cy="134" r="6" fill="var(--csf)"/>
+<path class="hit" data-k="muscle" d="M524,70 C548,70 552,90 552,116 C552,142 548,162 524,162 C516,140 516,92 524,70Z" fill="#d1343f" opacity=".75"/>
+<text x="100" y="230" text-anchor="middle" class="lb" data-k="soma">corps cellulaire</text><text x="190" y="150" class="lb" data-k="racine">racine</text>
+<text x="330" y="92" class="lb" data-k="myeline">myéline (Schwann)</text><text x="330" y="150" class="lb" data-k="axone">axone</text>
+<text x="458" y="186" class="lb" data-k="jonction">jonction</text><text x="520" y="186" class="lb" data-k="muscle">muscle</text>
+<text x="280" y="210" class="lbm">nœud de Ranvier = espace entre deux segments de myéline</text></svg>`}
+function showNeu(k){const n=NEU[k];$$("#neufig [data-k]").forEach(e=>e.classList.toggle("sel",e.dataset.k===k&&e.tagName!=="text"));
+ $("#neufiche").innerHTML=ficheHTML(n.k,n.n,n.f,n.a,`<div class="mn"><b>Explorations</b> · ${n.e}</div><div class="ref">LiSA 2026 · CEN</div>`);}
+function pathSVG(cut){const L=LVL.find(l=>l.id===cut)||{};const c=L.cut||{};
+const P=(d,col,on)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="${on===false?.35:1}" ${on?'stroke-dasharray="0"':''}/>`;
+return `<svg viewBox="0 0 480 560" role="img" aria-label="Voies longues">
+<text x="10" y="18" class="lbm">Schéma · hémisphère droit à gauche de l'image</text>
+<path d="M40,110 C40,40 120,24 240,24 C360,24 440,40 440,110 C440,150 380,170 300,170 L180,170 C100,170 40,150 40,110Z" fill="var(--surf2)" stroke="var(--line)"/>
+<rect x="212" y="185" width="56" height="155" rx="22" fill="var(--surf2)" stroke="var(--line)"/>
+<rect x="225" y="350" width="70" height="170" rx="30" fill="var(--surf2)" stroke="var(--line)"/>
+<line x1="260" y1="350" x2="260" y2="520" stroke="var(--line)" stroke-dasharray="3 4"/>
+<text x="276" y="206" class="lbm">mésencéphale</text><text x="276" y="252" class="lbm">pont</text><text x="276" y="300" class="lbm">bulbe</text><text x="300" y="380" class="lbm">moelle</text>
+<text x="70" y="60" class="lbm">cortex</text><text x="150" y="150" class="lbm">capsule</text><text x="192" y="118" class="lbm">thalamus</text><ellipse cx="208" cy="132" rx="20" ry="14" fill="none" stroke="var(--mut)" stroke-dasharray="3 3"/>
+${P("M118,76 L190,132 L232,200 L232,320 L262,340 L272,420 L258,478 L300,497 L356,503 L430,506","#e07a1f",c.motor?false:undefined)}
+${P("M440,540 L356,512 L300,507 L282,500 L284,420 L276,322 L222,306 L220,250 L208,140 L160,72","#2f8fd8",c.lemn?false:undefined)}
+${P("M440,548 L356,520 L300,514 L282,486 L246,466 L240,420 L240,330 L212,250 L204,146 L150,82","#1d9a5b",c.st?false:undefined)}
+<text x="58" y="96" class="lbm">↑ mot. / sens.</text><text x="292" y="336" class="lbm">décussation pyramidale</text><text x="300" y="320" class="lbm">croisement lemniscal</text>
+<text x="160" y="468" class="lbm">croise dans la moelle</text>
+<path d="M430,494 C452,494 460,500 460,508 C460,518 450,522 430,520Z" fill="#d1343f" opacity=".7"/><text x="410" y="490" class="lbm">muscle</text><text x="440" y="556" class="lbm">peau</text>
+${LVL.map(l=>`<g class="hit" data-l="${l.id}"><circle cx="${l.x}" cy="${l.y}" r="${l.id===cut?13:8}" fill="${l.id===cut?"#d1343f":"var(--surf)"}" stroke="#d1343f" stroke-width="2.5"/>${l.id===cut?`<path d="M${l.x-6},${l.y-6} l12,12 M${l.x+6},${l.y-6} l-12,12" stroke="#fff" stroke-width="3"/>`:""}</g>`).join("")}</svg>`}
+function showLvl(id){const l=LVL.find(x=>x.id===id);$("#pathfig").innerHTML=pathSVG(id);
+ $("#pathfig").querySelectorAll("[data-l]").forEach(g=>g.onclick=()=>{const b=$(`#lvlbar [data-v="${g.dataset.l}"]`);b&&b.click()});
+ const ch=[["motor","Motricité","#e07a1f"],["lemn","Sensibilité profonde","#2f8fd8"],["st","Thermo-algique","#1d9a5b"]].filter(x=>l.cut[x[0]]).map(x=>`<span class="pill" style="border-color:${x[2]};color:${x[2]};cursor:default">${x[1]}</span>`).join(" ");
+ $("#lvlfiche").innerHTML=ficheHTML("Niveau lésionnel",l.t,[["Où",l.n]],l.s,ch?`<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">${ch}</div>`:"");}
+function medSVGc(z){const on=k=>z.includes(k);const F=(k,base)=>on(k)?"#d1343f":base;
+return `<svg viewBox="0 0 400 300" role="img" aria-label="Coupe de moelle">
+<text x="10" y="18" class="lbm">Coupe de moelle · postérieur en haut · gauche du patient à droite</text>
+<ellipse cx="200" cy="160" rx="160" ry="112" fill="var(--surf2)" stroke="var(--ink)" stroke-width="1.5"/>
+<path d="M200,52 L200,268" stroke="var(--line)" stroke-width="2"/>
+<path d="M160,62 C150,90 180,112 190,130 L160,158 C130,140 130,96 150,62Z" fill="${F("pcD","#bcd6ef")}"/><path d="M240,62 C250,90 220,112 210,130 L240,158 C270,140 270,96 250,62Z" fill="${F("pcG","#bcd6ef")}"/>
+<path d="M60,140 C70,110 100,100 120,110 L130,170 C110,180 72,178 60,140Z" fill="${F("csD","#f6cfa8")}"/><path d="M340,140 C330,110 300,100 280,110 L270,170 C290,180 328,178 340,140Z" fill="${F("csG","#f6cfa8")}"/>
+<path d="M66,190 C90,190 120,200 140,230 C120,250 92,246 78,230Z" fill="${F("stD","#bfe5cf")}"/><path d="M334,190 C310,190 280,200 260,230 C280,250 308,246 322,230Z" fill="${F("stG","#bfe5cf")}"/>
+<path d="M150,60 C160,90 180,120 192,152" fill="none" stroke="${on("phD")?"#d1343f":"#8c8c8c"}" stroke-width="14" stroke-linecap="round"/><path d="M250,60 C240,90 220,120 208,152" fill="none" stroke="${on("phG")?"#d1343f":"#8c8c8c"}" stroke-width="14" stroke-linecap="round"/>
+<path d="M186,160 L214,160" stroke="${F("com","#8c8c8c")}" stroke-width="18"/>
+<ellipse cx="150" cy="200" rx="34" ry="30" fill="${F("ahD","#9a9a9a")}"/><ellipse cx="250" cy="200" rx="34" ry="30" fill="${F("ahG","#9a9a9a")}"/>
+<circle cx="200" cy="160" r="4" fill="var(--csf)"/>
+<text x="140" y="46" class="lbm">cordons post.</text><text x="10" y="114" class="lbm">pyramidal</text><text x="18" y="262" class="lbm">spino-thalamique</text><text x="176" y="290" class="lbm">cornes antérieures</text><text x="216" y="176" class="lbm">commissure</text></svg>`}
+function showMed(k){const m=MED[k];$("#medfig").innerHTML=medSVGc(m.zones);$("#medfiche").innerHTML=ficheHTML("Syndrome médullaire",m.n,[["Causes",m.t]],m.a,`<div class="ref">CEN · LiSA 2026</div>`);}
+function initNeur(){$("#neufig").innerHTML=neuSVG();$("#neufig").querySelectorAll("[data-k]").forEach(e=>e.onclick=()=>showNeu(e.dataset.k));showNeu("soma");
+ fillT("synT",SYN.map(r=>[`<b>${r[0]}</b>`,...r.slice(1)]));
+ pills("#lvlbar",LVL.map(l=>[l.id,l.n.replace(/ (droit|droite|gauche).*/,"").replace(" (C5)","")]),showLvl);showLvl("cortex");
+ pills("#medbar",Object.keys(MED).map(k=>[k,MED[k].n.replace("Syndrome ","").replace("Sclérose latérale amyotrophique","SLA")]),showMed);showMed("bs");
+ fillT("racT",RAC.map(r=>[`<b>${r[0]}</b>`,r[1],r[2],r[3]]));}
+
+/* ================= TRONC ================= */
+function visSVG(sel){return `<svg viewBox="0 0 520 470" role="img" aria-label="Voies visuelles, vue de dessus">
+<text x="10" y="18" class="lbm">Vue de dessus · œil gauche à gauche</text>
+<circle cx="198" cy="52" r="30" fill="var(--surf2)" stroke="var(--ink)"/><circle cx="322" cy="52" r="30" fill="var(--surf2)" stroke="var(--ink)"/>
+<text x="198" y="56" text-anchor="middle" class="lb">OG</text><text x="322" y="56" text-anchor="middle" class="lb">OD</text>
+<g fill="none" stroke-width="3.5" stroke-linecap="round">
+<path d="M180,72 L248,128 L214,176 L208,205" stroke="#2f5fd0"/><path d="M214,74 L266,124 L312,176 L312,205" stroke="#2f5fd0" stroke-dasharray="7 4"/>
+<path d="M340,72 L272,128 L306,176 L312,205" stroke="#d9730d"/><path d="M306,74 L254,124 L208,176 L208,205" stroke="#d9730d" stroke-dasharray="7 4"/>
+<path d="M312,210 C420,222 410,300 330,350 L300,432" stroke="#8e5bd0"/><path d="M312,210 C360,262 350,330 300,432" stroke="#b58be8"/>
+<path d="M208,210 C100,222 110,300 190,350 L220,432" stroke="#8e5bd0"/><path d="M208,210 C160,262 170,330 220,432" stroke="#b58be8"/></g>
+<ellipse cx="260" cy="130" rx="26" ry="10" fill="none" stroke="var(--mut)"/>
+<rect x="198" y="200" width="22" height="14" rx="5" fill="var(--nerve)"/><rect x="300" y="200" width="22" height="14" rx="5" fill="var(--nerve)"/>
+<path d="M150,452 C190,440 230,440 260,452 C290,440 330,440 370,452" fill="none" stroke="var(--mut)" stroke-width="2"/>
+<text x="62" y="214" class="lbm">corps géniculé</text><text x="400" y="232" class="lbm">anse de Meyer</text><text x="400" y="246" class="lbm">(temporal)</text><text x="360" y="356" class="lbm">pariétal</text><text x="160" y="466" class="lbm">cortex occipital (calcarine)</text>
+<text x="10" y="440" class="lbm">— fibres temporales (directes)</text><text x="10" y="456" class="lbm">- - fibres nasales (croisées)</text>
+${VIS.map(v=>`<g class="hit" data-v="${v.id}"><circle cx="${v.x}" cy="${v.y}" r="13" fill="${v.id===sel?"#d1343f":"var(--surf)"}" stroke="#d1343f" stroke-width="2.5"/><text x="${v.x}" y="${v.y+5}" text-anchor="middle" style="font-weight:800;font-size:14px;fill:${v.id===sel?"#fff":"#d1343f"}">${v.id}</text></g>`).join("")}</svg>`}
+function fieldSVG(d){const q=(eye,cx)=>{const T=eye==="L"?-1:1;const quad={TS:[T,-1],TI:[T,1],NS:[-T,-1],NI:[-T,1]};
+ return ["TS","TI","NS","NI"].map(k=>{const [sx,sy]=quad[k];const blk=d[eye].includes(k);const x2=cx+sx*46,y2=70+sy*46;
+ return `<path d="M${cx},70 L${cx+sx*46},70 A46,46 0 0 ${sx*sy>0?1:0} ${cx},${70+sy*46}Z" fill="${blk?"#1a1a1a":"#fff"}" stroke="#999"/>`}).join("")+(d.spare&&d[eye].length?`<circle cx="${cx}" cy="70" r="11" fill="#fff" stroke="#999"/>`:"")};
+ return `<svg viewBox="0 0 260 140" style="max-width:300px;display:block;margin:10px 0"><text x="10" y="14" class="lbm">Champ visuel, vu par le patient</text>${q("L",70)}${q("R",190)}<text x="70" y="134" text-anchor="middle" class="lbm">œil gauche</text><text x="190" y="134" text-anchor="middle" class="lbm">œil droit</text></svg>`}
+function showVis(id){const v=VIS.find(x=>x.id===id);$("#visfig").innerHTML=visSVG(id);$("#visfig").querySelectorAll("[data-v]").forEach(g=>g.onclick=()=>showVis(+g.dataset.v));
+ $("#visfiche").innerHTML=`<div class="k">Lésion n°${v.id} · ${v.n}</div><h4>${v.t}</h4>${fieldSVG(v.d)}<div class="clin"><b>À savoir</b>${v.s}</div><div class="ref">CEN · LiSA 2026</div>`;}
+function pfSVG(){const face=(cx,ttl,cen)=>`<g><ellipse cx="${cx}" cy="120" rx="70" ry="90" fill="var(--surf2)" stroke="var(--ink)"/>
+<path d="M${cx+0},30 A70,90 0 0 1 ${cx+70},120 L${cx},120Z" fill="${cen?"transparent":"#d1343f"}" opacity=".35"/>
+<path d="M${cx},120 L${cx+70},120 A70,90 0 0 1 ${cx},210Z" fill="#d1343f" opacity=".35"/>
+<path d="M${cx-40},70 q15,-8 28,0 M${cx+12},${cen?70:76} q15,${cen?-8:-2} 28,0" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
+<ellipse cx="${cx-26}" cy="94" rx="10" ry="6" fill="#fff" stroke="var(--ink)"/><ellipse cx="${cx+26}" cy="94" rx="10" ry="${cen?6:9}" fill="#fff" stroke="var(--ink)"/>
+<path d="M${cx-30},165 Q${cx},180 ${cx+30},158" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
+<text x="${cx}" y="232" text-anchor="middle" class="lb">${ttl}</text></g>`;
+ return `<svg viewBox="0 0 400 250" role="img" aria-label="Paralysie faciale centrale et périphérique">${face(100,"Centrale (moitié inférieure)",1)}${face(300,"Périphérique (toute l'hémiface)",0)}<text x="200" y="14" text-anchor="middle" class="lbm">Côté paralysé en rouge (gauche du patient à droite)</text></svg>`}
+function initTronc(){showVis(3);fillT("altT",ALT);fillT("ncT",NC.map(r=>[`<b>${r[0]}</b>`,r[1],r[2],r[3]]));$("#pffig").innerHTML=pfSVG();}
+
+/* ================= IMAGERIE (coupes multiples) ================= */
+let SEQi=0,PAT="normal",LBL=false,LV=3,CLIPN=0;
+const LEVELS=[
+ {n:"Bulbe · cervelet",h:[120,152]},
+ {n:"Pont · 4e ventricule",h:[136,170]},
+ {n:"Mésencéphale · citernes",h:[144,182]},
+ {n:"Noyaux gris · thalamus",h:[150,190]},
+ {n:"Corps des ventricules",h:[148,188]},
+ {n:"Centre semi-ovale",h:[138,176]},
+ {n:"Vertex",h:[112,146]}];
+const BESTL={normal:3,isH:3,isS:3,lac:3,hem:3,hsa:2,hed:3,hsd:3,hsdc:4,tvc:5,sep:4,abces:4,gbm:3,hsv:2,hydro:3};
+const PLV={isH:[2,3,4,5],isS:[2,3,4,5],lac:[3],hem:[3,4],hsa:[1,2,3,4,5,6],hed:[2,3],hsd:[2,3,4,5],hsdc:[2,3,4,5],tvc:[2,3,4,5,6],sep:[1,3,4,5],abces:[4,5],gbm:[3,4],hsv:[1,2,3],hydro:[2,3,4]};
+function wavy(cx,cy,rx,ry,amp,n,ph){let d="";for(let i=0;i<=180;i++){const t=i/180*Math.PI*2,r=1+amp*Math.sin(n*t+ph);d+=(i?"L":"M")+(cx+rx*r*Math.cos(t)).toFixed(1)+","+(cy+ry*r*Math.sin(t)).toFixed(1)}return d+"Z"}
+function rimP(rx,ry,t0,t1,thick){let o="",i="";const N=40;for(let k=0;k<=N;k++){const t=t0+(t1-t0)*k/N;o+=(k?"L":"M")+(200+rx*Math.cos(t)).toFixed(1)+","+(230+ry*Math.sin(t)).toFixed(1)}
+ for(let k=N;k>=0;k--){const u=k/N,t=t0+(t1-t0)*u,w=thick(u);i+="L"+(200+(rx-w)*Math.cos(t)).toFixed(1)+","+(230+(ry-w)*Math.sin(t)).toFixed(1)}return o+i+"Z"}
+function mriSVG(seqI,pid,lbl,small,L){
+ if(L===undefined)L=BESTL[pid]??3;
+ const p=PATS.find(x=>x.id===pid),id=p.id,on=(PLV[id]||[]).includes(L);
+ const g=t=>{const c=Math.round(Math.min(1,Math.max(0,TIS[t][seqI]))*255);return `rgb(${c},${c},${c})`};
+ const E=(t,cx,cy,rx,ry,r)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"${r?` transform="rotate(${r} ${cx} ${cy})"`:""} fill="${g(t)}"/>`;
+ const P=(t,d)=>`<path d="${d}" fill="${g(t)}"/>`, S=(t,d,w)=>`<path d="${d}" fill="none" stroke="${g(t)}" stroke-width="${w}" stroke-linecap="round"/>`;
+ const [hx,hy]=LEVELS[L].h, cx=hx-16, cy=hy-16, bx=hx-21, by=hy-21;
+ const sul=id==="hsa"?"bcsf":"csf", sw=id==="hsa"?3.2:(id==="hydro"?0.8:2.2);
+ const sh=on?({hed:-12,hsd:-14,hsdc:-8,isS:-5}[id]||0):0;
+ const vs=(id==="hydro"&&on)?1.5:1;
+ const cid="bc"+(++CLIPN);
+ let s=`<rect width="400" height="460" fill="${g("air")}"/>${E("fat",200,230,hx,hy)}${E("bone",200,230,hx-8,hy-8)}${E("csf",200,230,cx,cy)}<defs><clipPath id="${cid}">${L>=2?`<path d="${wavy(200,230,bx-2,by-2,.025,16,0)}"/>`:`<ellipse cx="200" cy="230" rx="${cx}" ry="${cy}"/>`}</clipPath></defs>`;
+ if(on&&id==="hed")s+=P("blood",rimP(cx,cy,-.42,.42,u=>28*Math.sin(Math.PI*u)**.7));
+ s+=`<g transform="translate(${sh},0)"><g clip-path="url(#${cid})">`;
+ const sulci=(rx,ry,n,a,b)=>{let o="";for(let i=0;i<n;i++){const t=(i+.5)/n*Math.PI*2;o+=`<line x1="${(200+rx*a*Math.cos(t)).toFixed(1)}" y1="${(230+ry*a*Math.sin(t)).toFixed(1)}" x2="${(200+rx*b*Math.cos(t)).toFixed(1)}" y2="${(230+ry*b*Math.sin(t)).toFixed(1)}" stroke="${g(sul)}" stroke-width="${sw}"/>`}return o};
+ const vent=inner=>`<g transform="translate(200 215) scale(${vs}) translate(-200 -215)">${(id==="hydro"&&on)?`<g opacity=".95">${inner.replace(/fill="[^"]+"/g,`fill="${g("edema")}"`).replace(/rx="(\d+)"/g,(m,a)=>`rx="${+a+5}"`).replace(/ry="(\d+)"/g,(m,a)=>`ry="${+a+5}"`)}</g>`:""}${inner}</g>`;
+ if(L===0){
+  s+=E("bone",200,150,hx-20,60)+E("air",165,118,24,30)+E("air",235,118,24,30)+E("air",200,105,9,34)+E("bone",200,188,32,14);
+  s+=E("csf",200,288,108,98)+E("gm",150,298,54,64)+E("gm",250,298,54,64)+E("wm",152,300,26,34)+E("wm",248,300,26,34)+E("gm",200,322,16,42);
+  for(let i=0;i<6;i++)s+=S(sul,`M${108+i*8},${255+i*14} Q150,${262+i*14} ${190},${258+i*14}`,1.6)+S(sul,`M${292-i*8},${255+i*14} Q250,${262+i*14} ${210},${258+i*14}`,1.6);
+  s+=E("wm",200,226,27,22)+E("gm",200,226,10,8)+E("csf",200,372,30,14)+E("vessel",182,206,4,4)+E("vessel",218,206,4,4);
+ }else if(L===1){
+  s+=E("fat",150,82,28,24)+E("fat",250,82,28,24)+E("csf",150,80,15,14)+E("csf",250,80,15,14)+E("air",200,132,26,17);
+  s+=E("gm",118,195,38,50)+E("gm",282,195,38,50)+E("wm",120,198,18,28)+E("wm",280,198,18,28);
+  s+=P("bone","M92,262 L172,226 L176,240 L98,276Z")+P("bone","M308,262 L228,226 L224,240 L302,276Z")+E("air",96,282,12,10)+E("air",304,282,12,10);
+  s+=E(sul,200,214,44,12)+E("wm",200,242,38,30)+E("deep",200,252,22,12)+E("vessel",200,214,5,5)+E("csf",200,276,13,7);
+  s+=E("gm",146,326,56,52)+E("gm",254,326,56,52)+E("wm",148,328,26,26)+E("wm",252,328,26,26)+E("gm",200,330,16,36)+E("vessel",112,312,6,6)+E("vessel",288,312,6,6);
+ }else{
+    s+=P("gm",wavy(200,230,bx-2,by-2,.025,16,0));
+  s+=P("wm",wavy(200,230,(bx-20)*(L===6?.75:1),(by-20)*(L===6?.75:1),.06,L===6?20:16,0));
+  s+=sulci(bx,by,L===6?40:32,1.03,L===6?.8:.86);
+  s+=S(sul,`M200,${230-by} L200,${L>=4?230+by:122}`,id==="hsa"?5:3.5)+(L<4?S(sul,`M200,336 L200,${230+by}`,id==="hsa"?5:3.5):"");
+  if(L===2){
+   s+=P(sul,"M200,160 L210,176 L228,180 L212,190 L214,206 L200,198 L186,206 L188,190 L172,180 L190,176Z");
+   s+=S(sul,"M76,186 Q130,186 178,182",id==="hsa"?8:6)+S(sul,"M324,186 Q270,186 222,182",id==="hsa"?8:6);
+   s+=`<ellipse cx="200" cy="242" rx="36" ry="32" fill="none" stroke="${g(sul)}" stroke-width="5"/>`;
+   s+=E("wm",188,236,15,21)+E("wm",212,236,15,21)+E("deep",200,252,22,12)+E("csf",200,256,3,3);
+   s+=E("gm",138,248,11,17)+E("gm",262,248,11,17)+E("csf",140,232,(id==="hydro"&&on)?9:4,(id==="hydro"&&on)?14:8)+E("csf",260,232,(id==="hydro"&&on)?9:4,(id==="hydro"&&on)?14:8);
+   s+=E("gm",200,328,30,30)+S(isMca()?"mca":"vessel","M226,184 Q262,190 300,192",isMca()?6:3);
+  }
+  if(L===3){
+   s+=S(sul,"M68,205 Q110,210 136,200",id==="hsa"?7:5)+S(sul,"M332,205 Q290,210 264,200",id==="hsa"?7:5);
+   s+=S("gm","M136,200 Q128,180 140,160 M136,200 Q128,222 142,242",6)+S("gm","M264,200 Q272,180 260,160 M264,200 Q272,222 258,242",6);
+   s+=S(isMca()?"mca":"vessel","M282,203 L316,198",isMca()?6:3);
+  }
+  if(on&&(id==="isH"||id==="isS")){
+   const R={2:"M248,150 C318,152 352,190 346,228 C340,262 306,272 268,262 C256,230 240,190 248,150Z",3:"M255,100 C330,105 362,170 358,232 C356,290 330,330 292,345 C280,300 262,262 262,232 C262,190 240,150 255,100Z",4:"M250,92 C326,100 356,170 352,232 C350,290 326,326 290,340 C276,296 258,262 256,232 C254,186 236,142 250,92Z",5:"M244,96 C312,104 338,170 334,230 C332,286 312,318 280,330 C268,290 252,262 250,230 C248,186 232,142 244,96Z"}[L];
+   s+=P(id,R);}
+  if(L===3){
+   s+=E("deep",175,174,12,16)+E("deep",225,174,12,16)+E("deep",150,214,15,27,-12)+E("deep",250,214,15,27,12)+E("deep",183,250,16,22)+E("deep",217,250,16,22);
+   if(on&&(id==="isH"||id==="isS"))s+=E(id,250,214,15,27,12);
+   s+=vent(`<ellipse cx="190" cy="172" rx="8" ry="26" transform="rotate(-15 190 172)" fill="${g("csf")}"/><ellipse cx="210" cy="172" rx="8" ry="26" transform="rotate(15 210 172)" fill="${g("csf")}"/><rect x="198" y="226" width="4" height="40" fill="${g("csf")}"/><ellipse cx="165" cy="300" rx="9" ry="22" transform="rotate(25 165 300)" fill="${g("csf")}"/><ellipse cx="235" cy="300" rx="9" ry="22" transform="rotate(-25 235 300)" fill="${g("csf")}"/>`);
+   if(on&&(id==="hsa"||id==="hem"))s+=E("bcsf",160,314,7,7)+E("bcsf",240,314,7,7);
+  }
+  if(L===4){
+   s+=E("deep",171,200,7,30,-8)+E("deep",229,200,7,30,8);
+   s+=vent(`<ellipse cx="187" cy="228" rx="9" ry="62" transform="rotate(-5 187 228)" fill="${g("csf")}"/><ellipse cx="213" cy="228" rx="9" ry="62" transform="rotate(5 213 228)" fill="${g("csf")}"/>`);
+   if(on&&id==="hem")s+=E("bcsf",213,282,6,8);
+  }
+ }
+ if(on){
+  if(id==="lac")s+=E("isS",231,236,6,9);
+  if(id==="hem"){const r=L===3?[34,38,25,29,228,240]:[22,26,15,18,226,228];s+=E("edema",r[4],r[5],r[0],r[1])+E("blood",r[4],r[5],r[2],r[3]);}
+  if(id==="sep"){const Ls={1:[[212,240,6,8,0,"sepO"]],3:[[168,150,5,12,-30,"sepO"],[234,146,5,12,30,"sepA"],[158,292,5,11,25,"sepO"],[246,300,6,12,-25,"sepA"],[150,250,4,6,0,"sepO"]],4:[[168,190,5,13,-70,"sepO"],[232,180,5,13,70,"sepA"],[166,250,5,13,-110,"sepO"],[234,262,5,13,110,"sepO"],[120,150,6,8,0,"sepO"],[284,280,5,7,0,"sepA"]],5:[[150,170,5,9,-40,"sepO"],[256,200,6,9,40,"sepA"],[118,250,5,7,0,"sepO"],[232,300,5,8,0,"sepO"]]}[L]||[];
+   s+=Ls.map(([x,y,a,b,r,t])=>E(t,x,y,a,b,r)).join("");}
+  if(id==="abces"){const y=L===4?140:150,k=L===4?1:.7;s+=E("edema",272,y,42*k,38*k)+E("rim",272,y,20*k,19*k)+E("pus",272,y,16*k,15*k);}
+  if(id==="gbm"){const y=L===3?272:250,k=L===3?1:.75;s+=E("edema",270,y,54*k,46*k)+P("rim",wavy(270,y,30*k,27*k,.12,7,1))+P("necro",wavy(272,y,19*k,16*k,.15,5,2));}
+  if(id==="tvc"&&(L===4||L===5))s+=E("edema",232,125,24,19)+E("blood",235,126,10,8);
+  if(id==="hsv"){if(L===1)s+=E("enc",282,198,26,36)+E("enc",120,200,12,20);if(L===2)s+=E("enc",268,240,28,30)+E("enc",132,242,12,18);if(L===3)s+=E("enc",300,215,30,46);}
+ }
+ s+="</g></g>";
+ if(on&&id==="hsd")s+=P("blood",rimP(cx,cy,-1.15,1.15,u=>13*Math.sin(Math.PI*u)**.4));
+ if(on&&id==="hsdc")s+=P("sdhC",rimP(cx,cy,-1.15,1.15,u=>12*Math.sin(Math.PI*u)**.4));
+ if(L>=2){const yb=230+cy-6;
+  s+=(id==="tvc"&&on)?(seqI===1?`<path d="M178,${yb-10} L222,${yb-10} L200,${yb+22}Z" fill="${g("rim")}"/><path d="M189,${yb-5} L211,${yb-5} L200,${yb+12}Z" fill="${g("clot")}"/>`:`<path d="M178,${yb-10} L222,${yb-10} L200,${yb+22}Z" fill="${g("clot")}"/>`):`<path d="M188,${yb-6} L212,${yb-6} L200,${yb+14}Z" fill="${g("vessel")}"/>`;
+  if(L<6)s+=`<path d="M192,${230-cy+2} L208,${230-cy+2} L200,${230-cy+14}Z" fill="${g("vessel")}"/>`;}
+ if(lbl&&!small){const T=(x,y,t,a)=>`<text x="${x}" y="${y}" text-anchor="${a||"start"}" style="font:700 11px 'Source Sans 3',sans-serif;fill:#ffd166;paint-order:stroke;stroke:#000;stroke-width:3px">${t}</text>`;
+  s+=T(200,20,"AVANT","middle")+T(8,234,"D")+T(384,234,"G");
+  s+=({0:[[200,232,"bulbe","middle"],[110,300,"cervelet"],[200,388,"grande citerne","middle"],[165,94,"sinus maxillaire","middle"],[230,212,"vertébrale"]],
+   1:[[200,247,"pont","middle"],[200,292,"V4","middle"],[96,200,"temporal"],[200,126,"sinus sphénoïdal","middle"],[240,214,"tronc basilaire"],[110,352,"cervelet"],[150,62,"orbite","middle"]],
+   2:[[200,152,"citerne suprasellaire","middle"],[170,236,"pédoncule","end"],[250,268,"hippocampe"],[92,176,"vallée sylvienne"],[200,318,"vermis","middle"],[302,186,"ACM (M1)"]],
+   3:[[150,168,"caudé","end"],[118,214,"lenticulaire","end"],[165,262,"thalamus","end"],[206,150,"corne frontale"],[44,196,"sylvienne"],[250,330,"carrefour"],[214,428,"SLS"]],
+   4:[[200,140,"corps du ventricule","middle"],[150,200,"caudé","end"],[100,120,"substance blanche"],[214,428,"SLS"]],
+   5:[[200,230,"centre semi-ovale","middle"],[214,410,"SLS"],[60,150,"cortex"]],
+   6:[[200,230,"vertex","middle"],[230,130,"sillon central"]]}[L]||[]).map(a=>T(...a)).join("");}
+ return `<svg viewBox="0 0 400 460" role="img" aria-label="${p.n}, ${LEVELS[L].n}, ${SEQ[seqI][1]}" style="background:#000;border-radius:10px;display:block;width:100%;height:auto">${s}${small?"":`<text x="10" y="450" style="font:700 12px sans-serif;fill:#9aa8b5">${SEQ[seqI][1]} · coupe ${L+1}/7</text>`}</svg>`;
+ function isMca(){return id==="isH"&&on}
+}
+const SEQTXT={CT:"Scanner : os blanc, LCR noir, sang frais blanc.",CTc:"Scanner injecté : vaisseaux et sinus blancs, prises de contraste.",T1:"T1 : LCR noir, substance blanche plus claire que la grise.",T1G:"T1 gadolinium : ce qui se rehausse = barrière rompue.",T2:"T2 : LCR blanc, œdème blanc, sang aigu noir.",FLAIR:"FLAIR : T2 avec LCR noir ; lésions et HSA ressortent.",DWI:"Diffusion : blanc = restriction (ischémie aiguë, pus).",ADC:"ADC : noir = vraie restriction.",T2S:"T2* : sang, thrombus et calcium en noir."};
+const LOCY=[150,128,106,86,66,48,30];
+function locSVG(){return `<svg viewBox="0 0 120 170" style="width:100%;height:auto;display:block" aria-label="Repère sagittal de la coupe">
+<path d="M26,92 C20,40 60,14 92,22 C114,28 118,60 112,92 C110,120 100,140 88,150 L72,160 L56,156 C50,138 34,124 26,92Z" fill="#1a232c" stroke="#5c6b78"/>
+<path d="M34,88 C32,50 62,30 90,34 C108,40 110,66 104,88 C96,96 70,98 34,88Z" fill="#2c3946"/>
+<ellipse cx="84" cy="110" rx="18" ry="11" fill="#2c3946"/><path d="M66,96 L70,150" stroke="#3a4a58" stroke-width="7"/>
+${LOCY.map((y,i)=>`<line class="hit" data-l="${i}" x1="18" x2="118" y1="${y}" y2="${y}" stroke="${i===LV?"#ffd166":"#43525f"}" stroke-width="${i===LV?3:1.5}"/>`).join("")}
+<text x="4" y="12" style="font:700 10px sans-serif;fill:#9aa8b5">avant</text></svg>`}
+function drawMRI(){const k=SEQ[SEQi][0];const p=PATS.find(x=>x.id===PAT);$("#mri").innerHTML=mriSVG(SEQi,PAT,LBL,false,LV);
+ $("#seqcap").textContent=(p.n2&&p.n2[k]&&LV===BESTL[PAT])?p.n2[k]:SEQTXT[k];
+ $("#zsl").value=LV;$("#zlab").textContent=`${LV+1}/7 · ${LEVELS[LV].n}`;$("#loc").innerHTML=locSVG();
+ $("#loc").querySelectorAll("[data-l]").forEach(l=>l.onclick=()=>setLV(+l.dataset.l));
+ const hint=$("#zhint");if(hint){const l=PLV[PAT];hint.textContent=PAT==="normal"?"":(l&&l.includes(LV)?"Lésion visible sur cette coupe.":"Rien sur cette coupe : fais défiler.")}
+ if(D3.sync)D3.sync();const dp=$("#d3pat");if(dp)dp.value=PAT;}
+function setLV(v){LV=Math.max(0,Math.min(6,v));drawMRI()}
+function showPat(id){PAT=id;LV=BESTL[id]??3;const p=PATS.find(x=>x.id===id);const bi=SEQ.findIndex(s=>s[0]===p.best);
+ $("#mrifiche").innerHTML=`<div class="k">${p.item==="Repères"?"Anatomie":"Item "+p.item}</div><h4>${p.n}</h4><p style="margin:0 0 10px;color:var(--mut)">${p.ctx}</p>
+<button class="pill" id="bestbtn" style="margin-bottom:10px">▶ Meilleure séquence : ${SEQ[bi][1]}</button><dl><div><dt>Ce qu'on voit</dt><dd><ul style="margin:4px 0 0;padding-left:1.1em">${p.sig.map(x=>`<li>${x}</li>`).join("")}</ul></dd></div></dl><div class="clin"><b>Piège</b>${p.pg}</div><div class="ref">Images schématiques, à but pédagogique · LiSA 2026 · CEN</div>`;
+ $("#bestbtn").onclick=()=>{const b=$(`#seqbar [data-v="${bi}"]`);b&&b.click()};drawMRI();}
+function initImg(){pills("#seqbar",SEQ.map((s,i)=>[i,s[1]]),v=>{SEQi=+v;drawMRI()},true);
+ pills("#patbar",PATS.map(p=>[p.id,p.n.replace(" gauche","").replace(", < 4 h 30"," < 4 h 30")]),showPat);
+ $("#zsl").oninput=e=>setLV(+e.target.value);
+ $("#mri").addEventListener("wheel",e=>{e.preventDefault();setLV(LV+(e.deltaY<0?1:-1))},{passive:false});
+ let ty=null;$("#mri").addEventListener("touchstart",e=>{ty=e.touches[0].clientY},{passive:true});
+ $("#mri").addEventListener("touchmove",e=>{if(ty===null)return;const d=e.touches[0].clientY-ty;if(Math.abs(d)>28){setLV(LV+(d<0?1:-1));ty=e.touches[0].clientY}},{passive:true});
+ $("#zup").onclick=()=>setLV(LV+1);$("#zdn").onclick=()=>setLV(LV-1);
+ showPat("normal");
+ $("#lblbtn").onclick=()=>{LBL=!LBL;$("#lblbtn").setAttribute("aria-pressed",LBL);$("#lblbtn").style.background=LBL?"#e6edf3":"#0e141b";$("#lblbtn").style.color=LBL?"#0e141b":"#e6edf3";drawMRI()};
+ fillT("seqT",SEQT.map(r=>[`<b>${r[0]}</b>`,...r.slice(1)]));
+ const mini=(rows,h)=>`<div class="tbl" style="background:var(--surf)"><table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>"<tr>"+r.map((c,i)=>`<td data-l="${h[i]}">${c}</td>`).join("")+"</tr>").join("")}</tbody></table></div>`;
+ $("#chrIsch").innerHTML=mini(CHRI,["Délai","Scanner","IRM"]);$("#chrHem").innerHTML=mini(CHRH,["Délai","Scanner","IRM"]);
+ fillT("indT",IND.map(r=>[`<b>${r[0]}</b>`,r[1],r[2]]));}
+
+/* ================= 3D ================= */
+const D3={};
+const V3=[ // [clé, points (x>0 = gauche du patient), rayon, symétrique]
+["aci",[[.13,-1.15,.02],[.14,-.8,.06],[.15,-.62,.2],[.13,-.5,.12],[.12,-.45,.1]],.032,1],
+["ophta",[[.13,-.47,.14],[.18,-.45,.35],[.22,-.44,.55]],.012,1],
+["aca",[[.12,-.45,.1],[.04,-.41,.25],[.02,-.3,.42],[.02,-.05,.58],[.02,.25,.52],[.02,.45,.28],[.02,.52,-.05],[.02,.42,-.38]],.022,1],
+["acom",[[-.04,-.41,.25],[.04,-.41,.25]],.016,0],
+["acm",[[.12,-.45,.1],[.3,-.43,.12],[.44,-.3,.08],[.52,-.16,.06]],.028,1],
+["acm",[[.52,-.16,.06],[.62,.08,.28],[.6,.3,.18]],.016,1],["acm",[[.52,-.16,.06],[.66,.18,-.05],[.58,.38,-.2]],.016,1],
+["acm",[[.52,-.16,.06],[.62,-.12,-.28],[.56,.02,-.5]],.016,1],
+["lenticulo",[[.2,-.43,.11],[.2,-.3,.12],[.19,-.16,.1]],.008,1],["lenticulo",[[.25,-.43,.12],[.26,-.3,.1],[.25,-.18,.06]],.008,1],
+["chorant",[[.12,-.46,.07],[.18,-.4,-.02],[.24,-.32,-.08]],.01,1],
+["pcom",[[.12,-.46,.08],[.09,-.49,-.06]],.014,1],
+["basilaire",[[0,-.98,-.13],[0,-.75,-.12],[0,-.52,-.08]],.03,0],
+["acp",[[0,-.52,-.08],[.09,-.49,-.06],[.24,-.44,-.25],[.25,-.36,-.5],[.18,-.25,-.75]],.022,1],
+["sca",[[0,-.55,-.09],[.18,-.53,-.25],[.25,-.48,-.48]],.015,1],
+["aica",[[0,-.8,-.12],[.18,-.78,-.3],[.26,-.72,-.42]],.013,1],
+["vert",[[.16,-1.35,-.26],[.1,-1.12,-.2],[0,-.98,-.13]],.026,1],
+["pica",[[.06,-1.04,-.17],[.18,-.98,-.42],[.22,-.82,-.62]],.013,1],
+["spinant",[[0,-1.02,-.14],[0,-1.4,-.16]],.01,0]];
+const LVY=[-.88,-.68,-.45,-.18,.08,.3,.48];
+function init3D(){if(D3.started)return;D3.started=1;const box=$("#d3");box.innerHTML='<p class="note" style="padding:18px">Chargement du moteur 3D…</p>';
+ const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+ sc.onload=()=>{try{build3D()}catch(e){console.error(e);box.innerHTML='<p class="note" style="padding:18px">La vue 3D n\'a pas pu démarrer sur cet appareil (WebGL indisponible).</p>'}};
+ sc.onerror=()=>{box.innerHTML='<p class="note" style="padding:18px">Le moteur 3D n\'a pas pu se charger (connexion).</p>'};document.head.appendChild(sc);}
+function terr(x,y,z){const ax=Math.abs(x);if(z<-.42&&y<.35||(y<-.2&&z<.1&&ax<.5))return"acp";if(ax<.2&&y>-.15&&z>-.45)return"aca";if(ax<.3&&y>.38&&z>-.45)return"aca";return"acm"}
+function build3D(){const T=THREE,box=$("#d3");box.innerHTML="";
+ const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));box.appendChild(R.domElement);
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.05,30);let dist=4.2;
+ scene.add(new T.AmbientLight(0xffffff,.65));const dl=new T.DirectionalLight(0xffffff,.75);dl.position.set(2,3,4);scene.add(dl);const dl2=new T.DirectionalLight(0xffffff,.35);dl2.position.set(-3,-1,-2);scene.add(dl2);
+ const root=new T.Group();scene.add(root);root.rotation.set(.25,-.7,0);
+ const neutral=new T.Color("#e7b9b0"),TC={aca:new T.Color(ART.aca.c),acm:new T.Color(ART.acm.c),acp:new T.Color(ART.acp.c)};
+ const brainMat=new T.MeshStandardMaterial({vertexColors:true,transparent:true,opacity:.32,roughness:.75,depthWrite:false,side:T.DoubleSide});
+ const hemis=[];
+ [1,-1].forEach(sd=>{const geo=new T.SphereGeometry(1,96,72),pa=geo.attributes.position,cols=[],coln=[];
+  for(let i=0;i<pa.count;i++){let x=pa.getX(i),y=pa.getY(i),z=pa.getZ(i);const u=Math.atan2(z,x),v=Math.acos(Math.max(-1,Math.min(1,y)));
+   const n=1+.028*Math.sin(17*u+3*v)*Math.sin(13*v);x*=n;y*=n;z*=n;
+   let X=x*.37,Y=y*.6,Z=z*.88;if(Y<0)Y*=.78;if(x*sd<0)X=sd*Math.max(-.345,Math.min(.345,X*sd))*1;
+   if(Y<-.12&&Z>-.25&&Z<.45)X*=1.12;X+=sd*.37;Y+=.02;if(x*sd<0&&Math.abs(X)<.025)X=sd*.025;
+   pa.setXYZ(i,X,Y,Z);const t=terr(X,Y,Z);const c=TC[t];cols.push(c.r,c.g,c.b);coln.push(neutral.r,neutral.g,neutral.b)}
+  geo.computeVertexNormals();geo.setAttribute("color",new T.Float32BufferAttribute(cols,3));geo.userData={cols,coln};
+  const m=new T.Mesh(geo,brainMat);m.userData.kind="brain";root.add(m);hemis.push(m)});
+ const cbMat=new T.MeshStandardMaterial({color:"#3fb08a",transparent:true,opacity:.38,roughness:.8,depthWrite:false});
+ const cb=[];[1,-1].forEach(sd=>{const m=new T.Mesh(new T.SphereGeometry(1,40,30),cbMat);m.scale.set(.27,.2,.24);m.position.set(sd*.23,-.55,-.55);m.userData.kind="cb";root.add(m);cb.push(m)});
+ const bs=new T.Mesh(new T.CylinderGeometry(.11,.085,.85,28),new T.MeshStandardMaterial({color:"#d9a28f",transparent:true,opacity:.55,depthWrite:false}));bs.position.set(0,-.62,-.22);bs.rotation.x=-.12;bs.userData.kind="bs";root.add(bs);
+ const vMat=new T.MeshStandardMaterial({color:"#0b93a6",roughness:.4});const vent=new T.Group();
+ [1,-1].forEach(sd=>{const c=new T.CatmullRomCurve3([[.08,.02,.36],[.1,.14,.12],[.11,.12,-.2],[.17,-.02,-.36],[.24,-.2,-.18],[.25,-.28,.05]].map(p=>new T.Vector3(p[0]*sd,p[1],p[2])));vent.add(new T.Mesh(new T.TubeGeometry(c,60,.04,10,false),vMat))});
+ const v3=new T.Mesh(new T.BoxGeometry(.018,.12,.2),vMat);v3.position.set(0,-.12,0);vent.add(v3);
+ const v4=new T.Mesh(new T.SphereGeometry(.05,16,12),vMat);v4.scale.set(1,.6,.5);v4.position.set(0,-.66,-.32);vent.add(v4);root.add(vent);
+ const vess=new T.Group(),hitV=[];
+ V3.forEach(([k,pts,r,sym])=>{(sym?[1,-1]:[1]).forEach(sd=>{const c=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(p[0]*sd,p[1],p[2])));
+  const m=new T.Mesh(new T.TubeGeometry(c,48,r,10,false),new T.MeshStandardMaterial({color:ART[k].c,roughness:.35,metalness:.1,emissive:ART[k].c,emissiveIntensity:.12}));m.userData.k=k;vess.add(m);hitV.push(m)})});
+ root.add(vess);
+ const cv=document.createElement("canvas");cv.width=400;cv.height=460;const tex=new T.CanvasTexture(cv);
+ const plane=new T.Mesh(new T.PlaneGeometry(2.1,2.415),new T.MeshBasicMaterial({map:tex,transparent:true,opacity:.9,side:T.DoubleSide,depthWrite:false}));plane.rotation.x=Math.PI/2;root.add(plane);
+ const opt={terr:true,vess:true,vent:true,plane:true,opaque:false};
+ function apply(){hemis.forEach(h=>{const a=h.geometry.userData;h.geometry.setAttribute("color",new T.Float32BufferAttribute(opt.terr?a.cols:a.coln,3))});
+  brainMat.opacity=opt.opaque?.92:.32;brainMat.depthWrite=opt.opaque;cbMat.color.set(opt.terr?"#3fb08a":"#dcaaa2");cbMat.opacity=opt.opaque?.9:.38;
+  vess.visible=opt.vess;vent.visible=opt.vent;plane.visible=opt.plane;$("#d3leg").innerHTML=(opt.terr?[["aca","ACA"],["acm","ACM"],["acp","ACP"],["basilaire","Vertébro-basilaire"]].map(([k,l])=>`<span><i style="background:${ART[k].c}"></i>${l}</span>`).join(""):"")+(opt.vent?`<span><i style="background:#0b93a6"></i>Ventricules</span>`:"")+(opt.plane?`<span><i style="background:#ffd166"></i>Coupe IRM ${LV+1}/7</span>`:"");draw()}
+ D3.sync=()=>{plane.position.y=LVY[LV];const svg=mriSVG(SEQi,PAT,false,true,LV).replace("<svg ",`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="460" `);
+  const img=new Image();img.onload=()=>{const x=cv.getContext("2d");x.clearRect(0,0,400,460);x.drawImage(img,0,0,400,460);const d=x.getImageData(0,0,400,460),a=d.data;for(let i=0;i<a.length;i+=4){if(a[i]<14&&a[i+1]<14&&a[i+2]<14)a[i+3]=0}x.putImageData(d,0,0);tex.needsUpdate=true;draw()};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  const z=$("#z3");if(z){z.value=LV;$("#z3lab").textContent=`${LV+1}/7 · ${LEVELS[LV].n}`}apply()};
+ function size(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);R.domElement.style.width="100%";R.domElement.style.height="100%";cam.aspect=w/h;cam.updateProjectionMatrix();draw()}
+ let raf=0;function draw(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;cam.position.set(0,0,dist);cam.lookAt(0,-.15,0);R.render(scene,cam)})}
+ D3.draw=draw;new ResizeObserver(size).observe(box);
+ let drag=null,moved=0,auto=!matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const el=R.domElement;el.style.touchAction="none";el.style.cursor="grab";
+ el.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];moved=0;auto=false;el.setPointerCapture(e.pointerId);el.style.cursor="grabbing"});
+ el.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);drag=[e.clientX,e.clientY];root.rotation.y+=dx*.01;root.rotation.x=Math.max(-1.5,Math.min(1.5,root.rotation.x+dy*.01));draw()});
+ el.addEventListener("pointerup",e=>{el.style.cursor="grab";const was=drag;drag=null;if(was&&moved<6)pick(e)});
+ el.addEventListener("wheel",e=>{e.preventDefault();dist=Math.max(2.2,Math.min(7,dist*(e.deltaY>0?1.08:.92)));draw()},{passive:false});
+ const ray=new T.Raycaster(),mv=new T.Vector2();
+ function pick(e){const r=el.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
+  const objs=(opt.vess?hitV:[]).concat(hemis,cb,[bs]);const h=ray.intersectObjects(objs,false)[0];if(!h)return;let k=h.object.userData.k;
+  if(!k){const kind=h.object.userData.kind;if(kind==="brain"){const p=root.worldToLocal(h.point.clone());k=terr(p.x,p.y,p.z)}else k=kind==="cb"?"pica":"basilaire"}
+  show3(k)}
+ function show3(k){const a=ART[k];$("#d3fiche").innerHTML=ficheHTML(a.k,a.n,a.f,a.a,(a.m?`<div class="mn">💡 ${a.m}</div>`:"")+`<div class="ref">LiSA 2026 · CEN</div>`)}
+ D3.view=v=>{auto=false;const V={face:[0,0],profil:[0,-Math.PI/2],dessus:[Math.PI/2,0],dessous:[-Math.PI/2,0],oblique:[.25,-.7]}[v];root.rotation.set(V[0],V[1],0);draw()};
+ D3.opt=(k,b)=>{opt[k]=b;apply()};
+ (function spin(){if(auto&&!document.hidden&&$('section[data-p="d3"]')&&!$('section[data-p="d3"]').hidden){root.rotation.y+=.004;draw()}requestAnimationFrame(spin)})();
+ size();D3.sync();show3("acm");}
+function initD3UI(){
+ [["vess","Artères"],["terr","Territoires"],["vent","Ventricules"],["plane","Coupe IRM"],["opaque","Cerveau opaque"]].forEach(([k,l])=>{const b=document.createElement("button");b.className="pill";b.textContent=l;b.setAttribute("aria-pressed",k!=="opaque");
+  b.onclick=()=>{const v=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",v);D3.opt&&D3.opt(k,v)};$("#d3bar").appendChild(b)});
+ ["oblique","face","profil","dessus","dessous"].forEach(v=>{const b=document.createElement("button");b.className="pill";b.textContent=v[0].toUpperCase()+v.slice(1);b.onclick=()=>D3.view&&D3.view(v);$("#d3views").appendChild(b)});
+ $("#z3").oninput=e=>setLV(+e.target.value);
+ $("#d3pat").innerHTML=PATS.map(p=>`<option value="${p.id}">${p.n}</option>`).join("");$("#d3pat").onchange=e=>{const b=$(`#patbar [data-v="${e.target.value}"]`);b&&b.click()};
+}
+
+/* ================= ENTRAÎNEMENT ================= */
+let MODE="qcm",QI=0,SC=[0,0],DECK=[];
+function buildDeck(){if(MODE==="qcm")DECK=shuffle(QCM.map(q=>({q:q[0],o:q[1],e:q[2]})));
+ else if(MODE==="cas")DECK=CAS.map(c=>({t:c.t,v:c.v,q:c.q,o:c.o,e:c.e}));
+ else DECK=shuffle(IMGQ.map(q=>{const p=PATS.find(x=>x.id===q[2]);return{q:q[0],o:q[1],e:p.sig[0]+" "+p.pg,img:[q[2],SEQ.findIndex(s=>s[0]===p.best)]}}));
+ QI=0;SC=[0,0];renderQ();}
+function renderQ(){const st=$("#stage");if(QI>=DECK.length){st.innerHTML=`<h3 style="font-size:24px">Score : ${SC[0]} / ${SC[1]}</h3><p>${SC[0]/SC[1]>=.8?"Très solide, bravo.":"Repasse sur les planches concernées puis recommence."}</p><button class="pill" id="again">Recommencer</button>`;$("#again").onclick=buildDeck;return}
+ const d=DECK[QI];const opts=shuffle(d.o.map((t,i)=>({t,ok:i===0})));
+ st.innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px;font-weight:600"><span>Question ${QI+1} / ${DECK.length}</span><span>Score ${SC[0]} / ${SC[1]}</span></div>
+${d.t?`<h3 style="font-size:22px;margin:10px 0 4px">${d.t}</h3><p style="margin:0 0 6px">${d.v}</p>`:""}
+${d.img?`<div style="max-width:300px;margin:10px 0">${mriSVG(d.img[1],d.img[0],false,true,BESTL[d.img[0]])}</div>`:""}
+<p style="font-weight:700;font-size:18px;margin:12px 0">${d.q}</p><div id="opts" style="display:grid;gap:8px">${opts.map((o,i)=>`<button class="pill" data-i="${i}" style="text-align:left;border-radius:12px;padding:11px 14px">${o.t}</button>`).join("")}</div><div id="fb"></div>`;
+ $$("#opts button").forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];SC[1]++;if(o.ok)SC[0]++;
+  $$("#opts button").forEach(x=>{x.disabled=true;const oo=opts[+x.dataset.i];if(oo.ok){x.style.background="var(--okS)";x.style.borderColor="var(--ok)"}else if(x===b){x.style.background="var(--koS)";x.style.borderColor="var(--ko)"}});
+  $("#fb").innerHTML=`<div class="${o.ok?"box k":"box a"}" style="margin-top:12px"><b>${o.ok?"Exact.":"Pas tout à fait."}</b> ${d.e}</div><button class="pill" id="nx" style="margin-top:12px">Suivante →</button>`;$("#nx").onclick=()=>{QI++;renderQ()};});}
+function initQuiz(){$$("#qmode [data-m]").forEach(b=>b.onclick=()=>{$$("#qmode [data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));MODE=b.dataset.m;buildDeck()});
+ const f=$("#qmode [data-m]");f&&f.setAttribute("aria-pressed","true");buildDeck();}
+
+/* ================= ROUTEUR ================= */
+function go(t){if(!$(`section[data-p="${t}"]`))t="vasc";if(t==="d3")init3D();$$("section[data-p]").forEach(s=>s.hidden=s.dataset.p!==t);$$("#tabs .tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));try{localStorage.setItem("neuroTab",t)}catch(e){}}
+$$("#tabs .tab").forEach(b=>b.onclick=()=>{location.hash=b.dataset.t;go(b.dataset.t);window.scrollTo({top:0})});
+window.addEventListener("hashchange",()=>go(location.hash.slice(1)));
+[initVasc,initNeur,initTronc,initImg,initD3UI,initQuiz].forEach(f=>{try{f()}catch(e){console.error(f.name,e)}});
+let t0=location.hash.slice(1);if(!t0){try{t0=localStorage.getItem("neuroTab")}catch(e){}}go(t0||"vasc");
+}</script>
+<script src="data/atlas.js"></script></body></html>

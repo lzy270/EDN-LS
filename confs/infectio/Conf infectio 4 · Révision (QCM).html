@@ -1,0 +1,477 @@
+<title>Conf infectio 4 · Révision</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout : copie d'examen — énoncé à gauche, question à droite ; correction en 2 colonnes avec cours collant */
+:root{
+  --bg:#f6f7f9; --paper:#ffffff; --ink:#18212b; --muted:#5d6876; --line:#dfe3e8; --soft:#eef1f5;
+  --accent:#1f4e8c; --accent-soft:#e6eef9;
+  --ok:#1d7a46; --ok-soft:#e3f4ea; --ko:#b42318; --ko-soft:#fdeceb; --mid:#a15c00; --mid-soft:#fdf1df;
+  --rkA:#c62828; --rkB:#d9822b;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --paper:#18202a; --ink:#e7ecf2; --muted:#9aa6b4; --line:#2b3542; --soft:#1e2833;
+  --accent:#7fb0f0; --accent-soft:#1c2d45;
+  --ok:#5fd08f; --ok-soft:#143323; --ko:#ff8a80; --ko-soft:#3a1a18; --mid:#f2b45a; --mid-soft:#3a2a12;
+  --rkA:#ff7a7a; --rkB:#f2a65a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --paper:#18202a; --ink:#e7ecf2; --muted:#9aa6b4; --line:#2b3542; --soft:#1e2833;
+  --accent:#7fb0f0; --accent-soft:#1c2d45;
+  --ok:#5fd08f; --ok-soft:#143323; --ko:#ff8a80; --ko-soft:#3a1a18; --mid:#f2b45a; --mid-soft:#3a2a12;
+  --rkA:#ff7a7a; --rkB:#f2a65a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:800;font-size:17px}
+.brand small{display:block;font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--muted)}
+.spacer{flex:1}
+.steps{display:flex;gap:4px;flex-wrap:wrap}
+.steps span{font:700 11px var(--f-mono);padding:3px 7px;border-radius:5px;background:var(--soft);color:var(--muted)}
+.steps span.on{background:var(--accent);color:var(--paper)}
+.steps span.done{background:var(--accent-soft);color:var(--accent)}
+.timer{font:700 18px var(--f-mono);font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:8px;background:var(--soft)}
+.timer.low{background:var(--ko-soft);color:var(--ko)}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:9px 16px;font-weight:700}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.btn.ghost{background:transparent}
+.btn.small{padding:5px 10px;font-size:13px}
+main{padding-block:24px 64px}
+[hidden]{display:none!important}
+
+/* start */
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px;display:grid;gap:18px;max-width:780px}
+.hero h1{font-size:clamp(26px,4vw,36px)}
+.hero p{margin:0;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.rule{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:14px}
+.rule b{display:block;font-family:var(--f-display);font-size:15px;margin-bottom:2px}
+.dplist{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.dplist li{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.dplist .id{font:700 12px var(--f-mono);color:var(--accent);min-width:34px}
+.dplist .n{color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* exam */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.panel h2{font-size:20px}
+.panel .meta{font-size:13px;color:var(--muted);margin-top:2px}
+.enonce{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);max-height:calc(100vh - 100px);overflow:auto}
+.enonce p{margin:.6em 0}
+.enonce .add{border-left:3px solid var(--accent);padding-left:12px;margin-top:14px}
+.imgs{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.imgs img{max-height:320px;width:auto;max-width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:#000}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.qnum{font:700 13px var(--f-mono);color:var(--accent)}
+.tag{font:700 11px var(--f-mono);padding:2px 7px;border-radius:5px;background:var(--soft);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rk{display:inline-grid;place-items:center;width:20px;height:20px;border:2px solid;border-radius:4px;font:700 11px var(--f-mono);vertical-align:middle}
+.rk.a{color:var(--rkA)} .rk.b{color:var(--rkB)}
+.ctx{background:var(--soft);border-radius:10px;padding:2px 14px;margin-bottom:12px}
+.ctx p{margin:.6em 0}
+.qtext{font-size:18px;font-weight:700;margin:6px 0 14px}
+.opts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.opt label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--paper)}
+.opt label:hover{border-color:var(--accent)}
+.opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.opt .L{font:700 14px var(--f-mono);color:var(--muted);min-width:16px}
+.opt input:checked ~ .L{color:var(--accent)}
+.opt label:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.qroc input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit}
+.zonebox{position:relative;display:inline-block;max-width:100%;cursor:crosshair}
+.zonebox img{display:block;max-width:100%;border-radius:8px}
+.zonebox .pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;background:#e5484d;box-shadow:0 0 0 2px #e5484d;pointer-events:none}
+.zonebox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.confirm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--mid-soft);border-radius:10px;padding:10px 12px;font-size:14px}
+.note{font-size:13px;color:var(--muted)}
+
+/* results */
+.score{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.big{font:800 64px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.big small{font-size:24px;color:var(--muted)}
+.bars{display:grid;gap:10px}
+.barrow{display:grid;grid-template-columns:44px 1fr 70px;gap:10px;align-items:center;font-size:14px}
+.barrow .track{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.barrow .fill{height:100%;background:var(--accent)}
+.barrow .v{font:700 13px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.grid-q{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.grid-q button{font:700 12px var(--f-mono);border:0;border-radius:6px;padding:6px 8px;min-width:58px}
+.s1{background:var(--ok-soft);color:var(--ok)} .s0{background:var(--ko-soft);color:var(--ko)} .sp{background:var(--mid-soft);color:var(--mid)}
+
+/* correction */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:7px 12px;font-weight:700;font-size:14px}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.corr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.course{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);max-height:calc(100vh - 100px);overflow:auto;font-size:14.5px}
+.course h3{font-size:18px;margin-bottom:6px}
+.course h4{font-size:15px;margin:16px 0 4px;display:flex;gap:8px;align-items:center}
+.course ul{padding-left:18px;margin:4px 0}
+.course li{margin:3px 0}
+.course .small,.small{font-size:13px;color:var(--muted)}
+table.mini{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+table.mini th{background:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:12px}
+.figs figure{margin:0}
+.figs img{width:100%;height:100px;object-fit:cover;border-radius:6px;cursor:zoom-in}
+.figs figcaption{font-size:11.5px;color:var(--muted)}
+.cq{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.cq:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.pts{margin-left:auto;font:700 13px var(--f-mono);padding:3px 8px;border-radius:6px}
+.copt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:22px 22px 1fr;gap:4px 10px;align-items:start}
+.copt + .copt{margin-top:6px}
+.copt .mk{font:700 14px var(--f-mono)}
+.copt .tx{font-weight:700}
+.copt .ex{grid-column:3;font-size:14.5px;color:var(--ink)}
+.copt.good{border-color:var(--ok);background:var(--ok-soft)}
+.copt.miss{border-color:var(--mid);background:var(--mid-soft)}
+.copt.bad{border-color:var(--ko);background:var(--ko-soft)}
+.mine{font:700 11px var(--f-mono);color:var(--muted)}
+.retenir{margin-top:12px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:14.5px}
+.retenir b.h{display:block;font-family:var(--f-display);color:var(--accent);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.free{border-radius:10px;padding:10px 14px;font-size:14.5px}
+.coursebtn{display:none}
+details.enon{background:var(--soft);border-radius:10px;padding:8px 14px;margin-bottom:16px}
+details.enon summary{cursor:pointer;font-weight:700}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.tblwrap{overflow-x:auto}
+table.abg{border-collapse:collapse;font:13px var(--f-mono);margin:8px 0}
+table.abg td{padding:3px 10px;border-bottom:1px dotted var(--line)}
+table.abg td:last-child{font-weight:700;text-align:center}
+table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
+
+@media (max-width:860px){
+  .exam,.corr{grid-template-columns:1fr}
+  .enonce,.course{position:static;max-height:none}
+  .corr .course{order:-1}
+  .course.collapsed .cbody{display:none}
+  .coursebtn{display:inline-block}
+  .score{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.qnav{display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}.qnav-dp{display:flex;align-items:center;gap:3px;flex-wrap:wrap}.qnav-id{font:700 11px var(--f-mono);color:var(--muted);margin-right:3px}.qn{min-width:26px;height:26px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;font:700 11px var(--f-mono);padding:0 4px}.qn.done{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft)}.qn.cur{outline:2px solid var(--accent)}.qn:disabled{opacity:.35;cursor:not-allowed}.navrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.navrow .spacer{flex:1}.lockmsg{background:var(--soft);border-radius:8px;padding:8px 12px;font-size:14px}.savedmsg{color:var(--ok);font-size:14px}
+</style>
+
+<header class="bar"><div class="wrap">
+  <div class="brand">Conf infectio 4 · Révision<small>DFA1 · Bobigny · conférence T1 · Drs Brebant, Jauréguy</small></div>
+  <div class="spacer"></div>
+  <div class="steps" id="steps"></div>
+  <div class="timer" id="timer" hidden>40:00</div>
+  <button class="btn small ghost" id="btnPause" hidden>Pause</button>
+</div></header>
+
+<main class="wrap">
+  <!-- Accueil -->
+  <section id="vStart">
+    <div class="hero">
+      <div>
+        <h1>5 épreuves, 38 questions</h1>
+        <p>Conférence de révision de maladies infectieuses de novembre 2026 (Drs Brebant et Jauréguy) : 4 DP (légionellose, vaccins et diarrhée du voyageur, dermohypodermite, tuberculose) et 3 QI. Les QROC sont transformées en QRU ou QRM avec la réponse de la conférence. Navigation type LUNESS, notation EDN, corrigé de la conférence.</p>
+      </div>
+      <ul class="dplist" id="dpList"></ul><p class="note" style="margin-top:6px">Clique sur un dossier pour commencer par lui. Pendant l'épreuve, les étiquettes en haut à droite (QI, DP1…) et la grille de numéros permettent de changer de dossier à tout moment.</p>
+      <div class="rules">
+        <div class="rule"><b>60 minutes</b>Le chrono tourne pendant l'épreuve. À zéro, la copie est rendue.</div>
+        <div class="rule"><b>Navigation type LUNESS</b>Questions isolées et TCS : navigation libre, réponses modifiables jusqu'à la fin. DP et KFP (🔒) : on peut revenir relire, mais une réponse validée est verrouillée, et la question suivante s'ouvre une fois la précédente validée.</div>
+        <div class="rule"><b>Notation EDN</b>QRM : 1 / 0,5 / 0,2 / 0 selon 0, 1, 2 ou ≥ 3 erreurs ; indispensable oubliée ou inacceptable cochée : 0. QRP : bonnes réponses cochées ÷ réponses attendues. QROC : barème officiel.</div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="btnStart">Commencer l'épreuve</button>
+        <button class="btn" id="btnResume" hidden>Reprendre</button>
+        <button class="btn ghost" id="btnDirect">Voir directement la correction</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Épreuve -->
+  <section id="vExam" hidden>
+    <div class="exam">
+      <div class="panel enonce" id="enonce"></div>
+      <div class="panel" id="qpanel"></div>
+    </div>
+  </section>
+
+  <!-- Résultats -->
+  <section id="vRes" hidden>
+    <div class="panel">
+      <div class="score">
+        <div><div class="big" id="sBig">0</div><div class="note" id="sSub"></div></div>
+        <div class="bars" id="sBars"></div>
+      </div>
+      <div class="grid-q" id="sGrid"></div>
+      <div class="actions"><button class="btn primary" id="btnCorr">Voir la correction détaillée</button><button class="btn" id="btnAgain">Repasser l'épreuve</button></div>
+    </div>
+  </section>
+
+  <!-- Correction -->
+  <section id="vCorr" hidden>
+    <div class="row" style="margin-bottom:12px"><h2 style="font-size:22px">Correction</h2><div class="spacer"></div><button class="btn small" id="btnBackRes">Résultats</button><button class="btn small" id="btnHome">Accueil</button></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="corr">
+      <div class="panel" id="corrMain"></div>
+      <aside class="panel course" id="course"></aside>
+    </div>
+  </section>
+</main>
+<div class="zoom" id="zoom" hidden><img alt="Image agrandie" id="zoomImg"></div>
+
+<script>
+const IMGS={};
+var img=function(k,alt){return `<img src="${IMGS[k]}" alt="${alt||""}" data-zoom>`};
+const EXAM = {
+title: "Conf infectio 4 · Révision",
+dps: [
+{ id:"DP1", titre:"Pneumonie à Legionella", items:"Items 154, 151",
+  intro:"<p>Interne aux urgences : Monsieur D., 64 ans, consulte pour une toux. Tabagisme chronique (30 PA), HTA sous amlodipine.</p><p>Toux avec asthénie marquée, céphalées modérées, douleurs abdominales et diarrhées modérées depuis 48 h. Retour de vacances en Sicile ; automédication par amoxicilline 3 jours, sans amélioration.</p>",
+  qs:[
+{ type:"qrm", label:"QRM", q:"Quelles informations supplémentaires recherchez-vous à l'interrogatoire ?", opts:["Statut vaccinal (grippe, pneumocoque)", "Notion de contage infectieux", "Les caractéristiques de la toux (productive ou non, durée, mode de survenue)", "Exposition à la climatisation ou à une tour aéroréfrigérante", "Signes urinaires associés"], ok:[0, 1, 2, 3], expl:["<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Faux.</b>"], retenir:"Toux fébrile : vaccins, contage, caractéristiques, exposition aux aérosols (légionelle)." },
+{ type:"qrm", label:"QRM", q:"Toux sèche depuis 4 jours, hôtels climatisés, pas de contage. T 39,6 °C, FC 123/min, PA 110/65 mmHg, FR 32/min, SpO₂ 93 % en AA. Crépitants diffus à droite, tirage sus-claviculaire, confusion. Quels sont les signes de gravité présents ?", opts:["Fièvre > 39 °C", "FR > 30/min", "Confusion", "Râles crépitants unilatéraux", "Tirage sus-claviculaire"], ok:[1, 2, 4], expl:["<b>Faux.</b> Gravité si > 40 °C ou < 36 °C.", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Faux.</b>", "<b>Vrai.</b>"], retenir:"Gravité des PAC : FR > 30, PAS < 90, FC > 120, T < 36 ou > 40, confusion, tirage, marbrures, cyanose. CRB-65." },
+{ type:"qrm", label:"QRM", q:"Vous suspectez une pneumonie aiguë communautaire. Quels examens demandez-vous en première intention ?", opts:["Radiographie thoracique", "TDM thoracique", "ECBC", "Antigénurie légionelle", "Bilan biologique"], ok:[0, 2, 3, 4], expl:["<b>Vrai.</b> Toujours en 1re intention.", "<b>Faux.</b> Seulement si diagnostic difficile.", "<b>Vrai.</b> Si de bonne qualité.", "<b>Vrai.</b> Signes évocateurs + gravité.", "<b>Vrai.</b>"], retenir:"PAC hospitalisée : radio, biologie, hémocultures, ECBC, antigénuries selon le contexte." },
+{ type:"qrm", label:"QRM", q:"Biologie : GB 16 G/L, CRP 220 mg/L, Na 128 mmol/L, ALAT 2N, créatinine 150 µmol/L, CPK 3500 UI/L. Quelles anomalies pourraient évoquer une légionellose ?", opts:["Cytolyse hépatique", "CRP élevée", "Insuffisance rénale", "Leucopénie", "CPK élevées"], ok:[0, 1, 2, 4], expl:["<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Faux.</b>", "<b>Vrai.</b> Rhabdomyolyse."], retenir:"Légionellose : hyponatrémie, cytolyse, rhabdomyolyse, insuffisance rénale, CRP très élevée." },
+{ type:"qru", label:"QRU", q:"L'antigénurie légionelle est positive. Que vous attendez-vous à voir sur la radiographie thoracique ?", opts:["Condensation alvéolaire multilobaire rapidement extensive", "Caverne pulmonaire isolée sans atteinte alvéolaire", "Pneumothorax spontané unilatéral", "Micronodules diffus bilatéraux", "Épanchement pleural isolé sans infiltrat pulmonaire"], ok:[0], expl:["<b>Vrai.</b>", "<b>Faux.</b>", "<b>Faux.</b>", "<b>Faux.</b>", "<b>Faux.</b>"], retenir:"Légionellose : condensations alvéolaires multilobaires, extensives malgré le traitement." },
+{ type:"qrm", label:"QRM", q:"Concernant Legionella pneumophila :", opts:["C'est un bacille à Gram positif", "C'est un bacille à Gram négatif", "Legionella sérogroupe 1 est responsable de la plupart des PAC à légionelle", "L'antigénurie détecte tous les sérogroupes de L. pneumophila", "La transmission se fait le plus souvent par inhalation d'aérosols contaminés émis par un dispositif"], ok:[1, 2, 4], expl:["<b>Faux.</b>", "<b>Vrai.</b>", "<b>Vrai.</b> ~90 %.", "<b>Faux.</b> Seulement le sérogroupe 1.", "<b>Vrai.</b> Pas de transmission interhumaine."], retenir:"Legionella : BGN intracellulaire, sérogroupe 1, antigénurie limitée au sérogroupe 1, aérosols." },
+{ type:"qrm", label:"QRP (4)", q:"Quels éléments du terrain ou de l'interrogatoire étaient évocateurs de légionellose ? (QROC d'origine : en citer quatre)", opts:["Terrain favorisant : tabagisme chronique", "Voyage avec exposition probable à des aérosols (hôtels climatisés)", "Signes extra-pulmonaires (digestifs, céphalées)", "Échec d'un traitement par β-lactamine", "L'hypertension artérielle", "La toux sèche isolée"], ok:[0, 1, 2, 3], expl:["<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Faux.</b>", "<b>Faux.</b>"], retenir:"Légionellose : terrain (tabac, âge, immunodépression), aérosols, signes extra-respiratoires, échec des β-lactamines." },
+{ type:"qru", label:"QRU", q:"Quelle classe d'antibiotique prescrit-on en première intention dans les pneumopathies à Legionella ?", opts:["Pénicilline", "Macrolide", "Cotrimoxazole", "Cyclines", "Glycopeptide"], ok:[1], expl:["<b>Faux.</b>", "<b>Vrai.</b> Ou fluoroquinolone (lévofloxacine) dans les formes graves.", "<b>Faux.</b>", "<b>Faux.</b>", "<b>Faux.</b>"], retenir:"Légionellose : macrolide (FQ si grave ou immunodéprimé). Les β-lactamines sont inactives." },
+{ type:"qru", label:"QRU", q:"Quelle mesure associée devez-vous effectuer au diagnostic de légionellose ? (QROC d'origine)", opts:["Déclaration obligatoire à l'ARS", "Isolement respiratoire en chambre seule", "Antibioprophylaxie de l'entourage", "Dépistage des sujets contacts par antigénurie", "Aucune mesure particulière"], ok:[0], expl:["<b>Vrai.</b> Elle déclenche une enquête environnementale.", "<b>Faux.</b>", "<b>Faux.</b>", "<b>Faux.</b>", "<b>Faux.</b>"], retenir:"Légionellose = maladie à déclaration obligatoire, pas de transmission interhumaine." }
+  ] },
+{ id:"DP2", titre:"Conseils aux voyageurs puis diarrhée au retour", items:"Items 146, 172, 168",
+  intro:"<p>17/10/2026, au cabinet : Monsieur et Madame L. partent 2 mois en Côte d'Ivoire. Vous prescrivez la chimioprophylaxie antipalustre et faites le point sur les vaccins. Tous deux nés en France, premier voyage en Afrique. Madame L. est étudiante en médecine.</p><p>Madame L., 23 ans : ROR 2 doses (12 et 18 mois) ; dTP 2 doses (2 et 4 mois) puis rappels à 11 mois, 6 ans et 12 ans.</p><p>Monsieur L., 25 ans : drépanocytose SS (Hb de base 8 g/dL), ne sait plus où est son carnet.</p>",
+  qs:[
+{ type:"qrm", label:"QRM", q:"Quelles vaccinations en lien avec leur voyage leur proposez-vous ?", opts:["Dengue", "Hépatite A", "Typhoïde", "Fièvre jaune", "Paludisme"], ok:[1, 2, 3], expl:["<b>Faux.</b>", "<b>Vrai.</b> Séjour de plusieurs mois, hygiène probablement précaire.", "<b>Vrai.</b>", "<b>Vrai.</b> Obligatoire pour la Côte d'Ivoire.", "<b>Faux.</b>"], retenir:"Afrique de l'Ouest : fièvre jaune (obligatoire), hépatite A, typhoïde selon le séjour." },
+{ type:"qrm", label:"QRM", q:"Concernant le vaccin contre la fièvre jaune :", opts:["Il est déconseillé chez la femme enceinte", "C'est un vaccin inerte", "Il est contre-indiqué en cas d'immunodépression", "Il n'est disponible que dans les centres agréés de vaccinations internationales", "La vaccination doit être réalisée au minimum 10 jours avant le départ"], ok:[0, 2, 3, 4], expl:["<b>Vrai.</b>", "<b>Faux.</b> Vivant atténué.", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Vrai.</b>"], retenir:"Fièvre jaune : vivant atténué, centres agréés, ≥ 10 jours avant, CI immunodépression." },
+{ type:"qrm", label:"QRM", q:"Pour Madame L., quelles vaccinations de rattrapage ou de rappel proposez-vous ?", opts:["dTPolio", "HPV", "Méningocoque ACYW135", "Rotavirus", "BCG"], ok:[1, 2], expl:["<b>Faux.</b> Rappel à 25 ans.", "<b>Vrai.</b> Rattrapage jusqu'à 26 ans.", "<b>Vrai.</b> Rattrapage jusqu'à 24 ans.", "<b>Faux.</b>", "<b>Faux.</b> Rattrapage jusqu'à 15 ans seulement."], retenir:"Adulte jeune : HPV jusqu'à 26 ans, méningo ACWY et B jusqu'à 24 ans, dTP à 25 ans." },
+{ type:"qrm", label:"QRM", q:"Quels vaccins sont recommandés pour Madame L., externe aux urgences ?", opts:["Hépatite B", "Covid", "Grippe", "Pneumocoque", "Hépatite A"], ok:[0, 1, 2], expl:["<b>Vrai.</b> Obligatoire pour les étudiants en santé.", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Faux.</b>", "<b>Faux.</b>"], retenir:"Soignants : hépatite B (obligatoire), grippe, Covid, coqueluche, ROR." },
+{ type:"qrm", label:"QRM", q:"Au retour : Monsieur L. consulte aux urgences 7 jours après son retour (atovaquone-proguanil bien pris). Diarrhée depuis 4 jours (> 6 selles molles/j, non glairo-sanglantes), frissons, vomissements. Pas de contage. TA 106/72 mmHg, FC 100/min, SpO₂ 100 %, T 39 °C, 55 kg (poids habituel 60 kg). Abdomen souple mais sensible. Reste de l'examen normal. Quelles sont vos hypothèses diagnostiques ?", opts:["Syndrome dysentérique", "Syndrome cholériforme", "Syndrome gastro-entérique", "Paludisme", "Colite à Clostridium difficile"], ok:[2, 3], expl:["<b>Faux.</b> Pas de glaires ni de sang.", "<b>Faux.</b> Pas de fièvre dans le cholériforme.", "<b>Vrai.</b>", "<b>Vrai.</b> Toute fièvre au retour de zone d'endémie.", "<b>Faux.</b>"], retenir:"Fièvre au retour de zone tropicale = paludisme jusqu'à preuve du contraire, même sous prophylaxie." },
+{ type:"qrm", label:"QRM", q:"NFS : GB 12 G/L, Hb 8,1 g/dL, plaquettes 240 G/L. Créatinine 75 µmol/L, Na 136, K 3,2 mmol/L, bilan hépatique normal, CRP 150 mg/L. Quels signes de gravité présente-t-il ?", opts:["Le terrain : drépanocytose", "La déshydratation extracellulaire (perte de poids, tachycardie)", "L'hypokaliémie", "L'anémie à 8,1 g/dL", "La CRP à 150 mg/L"], ok:[0, 1, 2], expl:["<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Faux.</b> C'est son taux de base.", "<b>Faux.</b>"], retenir:"Diarrhée grave : terrain, sepsis, déshydratation > 8 %, troubles ioniques, fièvre au retour d'une zone palustre." },
+{ type:"qrm", label:"QRM", q:"Quels examens complémentaires prescrivez-vous ?", opts:["Hémocultures", "Coproculture standard", "Recherche de Clostridium difficile toxinogène", "Frottis sanguin et goutte épaisse", "Rectosigmoïdoscopie"], ok:[0, 1, 3], expl:["<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Faux.</b> Pas d'antibiotique récent.", "<b>Vrai.</b>", "<b>Faux.</b>"], retenir:"Diarrhée fébrile au retour : hémocultures, coproculture, frottis-goutte épaisse." },
+{ type:"qrm", label:"QRM", q:"Résultats : frottis-goutte épaisse négatif, C. difficile négatif, hémocultures positives à bacille Gram négatif. Quelle est votre prise en charge ?", opts:["Réhydratation IV", "Traitement anti-péristaltique (lopéramide)", "Traitement anti-sécrétoire (racécadotril)", "Antibiothérapie après le résultat de l'antibiogramme", "Hygiène des mains par soluté hydro-alcoolique"], ok:[0, 2, 4], expl:["<b>Vrai.</b>", "<b>Faux.</b> Contre-indiqué si diarrhée fébrile ou invasive.", "<b>Vrai.</b>", "<b>Faux.</b> Bactériémie chez un drépanocytaire : antibiothérapie probabiliste immédiate.", "<b>Vrai.</b>"], retenir:"Diarrhée invasive bactériémique : réhydratation, antibiothérapie probabiliste (C3G/FQ), pas de lopéramide." }
+  ] },
+{ id:"DP3", titre:"Dermohypodermite bactérienne", items:"Items 155, 177",
+  intro:"<p>Au cabinet : Madame F., 65 ans, œdème douloureux de la jambe gauche depuis 48 h. Seul antécédent connu : HTA. La jambe est rouge, chaude, œdématiée, sur fond de dermite ocre.</p>",
+  qs:[
+{ type:"qrm", label:"QRM", q:"Quels signes cliniques vous orienteraient vers une dermohypodermite nécrosante ?", opts:["Un état de choc septique", "Un décollement bulleux à contenu citrin", "Des frissons", "Une crépitation sous-cutanée", "Une zone d'hypoesthésie"], ok:[0, 3, 4], expl:["<b>Vrai.</b>", "<b>Faux.</b> Les bulles hémorragiques, elles, sont inquiétantes.", "<b>Faux.</b>", "<b>Vrai.</b>", "<b>Vrai.</b>"], retenir:"Nécrose : douleur intense, hypoesthésie, crépitation, bulles hémorragiques, nécrose, choc → chirurgie." },
+{ type:"qrm", label:"QRP (3)", q:"Aucun signe de gravité. TA 135/88 mmHg, FC 72/min, T 38,8 °C, 86 kg pour 1,68 m (IMC 30). Fissure avec enduit blanchâtre entre les 3e et 4e orteils. Vous retenez une DHBNN. Quels facteurs de risque sont présents ? (QROC d'origine : en citer 3)", opts:["Insuffisance veineuse compliquée de lymphœdème (dermite ocre)", "Obésité (IMC 30 kg/m²)", "Intertrigo inter-orteil", "Hypertension artérielle", "Sexe féminin", "Fièvre à 38,8 °C"], ok:[0, 1, 2], expl:["<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Faux.</b>", "<b>Faux.</b>", "<b>Faux.</b>"], retenir:"DHBNN : lymphœdème, insuffisance veineuse, obésité, porte d'entrée (intertrigo), antécédent d'érysipèle." },
+{ type:"qrm", label:"QRM", q:"Quels examens complémentaires faites-vous pour confirmer le diagnostic ?", opts:["Aucun", "Prélèvement microbiologique local", "Hémocultures", "Écho-Doppler veineux des membres inférieurs", "Écho-Doppler artériel des membres inférieurs"], ok:[0], expl:["<b>Vrai.</b> Diagnostic clinique.", "<b>Faux.</b>", "<b>Faux.</b>", "<b>Faux.</b> Seulement si doute sur une TVP.", "<b>Faux.</b>"], retenir:"DHBNN typique non grave : aucun examen." },
+{ type:"qru", label:"QRU", q:"Quel pathogène suspectez-vous ?", opts:["Pseudomonas aeruginosa", "Staphylococcus epidermidis", "Streptococcus pyogenes", "Streptococcus agalactiae", "Cutibacterium acnes"], ok:[2], expl:["<b>Faux.</b>", "<b>Faux.</b>", "<b>Vrai.</b>", "<b>Faux.</b>", "<b>Faux.</b>"], retenir:"Érysipèle = streptocoque β-hémolytique du groupe A." },
+{ type:"qru", label:"QRU", q:"Quel antibiotique prescrivez-vous en première intention, et pour combien de temps ? (QROC d'origine)", opts:["Amoxicilline 7 jours", "Amoxicilline-acide clavulanique 14 jours", "Pristinamycine 10 jours", "Cloxacilline 7 jours", "Ceftriaxone 10 jours"], ok:[0], expl:["<b>Vrai.</b>", "<b>Faux.</b>", "<b>Faux.</b>", "<b>Faux.</b>", "<b>Faux.</b>"], retenir:"DHBNN : amoxicilline 50 mg/kg/j, 7 jours." },
+{ type:"qru", label:"QRU", q:"Elle se dit allergique à la pénicilline depuis l'enfance, sans souvenir précis. Quelle est votre attitude ?", opts:["Vous l'hospitalisez pour surveiller l'évolution sans antibiothérapie", "Vous réalisez des tests allergologiques avant de la mettre sous antibiotique", "Vous la traitez par amoxicilline", "Vous la traitez par clindamycine", "Vous la traitez par céphalosporine"], ok:[3], expl:["<b>Faux.</b>", "<b>Faux.</b>", "<b>Faux.</b>", "<b>Vrai.</b> Ou pristinamycine.", "<b>Faux.</b>"], retenir:"Allergie aux pénicillines : clindamycine ou pristinamycine." },
+{ type:"qrm", label:"QRM", q:"Quelles mesures associées mettez-vous en place ?", opts:["Contention veineuse", "Vaccin dTP", "Traitement antifongique local", "Surélévation du membre", "Antalgie par AINS"], ok:[0, 1, 2, 3], expl:["<b>Vrai.</b>", "<b>Vrai.</b> Vérifier la vaccination antitétanique.", "<b>Vrai.</b> Intertrigo.", "<b>Vrai.</b>", "<b>Faux.</b> Contre-indiqués : risque de nécrose."], retenir:"Traiter la porte d'entrée et les facteurs favorisants ; jamais d'AINS." },
+{ type:"qrm", label:"QRM", q:"Un mois plus tard : diarrhée liquidienne non glairo-sanglante et fièvre à 38,2 °C, sans signe de gravité. Quelles sont vos hypothèses ?", opts:["Gastro-entérite virale", "E. coli entéro-invasif", "Récidive de la dermohypodermite", "Amœbose colique", "Colite à Clostridium difficile"], ok:[0, 4], expl:["<b>Vrai.</b>", "<b>Faux.</b>", "<b>Faux.</b>", "<b>Faux.</b>", "<b>Vrai.</b> Antibiothérapie récente (clindamycine ++)."], retenir:"Diarrhée après antibiotique (surtout clindamycine) = C. difficile à rechercher." }
+  ] },
+{ id:"DP4", titre:"Tuberculose pulmonaire", items:"Item 159",
+  intro:"<p>Aux urgences : homme de 35 ans adressé pour fièvre depuis 1 mois et AEG. Originaire du Mali, en France depuis 3 ans. Toux depuis 4 semaines, fatigue intense, perte de 7 kg en 3 mois. Agent d'entretien, vit avec sa femme et leurs 3 enfants de 1, 3 et 5 ans.</p><p>SpO₂ 98 % en AA, FR 20/min, T 38,4 °C, PA 148/95 mmHg, FC 100/min.</p>",
+  qs:[
+{ type:"qrm", label:"QRM", q:"Quelles propositions sont exactes ?", opts:["Prise en charge en ambulatoire", "Isolement air", "Biologie standard", "Antigénurie pneumocoque", "BK crachats"], ok:[1, 2, 4], expl:["<b>Faux.</b>", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Faux.</b>", "<b>Vrai.</b> 3 prélèvements."], retenir:"Suspicion de tuberculose : hospitalisation, isolement air (FFP2), BK crachats × 3." },
+{ type:"qrm", label:"QRM", q:"Quels facteurs de risque de tuberculose identifiez-vous chez ce patient ?", opts:["Il vit avec des enfants en bas âge", "Âge jeune", "Origine d'Afrique subsaharienne", "Immunodépression sous-jacente", "Travail d'agent d'entretien"], ok:[2], expl:["<b>Faux.</b> Ce sont eux qui sont à risque.", "<b>Faux.</b>", "<b>Vrai.</b>", "<b>Faux.</b> Pas connue à ce stade.", "<b>Faux.</b>"], retenir:"FdR : migration depuis une zone d'endémie, précarité, immunodépression (VIH, anti-TNF), dénutrition." },
+{ type:"qrm", label:"QRM", q:"Quelles propositions sont exactes ?", opts:["La coloration de Gram permet de visualiser les mycobactéries à l'examen direct", "Les cultures sur Löwenstein-Jensen se positivent en 10 à 15 jours environ", "Il existe 3 populations de bacilles : intracellulaires quiescents dans les macrophages, extracellulaires dans le caséum, extracellulaires dans les cavernes", "On estime que 1/3 des individus exposés développent une primo-infection tuberculeuse", "La PCR est la méthode diagnostique de référence"], ok:[2, 3], expl:["<b>Faux.</b> Ziehl-Neelsen ou auramine.", "<b>Faux.</b> 3 à 4 semaines.", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Faux.</b> La culture reste la référence."], retenir:"BK : Ziehl, culture lente (référence), PCR pour aller vite et chercher la résistance." },
+{ type:"qrm", label:"QRM", q:"Le 2e BK crachat revient positif à l'examen direct. Quelle est la marche à suivre au laboratoire et pour les cliniciens ?", opts:["Recherche d'une résistance à la rifampicine (gène rpoB muté)", "Antibiogramme génotypique", "Antibiogramme phénotypique", "Traitement après obtention du résultat de la PCR", "Traitement après obtention de l'antibiogramme"], ok:[0, 1, 2], expl:["<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Faux.</b>", "<b>Faux.</b> On traite sans attendre."], retenir:"Examen direct + : PCR (rpoB), antibiogramme, et traitement immédiat." },
+{ type:"qrm", label:"QRM", q:"Le patient est dénutri, avec des adénopathies cervicales. Quelles mesures thérapeutiques associées ?", opts:["Quadrithérapie 2 mois puis bithérapie 7 mois", "Bithérapie 2 mois puis quadrithérapie 4 mois", "Adjonction de vitamine B6", "Adjonction d'une corticothérapie systémique", "Anti-TNF alpha en prévention d'un syndrome de reconstitution immunitaire"], ok:[2], expl:["<b>Faux.</b> 2 + 4 mois.", "<b>Faux.</b>", "<b>Vrai.</b> Dénutrition : prévention de la neuropathie à l'isoniazide.", "<b>Faux.</b> Seulement pour les formes méningées ou péricardiques.", "<b>Faux.</b>"], retenir:"Tuberculose : RHZE 2 mois puis RH 4 mois ; B6 si terrain à risque." },
+{ type:"qrm", label:"QRM", q:"Qu'allez-vous rechercher et mettre en place ?", opts:["Sérologie VIH", "Sérologie VHB", "Sérologie VHC", "Déclaration obligatoire", "Signalement au CLAT"], ok:[0, 1, 2, 3, 4], expl:["<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Vrai.</b>"], retenir:"Tuberculose : DO, CLAT, sérologies VIH/VHB/VHC, surveillance hépatique." },
+{ type:"qrm", label:"QRM", q:"Concernant le traitement antituberculeux :", opts:["Les œstroprogestatifs oraux gardent leur efficacité sous rifampicine", "La vitamine B6 prévient la neuropathie périphérique de l'isoniazide", "Le risque de névrite optique rétrobulbaire est lié à l'éthambutol", "L'isoniazide colore les liquides biologiques en orange", "Une insuffisance rénale aiguë sous rifampicine doit faire évoquer une origine immuno-allergique"], ok:[1, 2, 4], expl:["<b>Faux.</b> Inducteur enzymatique : contraception inefficace.", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Faux.</b> C'est la rifampicine.", "<b>Vrai.</b>"], retenir:"Rifampicine : induction, liquides orange, IRA immuno-allergique. INH : hépatite, neuropathie. EMB : NORB." },
+{ type:"qrm", label:"QRM", q:"Pour sa femme, asymptomatique, quels examens vont être mis en place ?", opts:["Radiographie de thorax", "IDR ou Quantiféron 8 semaines après la dernière exposition", "Hémoculture", "Scanner thoracique", "BK crachats"], ok:[0, 1], expl:["<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Faux.</b>", "<b>Faux.</b>", "<b>Faux.</b>"], retenir:"Enquête autour d'un cas : radio + IGRA/IDR à 8 semaines." },
+{ type:"qru", label:"QRU", q:"L'IGRA de son épouse est positif, radio normale, aucun symptôme. Quelle est votre attitude ?", opts:["Abstention thérapeutique en l'absence de tuberculose maladie", "Isoniazide seul pendant 3 mois", "Rifampicine seule pendant 3 mois", "Rifampicine et isoniazide pendant 3 mois", "Pyrazinamide seul pendant 4 mois"], ok:[3], expl:["<b>Faux.</b>", "<b>Faux.</b> 6 mois.", "<b>Faux.</b> 4 mois.", "<b>Vrai.</b>", "<b>Faux.</b>"], retenir:"ITL récente : RH 3 mois (ou H 6 mois, ou R 4 mois)." },
+{ type:"qrm", label:"QRM", q:"Quelques jours après le début du traitement, il crache brusquement du sang en toussant : 200 mL en 3 heures, SpO₂ 89 % en AA. Quelles sont vos propositions ?", opts:["Oxygénothérapie", "Cartographie des artères bronchiques", "Chirurgie d'exérèse d'emblée", "Traitement par antihistaminique", "Surveillance en unité de soins intensifs"], ok:[0, 1, 4], expl:["<b>Vrai.</b>", "<b>Vrai.</b> Angioscanner puis embolisation.", "<b>Faux.</b>", "<b>Faux.</b>", "<b>Vrai.</b>"], retenir:"Hémoptysie grave : O₂, USI, angioscanner, embolisation des artères bronchiques." }
+  ] },
+{ id:"QI", titre:"Questions isolées", items:"Items 146, 155",
+  intro:"",
+  qs:[
+{ type:"qrm", label:"QRM", q:"Concernant la coqueluche :", opts:["Elle se manifeste par une toux prolongée et de la fièvre", "Les personnes les plus à risque d'infection grave sont les immunodéprimés", "Le diagnostic se fait par PCR Bordetella sur un prélèvement respiratoire", "La prévention de la transmission passe notamment par l'antibiothérapie des cas", "Elle est soumise à une déclaration obligatoire"], ok:[2, 3], expl:["<b>Faux.</b> Pas de fièvre.", "<b>Faux.</b> Ce sont les nourrissons non vaccinés.", "<b>Vrai.</b>", "<b>Vrai.</b>", "<b>Faux.</b> Signalement des cas groupés seulement."], retenir:"Coqueluche : toux quinteuse sans fièvre, PCR, macrolide, nourrissons à risque." },
+{ type:"qrm", label:"QRM", q:"Concernant le tétanos :", opts:["Les personnes les plus à risque sont les enfants de moins de 15 ans", "Il se manifeste par un trismus non fébrile", "En cas de suspicion, il faut attendre la confirmation avant d'administrer les immunoglobulines", "Le taux de mortalité est de 30 %", "En cas de plaie propre chez une personne non à jour, il faut réaliser une séro-vaccination"], ok:[1, 3], expl:["<b>Faux.</b> Sujets âgés mal vaccinés.", "<b>Vrai.</b>", "<b>Faux.</b> Diagnostic clinique, traitement immédiat.", "<b>Vrai.</b>", "<b>Faux.</b> Plaie mineure propre : vaccin seul."], retenir:"Tétanos : trismus sans fièvre, diagnostic clinique, mortalité ~30 %, prévention vaccinale." },
+{ type:"qrm", label:"QRM", q:"Un homme de 36 ans consulte pour une lésion érythémateuse annulaire extensive apparue 2 semaines après une balade en forêt avec ses 3 enfants (7, 11 et 14 ans) et son épouse, asymptomatiques. Quel diagnostic évoquez-vous et comment l'étayez-vous ?", opts:["Borréliose de Lyme phase secondaire", "Érythème migrant", "Acrodermatite chronique atrophiante", "Sérologie Borrelia", "Diagnostic clinique ne nécessitant pas d'examen complémentaire"], ok:[1, 4], expl:["<b>Faux.</b>", "<b>Vrai.</b> Phase primaire localisée.", "<b>Faux.</b>", "<b>Faux.</b> Souvent négative à ce stade.", "<b>Vrai.</b>"], retenir:"Érythème migrant : diagnostic clinique, pas de sérologie, doxycycline ou amoxicilline." }
+  ] }
+]
+};
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const L="ABCDEFGHIJKLMNOPQRST";
+const KEY="conf-c4revision-v1";
+const TOTAL=60*60;
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
+let S=null, tick=null, paused=false;
+function fresh(){return{pos:0,ans:{},left:TOTAL,done:false,override:{}}}
+function img(k,alt){return `<img src="${IMGS[k]}" alt="${alt||''}" data-zoom>`}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fmt(t){t=Math.max(0,t|0);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+function show(id){["vStart","vExam","vRes","vCorr"].forEach(v=>$("#"+v).hidden=v!==id);window.scrollTo(0,0)}
+function antibio(){const r=[["Amoxicilline","S"],["Imipénème","S"],["Gentamicine","S"],["Vancomycine","S"],["Cotrimoxazole","R"],["Teicoplanine","S"],["Linézolide","S"],["Lévofloxacine","R"],["Nitrofurantoïne","R"]];
+ return `<div class="tblwrap"><table class="abg"><tr><td colspan="2"><b>ECBU</b> · urines 2e jet</td></tr><tr><td>Hématies</td><td>50/mm³</td></tr><tr><td>Cellules épithéliales</td><td>absence</td></tr><tr><td>Leucocytes</td><td>150/mm³</td></tr><tr><td>CGP en courtes chaînettes</td><td>quelques</td></tr><tr><td>Culture : <i>Enterococcus faecalis</i></td><td>10⁵/mL</td></tr><tr><td colspan="2"><b>Antibiogramme</b></td></tr>${r.map(([a,b])=>`<tr><td>${a}</td><td class="${b}">${b}</td></tr>`).join("")}</table></div>`}
+
+/* ---------- accueil ---------- */
+$("#dpList").innerHTML=EXAM.dps.map((dp,d)=>`<li data-jd="${d}" style="cursor:pointer" title="Commencer par ce dossier"><span class="id">${dp.id}</span><span>${dp.titre}</span><span class="n">${dp.qs.length} Q</span></li>`).join("");
+const saved=store.get();
+if(saved&&!saved.done&&Object.keys(saved.ans).length){$("#btnResume").hidden=false}
+if(saved&&saved.done){$("#btnResume").hidden=false;$("#btnResume").textContent="Voir mes résultats"}
+$("#btnStart").onclick=()=>{S=fresh();store.set(S);startExam()};
+$("#btnResume").onclick=()=>{S=saved;if(S.done)results();else startExam()};
+$("#btnDirect").onclick=()=>{S=S||saved||fresh();openCorr(0)};
+
+/* ---------- épreuve ---------- */
+function steps(){const el=$("#steps");if(!S||$("#vExam").hidden&&!S.done){el.innerHTML="";return}
+ const cur=Q[S.pos]?Q[S.pos].d:-1;
+ el.innerHTML=EXAM.dps.map((dp,d)=>{const qs=Q.filter(x=>x.d===d);const done=qs.every(x=>S.ans[x.d+"-"+x.i]!==undefined);return `<span data-jd="${d}" style="cursor:pointer" title="Aller à ${dp.titre}" class="${d===cur&&!S.done?'on':done?'done':''}">${dp.id}</span>`}).join("")}
+function startExam(){show("vExam");$("#timer").hidden=false;$("#btnPause").hidden=false;paused=false;$("#btnPause").textContent="Pause";renderQ();runTimer()}
+function runTimer(){clearInterval(tick);tick=setInterval(()=>{if(paused||!S||S.done)return;S.left--;drawTimer();if(S.left%5===0)store.set(S);if(S.left<=0){finish()}},1000);drawTimer()}
+function drawTimer(){const t=$("#timer");t.textContent=fmt(S.left);t.classList.toggle("low",S.left<=300)}
+$("#btnPause").onclick=()=>{paused=!paused;$("#btnPause").textContent=paused?"Reprendre":"Pause";$("#qpanel").style.filter=paused?"blur(6px)":"";$("#enonce").style.filter=paused?"blur(6px)":""};
+
+function enonceHTML(d,upto){const dp=EXAM.dps[d];let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items}</div>${dp.intro}`;
+ if(dp.introImg)h+=`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`;
+ dp.qs.forEach((q,i)=>{if(i<upto&&q.ctx){h+=`<div class="add"><div class="note">Ajouté en Q${i+1}</div>${q.ctx}${q.img?`<div class="imgs">${q.img.map(k=>img(k)).join("")}</div>`:""}${q.table==="antibio"?antibio():""}</div>`}});return h}
+
+function isFree(dp){return dp.free||/^(QI|SQI|TCS)/.test(dp.id)}
+function opened(n){const {d,i,dp}=Q[n];if(isFree(dp))return true;for(let k=0;k<i;k++){if(S.ans[d+"-"+k]===undefined)return false}return true}
+function navHTML(){return `<div class="qnav">`+EXAM.dps.map((dp,d)=>`<div class="qnav-dp"><span class="qnav-id">${dp.id}${isFree(dp)?"":" 🔒"}</span>`+Q.map((x,n)=>({x,n})).filter(o=>o.x.d===d).map(({x,n})=>{const k=x.d+"-"+x.i;const done=S.ans[k]!==undefined;const ok=opened(n);return `<button class="qn${n===S.pos?" cur":""}${done?" done":""}" data-n="${n}" ${ok?"":"disabled"} title="${ok?"":"Validez les questions précédentes du dossier"}">${x.i+1}</button>`}).join("")+`</div>`).join("")+`</div>`}
+function renderQ(){
+ if(S.pos>=Q.length)S.pos=Q.length-1;
+ const {d,i,q,dp}=Q[S.pos];steps();
+ const k=d+"-"+i, prev=S.ans[k], answered=prev!==undefined, free=isFree(dp), locked=answered&&!free;
+ $("#enonce").innerHTML=enonceHTML(d,i);
+ const type=q.label||{qrm:"QRM",qru:"QRU",qroc:"QROC",qzone:"QZONE",info:"QZONE · neutralisée",tcs:"TCS"}[q.type];
+ let h=navHTML();
+ h+=`<div class="qhead"><span class="qnum">${dp.id} · Q${i+1}/${dp.qs.length}</span><span class="tag">${type}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}<span class="spacer"></span><span class="note">${S.pos+1} / ${Q.length}</span></div>`;
+ if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+ if(q.img&&q.type!=="qzone")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+ if(q.table==="antibio")h+=antibio();
+ h+=`<div class="qtext">${q.q}</div>`;
+ const pa=Array.isArray(prev)?prev:[];
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const t=q.type==="qrm"?"checkbox":"radio";
+  h+=`<ul class="opts">${q.opts.map((o,j)=>`<li class="opt"><label for="o${j}"><input type="${t}" name="opt" id="o${j}" value="${j}" ${pa.includes(j)?"checked":""} ${locked?"disabled":""}><span class="L">${L[j]}</span><span>${o}</span></label></li>`).join("")}</ul>`}
+ else if(q.type==="qroc"){h+=`<div class="qroc"><label class="note" for="qroc">Réponse courte (quelques mots)</label><input id="qroc" autocomplete="off" placeholder="Votre réponse" value="${answered&&prev?esc(prev):""}" ${locked?"disabled":""}></div>`}
+ else if(q.type==="self"){h+=`<p class="note">Question d'image : la seule copie du sujet est annotée, l'image est donc donnée en correction. Réfléchis à ta réponse, puis valide ; tu t'auto-noteras en correction.</p>`}
+
+ else if(q.type==="info"){h+=`<p class="note">Question neutralisée à l'épreuve : validez pour continuer (1 point pour tous).</p>`}
+ let st="";
+ if(locked)st=`<p class="lockmsg">🔒 Réponse validée : dans un dossier progressif, elle n'est plus modifiable. Vous pouvez la relire.</p>`;
+ else if(answered&&free)st=`<p class="savedmsg">✓ Réponse enregistrée. Vous pouvez la modifier jusqu'à la fin de l'épreuve.</p>`;
+ else if(!free)st=`<p class="note">Dossier progressif : une fois validée, la réponse ne pourra plus être modifiée.</p>`;
+ h+=st;
+ const nAns=Object.keys(S.ans).length;
+ h+=`<div class="actions navrow"><button class="btn" id="bPrev" ${S.pos===0?"disabled":""}>◀ Précédente</button>${locked?"":`<button class="btn primary" id="btnVal">${answered?"Enregistrer la modification":"Valider"}</button>`}<button class="btn" id="bNext" ${S.pos>=Q.length-1||!opened(S.pos+1)?"disabled":""}>Suivante ▶</button><span class="spacer"></span><button class="btn ghost" id="bEnd">Terminer l'épreuve (${nAns}/${Q.length})</button></div>`;
+ h+=`<div class="confirm" id="conf" hidden><span id="confTxt">Réponse définitive ?</span><button class="btn primary small" id="ok">Confirmer</button><button class="btn small" id="no">Modifier</button></div>`;
+ $("#qpanel").innerHTML=h;
+ $("#qpanel").querySelectorAll(".qn").forEach(b=>b.onclick=()=>{S.pos=+b.dataset.n;store.set(S);renderQ();window.scrollTo(0,0)});
+ $("#bPrev").onclick=()=>{S.pos--;store.set(S);renderQ();window.scrollTo(0,0)};
+ $("#bNext").onclick=()=>{S.pos++;store.set(S);renderQ();window.scrollTo(0,0)};
+ $("#bEnd").onclick=()=>{const left=Q.length-Object.keys(S.ans).length;if(confirmEnd(left))finish()};
+ if(locked)return;
+ let a=null,empty=true;
+ const read=()=>{if(q.type==="qrm")a=[...document.querySelectorAll("input[name=opt]:checked")].map(x=>+x.value);
+  else if(q.type==="qru"||q.type==="tcs"){const c=document.querySelector("input[name=opt]:checked");a=c?[+c.value]:[]}
+  else if(q.type==="qroc")a=$("#qroc").value.trim();
+  else a=true;
+  empty=(Array.isArray(a)&&!a.length)||a===""||a==null};
+ const save=()=>{S.ans[k]=empty?null:a;if(S.pos<Q.length-1&&opened(S.pos+1))S.pos++;store.set(S);renderQ();window.scrollTo(0,0)};
+ $("#btnVal").onclick=()=>{read();
+  if(free){save();return}
+  $("#confTxt").textContent=(empty?"Aucune réponse : la question vaudra 0. ":"")+"Réponse définitive (non modifiable ensuite) ?";
+  $("#btnVal").hidden=true;$("#conf").hidden=false;$("#ok").focus()};
+ $("#no").onclick=()=>{$("#conf").hidden=true;$("#btnVal").hidden=false};
+ $("#ok").onclick=save;
+}
+function confirmEnd(left){const box=$("#conf");$("#confTxt").textContent=(left?left+" question(s) sans réponse. ":"")+"Rendre la copie et voir la note ?";box.hidden=false;const v=$("#btnVal");if(v)v.hidden=true;$("#ok").onclick=()=>finish();$("#no").onclick=()=>{box.hidden=true;if(v)v.hidden=false};return false}
+function jumpDp(d){const n=Q.findIndex(x=>x.d===d);if(n<0)return;let m=n;while(m+1<Q.length&&Q[m+1].d===d&&S.ans[Q[m].d+"-"+Q[m].i]!==undefined)m++;S.pos=m;store.set(S);if($("#vExam").hidden)startExam();else{renderQ();window.scrollTo(0,0)}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-jd]");if(!t)return;if(!S||S.done){S=fresh();store.set(S)}jumpDp(+t.dataset.jd)});
+
+/* ---------- notation ---------- */
+function inPoly(x,y,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim()}
+function grade(d,i){const q=EXAM.dps[d].qs[i];let a=S.ans[d+"-"+i];const k=d+"-"+i;
+ if(S.override&&S.override[k]!==undefined)return S.override[k];
+ if(a==null)return 0;
+ if(q.type==="qru")return a.length===1&&a[0]===q.ok[0]?1:0;
+ if(q.type==="tcs")return a.length===1?q.w[a[0]]:0;
+ if(q.type==="qrm"){if(q.neut)a=a.filter(x=>!q.neut.includes(x));if(!a.length)return 0;
+  if((q.inacc||[]).some(x=>a.includes(x)))return 0;
+  if((q.indisp||[]).some(x=>!a.includes(x)))return 0;
+  let n=0;for(let k2=0;k2<q.opts.length;k2++){if(a.includes(k2)!==q.ok.includes(k2))n++}
+  if(/QRP/i.test((q.label||'')+' '+(q.q||'')+' '+(q.tag||''))||q.qrp||q.opts.length>5){const g=a.filter(x=>q.ok.includes(x)).length,ex=Math.max(0,a.length-q.ok.length);return Math.max(0,(g-ex)/q.ok.length)}return n===0?1:n===1?.5:n===2?.2:0}
+ if(q.type==="info")return 1;
+ if(q.type==="self")return 0;
+ if(q.type==="qroc"){const s=norm(a);if(q.kw){let m=0;q.kw.forEach(([kk,v])=>{if(s.includes(norm(kk)))m=Math.max(m,v)});return m}return q.keys.some(kk=>s.includes(norm(kk)))?1:0}
+ if(q.type==="qzone"){return inPoly(a.x*q.zoneW,a.y*q.zoneH,q.zone)?1:0}
+ return 0}
+function f1(x){return (Math.round(x*100)/100).toString().replace(".",",")}
+
+function finish(){clearInterval(tick);S.done=true;store.set(S);$("#timer").hidden=true;$("#btnPause").hidden=true;results()}
+function results(){show("vRes");steps();let tot=0,max=Q.length;const byDp=EXAM.dps.map(()=>[0,0]),byR={A:[0,0],B:[0,0]};
+ Q.forEach(({d,i,q})=>{const g=grade(d,i);tot+=g;byDp[d][0]+=g;byDp[d][1]++;if(q.rang){byR[q.rang][0]+=g;byR[q.rang][1]++}});
+ $("#sBig").innerHTML=`${f1(tot/max*20)}<small> / 20</small>`;
+ const used=TOTAL-S.left;
+ $("#sSub").textContent=`${f1(tot)} points sur ${max} · temps utilisé ${fmt(used)}`;
+ $("#sBars").innerHTML=EXAM.dps.map((dp,d)=>`<div class="barrow"><span class="mono">${dp.id}</span><div class="track"><div class="fill" style="width:${byDp[d][0]/byDp[d][1]*100}%"></div></div><span class="v">${f1(byDp[d][0])}/${byDp[d][1]}</span></div>`).join("")+
+  ["A","B"].filter(r=>byR[r][1]).map(r=>`<div class="barrow"><span><span class="rk ${r.toLowerCase()}">${r}</span></span><div class="track"><div class="fill" style="width:${byR[r][0]/byR[r][1]*100}%;background:var(--rk${r})"></div></div><span class="v">${f1(byR[r][0])}/${byR[r][1]}</span></div>`).join("");
+ $("#sGrid").innerHTML=Q.map(({d,i,dp},n)=>{const g=grade(d,i);return `<button class="${g===1?'s1':g===0?'s0':'sp'}" data-go="${d}-${i}">${dp.id.replace("DP","")}.${i+1} · ${f1(g)}</button>`}).join("");
+ $("#sGrid").querySelectorAll("button").forEach(b=>b.onclick=()=>{const[d,i]=b.dataset.go.split("-").map(Number);openCorr(d,i)});
+}
+$("#btnCorr").onclick=()=>openCorr(0);
+$("#btnAgain").onclick=()=>{store.clear();S=fresh();store.set(S);startExam()};
+$("#btnBackRes").onclick=()=>{if(S&&S.done)results();else show("vStart")};
+$("#btnHome").onclick=()=>{show("vStart")};
+
+/* ---------- correction ---------- */
+let curD=0;
+function openCorr(d,i){show("vCorr");steps();curD=d;
+ $("#tabs").innerHTML=EXAM.dps.map((dp,k)=>`<button role="tab" aria-selected="${k===d}" data-d="${k}">${dp.id}</button>`).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>openCorr(+b.dataset.d));
+ drawCorr(d);
+ if(i!==undefined){const el=document.getElementById("cq-"+d+"-"+i);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),30)}
+}
+function drawCorr(d){const dp=EXAM.dps[d];const answered=S&&Object.keys(S.ans).length>0;
+ let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items}</div><details class="enon"><summary>Énoncé initial</summary>${dp.intro}${dp.introImg?`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`:""}</details>`;
+ dp.qs.forEach((q,i)=>{const k=d+"-"+i;const a=S?S.ans[k]:undefined;const has=a!==undefined;const g=has?grade(d,i):null;
+  const type=q.label||{qrm:"QRM",qru:"QRU",qroc:"QROC",qzone:"QZONE",info:"QZONE · neutralisée",tcs:"TCS"}[q.type];
+  h+=`<div class="cq" id="cq-${k}"><div class="qhead"><span class="qnum">Q${i+1}</span><span class="tag">${type}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}${has?`<span class="pts ${g===1?'s1':g===0?'s0':'sp'}">${f1(g)} pt</span>`:""}</div>`;
+  if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+  if(q.img&&q.type!=="qzone")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+  if(q.table==="antibio")h+=antibio();
+  h+=`<div class="qtext">${q.q}</div>`;
+  if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const mine=Array.isArray(a)?a:[];
+   q.opts.forEach((o,j)=>{const ok=q.ok.includes(j),me=mine.includes(j);
+    let cls=has?(ok&&me?"good":ok&&!me?"miss":!ok&&me?"bad":""):(ok?"good":"");
+    let tagx=(q.indisp||[]).includes(j)?" · indispensable":(q.inacc||[]).includes(j)?" · inacceptable":"";
+    h+=`<div class="copt ${cls}"><span class="mk">${ok?"✓":"✗"}</span><span class="mk">${L[j]}</span><span class="tx">${o}${has&&me?` <span class="mine">· coché${tagx}</span>`:tagx?`<span class="mine">${tagx}</span>`:""}</span><div class="ex">${q.expl[j]}</div></div>`});
+  } else if(q.type==="qroc"){
+   h+=`<div class="free ${has?(g===1?'s1':g?'sp':'s0'):''}" style="background:${has?'':'var(--soft)'}"><b>Votre réponse :</b> ${has&&a?esc(a):"<i>aucune</i>"}<br><b>Attendu :</b> ${q.attendu}</div>`;
+   if(has)h+=`<div class="row" style="margin-top:8px"><span class="note">Correction automatique par mots-clés.</span><button class="btn small" data-ov="${k}" data-v="${g?0:1}">${g?"Compter faux":"Ma réponse est juste"}</button></div>`;
+   h+=`<div style="margin-top:10px">${q.expl}</div>`;
+  } else if(q.type==="self"){
+   h+=`${q.cimg?`<div class="imgs">${img(q.cimg)}</div>`:""}<p><b>Attendu :</b> ${q.attendu}</p>${q.expl}`;if(has)h+=`<div class="row" style="margin-top:8px"><span class="note">Auto-évaluation :</span><button class="btn small" data-ov="${k}" data-v="1">J'avais juste</button><button class="btn small" data-ov="${k}" data-v="0.5">À moitié</button><button class="btn small" data-ov="${k}" data-v="0">J'avais faux</button></div>`;
+  } else if(q.type==="info"){
+   h+=`<p><b>Attendu :</b> ${q.attendu}</p>${q.expl}`;
+  } else if(q.type==="qzone"){
+   const pts=q.zone.map(p=>`${p[0]/q.zoneW*100},${p[1]/q.zoneH*100}`).join(" ");
+   h+=`<div class="zonebox" style="cursor:default"><img src="${IMGS[q.img[0]]}" alt="Scanner abdominal"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts}" fill="rgba(46,160,90,.35)" stroke="#2ea05a" stroke-width=".6"/></svg>${has&&a?`<div class="pin" style="left:${a.x*100}%;top:${a.y*100}%"></div>`:""}</div>`;
+   h+=`<p><b>Attendu :</b> ${q.attendu}</p>${q.expl}`;
+  }
+  if(q.fig)h+=`<div class="imgs" style="align-items:flex-end">${img(q.fig[0],q.fig[1])}<span class="note" style="max-width:260px">${q.fig[1]}</span></div>`;
+  h+=`<div class="retenir"><b class="h">À retenir</b>${q.retenir}</div></div>`;
+ });
+ if(!answered)h=`<p class="note" style="margin-top:0">Mode correction seule : les bonnes réponses sont en vert.</p>`+h;
+ $("#corrMain").innerHTML=h;
+ $("#corrMain").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);drawCorr(d)});
+ $("#course").innerHTML=`<div class="row"><h3>Cours résumé · ${dp.id}</h3><span class="spacer"></span><button class="btn small coursebtn" id="cToggle">Afficher</button></div><div class="cbody">${dp.cours.replace(/data-img="(\w+)"/g,(m,k)=>`src="${IMGS[k]}" data-zoom`)}</div><p class="small" style="margin-top:14px">Sources : corrigé officiel de l'épreuve (UE8.2, mars 2024) ; explications rédigées d'après le Collège de cardiologie.</p>`;
+ const c=$("#course");if(matchMedia("(max-width:860px)").matches){c.classList.add("collapsed");const t=$("#cToggle");t.onclick=()=>{c.classList.toggle("collapsed");t.textContent=c.classList.contains("collapsed")?"Afficher":"Masquer"}}
+}
+
+/* ---------- zoom ---------- */
+document.addEventListener("click",e=>{const t=e.target;if(t.matches&&t.matches("img[data-zoom]")){$("#zoomImg").src=t.src;$("#zoom").hidden=false}});
+$("#zoom").onclick=()=>{$("#zoom").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#zoom").hidden=true});
+})();
+</script>
+
+<a id="backhome" href="https://claude.ai/artifact/AyURWrvKSRSCTovBWNTyVK" target="_top" style="position:fixed;left:12px;bottom:12px;z-index:9999;background:#1c1c1a;color:#fff;padding:8px 12px;border-radius:99px;font:600 13px system-ui;text-decoration:none;opacity:.85">← Hub annales</a>

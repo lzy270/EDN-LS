@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arbre interactif · Infections urinaires (items 161 + 28)</title>
+<style>
+:root{--bg:#f3f6f9;--card:#fff;--ink:#16202c;--mut:#5b6b7c;--line:#dbe3ea;--acc:#0f766e;--accs:#e2f4f1;
+--g:#17803d;--gs:#e8f7ee;--o:#b45309;--os:#fff1e3;--r:#b91c1c;--rs:#fdecec;--b:#1d4ed8;--bs:#eaf2fe;--v:#6d28d9;--vs:#f2ecfd;--p:#a3245f;--ps:#fdf0f6}
+@media (prefers-color-scheme:dark){:root{--bg:#0e141b;--card:#161f2a;--ink:#e6ecf3;--mut:#9aa7b6;--line:#2a3644;--acc:#2dd4bf;--accs:#123530;
+--g:#5fd08f;--gs:#12301f;--o:#f2b45a;--os:#3a2a12;--r:#ff8a80;--rs:#3a1a18;--b:#7fb0ff;--bs:#15284a;--v:#c4a6ff;--vs:#2a1f45;--p:#f59ac4;--ps:#3a1a2a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(120deg,#0f3b2e,#0f766e 60%,#14b8a6);color:#fff;padding:18px 20px}
+header .in{max-width:1400px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:21px;line-height:1.2}header p{margin:3px 0 0;font-size:13.5px;opacity:.9}
+.tabs{margin-left:auto;display:flex;gap:6px}
+.tabs button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:7px 14px;font:600 13.5px system-ui;cursor:pointer}
+.tabs button.on{background:#fff;color:#0f3b2e}
+main{max-width:1400px;margin:0 auto;padding:18px 16px 60px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px;font-size:13.5px}
+.crumbs button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:4px 11px;cursor:pointer;font:inherit}
+.crumbs button:hover{border-color:var(--acc)}
+.crumbs .sep{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.step{font:700 12px system-ui;letter-spacing:.06em;color:var(--acc);text-transform:uppercase}
+.q{font-size:22px;font-weight:700;margin:6px 0 4px;line-height:1.3}
+.help{color:var(--mut);font-size:14.5px;margin:6px 0 2px}
+.help ul{margin:6px 0;padding-left:20px}.help li{margin:2px 0}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;cursor:pointer;font:inherit;color:inherit;transition:border-color .12s,background .12s}
+.opt:hover,.opt:focus-visible{border-color:var(--acc);background:var(--accs);outline:none}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accs);color:var(--acc);font-weight:700;font-size:14px}
+.opt .t{font-weight:600}.opt .s{display:block;font-size:13.5px;color:var(--mut);font-weight:400}
+.leaf{border-width:2px}
+.leaf.g{border-color:var(--g);background:linear-gradient(var(--gs),var(--gs)) top/100% 70px no-repeat,var(--card)}
+.leaf.o{border-color:var(--o);background:linear-gradient(var(--os),var(--os)) top/100% 70px no-repeat,var(--card)}
+.leaf.r{border-color:var(--r);background:linear-gradient(var(--rs),var(--rs)) top/100% 70px no-repeat,var(--card)}
+.leaf.v{border-color:var(--v);background:linear-gradient(var(--vs),var(--vs)) top/100% 70px no-repeat,var(--card)}
+.leaf.p{border-color:var(--p);background:linear-gradient(var(--ps),var(--ps)) top/100% 70px no-repeat,var(--card)}
+.leaf.b{border-color:var(--b);background:linear-gradient(var(--bs),var(--bs)) top/100% 70px no-repeat,var(--card)}
+.ttl{font-size:23px;font-weight:800;margin:2px 0 2px}
+.leaf.g .ttl{color:var(--g)}.leaf.o .ttl{color:var(--o)}.leaf.r .ttl{color:var(--r)}.leaf.v .ttl{color:var(--v)}.leaf.p .ttl{color:var(--p)}.leaf.b .ttl{color:var(--b)}
+.sub{color:var(--mut);font-size:14.5px;margin-bottom:10px}
+.sec{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.sec h3{margin:0 0 6px;font-size:15.5px;display:flex;align-items:center;gap:7px}
+.sec ul{margin:0;padding-left:20px}.sec li{margin:3px 0}
+.rk{display:inline-block;font:700 11px system-ui;color:#fff;border-radius:4px;padding:1px 5px;margin-left:4px}.rk.A{background:#d32f2f}.rk.B{background:#ef8a17}
+.tip{margin-top:14px;background:#0f3b2e;color:#e6fffa;border-radius:12px;padding:11px 14px;font-size:14.5px}.tip b{color:#5eead4}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 15px;font:600 14px system-ui;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{border-color:var(--acc)}
+.map{font-size:14.5px}
+.map ul{list-style:none;margin:0;padding-left:20px;border-left:2px solid var(--line)}
+.map>ul{padding-left:0;border:0}
+.map li{margin:4px 0;position:relative}
+.map .mq{font-weight:700}
+.map .ma{color:var(--mut);font-size:13px}
+.map a{color:var(--acc);font-weight:600;text-decoration:none;cursor:pointer}.map a:hover{text-decoration:underline}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+footer{max-width:1400px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:12.5px}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
+
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar .hint{color:var(--mut);font-size:13.5px;margin-left:auto}
+.wrapT{overflow-x:auto;padding:6px 2px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.tree{min-width:max-content;padding:10px 14px}
+.tree ul{padding-top:16px;position:relative;margin:0;display:flex;justify-content:center;padding-left:0}
+.tree li{list-style:none;position:relative;padding:16px 6px 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;border-top:2px solid var(--ln);width:50%;height:16px}
+.tree li::after{right:auto;left:50%;border-left:2px solid var(--ln)}
+.tree li:only-child::after,.tree li:only-child::before{display:none}
+.tree li:only-child{padding-top:0}
+.tree li:first-child::before,.tree li:last-child::after{border:0 none}
+.tree li:last-child::before{border-right:2px solid var(--ln);border-radius:0 8px 0 0}
+.tree li:first-child::after{border-radius:8px 0 0 0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--ln);width:0;height:16px}
+.tree>ul{padding-top:0}
+:root{--ln:#8a9aab}
+.e{display:inline-block;font-size:12px;font-weight:700;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:2px 9px;max-width:170px;line-height:1.3}
+.arr{width:2px;height:10px;background:var(--ln);margin:0 auto}
+.arr+.tip2,.ah{width:0;height:0;border:6px solid transparent;border-top:8px solid var(--ln);border-bottom:0;margin:0 auto 2px}
+.e.click{cursor:pointer;border-style:dashed;opacity:.85}.e.click:hover{border-color:var(--acc);opacity:1}.e .plus{color:var(--acc);font-weight:700}
+.nd{display:inline-block;max-width:210px;border-radius:11px;padding:8px 11px;border:2px solid var(--line);background:var(--card);text-align:left;cursor:pointer;font-size:13.5px;line-height:1.35;transition:transform .1s,box-shadow .1s}
+.nd:hover{box-shadow:0 2px 10px rgba(0,0,0,.12);transform:translateY(-1px)}
+.nd .t{display:block;font-weight:800;font-size:14px}
+.nd .s{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.nd .more{display:block;font-size:11.5px;color:var(--acc);font-weight:700;margin-top:4px}
+.nd.qn{background:var(--bg);border-color:#94a3b8}
+.nd.qn.open{border-color:var(--acc);background:var(--accs)}
+.nd.lf.g{background:var(--gs);border-color:var(--g)}.nd.lf.g .t{color:var(--g)}
+.nd.lf.o{background:var(--os);border-color:var(--o)}.nd.lf.o .t{color:var(--o)}
+.nd.lf.r{background:var(--rs);border-color:var(--r)}.nd.lf.r .t{color:var(--r)}
+.nd.lf.v{background:var(--vs);border-color:var(--v)}.nd.lf.v .t{color:var(--v)}
+.nd.lf.p{background:var(--ps);border-color:var(--p)}.nd.lf.p .t{color:var(--p)}
+.nd.lf.b{background:var(--bs);border-color:var(--b)}.nd.lf.b .t{color:var(--b)}
+.nd.sel{outline:3px solid var(--acc);outline-offset:2px}
+.nd.dim{opacity:.45}
+.panel{margin:16px auto 0;max-width:900px}
+.helpbox{margin-top:16px}
+.legend{margin:10px 2px 0}
+
+.vig{background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.vig .hd2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vig .num{font:700 12px system-ui;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.vig .score{margin-left:auto;font:700 13px system-ui;background:var(--accs);color:var(--acc);border-radius:14px;padding:3px 10px}
+.vig .txt{font-size:17px;margin-top:6px;line-height:1.5}
+.ans{cursor:pointer;border:2px dashed var(--acc)!important;background:var(--card)!important;color:var(--ink)!important;font-size:13px!important;padding:6px 11px!important;max-width:190px}
+.ans:hover{background:var(--accs)!important}
+.ans.bad{border-color:var(--r)!important;background:var(--rs)!important;color:var(--r)!important;text-decoration:line-through;cursor:default}
+.ans.good{border-style:solid!important;border-color:var(--g)!important;background:var(--gs)!important;color:var(--g)!important}
+.nd.mystery{background:var(--accs);border:2px dashed var(--acc);cursor:default}
+.fb{margin-top:12px;border-radius:12px;padding:10px 14px;font-size:14.5px}
+.fb.ko{background:var(--rs);color:var(--ink);border:1px solid var(--r)}
+.fb.ok{background:var(--gs);border:1px solid var(--g)}
+.qcm{display:grid;gap:8px;margin-top:10px}
+.qcm button{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 13px;font:inherit;font-size:14.5px;cursor:pointer}
+.qcm button:hover{border-color:var(--acc)}
+.qcm button.good{border-color:var(--g);background:var(--gs);font-weight:700}
+.qcm button.bad{border-color:var(--r);background:var(--rs)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.shake{animation:shake .25s 2}
+</style></head><body>
+<header><div class="in"><div><h1>🌳 Infections urinaires · arbre interactif</h1><p>Item 161 (enfant, adulte) + item 28 (grossesse)</p></div><div class="tabs"><button id="mEx" class="on">🌳 Explorer</button><button id="mCa">🩺 Cas cliniques</button></div></div></header>
+<main>
+<div id="caseTop"></div><div class="bar" id="exBar"><button class="btn pri" id="bReset">↺ Repartir du début</button><button class="btn" id="bAll">Tout déplier</button><span class="hint">Case grise = question · case colorée = conduite à tenir</span></div>
+<div class="wrapT"><div class="tree" id="tree"></div></div>
+<div class="legend"><span><span class="dot" style="background:var(--g)"></span>simple / ambulatoire</span><span><span class="dot" style="background:var(--o)"></span>à risque</span><span><span class="dot" style="background:var(--r)"></span>grave / urgence</span><span><span class="dot" style="background:var(--p)"></span>grossesse</span><span><span class="dot" style="background:var(--v)"></span>cas particulier</span><span><span class="dot" style="background:var(--b)"></span>diagnostic</span></div>
+<div id="panel" class="panel"></div>
+</main><footer>Sources : LiSA 2026 item 161 (OIC-161, UNESS / CNCEM) · Collège des universitaires de maladies infectieuses (Pilly) et recommandations SPILF · CNGOF / SPILF pour l'item 28. </footer>
+<script>
+const FDR_COMPL=`<ul><li><b>Anomalie de l'arbre urinaire</b> (malformation, reflux, vessie neurologique, lithiase, sonde…)</li><li><b>Âge &gt; 75 ans</b>, ou &gt; 65 ans <b>fragile</b> (≥ 3 critères de Fried)</li><li><b>Insuffisance rénale</b> sévère (DFG &lt; 30 mL/min)</li><li><b>Immunodépression grave</b></li><li>(Homme et grossesse : toujours à risque, traités dans leur branche)</li><li>⚠️ Le <b>diabète n'est plus</b> un facteur de risque de complication</li></ul>`;
+const GRAV=`<ul><li><b>Sepsis</b> : qSOFA ≥ 2 → PAS ≤ 100 mmHg, FR ≥ 22/min, GCS ≤ 14</li><li><b>Choc septique</b></li><li><b>Obstacle</b> à drainer (colique néphrétique fébrile)</li></ul>`;
+const BLSE=`<ul><li>Infection ou colonisation à <b>BLSE &lt; 3 mois</b></li><li><b>Amox-clav, C2G-C3G ou fluoroquinolone &lt; 3 mois</b></li><li><b>Hospitalisation &lt; 3 mois</b> ou vie en institution de long séjour</li><li><b>Voyage</b> en zone d'endémie (sud de l'Europe, Méditerranée, Moyen-Orient, Inde, Asie du Sud-Est)</li></ul>`;
+const IUM_COMMUN={h:"🔁 Pour toute infection urinaire de l'homme",i:["<b>Bilan</b> : ECBU avec antibiogramme (seuil ≥ 10³ UFC/mL) · hémocultures si fièvre · <b>échographie</b> des voies urinaires (voie sus-pubienne) en urgence si douleur lombaire, rétention ou sepsis · TR doux, sans massage","<b>Relais oral</b> : fluoroquinolone ou cotrimoxazole de préférence (bonne diffusion dans la prostate)","<b>Durée : 14 jours</b> si FQ, cotrimoxazole ou C3G IV · <b>21 jours</b> pour les autres molécules","<b>Chercher la cause</b> : hyperplasie bénigne de prostate, sténose de l'urètre, vessie qui se contracte mal…"]};
+const GROSS_SUIVI={h:"📅 Suivi",i:["<b>ECBU de contrôle 8-10 jours après la fin</b> du traitement","puis <b>ECBU tous les mois jusqu'à l'accouchement</b>"]};
+
+const N={
+root:{q:"Qui est le patient ?",help:"Le terrain change tout : l'homme et la femme enceinte sont toujours « à risque de complication ».",o:[["Femme adulte, non enceinte","","f"],["Femme enceinte","item 28","g"],["Homme","infection urinaire masculine","h"],["Enfant","","c"]]},
+f:{q:"Qu'est-ce qu'elle présente ?",o:[["Brûlures, pollakiurie, urgenturies","sans fièvre ni douleur lombaire","cy"],["Fièvre ± douleur lombaire","± nausées, vomissements","pn"],["Aucun symptôme, mais ECBU positif","bactériurie découverte par hasard","L_colo"],["Sujet âgé avec un tableau atypique","confusion, chute, perte d'autonomie…","L_age"]]},
+cy:{q:"Fait-elle au moins 4 cystites par an ?",o:[["Oui, ≥ 4 épisodes par an","","L_recid"],["Non, épisode isolé","","cyr"]]},
+cyr:{q:"A-t-elle un facteur de risque de complication ?",help:FDR_COMPL,o:[["Non, aucun","","L_cs"],["Oui, au moins un","","cyw"]]},
+cyw:{q:"Peut-on attendre le résultat de l'antibiogramme ?",help:"Si les symptômes sont supportables, on préfère traiter d'emblée avec la bonne molécule (épargne des antibiotiques à large spectre).",o:[["Oui, on peut différer","","L_crd"],["Non, trop gênant","","L_crp"]]},
+pn:{q:"Y a-t-il un signe de gravité ?",help:GRAV,o:[["Oui","","pg"],["Non","","pr"]]},
+pr:{q:"A-t-elle un facteur de risque de complication ?",help:FDR_COMPL,o:[["Non, aucun","","L_ps"],["Oui, au moins un","","L_pr"]]},
+pg:{q:"A-t-elle un facteur de risque de BLSE ?",help:BLSE,o:[["Non","","L_pg"],["Oui","","L_pgb"]]},
+h:{q:"Quel est le tableau ?",help:"Toute infection urinaire de l'homme est à risque de complication. La fièvre ± frissons avec des signes urinaires = ex-« prostatite aiguë ».",o:[["Rétention aiguë d'urine","globe vésical","L_hrau"],["Sepsis ou choc septique","qSOFA ≥ 2","L_hg"],["Fièvre, ou immunodépression","sans sepsis","L_hp"],["Pas de fièvre, peu de signes","« cystite-like »","L_hd"]]},
+g:{q:"Qu'est-ce qu'elle présente ?",help:"Attention : la pollakiurie est physiologique au 3e trimestre.",o:[["Rien, mais ECBU positif","colonisation ≥ 10⁵ UFC/mL","L_gc"],["Brûlures, pollakiurie, sans fièvre","","L_gcy"],["Fièvre ± douleur lombaire","","L_gp"]]},
+c:{q:"Quel est le tableau ?",help:"Penser à l'infection urinaire devant une <b>fièvre isolée</b> : avant 3 mois, si elle dure ≥ 48 h, ou s'il y a une uropathie ou un antécédent d'IU. Nourrisson : mauvaise prise alimentaire, vomissements, ictère.",o:[["Fièvre (± lombalgie chez le grand enfant)","suspicion de pyélonéphrite","cdg"],["Signes urinaires sans fièvre","grand enfant : brûlures, pollakiurie, fuites","L_ccy"]]},
+cdg:{q:"Comment confirmer ?",help:"Le mode de recueil conditionne la fiabilité du résultat.",o:[["Enfant de moins de 1 mois, ou signe de gravité","","L_cdx1"],["Enfant de plus de 1 mois, sans gravité","","L_cdx2"]]},
+cpn:{q:"Hospitaliser et traiter par IV ?",help:"<ul><li><b>&lt; 3 mois</b></li><li><b>Signe de gravité</b> (sepsis, déshydratation, retentissement alimentaire)</li><li><b>Facteur de risque</b> : uropathie, PNA récente, immunodépression, lithiase</li><li><b>Doute sur la prise orale</b> ou surveillance à domicile difficile</li></ul>",o:[["Oui, au moins un de ces critères","","L_civ"],["Non, aucun","","L_cpo"]]},
+
+L_cs:{c:"g",t:"Cystite simple",s:"Femme sans facteur de risque · rang A",x:[
+ {h:"🧪 Examens",i:["<b>BU seule</b> (leucocytes ± nitrites) · pas d'ECBU","La BU oriente, <b>la clinique prime</b>"]},
+ {h:"💊 Traitement probabiliste",i:["1. <b>Fosfomycine-trométamol</b> en dose unique","2. <b>Pivmécillinam</b> 3 jours","Sinon : ECBU pour choisir","⛔ <b>Jamais de fluoroquinolone</b> dans une cystite"]},
+ {h:"📈 Évolution",i:["Guérison en 72 h au plus","Échec → <b>ECBU</b> (bactérie résistante ?) ou autre diagnostic","Une cystite simple ne devient (presque) jamais une PNA (&lt; 1 %)"]}],
+ tip:"Guérison spontanée dans plus de la moitié des cas à 1 mois : l'antibiotique sert à <b>raccourcir les symptômes</b>."},
+L_crd:{c:"o",t:"Cystite à risque · traitement différé",s:"On attend l'antibiogramme · d'après le Collège",x:[
+ {h:"🧪 Examens",i:["BU possible, <b>ECBU avec antibiogramme systématique</b>","Pas d'imagerie"]},
+ {h:"💊 Traitement adapté à l'antibiogramme",i:["1. <b>Amoxicilline</b>","2. <b>Pivmécillinam</b>","3. <b>Nitrofurantoïne</b>","puis fosfomycine (J1-J3-J5), triméthoprime…","<b>7 jours</b>"]}]},
+L_crp:{c:"o",t:"Cystite à risque · traitement immédiat",s:"Probabiliste puis adaptation · d'après le Collège",x:[
+ {h:"🧪 Examens",i:["<b>ECBU avec antibiogramme</b> avant de traiter","Pas d'imagerie"]},
+ {h:"💊 Probabiliste",i:["<b>Nitrofurantoïne</b> ou <b>fosfomycine</b>","puis <b>adaptation</b> à l'antibiogramme","durée totale : <b>7 jours</b> (fosfomycine J1-J3-J5)"]}]},
+L_recid:{c:"v",t:"Cystites récidivantes",s:"≥ 4 épisodes par an · rang B",x:[
+ {h:"🔍 Bilan",i:["<b>Prouver</b> l'infection : ECBU lors d'un épisode","<b>Calendrier mictionnel</b> (élimine les fausses cystites : hyperactivité vésicale…)","Échographie avec <b>résidu post-mictionnel</b>, débitmétrie","Ménopausée, fumeuse, hématurie → penser <b>tumeur de vessie</b>"]},
+ {h:"🛡️ Prévention",i:["<b>Boire plus</b> : la seule mesure prouvée","Miction après les rapports, arrêt des <b>spermicides</b>","Canneberge (≥ 36 mg/j de proanthocyanidines), œstrogènes locaux après la ménopause"]},
+ {h:"💊 Si plus d'un épisode par mois malgré tout",i:["<b>Antibioprophylaxie</b> : triméthoprime en continu, ou fosfomycine 1 sachet/semaine, ou autour des rapports","À réévaluer régulièrement"]}]},
+L_colo:{c:"b",t:"Colonisation urinaire",s:"Bactériurie asymptomatique · rang A",x:[
+ {h:"✋ Conduite",i:["<b>On ne traite pas</b>","On ne fait pas d'ECBU sans symptôme"]},
+ {h:"⚠️ Deux exceptions",i:["<b>Grossesse</b> → branche « Femme enceinte »","<b>Chirurgie urologique</b> au contact de l'urine à venir"]}],
+ tip:"Très fréquente chez le sujet âgé, le diabétique et le porteur de sonde : un ECBU positif sans symptôme n'est pas une infection."},
+L_age:{c:"b",t:"Sujet âgé · tableau atypique",s:"Diagnostic de présomption · rang A",x:[
+ {h:"🧠 Particularités",i:["L'infection peut se présenter comme une <b>confusion</b>, une <b>chute</b>, une perte d'autonomie ou une AEG","<b>Colonisation jusqu'à 80 %</b> selon le terrain : un ECBU positif <b>n'explique pas</b> à lui seul les symptômes","Chercher une autre cause avant de conclure"]},
+ {h:"📌 Classement",i:["&gt; 75 ans, ou &gt; 65 ans fragile = infection <b>à risque de complication</b>","Si cystite ou PNA confirmée : suivre la branche correspondante"]}]},
+L_ps:{c:"g",t:"Pyélonéphrite simple",s:"Femme, pas de facteur de risque, pas de gravité · rang A",x:[
+ {h:"🧪 Examens",i:["BU + <b>ECBU avec antibiogramme</b>","<b>Pas d'imagerie</b> au 1er épisode, pas d'autre biologie"]},
+ {h:"🏠 Où",i:["<b>Ambulatoire</b>, sauf vomissements empêchant la prise orale ou isolement"]},
+ {h:"💊 Traitement",i:["<b>Fluoroquinolone 7 jours</b> (sauf FQ dans les 3 mois)","Si hospitalisée : <b>C3G IV</b> puis adaptation"]},
+ {h:"📈 Si pas mieux à 48-72 h",i:["<b>Uro-TDM</b> (ou échographie) + <b>hospitalisation</b>"]}]},
+L_pr:{c:"o",t:"Pyélonéphrite à risque de complication",s:"Sans gravité · rang A (bilan) / B (traitement)",x:[
+ {h:"🧪 Examens",i:["ECBU avec antibiogramme, <b>urée, créatinine, CRP</b>","<b>Uro-TDM dans les 24 h</b> (à défaut échographie + ASP)"]},
+ {h:"💊 Traitement",i:["<b>C3G IV</b> (hospitalisation)","ou ciprofloxacine / lévofloxacine (sauf FQ &lt; 3 mois)","Contre-indication : aminoside ou aztréonam","Relais oral adapté, <b>~10 jours</b> au total"]}]},
+L_pg:{c:"r",t:"Pyélonéphrite grave",s:"Sepsis, choc ou obstacle · rang A (bilan) / B (traitement)",x:[
+ {h:"🚨 Bilan en urgence",i:["ECBU, <b>hémocultures</b>, NFS, CRP, urée, créatinine","<b>Uro-TDM en urgence</b>","Mesures de réanimation"]},
+ {h:"💊 Bi-antibiothérapie immédiate",i:["<b>C3G IV + amikacine</b>","Allergie : <b>aztréonam + amikacine</b>","Relais oral au spectre le plus étroit, <b>10 jours</b> au total"]},
+ {h:"🔧 Obstacle",i:["<b>Drainage en urgence</b> (sonde JJ ou néphrostomie)","Il ne doit <b>jamais retarder</b> l'antibiotique"]}],
+ tip:"Chaque heure de retard d'antibiotique dans le sepsis = <b>+ 6 % de mortalité</b>. L'aminoside des IU est l'<b>amikacine</b> (moins de résistances que la gentamicine)."},
+L_pgb:{c:"r",t:"Pyélonéphrite grave + risque de BLSE",s:"rang B",x:[
+ {h:"🚨 Bilan en urgence",i:["ECBU, <b>hémocultures</b>, NFS, CRP, créatinine","<b>Uro-TDM en urgence</b>, réanimation"]},
+ {h:"💊 Bi-antibiothérapie immédiate",i:["<b>Carbapénème + amikacine</b>","Pipéracilline-tazobactam + amikacine possible <b>s'il n'y a pas de choc</b> et si la souche est sensible","Désescalade dès l'antibiogramme, <b>10 jours</b> au total"]},
+ {h:"🔧 Obstacle",i:["<b>Drainage en urgence</b>, sans retarder l'antibiotique"]}]},
+L_hrau:{c:"r",t:"Homme · rétention aiguë d'urine",s:"Urgence · rang A",x:[
+ {h:"🔧 Drainage en urgence",i:["<b>Sonde urétrale</b> posée doucement (ce n'est plus une contre-indication) <b>ou cathéter sus-pubien</b>"]},
+ {h:"💊 Antibiotique",i:["Probabiliste : <b>C3G IV</b> ou <b>fluoroquinolone</b> (sauf FQ &lt; 6 mois)","<b>+ amikacine</b> si sepsis"]},IUM_COMMUN]},
+L_hg:{c:"r",t:"Homme · sepsis ou choc",s:"rang A",x:[
+ {h:"💊 Bi-antibiothérapie immédiate",i:["<b>C3G IV + amikacine</b>","Risque de BLSE : <b>carbapénème + amikacine</b>","Réanimation, hémocultures"]},IUM_COMMUN]},
+L_hp:{c:"o",t:"Homme · fièvre sans sepsis",s:"Ex-« prostatite aiguë » · rang A",x:[
+ {h:"💊 Probabiliste",i:["<b>C3G IV</b>","ou <b>fluoroquinolone</b> (sauf FQ dans les 6 mois)","puis adaptation à l'antibiogramme"]},IUM_COMMUN]},
+L_hd:{c:"v",t:"Homme · peu de signes, pas de fièvre",s:"« Cystite-like » · rang A",x:[
+ {h:"⏳ Conduite",i:["Diagnostic <b>prudent</b> : beaucoup d'hommes ont des symptômes urinaires anciens (prostate) sans infection","<b>Attendre l'antibiogramme</b> si possible, puis traitement adapté"]},IUM_COMMUN]},
+L_gc:{c:"p",t:"Colonisation pendant la grossesse",s:"Item 28 · à traiter",x:[
+ {h:"🧪 Définition",i:["ECBU ≥ <b>10⁵ UFC/mL</b>, un seul germe, <b>sans symptôme</b>"]},
+ {h:"💊 Traitement",i:["<b>Pas de probabiliste</b> : on attend l'antibiogramme","1re intention : <b>amoxicilline 7 jours</b>"]},GROSS_SUIVI],
+ tip:"Pendant la grossesse, une simple colonisation peut devenir une <b>pyélonéphrite</b> (voies urinaires dilatées) : c'est la seule colonisation qu'on traite."},
+L_gcy:{c:"p",t:"Cystite pendant la grossesse",s:"Item 28",x:[
+ {h:"🧪 Examens",i:["<b>ECBU avec antibiogramme</b>","Leucocytes ≥ 10⁴/mL + bactéries ≥ 10³ (E. coli, S. saprophyticus) ou ≥ 10⁴ (autres)"]},
+ {h:"💊 Probabiliste sans attendre",i:["1. <b>Fosfomycine-trométamol</b> dose unique","2. <b>Pivmécillinam 7 jours</b>","puis adaptation à l'antibiogramme","⛔ Pas de fluoroquinolone ; pas de cotrimoxazole au 1er trimestre"]},GROSS_SUIVI]},
+L_gp:{c:"r",t:"Pyélonéphrite pendant la grossesse",s:"Item 28 · hospitalisation",x:[
+ {h:"🚨 Bilan",i:["<b>Hospitalisation</b>","ECBU, hémocultures, NFS, CRP, créatinine","<b>Échographie rénale</b> (pas de scanner)","Bien-être fœtal, recherche de <b>contractions</b> (menace d'accouchement prématuré)"]},
+ {h:"💊 Traitement",i:["<b>C3G IV</b> (ceftriaxone ou céfotaxime)","<b>+ amikacine</b> si sepsis","Relais oral selon l'antibiogramme, <b>10 à 14 jours</b> au total"]},GROSS_SUIVI]},
+L_ccy:{c:"g",t:"Cystite de l'enfant",s:"rang A",x:[
+ {h:"🧪 Diagnostic",i:["Signes urinaires + <b>BU positive</b>, puis ECBU"]},
+ {h:"💊 Traitement oral ambulatoire",i:["<b>Céfixime</b>, <b>cotrimoxazole</b> ou <b>amoxicilline-acide clavulanique</b>","adapté à l'ECBU, <b>3 à 5 jours</b>"]},
+ {h:"🔍 Chercher pourquoi",i:["<b>Constipation</b>, vessie instable","Échographie si cystites récidivantes"]}]},
+L_cdx1:{c:"o",t:"Prélèvement : ECBU d'emblée",s:"Moins de 1 mois, ou signe de gravité · rang A",x:[
+ {h:"🧪 Recueil",i:["<b>ECBU systématique</b>, même si la BU est négative","Par <b>sondage aller-retour</b> (ou milieu de jet)","Seuil : <b>≥ 10³ UFC/mL</b> (jet ou sondage) · plusieurs germes = contamination"]},
+ {h:"🩸 Biologie",i:["<b>Hémocultures</b> si &lt; 3 mois ou sepsis","<b>PL</b> si hémoculture positive, large avant 6 semaines","CRP, PCT"]}],next:"cpn",nextLabel:"Étape suivante : le traitement"},
+L_cdx2:{c:"b",t:"Prélèvement : BU d'abord",s:"Plus de 1 mois, sans gravité · rang A",x:[
+ {h:"🧪 Recueil",i:["<b>BU</b> au milieu du jet (ou sur poche posée <b>moins de 30 min</b>)","<b>BU négative = IU écartée</b>","BU positive → <b>ECBU</b> (jet ou sondage ≥ 10³ ; poche ≥ 10⁴)"]},
+ {h:"🩸 Biologie si PNA",i:["CRP, PCT (associée au risque de reflux)"]}],next:"cpn",nextLabel:"Étape suivante : le traitement"},
+L_civ:{c:"o",t:"PNA de l'enfant · hospitalisation, IV",s:"rang A",x:[
+ {h:"💊 Traitement",i:["<b>Ceftriaxone ou céfotaxime</b> (ou amikacine)","<b>+ amikacine</b> si signe de gravité","Relais oral après <b>2 à 4 jours</b>, apyrexie obtenue : <b>céfixime</b> ou <b>cotrimoxazole</b> (après 1 mois)","<b>10 à 14 jours</b> au total"]},
+ {h:"🦠 Cocci Gram + à l'examen direct",i:["Penser <b>entérocoque</b> → <b>amoxicilline</b> (+ gentamicine si sepsis)"]},
+ {h:"🔍 Après",i:["<b>Échographie systématique</b> au 1er épisode","Cystographie si écho anormale ou PNA récidivantes","⚠️ Nourrisson garçon : <b>valves de l'urètre postérieur</b> = urgence","Examiner la région sacrée (anomalie médullaire)"]}],
+ tip:"Fièvre qui persiste sous traitement → redouter un <b>abcès</b>. À long terme : <b>cicatrices rénales → HTA</b>."},
+L_cpo:{c:"g",t:"PNA de l'enfant · oral d'emblée",s:"Plus de 3 mois, sans gravité ni facteur de risque · rang A",x:[
+ {h:"💊 Traitement",i:["<b>Céfixime</b> per os d'emblée","Relais <b>cotrimoxazole</b> si sensible (moins de sélection de résistances)","<b>10 à 14 jours</b> au total"]},
+ {h:"🔍 Après",i:["Vérifier l'<b>apyrexie</b>, l'observance, l'antibiogramme","<b>Échographie systématique</b> au 1er épisode","Avis spécialisé si infections répétées, anomalie à l'écho ou mauvais jet chez le garçon"]}]}
+};
+const BRANCH={root:"Patient",f:"Femme",cy:"Cystite",cyr:"Facteurs de risque",cyw:"Antibiogramme",pn:"Pyélonéphrite",pr:"Facteurs de risque",pg:"BLSE",h:"Homme",g:"Grossesse",c:"Enfant",cdg:"Prélèvement",cpn:"Traitement"};
+
+let open=new Set(["root"]),all=false,sel=null;
+const $=s=>document.querySelector(s);
+const kids=id=>{const n=N[id];if(n.o)return n.o.map(o=>({lab:o[0],sub:o[1],to:o[2]}));if(n.next)return [{lab:"puis",to:n.next}];return []};
+function parentMap(){const P={};const w=id=>kids(id).forEach(k=>{if(!(k.to in P)){P[k.to]=id;w(k.to)}});w("root");return P}
+const PAR=parentMap();
+function box(id){const n=N[id];const isQ=!!n.q;const hasK=kids(id).length>0;const op=all||open.has(id);
+ let cls="nd "+(isQ?"qn":"lf "+n.c)+(op&&hasK?" open":"")+(sel===id?" sel":"");
+ let inner=isQ?`<span class="t">${n.q}</span>${n.help&&n.help.includes("<ul>")?`<span class="more">ℹ️ critères</span>`:""}`:`<span class="t">${n.t}</span><span class="s">${n.s}</span><span class="more">voir la conduite à tenir</span>`;
+ if(isQ&&!op)inner+=`<span class="s">▸ cliquer pour répondre</span>`;
+ return `<div class="${cls}" data-id="${id}" tabindex="0">${inner}</div>`}
+function sub(id){const op=all||open.has(id);const ks=kids(id);if(!ks.length||!op)return "";
+ const anyOpen=!all&&ks.some(k=>open.has(k.to)&&kids(k.to).length);
+ return "<ul>"+ks.map(k=>{const lab=`${k.lab}${k.sub?`<br><span style="font-weight:400">${k.sub}</span>`:""}`;
+  if(anyOpen&&!open.has(k.to))return `<li><span class="e click" data-id="${k.to}" tabindex="0" title="Choisir cette branche">${lab}<br><span class="plus">＋ ouvrir</span></span></li>`;
+  return `<li><span class="e">${lab}</span><div class="arr"></div><div class="ah"></div>${box(k.to)}${sub(k.to)}</li>`}).join("")+"</ul>"}
+function center(){const el=sel&&document.querySelector(`.nd[data-id="${sel}"]`);const w=$(".wrapT");if(el&&w){const r=el.getBoundingClientRect(),R=w.getBoundingClientRect();w.scrollLeft+=r.left+r.width/2-(R.left+R.width/2)}}
+function draw(){$("#tree").innerHTML=`<ul><li>${box("root")}${sub("root")}</li></ul>`;
+ document.querySelectorAll(".nd,.e.click").forEach(el=>{el.onclick=()=>clickNode(el.dataset.id);el.onkeydown=e=>{if(e.key==="Enter")clickNode(el.dataset.id)}});
+ $("#bAll").textContent=all?"Replier":"Tout déplier";requestAnimationFrame(center)}
+function closeSub(id){kids(id).forEach(k=>{open.delete(k.to);closeSub(k.to)})}
+function clickNode(id){const n=N[id];sel=id;
+ if(!all){const p=PAR[id];if(p!==undefined)kids(p).forEach(k=>{if(k.to!==id){open.delete(k.to);closeSub(k.to)}});
+  if(kids(id).length){if(open.has(id)&&n.q){open.delete(id);closeSub(id)}else open.add(id)}}
+ draw();showPanel(id);
+ if(!n.q){$("#panel").scrollIntoView({behavior:"smooth",block:"start"})}
+ }
+function showPanel(id){const n=N[id];let h="";
+ if(n.q){h=n.help?`<div class="card helpbox"><div class="step">Pour répondre</div><div class="q" style="font-size:18px">${n.q}</div><div class="help">${n.help}</div></div>`:""}
+ else{h=`<div class="card leaf ${n.c}"><div class="step">Conduite à tenir</div><div class="ttl">${n.t}</div><div class="sub">${n.s}</div>`+
+   n.x.map(s=>`<div class="sec"><h3>${s.h}</h3><ul>${s.i.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")+(n.tip?`<div class="tip">🧠 ${n.tip}</div>`:"")+
+   `<div class="actions"><button class="btn" id="up">↑ Revenir à l'arbre</button></div></div>`}
+ $("#panel").innerHTML=h;const u=$("#up");if(u)u.onclick=()=>$(".wrapT").scrollIntoView({behavior:"smooth"})}
+$("#bReset").onclick=()=>{open=new Set(["root"]);all=false;sel=null;$("#panel").innerHTML="";draw();window.scrollTo({top:0,behavior:"smooth"})};
+$("#bAll").onclick=()=>{all=!all;if(!all)open=new Set(["root"]);draw()};
+const COL={g:"var(--g)",o:"var(--o)",r:"var(--r)",v:"var(--v)",p:"var(--p)",b:"var(--b)"};
+
+const RX={L_cs:"BU seule · fosfomycine dose unique (ou pivmécillinam 3 j)",L_crd:"ECBU · attendre l'antibiogramme · amoxicilline 7 j en 1re intention",L_crp:"ECBU · nitrofurantoïne ou fosfomycine en probabiliste, puis adaptation (7 j)",L_recid:"Prouver par ECBU, calendrier mictionnel · boire plus · antibioprophylaxie si > 1 épisode/mois",L_colo:"Ne pas traiter",L_age:"Chercher une autre cause : un ECBU positif n'explique pas tout (colonisation fréquente)",L_ps:"ECBU · ambulatoire · fluoroquinolone 7 j · pas d'imagerie",L_pr:"ECBU, créatinine, CRP · uro-TDM dans les 24 h · C3G IV ou FQ · ~10 j",L_pg:"Hémocultures · uro-TDM en urgence · C3G IV + amikacine",L_pgb:"Hémocultures · uro-TDM en urgence · carbapénème + amikacine",L_hrau:"Drainage en urgence (sonde urétrale ou cathéter sus-pubien) + C3G IV ou FQ",L_hg:"Réanimation · C3G IV + amikacine · 14 j au total",L_hp:"ECBU, hémocultures · C3G IV ou fluoroquinolone · 14 j",L_hd:"ECBU · attendre l'antibiogramme · 14 j (FQ, cotrimoxazole) ou 21 j",L_gc:"Attendre l'antibiogramme · amoxicilline 7 j · ECBU tous les mois",L_gcy:"ECBU · fosfomycine dose unique sans attendre · ECBU tous les mois",L_gp:"Hospitalisation · échographie rénale · C3G IV (+ amikacine si sepsis) · 10-14 j",L_ccy:"Traitement oral 3-5 j : céfixime, cotrimoxazole ou amox-clav",L_civ:"Hospitalisation · C3G IV · relais oral à 2-4 j · 10-14 j au total",L_cpo:"Céfixime per os d'emblée · relais cotrimoxazole · 10-14 j",L_cdx1:"ECBU d'emblée par sondage aller-retour, même si la BU est négative",L_cdx2:"BU d'abord (jet ou poche < 30 min) ; ECBU seulement si elle est positive"};
+const GRP=[["L_cs","L_crd","L_crp","L_recid","L_colo","L_age"],["L_ps","L_pr","L_pg","L_pgb"],["L_hrau","L_hg","L_hp","L_hd"],["L_gc","L_gcy","L_gp"],["L_ccy","L_civ","L_cpo"],["L_cdx1","L_cdx2"]];
+const EXTRA=["Ponction lombaire systématique avant tout antibiotique","Échographie rénale avant tout prélèvement d'urine","Ciprofloxacine 3 jours"];
+const CASES=[
+{v:"Mme A., 28 ans, brûlures mictionnelles et pollakiurie depuis hier. Apyrétique, pas de douleur lombaire. Aucun antécédent, 1er épisode de l'année.",p:["root","f","cy","cyr","L_cs"]},
+{v:"Mme B., 81 ans, autonome, brûlures mictionnelles et pollakiurie <b>très gênantes</b> depuis 2 jours. Apyrétique, pas de douleur lombaire.",p:["root","f","cy","cyr","cyw","L_crp"]},
+{v:"Mme C., 45 ans, vessie neurologique (sclérose en plaques). Brûlures mictionnelles modérées, <b>supportables</b>, apyrétique.",p:["root","f","cy","cyr","cyw","L_crd"]},
+{v:"Mme D., 32 ans, consulte pour son <b>5e épisode</b> de brûlures mictionnelles cette année, à chaque fois après les rapports.",p:["root","f","cy","L_recid"]},
+{v:"Mme E., 25 ans, fièvre à 39 °C et douleur lombaire droite depuis 24 h. PA 125/80, FR 16/min, parfaitement consciente. Aucun antécédent, aucun antibiotique récent.",p:["root","f","pn","pr","L_ps"]},
+{v:"Mme F., 52 ans, <b>greffée rénale</b> sous immunosuppresseurs, fièvre à 38,8 °C et douleur lombaire gauche. PA 130/80, FR 18/min.",p:["root","f","pn","pr","L_pr"]},
+{v:"Mme G., 60 ans, fièvre à 39,5 °C, douleur lombaire droite. <b>PA 90/60, FR 24/min</b>, un peu confuse. Pas d'antibiotique ni d'hospitalisation ces derniers mois, pas de voyage.",p:["root","f","pn","pg","L_pg"]},
+{v:"Mme H., 70 ans, rentrée d'<b>Inde</b> il y a 2 semaines. Fièvre, lombalgie gauche, <b>PA 85/50, FR 26/min</b>.",p:["root","f","pn","pg","L_pgb"]},
+{v:"Mme I., 68 ans, diabétique. Un ECBU fait « pour voir » retrouve E. coli 10⁵ UFC/mL. Elle n'a <b>aucun symptôme</b>.",p:["root","f","L_colo"]},
+{v:"Mme J., 88 ans, en EHPAD, <b>confuse depuis hier</b> et tombée ce matin. Apyrétique. L'infirmière a fait une BU, positive.",p:["root","f","L_age"]},
+{v:"M. K., 58 ans, fièvre à 39 °C avec frissons, brûlures mictionnelles et dysurie. PA 130/80, FR 18/min. Il urine.",p:["root","h","L_hp"]},
+{v:"M. L., 72 ans, fièvre à 38,7 °C, <b>ne peut plus uriner depuis 6 h</b>, globe vésical à l'examen.",p:["root","h","L_hrau"]},
+{v:"M. M., 65 ans, fièvre, brûlures mictionnelles, <b>PA 85/50</b>, marbrures des genoux.",p:["root","h","L_hg"]},
+{v:"M. N., 60 ans, hyperplasie bénigne de prostate connue. Brûlures mictionnelles discrètes depuis 3 jours, <b>apyrétique</b>, très peu gêné.",p:["root","h","L_hd"]},
+{v:"Mme O., enceinte de 16 SA. ECBU systématique : E. coli 10⁵ UFC/mL. Elle n'a <b>aucun symptôme</b>.",p:["root","g","L_gc"]},
+{v:"Mme P., enceinte de 24 SA, brûlures mictionnelles depuis hier, <b>apyrétique</b>.",p:["root","g","L_gcy"]},
+{v:"Mme Q., enceinte de 30 SA, <b>fièvre à 39 °C</b> et douleur lombaire droite.",p:["root","g","L_gp"]},
+{v:"Nourrisson de <b>3 semaines</b>, fièvre à 38,9 °C isolée, boit un peu moins bien.",p:["root","c","cdg","L_cdx1","cpn","L_civ"]},
+{v:"Fille de 4 ans, fièvre à 39 °C depuis 48 h sans point d'appel. Bon état général, mange bien, aucun antécédent. Les parents sont fiables.",p:["root","c","cdg","L_cdx2","cpn","L_cpo"]},
+{v:"Garçon de 9 ans, brûlures et envies pressantes depuis 2 jours, <b>apyrétique</b>. Constipé depuis longtemps.",p:["root","c","L_ccy"]}];
+let mode="ex",C=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function newRun(){C={order:shuffle(CASES.map((_,i)=>i)),k:0,good:0,tot:0};startCase()}
+function startCase(){const c=CASES[C.order[C.k]];C.c=c;C.step=1;C.bad=new Set();C.fb="";C.leafDone=false;C.qcm=null;drawCase()}
+function choices(leaf){const g=GRP.find(x=>x.includes(leaf))||[];let pool=shuffle(g.filter(x=>x!==leaf)).map(x=>RX[x]);
+ if(pool.length<3)pool=pool.concat(shuffle(Object.keys(RX).filter(x=>x!==leaf&&!g.includes(x))).map(x=>RX[x]).slice(0,1),EXTRA.slice(0,3));
+ return shuffle([RX[leaf]].concat(pool.slice(0,3)))}
+function caseBox(id,i){const n=N[id],cur=i===C.step-1&&!n.q;
+ if(n.q)return `<div class="nd qn open"><span class="t">${n.q}</span></div>`;
+ if(cur&&!C.leafDone)return `<div class="nd mystery"><span class="t">❓ Ta conduite à tenir ?</span><span class="s">réponds en dessous</span></div>`;
+ return `<div class="nd lf ${n.c}"><span class="t">${n.t}</span><span class="s">${n.s}</span></div>`}
+function caseSub(i){const p=C.c.p;if(i>=C.step)return"";const id=p[i];const n=N[id];
+ if(!n.q){if(i+1<=C.step&&n.next)return `<ul><li><span class="e">puis</span><div class="arr"></div><div class="ah"></div>${caseBox(p[i+1],i+1)}${caseSub(i+1)}</li></ul>`;return""}
+ const ks=kids(id);const nextId=p[i+1];
+ if(i+1===C.step&&N[nextId].q!==undefined||i+1===C.step&&!N[nextId].q&&false){}
+ if(i+1===C.step&&!(C.step<p.length&&!N[p[C.step]].q&&C.ansDone)){/* current choice */}
+ if(i+1===C.step&&!C.chosen)return "<ul>"+ks.map(k=>`<li><span class="e ans${C.bad.has(k.to)?" bad":""}" data-to="${k.to}">${k.lab}${k.sub?`<br><span style="font-weight:400">${k.sub}</span>`:""}</span></li>`).join("")+"</ul>";
+ return "<ul>"+ks.map(k=>k.to===nextId?`<li><span class="e ans good">${k.lab}</span><div class="arr"></div><div class="ah"></div>${caseBox(k.to,i+1)}${caseSub(i+1)}</li>`:`<li><span class="e" style="opacity:.4">${k.lab}</span></li>`).join("")+"</ul>"}
+function drawCase(){const c=C.c,p=c.p;const cur=p[C.step-1];
+ C.chosen=false;
+ // determine if we're waiting for a choice at node p[C.step-1] (question) or at a leaf
+ const waitingLeaf=C.step<=p.length-1&&!N[p[C.step]].q&&N[p[C.step-1]].q===undefined;
+ $("#caseTop").innerHTML=`<div class="vig"><div class="hd2"><span class="num">Cas ${C.k+1} / ${C.order.length}</span><span class="score">Score : ${C.good} / ${C.tot}</span></div><div class="txt">${c.v}</div></div>`;
+ $("#tree").innerHTML=`<ul><li>${caseBox("root",0)}${caseSubFull()}</li></ul>`;
+ document.querySelectorAll(".ans[data-to]").forEach(el=>el.onclick=()=>pick(el));
+ renderCasePanel();requestAnimationFrame(()=>{const m=document.querySelector(".ans:not(.bad):not(.good),.nd.mystery");const w=$(".wrapT");if(m&&w){const r=m.getBoundingClientRect(),R=w.getBoundingClientRect();w.scrollLeft+=r.left+r.width/2-(R.left+R.width/2)}})}
+function caseSubFull(){return renderLevel(0)}
+function renderLevel(i){const p=C.c.p;const id=p[i];const n=N[id];
+ if(i>=C.step)return "";
+ if(!n.q){ if(n.next&&i+1<C.step) return `<ul><li><span class="e">puis</span><div class="arr"></div><div class="ah"></div>${caseBox(p[i+1],i+1)}${renderLevel(i+1)}</li></ul>`; return ""}
+ const ks=kids(id);
+ if(i+1===C.step)return "<ul>"+ks.map(k=>`<li><span class="e ans${C.bad.has(k.to)?" bad":""}" data-to="${k.to}">${k.lab}${k.sub?`<br><span style="font-weight:400">${k.sub}</span>`:""}</span></li>`).join("")+"</ul>";
+ return "<ul>"+ks.map(k=>k.to===p[i+1]?`<li><span class="e ans good">${k.lab}</span><div class="arr"></div><div class="ah"></div>${caseBox(k.to,i+1)}${renderLevel(i+1)}</li>`:`<li><span class="e" style="opacity:.35">${k.lab}</span></li>`).join("")+"</ul>"}
+function pick(el){const to=el.dataset.to,p=C.c.p;if(C.bad.has(to))return;
+ if(to===p[C.step]){if(!C.bad.size){C.good++}C.tot++;C.fb=`<div class="fb ok">✅ Bien vu${C.bad.size?" (après correction)":""}.</div>`;C.bad=new Set();C.step++;C.leafDone=false;C.qcm=null;drawCase()}
+ else{C.bad.add(to);const n=N[p[C.step-1]];C.fb=`<div class="fb ko">❌ Pas cette branche. Relis le cas${n.help?" et les critères :":"."}${n.help?`<div class="help" style="color:inherit">${n.help}</div>`:""}</div>`;drawCase();const b=document.querySelector(`.ans[data-to="${to}"]`);if(b)b.classList.add("shake")}}
+C_stepDone=null;
+function renderCasePanel(){const p=C.c.p;const id=p[C.step-1];const n=N[id];let h=C.fb||"";
+ if(!n.q){ // at a leaf (current)
+  if(!C.leafDone){if(!C.qcm)C.qcm=choices(id);
+   h+=`<div class="card"><div class="step">Avant de voir la réponse</div><div class="q" style="font-size:19px">Que fais-tu ?</div><div class="qcm">${C.qcm.map((t,i)=>`<button data-i="${i}">${t}</button>`).join("")}</div></div>`}
+  else{h+=leafCard(id);
+   const last=C.step===p.length;
+   h+=`<div class="actions" style="justify-content:center">${last?`<button class="btn pri" id="nextCase">${C.k+1<C.order.length?"Cas suivant →":"Voir mon score"}</button>`:`<button class="btn pri" id="goOn">Continuer →</button>`}</div>`}}
+ $("#panel").innerHTML=h;
+ document.querySelectorAll(".qcm button").forEach(b=>b.onclick=()=>{const ok=C.qcm[+b.dataset.i]===RX[id];C.tot++;if(ok)C.good++;
+  document.querySelectorAll(".qcm button").forEach(x=>{x.disabled=true;if(C.qcm[+x.dataset.i]===RX[id])x.classList.add("good")});if(!ok)b.classList.add("bad");
+  setTimeout(()=>{C.leafDone=true;C.fb=ok?`<div class="fb ok">✅ C'est ça.</div>`:`<div class="fb ko">❌ Non : la bonne réponse est surlignée en vert ci-dessus, et détaillée ci-dessous.</div>`;drawCase()},900)});
+ const g=$("#goOn");if(g)g.onclick=()=>{C.step++;C.leafDone=false;C.qcm=null;C.fb="";drawCase()};
+ const nc=$("#nextCase");if(nc)nc.onclick=()=>{C.k++;if(C.k<C.order.length)startCase();else endRun();window.scrollTo({top:0,behavior:"smooth"})}}
+function leafCard(id){const n=N[id];return `<div class="card leaf ${n.c}" style="margin-top:12px"><div class="step">Conduite à tenir</div><div class="ttl">${n.t}</div><div class="sub">${n.s}</div>`+n.x.map(s=>`<div class="sec"><h3>${s.h}</h3><ul>${s.i.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")+(n.tip?`<div class="tip">🧠 ${n.tip}</div>`:"")+`</div>`}
+function endRun(){const pc=Math.round(100*C.good/Math.max(1,C.tot));$("#caseTop").innerHTML=`<div class="vig"><div class="num">Terminé</div><div class="txt" style="font-size:22px;font-weight:800">${C.good} / ${C.tot} bonnes réponses du premier coup (${pc} %)</div><div class="actions"><button class="btn pri" id="again">Recommencer une série</button><button class="btn" id="toEx">Revenir à l'arbre</button></div></div>`;
+ $("#tree").innerHTML="";$("#panel").innerHTML="";$(".wrapT").style.display="none";$("#again").onclick=()=>{$(".wrapT").style.display="";newRun()};$("#toEx").onclick=()=>setMode("ex")}
+function setMode(m){mode=m;$("#mEx").classList.toggle("on",m==="ex");$("#mCa").classList.toggle("on",m==="ca");$("#exBar").style.display=m==="ex"?"":"none";$(".wrapT").style.display="";
+ if(m==="ex"){$("#caseTop").innerHTML="";$("#panel").innerHTML="";draw()}else newRun();window.scrollTo(0,0)}
+$("#mEx").onclick=()=>setMode("ex");$("#mCa").onclick=()=>setMode("ca");
+draw();
+</script></body></html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le corps humain en coupes</title>
+<meta name="claude:search" content="Atlas d'anatomie en coupes du corps humain : vrais scanners et IRM de la tête au pelvis, en axial, coronal et sagittal, avec un voile coloré qui montre chaque organe. Fiches par organe classées par système, avec l'anatomie, les maladies à connaître pour l'EDN et l'examen de référence.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* VOICE clinique et calme, une table lumineuse de radiologie
+   IDEA le négatoscope : on fait défiler un patient de la tête au bassin, organe par organe
+   PICTURE la bande des six examens réels en tête, puis la console noire à trois plans avec le voile coloré
+   COLOUR blanc, encre bleu nuit, console noire, jaune radiologie pour les repères, couleurs des organes
+   TYPE Figtree 800 titres + Source Sans 3 texte
+   LAYOUT bande d'examens, console à gauche et fiche à droite, catalogue par système dessous ; empilé sur téléphone */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e141b);--ink:light-dark(#15202b,#e6edf3);--mut:light-dark(#566472,#9aa8b5);--line:light-dark(#dce3ea,#26313d);--surf:light-dark(#f4f7fa,#151d26);--surf2:light-dark(#eaf0f5,#1b2530);--art:light-dark(#c8303b,#f0646d);--artS:light-dark(#fde8e9,#3a1a1e);--nerveS:light-dark(#fff3d6,#3a2f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Figtree,"Segoe UI",Arial,sans-serif;margin:0;text-wrap:balance;letter-spacing:-.01em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,3vw);padding-right:max(16px,3vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding-top:24px;padding-bottom:6px}
+.top h1{font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1.05}
+.top p{margin:8px 0 0;color:var(--mut);max-width:78ch}
+.regs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 14px}
+@media(max-width:1000px){.regs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.regs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.regc{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:#05080b;color:#e6edf3;border:2px solid #1b2530;border-radius:14px;padding:6px 6px 10px;cursor:pointer;min-height:44px}
+.regc img{width:100%;aspect-ratio:1/1.05;object-fit:cover;border-radius:9px;background:#000;display:block;margin-bottom:6px}
+.regc b{font:800 15px Figtree,sans-serif;padding:0 4px}.regc span{font-size:13px;color:#9aa8b5;padding:0 4px;line-height:1.3}
+.regc[aria-pressed=true]{border-color:#ffd166;box-shadow:0 0 0 2px #ffd16655}
+.regc:hover{border-color:#5c6b78}
+</style>
+<header class="wrap top">
+  <h1>Le corps humain en coupes</h1>
+  <p>De vrais scanners et de vraies IRM, de la tête au bassin. Choisis un examen, fais défiler les coupes dans les trois plans, et le voile colore chaque organe : clique dessus pour son anatomie, ses maladies et l'examen à demander.</p>
+  <div class="regs" id="breg" aria-label="Examens"></div>
+</header>
+
+<style>
+.plate{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:940px){.plate{grid-template-columns:minmax(0,1fr)}}
+.con{background:#05080b;border:1px solid #1b2530;border-radius:14px;color:#e6edf3;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid #1b2530}
+.lab{font-size:14px;color:#9aa8b5;font-weight:600;margin-right:2px}
+.pill{border:1px solid #2b3743;background:#0e141b;color:#e6edf3;border-radius:999px;padding:7px 13px;cursor:pointer;font-weight:600;font-size:15px;min-height:40px}
+.pill[aria-pressed=true]{background:#e6edf3;color:#0e141b;border-color:#e6edf3}
+.pill:hover{border-color:#ffd166}
+#bplay[aria-pressed=true]{background:#ffd166;color:#0e141b;border-color:#ffd166}
+input[type=range]{accent-color:#ffd166}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}
+@media(max-width:560px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+.vc{background:#000;border-radius:10px;overflow:hidden;align-self:start}
+.vc canvas{display:block;width:100%;cursor:crosshair;touch-action:none}
+.vc input{display:block;width:calc(100% - 16px);margin:2px 8px 6px;height:26px}
+.org{background:#0b1117;border-radius:10px;padding:10px;max-height:520px;overflow:auto}
+.org h4{font-size:15px;color:#9aa8b5;margin:0 0 8px}
+.sysrow{margin-bottom:8px}.sysn{display:block;font-size:13px;font-weight:700;color:#9aa8b5;margin-bottom:4px}.sysn i,.legend i,summary i,.oc h4 i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.grp{font-size:13px;color:#9aa8b5;margin:0 4px 0 2px}
+.chip{background:#0e141b;color:#e6edf3;border:1px solid #2b3743;border-radius:999px;padding:5px 10px;margin:0 4px 5px 0;font-weight:600;font-size:14px;cursor:pointer;min-height:34px}
+.chip.sm{padding:3px 8px;font-size:13px;min-height:30px}.chip:hover{border-color:#ffd166}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 12px;border-top:1px solid #1b2530;font-size:14px;color:#9aa8b5}
+#btip{position:fixed;z-index:60;background:#0e141b;color:#fff;font-size:13px;font-weight:700;padding:4px 8px;border-radius:6px;pointer-events:none;border:1px solid #ffd166}
+.fiche{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+@media(max-width:940px){.fiche{position:static;max-height:none}}
+.fiche .k{font-size:14px;font-weight:700}
+.fiche h4{font-size:25px;margin:2px 0 10px;line-height:1.15}
+.fiche dl{margin:0}.fiche dt{font-size:14px;font-weight:700;color:var(--mut)}.fiche dd{margin:2px 0 0}
+.clin{margin-top:12px;border-left:4px solid var(--art);background:var(--artS);padding:10px 12px;border-radius:0 10px 10px 0}
+.clin>b{display:block;color:var(--art);font-family:Figtree,sans-serif}
+.mal{margin:6px 0 0;padding-left:1.1em}.mal li{margin:6px 0}.mal li span{display:block;color:var(--ink);opacity:.85;font-size:15.5px}
+.mn{margin-top:10px;background:var(--nerveS);border-radius:10px;padding:8px 12px}
+.ref{font-size:14px;color:var(--mut)}
+.mini{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:34px}
+.mini:hover{border-color:var(--art)}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0}
+</style>
+<main class="wrap">
+  <div class="plate" id="bviewer">
+    <div class="con">
+      <div class="bar" id="bwin"></div>
+      <div class="bar" id="bovl"><span class="lab">Voile</span>
+        <button class="pill" data-ov="none" aria-pressed="false">Aucun</button>
+        <button class="pill" data-ov="anat" aria-pressed="true">Couleurs des organes</button>
+        <button class="pill" data-ov="sys" aria-pressed="false">Par système</button>
+        <input type="range" id="bop" min="10" max="85" value="45" aria-label="Opacité du voile" style="width:100px;height:30px">
+        <button class="pill" id="bnm" aria-pressed="true">Noms</button>
+        <button class="pill" id="bcr" aria-pressed="true">Croix</button>
+        <button class="pill" id="bplay" aria-pressed="false">▶ Défilé</button>
+        <span class="lab" id="bload" style="color:#ffd166"></span>
+      </div>
+      <div class="vgrid" id="bgrid">
+        <div class="vc"><canvas id="bv-ax" aria-label="Coupe axiale"></canvas><input type="range" id="bs-ax" min="0" max="100" aria-label="Coupe axiale"></div>
+        <div class="vc"><canvas id="bv-co" aria-label="Coupe coronale"></canvas><input type="range" id="bs-co" min="0" max="100" aria-label="Coupe coronale"></div>
+        <div class="vc"><canvas id="bv-sa" aria-label="Coupe sagittale"></canvas><input type="range" id="bs-sa" min="0" max="100" aria-label="Coupe sagittale"></div>
+        <div class="org"><h4>Organes de cet examen</h4><div id="borg"></div></div>
+      </div>
+      <div class="legend" id="bleg"></div>
+    </div>
+    <aside class="fiche" id="bfiche"><div class="k">Chargement</div><h4>Préparation des coupes…</h4></aside>
+  </div>
+  <div id="btip" hidden></div>
+  <p class="note">Convention radiologique : la droite du patient est à gauche de l'image ; en sagittal, l'avant est à gauche.</p>
+</main>
+
+<style>
+.catw{padding-top:34px;padding-bottom:30px}
+.catw h2{font-size:clamp(26px,3.4vw,34px);font-weight:800}
+.catw>p{color:var(--mut);margin:6px 0 16px;max-width:76ch}
+.sysd{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:var(--surf)}
+.sysd summary{cursor:pointer;padding:14px 16px;font:800 19px Figtree,sans-serif;list-style:none;display:flex;align-items:center;min-height:52px}
+.sysd summary::-webkit-details-marker{display:none}
+.sysd summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--mut)}.sysd[open] summary::after{content:"–"}
+.cnt{font:600 14px "Source Sans 3",sans-serif;color:var(--mut);margin-left:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;padding:0 14px 14px}
+.oc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.oc h4{font-size:18px;margin-bottom:6px}.oc p{margin:0 0 6px;font-size:15.5px}.oc ul{margin:4px 0 8px;padding-left:1.1em;font-size:15.5px}.oc li{margin:4px 0}
+.wh{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<section class="wrap catw">
+  <h2>Catalogue par organes</h2>
+  <p>Toutes les fiches classées par système : anatomie, maladies à connaître avec ce qu'on voit en imagerie, examen de référence. « Voir » t'emmène sur la coupe où l'organe se trouve.</p>
+  <div id="cat"></div>
+  <p class="note">Examens réels de sujets anonymes, issus de jeux de données publics : images d'exemple de 3D Slicer (scanner thoracique, angioscanner abdominal « Panoramix » de la bibliothèque OsiriX, IRM prostatique) et de NiiVue (scanner cervico-thoraco-abdominal, scanner et IRM de la tête). Organes délimités automatiquement par TotalSegmentator (Wasserthal et al., 2023) : contours parfois imprécis, à prendre comme repères. Les fiches cliniques résument le programme de l'EDN ; vérifie les seuils sur tes Collèges.</p>
+</section>
+<script src="data/organes.js"></script>
+<script src="data/body.js"></script>
+</body>
+</html>

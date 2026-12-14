@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECG animé · pathologies</title>
+<style>
+:root{--bg:#14151c;--card:#1d1f29;--card2:#252836;--ink:#f1f2f6;--mute:#a3a8bb;--line:#33374a;--P:#4f9dff;--Q:#ff4d6d;--T:#22c993;--vec:#ffb020;--ax:#a78bfa;--pos:#22c993;--neg:#ff4d6d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}h1 span{background:linear-gradient(90deg,#ff4d6d,#ffb020,#22c993,#4f9dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.grp{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:12px;border:1px solid var(--line)}
+button{font:inherit;border:0;border-radius:9px;padding:6px 11px;background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{background:var(--card2)}button.on{background:#ff4d6d;color:#fff}
+.grp.mode button.on{background:#ffb020;color:#1b1300}.grp.leads button{min-width:44px;padding:6px 8px}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:14px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.card h3{margin:0 0 6px;font-size:14px;color:var(--mute);font-weight:600;text-transform:none}
+svg{display:block;width:100%;height:auto}
+canvas{display:block;width:100%;border-radius:10px}
+.phase{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2);min-height:74px}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:5px;flex:none}
+.phase b{display:block}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+@media(max-width:700px){.info{grid-template-columns:1fr}}
+.pill{background:var(--card2);border-radius:12px;padding:8px 10px}.pill small{display:block;color:var(--mute);font-size:12px}
+.mini{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+@media(max-width:900px){.mini{grid-template-columns:repeat(3,1fr)}}
+.mini div{background:#fff7f7;border-radius:10px;padding:2px;cursor:pointer;border:3px solid transparent;position:relative}
+.mini div.sel{border-color:#ffb020}.mini span{position:absolute;left:8px;top:4px;font:700 12px system-ui;color:#3a2a2a}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--mute);font-size:13px;margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.steps button{background:var(--card2);font-size:13px;padding:5px 9px}
+.note{color:var(--mute);font-size:13px;margin-top:6px}
+input[type=range]{accent-color:#ffb020}
+
+select{font:inherit;font-weight:600;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;max-width:100%}
+.chips button{font-size:13px;padding:6px 10px}.chips button.on{background:var(--c,#ffb020);color:#111}
+.head{margin-bottom:14px;border-left:5px solid var(--c,#ffb020)}.head h2{margin:2px 0 6px;font-size:21px}
+.tag{display:inline-block;font:800 11px system-ui;letter-spacing:.06em;text-transform:uppercase;background:var(--c,#ffb020);color:#111;border-radius:6px;padding:2px 8px}
+.mech{color:#d7d9e3}.mech b{color:#fff}
+ol.leg{margin:4px 0 8px;padding-left:20px}ol.leg li{margin:3px 0}
+.ret{background:var(--card2);border-radius:10px;padding:8px 12px;border-left:4px solid var(--c,#ffb020)}
+</style></head><body><div class="wrap">
+<h1><span>ECG animé</span> : chaque pathologie, dérivation par dérivation</h1>
+<p class="sub">Choisis une pathologie et une dérivation : tu vois ce qui se passe dans le cœur, le vecteur électrique, l'« œil » de la dérivation et le tracé qui en découle. Règle d'or : <b style="color:var(--pos)">le vecteur s'approche de l'électrode → le tracé monte</b>, <b style="color:var(--neg)">il s'éloigne → il descend</b>.</p>
+<div class="bar"><div class="grp chips" id="themes"></div></div>
+<div class="bar"><select id="scn"></select><div class="grp leads" id="leads"></div></div>
+<div class="bar">
+ <div class="grp"><button id="play">⏸ Pause</button><button id="restart">⟲</button></div>
+ <div class="grp" style="padding:4px 10px;align-items:center;gap:8px"><span style="color:var(--mute);font-size:13px">Vitesse</span><input type="range" id="speed" min="0.08" max="1" step="0.02" value="0.3"></div>
+ <div class="grp"><button id="prevS">◀ Précédente</button><button id="nextS">Suivante ▶</button></div>
+</div>
+<div class="card head"><div class="tag" id="tag"></div><h2 id="sname"></h2><div class="mech" id="mech"></div></div>
+<div class="grid">
+ <div>
+  <div class="card"><h3>Plan frontal · dérivations des membres</h3><svg id="front" viewBox="0 0 400 330"></svg></div>
+  <div class="card" style="margin-top:14px"><h3>Coupe horizontale du thorax · précordiales (vue d'en bas)</h3><svg id="horiz" viewBox="0 0 400 262"></svg></div>
+ </div>
+ <div>
+  <div class="card"><h3 id="ttl">Tracé</h3><canvas id="ecg" width="1600" height="560"></canvas>
+   <div class="legend"><span><i style="background:var(--P)"></i>Oreillettes (P, f, F)</span><span><i style="background:var(--Q)"></i>QRS</span><span><i style="background:#ff9f1c"></i>Segment ST / lésion</span><span><i style="background:var(--T)"></i>Repolarisation (T, U)</span><span><i style="background:var(--vec)"></i>Vecteur</span><span><i style="background:var(--ax)"></i>Axe de la dérivation</span></div>
+   <div class="phase"><div class="dot" id="pdot"></div><div><b id="pname"></b><span id="ptext"></span></div></div>
+   <div class="info" id="info"></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Ce que tu dois repérer</h3><ol class="leg" id="leg"></ol><div class="ret" id="ret"></div></div>
+  <div class="mini" id="mini"></div>
+  <p class="note">Clique sur un mini-tracé pour changer de dérivation. Modèle pédagogique simplifié (vecteur cardiaque) : les amplitudes réelles varient d'un patient à l'autre.</p>
+ </div>
+</div>
+</div>
+<script>
+const $=s=>document.querySelector(s);const NS='http://www.w3.org/2000/svg';
+const nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};const rad=a=>a*Math.PI/180;
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];const add3=(a,b,k=1)=>[a[0]+k*b[0],a[1]+k*b[1],a[2]+k*b[2]];
+const g=(t,c,w)=>Math.exp(-((t-c)**2)/(2*w*w));
+const ramp=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+// X = gauche du patient, Y = bas, Z = avant
+const LEADS={
+ DI:{pl:'F',ang:0,ter:'Latéral haut',art:'Circonflexe, diagonales',pos:'Électrode + au bras gauche (− bras droit)',mir:'Miroir des inférieures'},
+ DII:{pl:'F',ang:60,ter:'Inférieur',art:'Coronaire droite (souvent)',pos:'Électrode + à la jambe gauche (− bras droit)',mir:'Miroir : DI, aVL'},
+ DIII:{pl:'F',ang:120,ter:'Inférieur',art:'Coronaire droite',pos:'Électrode + à la jambe gauche (− bras gauche)',mir:'Miroir : aVL (quasi opposée)'},
+ aVR:{pl:'F',ang:-150,ter:'Cavités, base droite',art:'Tronc commun (si ST+)',pos:'Électrode + au bras droit',mir:'Regarde « par-dessus » : tout est négatif normalement'},
+ aVL:{pl:'F',ang:-30,ter:'Latéral haut',art:'Circonflexe, diagonales',pos:'Électrode + au bras gauche',mir:'Miroir : DIII, aVF'},
+ aVF:{pl:'F',ang:90,ter:'Inférieur',art:'Coronaire droite',pos:'Électrode + à la jambe gauche',mir:'Miroir : aVL, DI'},
+ V1:{pl:'H',ang:115,ter:'Septal (et VD)',art:'IVA (septales)',pos:'4e espace intercostal, bord droit du sternum',mir:'Miroir postérieur : V7-V9'},
+ V2:{pl:'H',ang:95,ter:'Septal',art:'IVA (septales)',pos:'4e espace intercostal, bord gauche du sternum',mir:'Miroir postérieur : V7-V9'},
+ V3:{pl:'H',ang:78,ter:'Antérieur',art:'IVA',pos:'À mi-chemin entre V2 et V4',mir:'—'},
+ V4:{pl:'H',ang:60,ter:'Antérieur (apex)',art:'IVA',pos:'5e espace intercostal, ligne médioclaviculaire',mir:'—'},
+ V5:{pl:'H',ang:30,ter:'Latéral bas',art:'Circonflexe, diagonales',pos:'Ligne axillaire antérieure, hauteur de V4',mir:'—'},
+ V6:{pl:'H',ang:0,ter:'Latéral bas',art:'Circonflexe',pos:'Ligne axillaire moyenne, hauteur de V4',mir:'—'}};
+for(const k in LEADS){const L=LEADS[k];L.v=L.pl==='F'?[Math.cos(rad(L.ang)),Math.sin(rad(L.ang)),0]:[Math.cos(rad(L.ang)),0,Math.sin(rad(L.ang))]}
+// ---------- briques de signal ----------
+const P0={d:nrm([.55,.75,.08]),nm:'Oreillettes (onde P)',tx:'Le nœud sinusal (haut de l\'oreillette droite) dépolarise les oreillettes vers le bas et la gauche.',ph:'P'};
+const T0={d:nrm([.75,.55,.2]),ph:'T',nm:'Repolarisation (onde T)',tx:'Les ventricules se repolarisent : normalement l\'onde T a le même sens que le QRS.'};
+const Qc=(dt,w,a,d,nm,tx)=>({dt,w,a,d:nrm(d),ph:'Q',nm,tx});
+const QRS={
+ N:()=>[Qc(16,6,.35,[-.45,.15,.65],'Septum','Le septum se dépolarise en premier, de gauche à droite et vers l\'avant : petit q en V6/DI, petit r en V1.'),
+        Qc(34,7,1.3,[.65,.55,.55],'Ventricules (pointe)','Dépolarisation des ventricules en commençant par la pointe : vecteur vers la gauche, le bas et l\'avant (grandes R de V3-V4).'),
+        Qc(48,8,1.15,[.9,.35,-.6],'Ventricule gauche','Le VG, bien plus épais, l\'emporte : vecteur vers la gauche et l\'arrière (grande R en V5-V6, S profonde en V1).'),
+        Qc(66,7,.45,[-.25,-.6,-.5],'Bases','Fin du QRS : les bases des ventricules se dépolarisent en dernier.')],
+ BBD:()=>[...QRS.N().slice(0,3),Qc(102,17,.75,[-.6,.05,.8],'VD en retard (bloc droit)','Branche droite bloquée : le VD se dépolarise en retard, lentement, de proche en proche. Vecteur tardif vers la DROITE et l\'AVANT → R\' en V1 (« M »), S large en DI et V6.')],
+ BBG:()=>[Qc(20,9,.4,[.6,.2,-.5],'Septum inversé','Branche gauche bloquée : le septum est activé depuis la droite, donc de DROITE à GAUCHE. Plus de q en V6/DI, plus de r en V1.'),
+          Qc(54,15,1.2,[.8,.25,-.6],'VG lent (1)','Le VG est dépolarisé lentement, de proche en proche à partir du VD : gros vecteur vers la gauche et l\'arrière.'),
+          Qc(102,15,1.25,[.9,.15,-.45],'VG lent (2)','Deuxième bosse du VG : R large et crochetée (« M ») en DI, aVL, V5-V6 ; QS profond en V1-V3.')],
+ HBAG:()=>[Qc(16,6,.35,[-.35,.8,.3],'Septum / fascicule postérieur','L\'influx descend d\'abord par le fascicule postérieur : petit vecteur vers le bas et la droite → q en DI-aVL, r en DII-DIII-aVF.'),
+           Qc(44,10,1.5,[.6,-.75,-.25],'Hémibloc antérieur gauche','Le fascicule antérieur est bloqué : la paroi antéro-supérieure du VG est activée en dernier, vecteur vers le HAUT et la gauche → axe < −45°, grande R en aVL, S profonde en DIII > DII.'),
+           Qc(64,7,.3,[.5,-.5,-.4],'Fin du QRS','Fin de la dépolarisation (QRS restent fins).')],
+ HVG:()=>[QRS.N()[0],Qc(34,7,1.3,[.65,.55,.55],'Ventricules (pointe)','Dépolarisation des ventricules à partir de la pointe.'),
+          Qc(50,9,2.5,[.88,.3,-.6],'VG hypertrophié','VG épaissi : son vecteur est énorme, vers la gauche et l\'arrière → très grande R en V5-V6, S très profonde en V1-V2 (Sokolow SV1 + RV5 > 35 mm).'),QRS.N()[3]],
+ WPW:()=>[Qc(14,15,.5,[.75,.35,.3],'Onde delta (voie accessoire)','Une voie accessoire court-circuite le nœud AV : une partie du VG est activée EN AVANCE et lentement, de proche en proche → PR court + empâtement initial du QRS (onde delta).'),
+          ...QRS.N().map(c=>({...c,dt:c.dt+28}))],
+ V_TV:()=>[Qc(40,24,1.4,[.4,.5,.8],'TV : foyer ventriculaire','Un foyer (ou circuit) dans le ventricule décharge à 180/min : les ventricules sont activés de proche en proche, sans le réseau de Purkinje → QRS très larges, ici tournés vers l\'avant (concordance positive V1-V6).'),
+          Qc(100,22,.55,[.2,-.3,.6],'TV (fin)','Fin du QRS large.')],
+ V_ESV:()=>[Qc(30,13,.32,[.2,.6,-.3],'ESV : début lent','Le foyer est dans un ventricule : l\'activation part de lui et chemine de proche en proche, sans le réseau rapide de Purkinje → début du QRS lent, empâté.'),Qc(62,22,1.0,[.45,.75,-.6],'Extrasystole ventriculaire','Un foyer ventriculaire (ici dans la chambre de chasse du VD) décharge trop tôt : QRS large (> 120 ms), ample, bizarre, non précédé d\'une onde P.')],
+ V_ESC:()=>[Qc(40,22,1.2,[.7,-.2,-.6],'Échappement ventriculaire','Rien ne passe des oreillettes : un foyer ventriculaire de secours prend le relais, lentement (~40/min), avec des QRS larges.'),
+           Qc(100,20,.5,[.5,.4,-.3],'Échappement (fin)','QRS large de l\'échappement.')]};
+// ---------- scénarios (textes repris de ta diapo) ----------
+const TH={isch:['Ischémie','#ff4d6d'],peri:['Péricarde','#ff9f1c'],cond:['Conduction','#a78bfa'],supra:['Supraventriculaire','#4f9dff'],vent:['Ventriculaire','#ff5c8a'],ep:['Embolie','#22c993'],meta:['Ionique / QT','#ffd34d'],hyp:['Hypertrophie / canal','#38bdf8'],norm:['Normal','#9ca3af']};
+const ANT=nrm([.15,.15,1]),ANTLAT=nrm([.5,-.15,.85]),INF=nrm([-.05,1,.1]);
+const SC=[
+{th:'norm',name:'ECG normal',defLead:'DII',rate:72,mech:'Rythme sinusal : chaque onde P est suivie d\'un QRS fin, PR constant. Regarde comment la même activité électrique donne un tracé différent selon l\'endroit d\'où on la regarde.',leg:['P positive en DII (influx vers le bas et la gauche)','QRS fin < 120 ms ; R qui grandit de V1 à V5','T de même sens que le QRS'],ret:'<b>Lecture systématique :</b> rythme, fréquence, P, PR, QRS (axe, largeur), ST, T, QT.'},
+{th:'isch',name:'SCA ST+ antérieur étendu (IVA)',defLead:'V3',rate:82,st:{d:ANTLAT,a:.5},qnec:{d:ANTLAT,a:.35},patch:['ant','lat'],
+ mech:'L\'IVA est bouchée : la paroi <b>antérieure</b> (et latérale haute) souffre. Les cellules lésées créent un <b>courant de lésion</b> qui pointe VERS la zone atteinte : les dérivations qui la regardent (V1-V5, DI, aVL) voient un <b>sus-décalage du ST</b>, celles d\'en face (DIII, aVF) un sous-décalage en miroir.',
+ leg:['Sus-décalage du ST convexe (onde de Pardee) de V1 à V5 : territoire antérieur étendu','Onde Q débutante en V2-V3 : nécrose en cours','Sous-décalage en DIII et aVF : image en miroir','Sus-décalage en DI et aVL : extension latérale haute'],ret:'<b>IVA.</b> ST+ ≥ 2 mm en V2-V3 (homme ≥ 40 ans) dans ≥ 2 dérivations contiguës + miroir = reperfusion immédiate, sans attendre la troponine.'},
+{th:'isch',name:'SCA ST+ inférieur (coronaire droite)',defLead:'DIII',rate:64,pr:200,st:{d:INF,a:.5},qnec:{d:INF,a:.35},patch:['inf'],
+ mech:'La coronaire droite irrigue la paroi <b>inférieure</b> (et le nœud AV). Le courant de lésion pointe vers le BAS : <b>ST+ en DII, DIII, aVF</b>, miroir en <b>aVL et DI</b> (qui regardent vers le haut).',
+ leg:['Sus-décalage convexe en DII, DIII, aVF (DIII > DII : plutôt coronaire droite)','Onde Q de nécrose débutante en inférieur','Miroir en DI et aVL','Sous-décalage V1-V2 : chercher une extension postérieure (V7-V9) et au VD (V3R-V4R)'],ret:'<b>Inférieur = CD dans 80 % des cas.</b> Si le VD est atteint : pas de dérivés nitrés, remplissage si hypotension. Attention aux BAV (bradycardie, PR long).'},
+{th:'isch',name:'SCA sans sus-décalage du ST (ST− diffus + ST+ en aVR)',defLead:'V5',rate:96,st:{d:nrm([-.75,-.55,-.2]),a:.32},sub:true,patch:['subendo'],
+ mech:'Ischémie <b>sous-endocardique</b> diffuse (tronc commun, tritronculaire) : le courant de lésion pointe vers la <b>cavité</b>, donc vers le haut et la droite → <b>sous-décalage du ST</b> dans presque toutes les dérivations, et <b>sus-décalage en aVR</b> (qui regarde justement par là).',
+ leg:['Sous-décalage du ST horizontal ou descendant, diffus','Ondes T aplaties ou négatives','Sus-décalage en aVR : penser tronc commun ou atteinte tritronculaire'],ret:'<b>NSTEMI ou angor instable :</b> troponine hs H0/H1, score GRACE. ST− diffus + ST+ aVR = coronarographie urgente.'},
+{th:'isch',name:'Séquelle d\'infarctus inférieur (ondes Q)',defLead:'DIII',rate:70,qnec:{d:INF,a:.7},tadd:{d:nrm([.1,-1,0]),a:.45},patch:['necInf'],
+ mech:'La paroi inférieure est <b>nécrosée</b> : c\'est une « fenêtre électrique ». Les dérivations inférieures voient à travers et enregistrent l\'activité de la paroi opposée qui s\'ÉLOIGNE → <b>onde Q</b> profonde et large. La repolarisation reste anormale → T négatives.',
+ leg:['Onde Q de nécrose : > 40 ms ou > 1/3 de l\'amplitude du QRS, en DII, DIII, aVF','Ondes T négatives séquellaires'],ret:'<b>Ondes Q = nécrose constituée.</b> Ordre : T géante (minutes) → ST+ → Q (heures) → T négatives (jours).'},
+{th:'peri',name:'Péricardite aiguë',defLead:'DII',rate:100,st:{d:nrm([.55,.7,.45]),a:.3,concave:true},pq:{d:nrm([-.55,-.75,-.1]),a:.08},patch:['peri'],
+ mech:'Le péricarde enflammé irrite <b>toute la surface</b> du cœur : le courant de lésion pointe vers la pointe, dans toutes les directions à la fois → <b>ST+ diffus, concave</b>, sans miroir territorial. L\'atteinte des oreillettes donne un <b>sous-décalage du PQ</b>.',
+ leg:['Sus-décalage du ST concave vers le haut, diffus (non systématisé)','Sous-décalage du segment PQ : signe le plus spécifique','En aVR : sus-décalage du PQ et sous-décalage du ST (seule image « miroir » admise)','Pas d\'onde Q, pas de miroir territorial'],ret:'<b>Péricardite ou SCA ?</b> Concave, diffus, sans miroir, PQ sous-décalé = péricarde. Convexe, territorial, miroir = coronaire.'},
+{th:'peri',name:'Tamponnade (microvoltage + alternance électrique)',defLead:'DII',rate:118,amp:.38,alt:true,patch:['tamp'],
+ mech:'Le liquide autour du cœur <b>isole</b> l\'électricité (microvoltage) et le cœur <b>se balance</b> dans l\'épanchement : un battement il est près des électrodes (grand QRS), le suivant il s\'en éloigne (petit QRS) → <b>alternance électrique</b>.',
+ leg:['QRS de grande amplitude…','…puis plus petit au battement suivant : alternance électrique','Microvoltage diffus (QRS < 5 mm dans les frontales) et tachycardie sinusale'],ret:'<b>Tamponnade = urgence vitale.</b> ETT au lit, drainage péricardique. Jamais de diurétiques ni de vasodilatateurs.'},
+{th:'cond',name:'BAV du 1er degré',defLead:'DII',rate:68,pr:320,
+ mech:'L\'influx est <b>ralenti</b> dans le nœud auriculo-ventriculaire, mais <b>passe toujours</b> : regarde le nœud AV (jaune) briller plus longtemps → PR allongé, chaque P reste suivie d\'un QRS.',
+ leg:['Onde P sinusale','PR allongé > 200 ms (ici ≈ 320 ms), constant','Chaque P est suivie d\'un QRS'],ret:'<b>BAV 1 :</b> simple allongement du PR, pas de P bloquée. Le plus souvent bénin (vagal, médicaments freinateurs).'},
+{th:'cond',name:'BAV 2 Mobitz I (Luciani-Wenckebach)',defLead:'DII',rhythm:'m1',
+ mech:'Le nœud AV <b>se fatigue</b> : à chaque battement l\'influx met plus de temps à passer (PR de plus en plus long), jusqu\'à ce qu\'une P <b>ne passe pas du tout</b> (✕ sur le nœud AV). Le nœud se repose, et le cycle recommence.',
+ leg:['PR court au début du cycle (≈ 160 ms)','PR qui s\'allonge…','…encore plus long','Onde P bloquée, puis le cycle recommence'],ret:'<b>Mobitz I :</b> allongement progressif du PR jusqu\'à une P bloquée. Bloc nodal, souvent bénin.'},
+{th:'cond',name:'BAV 2 Mobitz II',defLead:'DII',rhythm:'m2',qtype:'BBD',
+ mech:'Le bloc est <b>sous le faisceau de His</b> (souvent avec un bloc de branche associé : QRS larges). La conduction marche en « tout ou rien » : PR fixe, puis une P est bloquée <b>sans prévenir</b> (✕ sous le His).',
+ leg:['PR fixe…','…identique au battement suivant','P bloquée brutalement, sans allongement préalable du PR'],ret:'<b>Mobitz II :</b> bloc infranodal, risque de BAV complet = indication de pacemaker.'},
+{th:'cond',name:'BAV du 3e degré (complet)',defLead:'DII',rhythm:'bav3',
+ mech:'<b>Plus rien ne passe</b> entre oreillettes et ventricules : les oreillettes battent à leur rythme (~85/min), et un <b>foyer d\'échappement ventriculaire</b> (point violet) commande seul les ventricules, lentement (~40/min) avec des QRS larges. Les deux rythmes sont totalement indépendants.',
+ leg:['Ondes P régulières (≈ 85/min)…','…sans aucun rapport avec les QRS (dissociation AV complète)','QRS larges et lents (≈ 40/min) : échappement ventriculaire'],ret:'<b>BAV 3 :</b> urgence si QRS larges et syncope. Isoprénaline ou entraînement électrosystolique en attendant le pacemaker.'},
+{th:'cond',name:'Bloc de branche droit complet',defLead:'V1',rate:72,qtype:'BBD',tadd:{d:nrm([-.1,0,-1]),a:.35},
+ mech:'La <b>branche droite</b> est coupée (✕ rouge) : le VG part à l\'heure, le <b>VD se dépolarise en retard</b>, de proche en proche. Ce vecteur tardif part vers la droite et l\'avant : V1, juste devant le VD, le voit arriver (R\') et V6/DI le voient partir (S large).',
+ leg:['Aspect rSR\' en V1 (« oreilles de lapin »), QRS ≥ 120 ms','Onde S large et empâtée en DI et V6','Ondes T négatives en V1-V2 : troubles de repolarisation secondaires (normaux)'],ret:'<b>BBD :</b> R\' en V1, S large en V6. Peut se voir à l\'état normal, dans l\'EP ou une CIA.'},
+{th:'cond',name:'Bloc de branche gauche complet',defLead:'V6',rate:74,qtype:'BBG',tdir:nrm([-.75,-.15,.6]),
+ mech:'La <b>branche gauche</b> est coupée : le septum est activé à l\'envers (de droite à gauche) puis le VG, de proche en proche, lentement. Tout le QRS fuit V1 (QS profond) et fonce vers V6/DI/aVL (R large crochetée, sans q). La repolarisation est inversée.',
+ leg:['R exclusif, large, crocheté (aspect en M) en DI, aVL, V5-V6, sans onde q','QS profond et large en V1-V3, QRS ≥ 120 ms','Repolarisation inversée par rapport au QRS (normal dans un BBG)'],ret:'<b>BBG :</b> toujours pathologique (cardiopathie). Un BBG nouveau avec douleur thoracique = équivalent ST+.'},
+{th:'cond',name:'Hémibloc antérieur gauche',defLead:'aVL',rate:70,qtype:'HBAG',patch:['hbag'],
+ mech:'Seul le <b>fascicule antérieur</b> de la branche gauche est bloqué : l\'influx passe par le fascicule postérieur (bas) puis remonte vers la paroi antéro-supérieure. Le vecteur principal pointe vers le <b>HAUT et la gauche</b> → axe très gauche, R en aVL, S profonde en DII-DIII-aVF. QRS fins.',
+ leg:['Aspect qR en DI et aVL','rS en DII, DIII, aVF avec S3 > S2','Axe gauche < −45°, QRS fins (< 120 ms)'],ret:'<b>HBAG :</b> axe très gauche, S3 > S2, QRS fins. HBPG : axe droit > +90° (diagnostic d\'élimination).'},
+{th:'supra',name:'Fibrillation atriale',defLead:'V1',rhythm:'fa',
+ mech:'Les oreillettes sont parcourues par des <b>dizaines de petites ondes anarchiques</b> (400-600/min) : plus d\'onde P, juste une ligne de base qui tremble (ondes f). Le nœud AV laisse passer certaines au hasard → <b>RR irrégulièrement irréguliers</b>, QRS fins.',
+ leg:['Pas d\'onde P : trémulations (ondes f), mieux vues en V1','Intervalles RR irréguliers…','…« irrégulièrement irréguliers »'],ret:'<b>FA :</b> CHA₂DS₂-VA pour l\'anticoagulation, contrôle de la fréquence ou du rythme, ETT, TSH.'},
+{th:'supra',name:'Flutter atrial typique 2/1',defLead:'DII',rhythm:'flutter',
+ mech:'Une <b>macro-réentrée</b> tourne en boucle dans l\'oreillette droite, autour de la valve tricuspide (point bleu qui tourne), à ~300/min, en remontant le septum → ondes F en <b>dents de scie négatives</b> en inférieur. Le nœud AV n\'en laisse passer qu\'une sur deux → 150/min.',
+ leg:['Ondes F en dents de scie, négatives en DII, DIII, aVF (flutter typique antihoraire)','Activité atriale ≈ 300/min, sans retour à la ligne isoélectrique','Conduction 2/1 : QRS fins réguliers à 150/min'],ret:'<b>FC à 150/min régulière à QRS fins = flutter 2/1 jusqu\'à preuve du contraire.</b> Ablation de l\'isthme cavotricuspide.'},
+{th:'supra',name:'Tachycardie jonctionnelle (maladie de Bouveret)',defLead:'DII',rhythm:'svt',
+ mech:'Une <b>réentrée</b> tourne dans le nœud AV lui-même (deux voies, lente et rapide). À chaque tour, elle active les ventricules (QRS fins) ET remonte aux oreillettes en même temps → la P rétrograde est noyée dans le QRS ou juste après.',
+ leg:['QRS fins, réguliers, rapides (≈ 190/min)','Pas d\'onde P visible avant les QRS (P rétrograde noyée ou juste après)'],ret:'<b>Bouveret :</b> début et fin brutaux. Manœuvres vagales, puis adénosine/ATP IV.'},
+{th:'supra',name:'Préexcitation (Wolff-Parkinson-White)',defLead:'V5',rate:76,qtype:'WPW',pr:110,patch:['kent'],
+ mech:'Une <b>voie accessoire</b> (faisceau de Kent, en jaune vif) relie directement oreillette et ventricule gauches, sans le frein du nœud AV. Une partie du VG est activée <b>trop tôt</b> et lentement → <b>PR court</b> et <b>onde delta</b> (empâtement du début du QRS).',
+ leg:['PR court < 120 ms','Onde delta : empâtement initial du QRS (voie accessoire)','QRS élargis par la préexcitation'],ret:'<b>WPW :</b> FA préexcitée = urgence. Pas de freinateurs du nœud (vérapamil, digoxine, adénosine). Ablation de la voie.'},
+{th:'vent',name:'Extrasystoles ventriculaires (bigéminisme)',defLead:'V1',rhythm:'esv',
+ mech:'Un <b>foyer ventriculaire</b> (point violet) décharge <b>avant</b> le prochain battement sinusal. L\'activation part du ventricule et se propage de proche en proche → <b>QRS large et bizarre</b>, <b>sans onde P</b> devant, avec une repolarisation <b>opposée</b> au QRS. L\'onde P sinusale suivante tombe pendant l\'ESV et ne passe pas : le nœud sinusal n\'est pas « remis à zéro » → <b>repos compensateur</b> (intervalle RR encadrant l\'ESV = 2 cycles sinusaux).',
+ leg:['Battement sinusal normal, QRS fin précédé d\'une P','ESV : QRS prématuré, large (> 120 ms), ample, sans P avant','ST-T de sens opposé au QRS (repolarisation secondaire)','Repos compensateur : la P sinusale suivante est cachée et bloquée','Bigéminisme : une ESV après chaque battement sinusal'],
+ ret:'<b>ESV :</b> prématurée, large, sans P, T opposée, repos compensateur. Souvent bénignes sur cœur sain. Signes inquiétants : cardiopathie sous-jacente, ESV polymorphes, en salves, phénomène R/T, nombreuses (&gt; 10 %/24 h au Holter). Bilan : ECG, kaliémie, ETT, Holter.'},
+{th:'vent',name:'Tachycardie ventriculaire',defLead:'V3',rhythm:'tv',
+ mech:'Un <b>circuit ventriculaire</b> (souvent sur une cicatrice d\'infarctus, point violet) décharge à 180/min. Les ventricules sont activés de proche en proche, hors du réseau rapide → <b>QRS très larges</b>. Les oreillettes continuent à leur rythme : <b>dissociation AV</b>.',
+ leg:['QRS larges (> 140 ms), réguliers, à 180/min','Concordance positive des précordiales (toutes positives de V1 à V6)','Ondes P dissociées, visibles par moments : dissociation AV, signe de TV'],ret:'<b>QRS larges réguliers = TV jusqu\'à preuve du contraire.</b> Instable : choc électrique synchronisé. Stable : amiodarone IV.'},
+{th:'vent',name:'Torsades de pointes',defLead:'DII',rhythm:'tdp',
+ mech:'Sur un <b>QT très long</b>, une extrasystole tombe sur la fin de la T et déclenche une TV <b>polymorphe</b> : le vecteur <b>tourne</b> sur lui-même, donc pour une même dérivation les pointes passent progressivement du haut vers le bas (« torsion » autour de la ligne de base).',
+ leg:['QT très long sur les battements sinusaux qui précèdent','Tachycardie ventriculaire polymorphe dont les pointes…','…tournent autour de la ligne de base (changement d\'axe)'],ret:'<b>Torsades :</b> magnésium IV, correction de la kaliémie, arrêt des médicaments qui allongent le QT, accélérer la FC.'},
+{th:'vent',name:'Fibrillation ventriculaire',defLead:'DII',rhythm:'fv',
+ mech:'Les ventricules sont parcourus par des <b>ondes chaotiques</b> : plus aucune contraction efficace. Le vecteur part dans tous les sens → tracé anarchique, sans QRS. C\'est un <b>arrêt cardiaque</b>.',
+ leg:['Activité électrique anarchique, sans QRS identifiable','Amplitude et fréquence variables : arrêt cardiaque'],ret:'<b>FV = arrêt cardiaque :</b> RCP + choc électrique non synchronisé le plus tôt possible, adrénaline et amiodarone après le 3e choc.'},
+{th:'ep',name:'Embolie pulmonaire (cœur pulmonaire aigu)',defLead:'DIII',rate:115,qtype:'EP',tadd:{d:nrm([.2,-.55,-.8]),a:.45},patch:['ep'],
+ mech:'Le caillot bloque l\'artère pulmonaire : le <b>VD se dilate</b> et souffre. Ses forces électriques tardives pointent vers la droite (S en DI, R\' en V1) et sa repolarisation s\'inverse (T négatives en DIII et V1-V3). Le signe le plus fréquent reste la <b>tachycardie</b>.',
+ leg:['S profonde en DI…','…Q en DIII…','…et T négative en DIII : aspect S1Q3T3','Bloc de branche droit incomplet','T négatives de V1 à V3 ; tachycardie sinusale = le signe le plus fréquent'],ret:'<b>EP :</b> l\'ECG est souvent normal ou seulement tachycarde. Il sert surtout à éliminer un SCA.'},
+{th:'meta',name:'Hyperkaliémie',defLead:'V3',rate:72,tScale:2.6,tW:24,pScale:.3,qWiden:1.25,badge:'K⁺ ↑',
+ mech:'Trop de K⁺ dehors : la <b>repolarisation</b> s\'accélère (ondes T amples, pointues, « en tente ») et la conduction se ralentit (P qui s\'aplatit, QRS qui s\'élargit). Au stade ultime : sinusoïde puis FV.',
+ leg:['Ondes T amples, pointues, symétriques (« en tente »)','Ondes P aplaties','QRS qui s\'élargissent : stade avancé'],ret:'<b>Hyperkaliémie avec signes ECG :</b> calcium IV en premier (protection myocardique), puis insuline-glucose, salbutamol, épuration.'},
+{th:'meta',name:'Hypokaliémie',defLead:'V2',rate:78,tScale:.3,u:.3,st:{d:nrm([-.75,-.55,-.2]),a:.08},badge:'K⁺ ↓',
+ mech:'Pas assez de K⁺ : la repolarisation est <b>ralentie et étalée</b> → T aplaties, apparition d\'une <b>onde U</b> (repolarisation tardive), sous-décalage du ST, QT(U) allongé.',
+ leg:['Ondes T aplaties','Onde U visible (surtout V2-V3), parfois plus grande que la T','Sous-décalage du ST ; QT (QU) allongé, risque de torsades'],ret:'<b>K⁺ baisse → T s\'aplatit et U apparaît.</b> Correction IV si signes ECG, penser au magnésium.'},
+{th:'meta',name:'QT long (ici hypocalcémie)',defLead:'DII',rate:64,qtShift:170,badge:'Ca²⁺ ↓',
+ mech:'L\'hypocalcémie allonge la <b>phase de plateau</b> du potentiel d\'action : le segment ST s\'étire, la T arrive tard → <b>QT long</b>, terrain des torsades de pointes.',
+ leg:['Segment ST allongé, horizontal (typique de l\'hypocalcémie)','Onde T repoussée : QTc > 460 ms (femme) / 450 ms (homme), à risque > 500 ms'],ret:'<b>QT long :</b> risque de torsades. Causes : médicaments, hypoK, hypoMg, hypoCa, congénital. Hypercalcémie = QT court.'},
+{th:'hyp',name:'Hypertrophie ventriculaire gauche',defLead:'V5',rate:70,qtype:'HVG',tdir:nrm([-.6,-.1,.4]),st:{d:nrm([-.7,-.2,.5]),a:.12},patch:['hvg'],
+ mech:'Le VG <b>épaissi</b> (HTA, RAo…) génère un vecteur énorme vers la gauche et l\'arrière : <b>R géantes</b> en V5-V6 et <b>S très profondes</b> en V1-V2. La repolarisation de cette paroi épaisse est perturbée : ST− et T négatives asymétriques en latéral (« strain »).',
+ leg:['S profonde en V1…','…+ grande R en V5 : SV1 + RV5 > 35 mm (indice de Sokolow)','Sous-décalage du ST et T négatives asymétriques en latéral : surcharge (« strain »)'],ret:'<b>HVG :</b> Sokolow > 35 mm, Cornell RaVL + SV3 > 28 mm (homme) / 20 mm (femme). Causes : HTA, RAo, CMH.'},
+{th:'hyp',name:'Syndrome de Brugada (type 1)',defLead:'V1',rate:72,qtype:'BBD',st:{d:nrm([-.55,-.35,.8]),a:.55,cove:true},tadd:{d:nrm([-.4,0,-1]),a:.4},patch:['brug'],
+ mech:'Canalopathie (canal sodique) qui touche l\'<b>infundibulum du VD</b>, juste sous V1-V2 : la repolarisation y est anormale → <b>sus-décalage du ST en dôme</b> (« coved »), qui descend vers une T négative, sur un aspect de pseudo-bloc droit.',
+ leg:['Aspect de pseudo-bloc droit en V1-V2 (point J surélevé)','Sus-décalage du ST ≥ 2 mm en dôme (« coved »), descendant…','…suivi d\'une onde T négative'],ret:'<b>Brugada :</b> risque de FV et de mort subite. Démasqué par la fièvre et certains médicaments. DAI si syncope ou arrêt.'}];
+// ---------- construction d'un scénario : battements + signal ----------
+const D=3200;let S=null,B=[],sel=null;
+function rnd(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646}}
+function build(sc){const beats=[];const qt=300+(sc.qtShift||0);
+ const push=(tP,tQ,o={})=>beats.push({tP,tQ,type:o.type||sc.qtype||'N',blocked:tQ==null,scale:o.scale||1,qt:o.qt||qt,retro:o.retro});
+ const r=sc.rhythm;
+ if(!r){const RR=60000/sc.rate,pr=sc.pr||160;let k=0;for(let t=-1500;t<D+400;t+=RR){push(t,t+pr,{scale:sc.alt?(k%2?.78:1.22):1});k++}}
+ else if(r==='m1'){const PP=640,seq=[160,230,290,null];let k=0;for(let t=-1400;t<D+400;t+=PP){const pr=seq[k%4];push(t,pr==null?null:t+pr);k++}}
+ else if(r==='m2'){const PP=640;let k=0;for(let t=-1400;t<D+400;t+=PP){push(t,k%3===2?null:t+180,{type:'BBD'});k++}}
+ else if(r==='bav3'){for(let t=-1400;t<D+400;t+=705)beats.push({tP:t,tQ:null,blocked:true,dissoc:true});for(let t=-900;t<D+400;t+=1540)beats.push({tP:null,tQ:t,type:'V_ESC',scale:1,qt:420})}
+ else if(r==='fa'){const R=rnd(7);let t=-1200;while(t<D+400){beats.push({tP:null,tQ:t,type:'N',scale:1,qt:280});t+=380+R()*420}}
+ else if(r==='flutter'){for(let t=-1200;t<D+400;t+=400)beats.push({tP:null,tQ:t,type:'N',scale:1,qt:260})}
+ else if(r==='svt'){for(let t=-1200;t<D+400;t+=316)beats.push({tP:null,tQ:t,type:'N',scale:1,qt:220,retro:true})}
+ else if(r==='esv'){for(let t=-1600;t<D+400;t+=1600){push(t,t+160);beats.push({tP:null,tQ:t+160+560,type:'V_ESV',scale:1,qt:330});beats.push({tP:t+800,tQ:null,blocked:true,dissoc:true,small:true})}}
+ else if(r==='tv'){for(let t=-1200;t<D+400;t+=333)beats.push({tP:null,tQ:t,type:'V_TV',scale:1,qt:250});for(let t=-1000;t<D+400;t+=760)beats.push({tP:t,tQ:null,blocked:true,dissoc:true,small:true})}
+ else if(r==='tdp'){for(const t of [-600,300])push(t,t+160,{qt:520})}
+ else if(r==='fv'){}
+ beats.sort((a,b)=>(a.tQ??a.tP)-(b.tQ??b.tP));
+ for(const b of beats){b.comps=[];
+  if(b.tP!=null){const a=.2*(sc.pScale??1)*(b.small?.7:1);b.comps.push({...P0,c:b.tP+50,w:22,a});
+   if(sc.pq)b.comps.push({c:b.tP+125,w:30,a:sc.pq.a,d:sc.pq.d,ph:'PQ',nm:'Segment PQ sous-décalé',tx:'L\'inflammation touche aussi les oreillettes : leur courant de lésion sous-décale le segment PQ (et le sus-décale en aVR).'})}
+  if(b.tQ!=null){const wid=sc.qWiden||1,sca=(sc.amp||1)*b.scale;
+   for(const c of QRS[b.type]())b.comps.push({...c,c:b.tQ+c.dt*wid,w:c.w*wid,a:c.a*sca});
+   if(sc.qnec&&b.type!=='V_ESC')b.comps.push({c:b.tQ+12,w:7,a:sc.qnec.a*sca,d:sc.qnec.d.map(x=>-x),ph:'Q',nm:'Onde Q de nécrose',tx:'La zone nécrosée ne produit plus d\'électricité : les dérivations qui la regardent voient « à travers » l\'activité de la paroi opposée qui s\'éloigne → onde Q.'});
+   if(sc.qtype==='EP'||sc.name.startsWith('Embolie')){b.comps.push({c:b.tQ+78,w:9,a:.55,d:nrm([-.95,.1,.35]),ph:'Q',nm:'VD dilaté (forces tardives droites)',tx:'Le VD dilaté se dépolarise un peu en retard : forces terminales vers la droite → S en DI, petit R\' en V1 (bloc droit incomplet).'});b.comps.push({c:b.tQ+12,w:6,a:.3,d:nrm([.5,-.85,0]),ph:'Q',nm:'Q3',tx:'Petit vecteur initial qui s\'éloigne de DIII : onde q en DIII (Q3).'})}
+   const td=sc.tdir||T0.d;const isV=b.type.startsWith('V_');const tdir=isV?b.comps.find(c=>c.ph==='Q').d.map(x=>-x):td;
+   b.comps.push({...T0,c:b.tQ+b.qt*(isV?1:1),w:sc.tW||(isV?55:48),a:.38*(sc.tScale??1)*(sc.amp||1)*(isV?1.6:1),d:tdir,tx:isV?'Repolarisation anormale, de sens opposé au QRS large (secondaire).':(sc.tdir?'Repolarisation inversée, opposée au QRS : secondaire au trouble de conduction / à l\'hypertrophie.':T0.tx)});
+   if(sc.tadd)b.comps.push({c:b.tQ+b.qt,w:48,a:sc.tadd.a,d:sc.tadd.d,ph:'T',nm:'Onde T inversée',tx:'La repolarisation de la zone atteinte s\'inverse : T négatives dans les dérivations qui la regardent.'});
+   if(sc.u)b.comps.push({c:b.tQ+b.qt+150,w:38,a:sc.u,d:nrm([.3,.4,.85]),ph:'T',nm:'Onde U',tx:'Repolarisation tardive (fibres de Purkinje) démasquée par l\'hypokaliémie : onde U après la T, surtout en V2-V3.'});
+   if(b.retro)b.comps.push({c:b.tQ+105,w:14,a:.12,d:nrm([-.3,-.9,.1]),ph:'P',nm:'P rétrograde',tx:'Les oreillettes sont activées à l\'envers (de bas en haut) en même temps que les ventricules : P rétrograde négative en inférieur, cachée juste après le QRS.'})}}
+ return beats}
+function stShape(dt,sc){if(sc.st&&sc.st.cove){return dt<70?0:dt<85?ramp(dt,70,85):dt<200?1-.65*ramp(dt,85,200):Math.max(0,.35-ramp(dt,200,300)*.35)}
+ return dt<72?0:dt<95?ramp(dt,72,95):dt<210?1:1-ramp(dt,210,330)}
+function vecAt(t,sc=S,beats=B){let v=[0,0,0];
+ for(const b of beats){if(!b.comps)continue;for(const c of b.comps){if(Math.abs(t-c.c)>4*c.w)continue;v=add3(v,c.d,c.a*g(t,c.c,c.w))}
+  if(sc.st&&b.tQ!=null){const s=stShape(t-b.tQ,sc);if(s)v=add3(v,sc.st.d,sc.st.a*s)}}
+ const r=sc.rhythm;
+ if(r==='fa'){const f=.07*(Math.sin(t/26)+.7*Math.sin(t/17+1)+.5*Math.sin(t/11.3+2));v=add3(v,nrm([.25,.35,.9]),f);v=add3(v,nrm([.8,.5,-.2]),.03*Math.sin(t/14+.5))}
+ if(r==='flutter'){const fr=((t+1000)/200)%1;const s=fr<.75?-fr/.75:-(1-(fr-.75)/.25);v=add3(v,nrm([.15,.95,.1]),.22*(s+.5))}
+ if(r==='tdp'&&t>820){const u=t-820,env=Math.min(1,u/150)*(.55+.45*Math.sin(u/420)),th=u/700;v=add3(v,nrm([Math.cos(th),.6*Math.sin(th)+.4,.6*Math.sin(th)]),1.5*env*Math.sin(u/36))}
+ if(r==='fv'){v=[.5*Math.sin(t/31)+.3*Math.sin(t/19+1)+.25*Math.sin(t/47+2),.45*Math.sin(t/27+2)+.3*Math.sin(t/23),.4*Math.sin(t/35+1)+.3*Math.sin(t/17+3)].map(x=>x*(.55+.35*Math.sin(t/600)))}
+ return v}
+function phaseAt(t){let best=null,bv=.035;
+ for(const b of B){if(!b.comps)continue;for(const c of b.comps){const m=c.a*g(t,c.c,c.w);if(m>bv){bv=m;best=c}}}
+ const r=S.rhythm;
+ if(r==='fv')return {ph:'Q',nm:'Fibrillation ventriculaire',tx:'Ondes chaotiques dans les ventricules : le vecteur change sans cesse de direction et d\'amplitude.'};
+ if(r==='tdp'&&t>820)return {ph:'Q',nm:'Torsade de pointes',tx:'Le vecteur tourne : pour une même dérivation, il s\'approche puis s\'éloigne progressivement → pointes qui changent de sens.'};
+ if(best&&(r==='fa'||r==='flutter')&&best.ph!=='Q')best=null;
+ if(best&&!(S.st&&best.ph==='T'&&inST(t)))return best;
+ if(S.st&&inST(t))return {ph:'ST',nm:S.sub?'Courant de lésion sous-endocardique':(S.patch||[]).includes('peri')?'Courant de lésion épicardique diffus':S.st.cove?'Repolarisation anormale du VD (Brugada)':'Courant de lésion',tx:S.sub?'La lésion est sous l\'endocarde : le courant de lésion pointe vers la cavité (haut-droite) → ST sous-décalé presque partout, sus-décalé en aVR.':(S.patch||[]).includes('peri')?'Tout l\'épicarde est irrité : courant de lésion vers la pointe → ST+ dans presque toutes les dérivations, ST− en aVR.':S.st.cove?'Le ST est surélevé en dôme en V1-V2, juste en face de l\'infundibulum du VD.':S.qtype==='HVG'?'Surcharge du VG épaissi : courant qui s\'éloigne du latéral → ST− en V5-V6, DI, aVL.':'Les cellules lésées (ischémie transmurale) créent un courant qui pointe VERS la zone atteinte : ST+ dans les dérivations qui la regardent, ST− dans celles d\'en face (miroir).'};
+ if(r==='fa')return {ph:'P',nm:'Ondes f de fibrillation',tx:'Activité atriale anarchique : la ligne de base tremble, sans onde P.'};
+ if(r==='flutter')return {ph:'P',nm:'Ondes F du flutter',tx:'La boucle de réentrée tourne dans l\'oreillette droite : dents de scie continues, sans retour à la ligne de base.'};
+ return {ph:'I',nm:'Ligne de base',tx:'Pas de vecteur notable : le tracé est plat (segment PR, ST ou diastole).'}}
+function inST(t){for(const b of B){if(b.tQ!=null){const dt=t-b.tQ;if(dt>75&&dt<250)return true}}return false}
+// ---------- dessin du cœur ----------
+const F=$('#front'),H=$('#horiz');const FC=[205,185],FS=55,HC=[200,145],HS=50;
+function el(p,tag,at){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);p.appendChild(e);return e}
+const Sa=(id,at)=>{const e=document.getElementById(id);if(e)for(const k in at)e.setAttribute(k,at[k])};
+const col=(rest,on,x)=>{const a=rest.match(/\w\w/g).map(h=>parseInt(h,16)),b=on.match(/\w\w/g).map(h=>parseInt(h,16));x=Math.max(0,Math.min(1,x));return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*x)).join(',')+')'};
+function buildFront(){F.innerHTML='';
+ el(F,'defs',{}).innerHTML='<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb020"/></marker><marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a78bfa"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="rgba(255,60,90,.25)"/><line x1="0" y1="0" x2="0" y2="7" stroke="#ff3355" stroke-width="3"/></pattern><pattern id="nec" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="rgba(120,120,140,.35)"/><line x1="0" y1="0" x2="0" y2="7" stroke="#9aa0b5" stroke-width="3"/></pattern>';
+ el(F,'text',{x:12,y:22,fill:'#a3a8bb','font-size':12}).textContent='Droite du patient';el(F,'text',{x:330,y:22,fill:'#a3a8bb','font-size':12}).textContent='Gauche';
+ for(const k in LEADS){const L=LEADS[k];if(L.pl!=='F')continue;
+  el(F,'line',{x1:FC[0]-Math.cos(rad(L.ang))*150,y1:FC[1]-Math.sin(rad(L.ang))*130,x2:FC[0]+Math.cos(rad(L.ang))*150,y2:FC[1]+Math.sin(rad(L.ang))*130,stroke:'#3a3e52','stroke-dasharray':'3 4',id:'fax'+k});
+  const tx=el(F,'text',{x:FC[0]+Math.cos(rad(L.ang))*165,y:FC[1]+Math.sin(rad(L.ang))*143+4,fill:'#6b7083','font-size':12,'text-anchor':'middle','font-weight':700,id:'fl'+k,style:'cursor:pointer'});tx.textContent=k;tx.onclick=()=>setLead(k)}
+ const gH=el(F,'g',{id:'heart'});
+ el(gH,'ellipse',{id:'peri',cx:220,cy:205,rx:92,ry:88,fill:'none',stroke:'none','stroke-width':0});
+ el(gH,'path',{id:'RV',d:'M160 150 Q132 205 168 255 Q200 282 232 272 L210 150 Z',stroke:'#ff9db0','stroke-width':1.5});
+ el(gH,'path',{id:'LV',d:'M210 150 L232 272 Q268 270 282 232 Q300 175 258 142 Z',stroke:'#ff9db0','stroke-width':1.5});
+ el(gH,'ellipse',{id:'RA',cx:148,cy:112,rx:42,ry:36,stroke:'#9ec5ff','stroke-width':1.5});
+ el(gH,'ellipse',{id:'LA',cx:252,cy:104,rx:38,ry:28,stroke:'#9ec5ff','stroke-width':1.5});
+ el(gH,'path',{id:'SEP',d:'M205 150 L228 268',stroke:'#ff9db0','stroke-width':6,'stroke-linecap':'round'});
+ el(gH,'g',{id:'patches'});
+ for(const [x,y,t,c] of [[152,116,'OD','#e6efff'],[254,108,'OG','#e6efff'],[178,225,'VD','#ffd7de'],[262,215,'VG','#ffd7de']]){el(gH,'text',{x,y,'text-anchor':'middle','font-size':12,fill:c,'font-weight':700}).textContent=t}
+ el(gH,'circle',{id:'SA',cx:132,cy:84,r:7,fill:'#ffd34d'});el(gH,'circle',{id:'AVn',cx:203,cy:146,r:7,fill:'#ffd34d'});
+ el(gH,'path',{id:'His',d:'M203 146 L210 166',stroke:'#ffd34d','stroke-width':4,fill:'none'});
+ el(gH,'path',{id:'RB',d:'M209 166 Q198 210 182 250',stroke:'#ffd34d','stroke-width':3,fill:'none'});
+ el(gH,'path',{id:'LB',d:'M211 166 Q232 205 252 246',stroke:'#ffd34d','stroke-width':3,fill:'none'});
+ el(gH,'path',{id:'LAF',d:'M220 182 Q245 178 268 168',stroke:'#ffd34d','stroke-width':2.2,fill:'none'});
+ el(gH,'path',{d:'M182 250 l-10 8 M182 250 l2 12 M252 246 l12 6 M252 246 l-2 13',stroke:'#ffd34d','stroke-width':1.5,fill:'none',opacity:.8});
+ el(gH,'path',{id:'kent',d:'M268 124 Q290 140 284 186',stroke:'#fff36b','stroke-width':4,fill:'none',opacity:0});
+ el(gH,'circle',{id:'focus',r:8,fill:'#a78bfa',opacity:0});
+ el(gH,'text',{id:'blk',x:0,y:0,'font-size':22,fill:'#ff3355','font-weight':900,'text-anchor':'middle',opacity:0}).textContent='✕';
+ el(gH,'text',{id:'badge',x:205,y:300,'text-anchor':'middle','font-size':20,'font-weight':900,fill:'#ffd34d'});
+ el(gH,'g',{id:'dots'});
+ el(F,'line',{id:'fsel',stroke:'#a78bfa','stroke-width':3,'marker-end':'url(#ax)'});
+ el(F,'circle',{id:'feye',r:11,fill:'#a78bfa'});el(F,'text',{id:'feyet',fill:'#fff','font-size':12,'text-anchor':'middle','font-weight':800}).textContent='+';
+ el(F,'line',{id:'fproj',stroke:'#22c993','stroke-width':7,'stroke-linecap':'round',opacity:.85});
+ el(F,'line',{id:'fdash',stroke:'#ffb020','stroke-width':1.2,'stroke-dasharray':'3 3'});
+ el(F,'line',{id:'fvec',stroke:'#ffb020','stroke-width':4,'marker-end':'url(#ar)'});el(F,'circle',{cx:FC[0],cy:FC[1],r:3.5,fill:'#ffb020'})}
+function buildHoriz(){H.innerHTML='';
+ el(H,'defs',{}).innerHTML='<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb020"/></marker>';
+ el(H,'ellipse',{cx:HC[0],cy:HC[1],rx:168,ry:92,fill:'#22253a',stroke:'#3a3e52'});
+ el(H,'text',{x:HC[0],y:14,'text-anchor':'middle',fill:'#a3a8bb','font-size':12}).textContent='AVANT (sternum)';el(H,'text',{x:HC[0],y:254,'text-anchor':'middle',fill:'#a3a8bb','font-size':12}).textContent='ARRIÈRE (dos)';
+ el(H,'text',{x:14,y:182,fill:'#a3a8bb','font-size':12}).textContent='Droite';el(H,'text',{x:350,y:182,fill:'#a3a8bb','font-size':12}).textContent='Gauche';
+ el(H,'ellipse',{id:'hperi',cx:212,cy:140,rx:72,ry:62,fill:'none',stroke:'none'});
+ el(H,'path',{id:'hRV',d:'M150 130 Q160 90 205 92 Q238 96 238 120 Q215 128 205 150 Q175 160 150 130 Z',stroke:'#ff9db0','stroke-width':1.5});
+ el(H,'ellipse',{id:'hLV',cx:232,cy:160,rx:42,ry:36,stroke:'#ff9db0','stroke-width':1.5});el(H,'ellipse',{id:'hLVc',cx:232,cy:160,rx:17,ry:14,fill:'#22253a'});
+ el(H,'g',{id:'hpatches'});
+ el(H,'text',{x:180,y:126,'font-size':12,fill:'#ffd7de','font-weight':700}).textContent='VD';el(H,'text',{x:225,y:196,'font-size':12,fill:'#ffd7de','font-weight':700}).textContent='VG';
+ for(const k in LEADS){const L=LEADS[k];if(L.pl!=='H')continue;const x=HC[0]+Math.cos(rad(L.ang))*168,y=HC[1]-Math.sin(rad(L.ang))*92;
+  el(H,'line',{x1:HC[0],y1:HC[1],x2:x,y2:y,stroke:'#3a3e52','stroke-dasharray':'3 4',id:'hax'+k});
+  const c=el(H,'circle',{cx:x,cy:y,r:12,fill:'#2f3347',stroke:'#6b7083',id:'he'+k,style:'cursor:pointer'});c.onclick=()=>setLead(k);
+  el(H,'text',{x,y:y+4,'text-anchor':'middle','font-size':11,fill:'#d6d8e2','font-weight':800,style:'pointer-events:none'}).textContent=k}
+ el(H,'line',{id:'hproj',stroke:'#22c993','stroke-width':7,'stroke-linecap':'round',opacity:.85});el(H,'line',{id:'hdash',stroke:'#ffb020','stroke-width':1.2,'stroke-dasharray':'3 3'});
+ el(H,'line',{id:'hvec',stroke:'#ffb020','stroke-width':4,'marker-end':'url(#ar2)'});el(H,'circle',{cx:HC[0],cy:HC[1],r:3.5,fill:'#ffb020'})}
+function decorate(){const p=document.getElementById('patches'),hp=document.getElementById('hpatches');p.innerHTML='';hp.innerHTML='';const P=S.patch||[];
+ const lab=(gg,x,y,t,c)=>{const e=el(gg,'text',{x,y,'text-anchor':'middle','font-size':11,'font-weight':800,fill:c||'#ff6680'});e.textContent=t};
+ if(P.includes('ant')){el(p,'path',{d:'M196 175 L224 270 Q262 268 274 232 Q284 200 262 172 Z',fill:'url(#hatch)'});lab(p,248,198,'paroi antérieure');
+  el(hp,'path',{d:'M196 98 Q230 92 250 112 Q262 126 268 140 L240 140 Q228 120 205 118 Z',fill:'url(#hatch)'});lab(hp,262,104,'antérieur')}
+ if(P.includes('lat')){el(p,'path',{d:'M262 150 Q292 172 284 214 L268 210 Q272 180 252 160 Z',fill:'url(#hatch)'});lab(p,300,160,'latéral haut')}
+ if(P.includes('inf')){el(p,'path',{d:'M166 250 Q200 280 232 272 Q268 270 282 232 L272 228 Q262 258 230 262 Q200 268 174 244 Z',fill:'url(#hatch)',stroke:'#ff3355'});lab(p,226,298,'paroi inférieure (sous le cœur)');lab(hp,200,236,'paroi inférieure : sous ce plan de coupe','#ff6680')}
+ if(P.includes('necInf')){el(p,'path',{d:'M166 250 Q200 280 232 272 Q268 270 282 232 L272 228 Q262 258 230 262 Q200 268 174 244 Z',fill:'url(#nec)',stroke:'#9aa0b5'});lab(p,226,298,'nécrose inférieure (cicatrice)','#c3c7d6')}
+ if(P.includes('subendo')){el(p,'path',{d:'M176 170 Q160 215 186 248 M222 172 Q240 210 252 250 Q270 230 270 190',fill:'none',stroke:'#ff3355','stroke-width':5,'stroke-dasharray':'3 3'});lab(p,215,300,'sous-endocarde (toutes les parois)');el(hp,'ellipse',{cx:232,cy:160,rx:22,ry:19,fill:'none',stroke:'#ff3355','stroke-width':4,'stroke-dasharray':'3 3'})}
+ if(P.includes('peri')){Sa('peri',{stroke:'#ff9f1c','stroke-width':5,fill:'none','stroke-dasharray':'2 3'});Sa('hperi',{stroke:'#ff9f1c','stroke-width':5,'stroke-dasharray':'2 3',fill:'none'});lab(p,320,240,'péricarde','#ff9f1c')}else{Sa('peri',{stroke:'none'});Sa('hperi',{stroke:'none'})}
+ if(P.includes('tamp')){Sa('peri',{stroke:'#4f9dff','stroke-width':16,fill:'none',opacity:.45});Sa('hperi',{stroke:'#4f9dff','stroke-width':14,fill:'none',opacity:.45});lab(p,330,250,'épanchement','#4f9dff')}
+ if(P.includes('ep')){lab(p,150,285,'VD dilaté','#22c993');el(p,'text',{x:120,y:150,'font-size':11,fill:'#22c993','font-weight':800}).textContent='→ artère pulmonaire bouchée'}
+ if(P.includes('hvg')){lab(p,300,265,'VG épaissi','#38bdf8')}
+ if(P.includes('brug')){el(p,'ellipse',{cx:188,cy:166,rx:22,ry:14,fill:'url(#hatch)'});lab(p,150,170,'infundibulum VD');el(hp,'ellipse',{cx:190,cy:102,rx:26,ry:12,fill:'url(#hatch)'})}
+ if(P.includes('hbag')){lab(p,300,150,'fascicule antérieur','#a78bfa')}
+ Sa('kent',{opacity:P.includes('kent')?1:0});Sa('LAF',{opacity:1});
+ Sa('LV',{'stroke-width':S.qtype==='HVG'?7:1.5,stroke:S.qtype==='HVG'?'#38bdf8':'#ff9db0'});Sa('hLV',{'stroke-width':S.qtype==='HVG'?9:1.5,stroke:S.qtype==='HVG'?'#38bdf8':'#ff9db0'});
+ Sa('RV',{transform:P.includes('ep')?'translate(-18 -10) scale(1.1)':''});Sa('hRV',{transform:P.includes('ep')?'translate(-14 -6) scale(1.07)':''});
+ document.getElementById('badge').textContent=S.badge||''}
+function onPath(id,f){const p=document.getElementById(id);const L=p.getTotalLength();return p.getPointAtLength(L*Math.max(0,Math.min(1,f)))}
+function heartState(t){const st={RA:0,LA:0,AV:0,RV:0,LV:0,SEP:0,dots:[],blk:null,focus:null};const r=S.rhythm;
+ for(const b of B){
+  if(b.tP!=null){const d=t-b.tP;if(d>=0&&d<240){st.RA=Math.max(st.RA,ramp(d,0,70)*(1-ramp(d,150,240)));st.LA=Math.max(st.LA,ramp(d,20,90)*(1-ramp(d,160,240)))}
+   if(d>=0&&d<90)st.dots.push({x:132+71*d/90,y:84+62*d/90});
+   const end=b.tQ!=null?b.tQ-b.tP:(b.dissoc?95:260);if(d>=90&&d<end){st.AV=1;if(!b.dissoc)st.dots.push({x:203,y:146})}
+   if(b.blocked&&!b.dissoc&&d>=200&&d<420)st.blk=S.rhythm==='m2'?'his':'av'}
+  if(b.tQ!=null){const d=t-b.tQ,wid=S.qWiden||1;const isV=b.type.startsWith('V_');const dur=(b.type==='BBD'?125:b.type==='BBG'?140:isV?150:b.type==='WPW'?110:80)*wid;const rep=1-ramp(d,b.qt-40,b.qt+110);
+   if(d>=-60&&d<b.qt+120){let rv=ramp(d,0,dur*.7),lv=ramp(d,0,dur*.75);if(b.type==='BBD'){rv=ramp(d,40,125);lv=ramp(d,0,65)}if(b.type==='BBG'){rv=ramp(d,0,50);lv=ramp(d,20,140)}if(b.type==='WPW'){lv=ramp(d,-10,90);rv=ramp(d,28,95)}
+    st.RV=Math.max(st.RV,rv*rep);st.LV=Math.max(st.LV,lv*rep);st.SEP=Math.max(st.SEP,ramp(d,b.type==='BBG'?5:0,b.type==='BBG'?35:22)*rep);
+    if(isV){if(d>=0&&d<dur){const fp=S.rhythm==='tv'?{x:262,y:240}:S.rhythm==='esv'?{x:176,y:168}:{x:250,y:200};st.focus=fp;const k=d/dur;st.dots.push({x:fp.x-80*k,y:fp.y+10*k},{x:fp.x+10*k,y:fp.y-60*k})}}
+    else{if(d>=0&&d<8)st.dots.push(onPath('His',d/8));if(d>=8&&d<26){const f=(d-8)/18;if(b.type!=='BBD')st.dots.push(onPath('RB',f));if(b.type!=='BBG')st.dots.push(onPath('LB',f));if(b.type==='HBAG')st.dots.push(onPath('LAF',f))}
+     if(b.type==='BBD'&&d>=26&&d<120){const k=(d-26)/94;st.dots.push({x:250-75*k,y:245+10*k})}if(b.type==='BBG'&&d>=26&&d<140){const k=(d-26)/114;st.dots.push({x:182+90*k,y:250-60*k})}
+     if(b.type==='WPW'&&d>=-30&&d<20){st.dots.push(onPath('kent',(d+30)/50))}}}
+   if(b.retro&&d>=40&&d<160){st.RA=Math.max(st.RA,ramp(d,40,100)*(1-ramp(d,130,160)));st.LA=st.RA}}}
+ if(r==='fa'){st.RA=.45+.35*Math.sin(t/40);st.LA=.45+.35*Math.sin(t/33+1);for(let i=0;i<6;i++)st.dots.push({x:(i<3?148:252)+30*Math.sin(t/(37+i*7)+i*2),y:(i<3?112:104)+22*Math.cos(t/(29+i*5)+i)})}
+ if(r==='flutter'){const a=(t/200)*2*Math.PI;st.dots.push({x:150+30*Math.cos(-a),y:118+24*Math.sin(-a)});st.RA=.5+.3*Math.sin(a);st.LA=.35}
+ if(r==='svt'){const a=(t/316)*2*Math.PI;st.dots.push({x:203+9*Math.cos(a),y:146+9*Math.sin(a)});st.AV=1}
+ if(r==='tdp'&&t>820||r==='fv'){st.RV=.5+.5*Math.sin(t/23);st.LV=.5+.5*Math.sin(t/29+1);for(let i=0;i<6;i++)st.dots.push({x:(i%2?185:250)+28*Math.sin(t/(21+i*4)+i),y:220+30*Math.cos(t/(25+i*3)+i*2)});if(r==='fv'){st.RA=.3;st.LA=.3}}
+ return st}
+function drawHeart(t){const st=heartState(t);
+ Sa('RA',{fill:col('2a3550','4f9dff',st.RA)});Sa('LA',{fill:col('2a3550','4f9dff',st.LA)});Sa('RV',{fill:col('3a2230','ff4d6d',st.RV)});Sa('LV',{fill:col('3a2230','ff4d6d',st.LV)});Sa('SEP',{stroke:col('6a3445','ff8fa3',st.SEP)});
+ Sa('hRV',{fill:col('3a2230','ff4d6d',st.RV)});Sa('hLV',{fill:col('3a2230','ff4d6d',st.LV)});
+ Sa('AVn',{r:st.AV?9+2*Math.sin(t/8):7,fill:st.AV?'#ffe58a':'#ffd34d'});
+ const bb=S.qtype==='BBD'||S.rhythm==='m2',bg=S.qtype==='BBG';
+ Sa('RB',{stroke:bb?'#ff3355':'#ffd34d','stroke-dasharray':bb?'4 4':''});Sa('LB',{stroke:bg?'#ff3355':'#ffd34d','stroke-dasharray':bg?'4 4':''});Sa('LAF',{stroke:S.qtype==='HBAG'?'#ff3355':'#ffd34d','stroke-dasharray':S.qtype==='HBAG'?'4 4':''});
+ const bk=document.getElementById('blk');let bp=null;
+ if(st.blk==='av')bp={x:203,y:140};else if(st.blk==='his')bp={x:207,y:166};else if(S.rhythm==='bav3')bp={x:203,y:140};else if(bb)bp=onPath('RB',.3);else if(bg)bp=onPath('LB',.3);else if(S.qtype==='HBAG')bp=onPath('LAF',.4);
+ if(bp){bk.setAttribute('x',bp.x);bk.setAttribute('y',bp.y+7);bk.setAttribute('opacity',st.blk||S.rhythm==='bav3'||bb||bg||S.qtype==='HBAG'?1:0)}else bk.setAttribute('opacity',0);
+ const fo=document.getElementById('focus');if(st.focus||S.rhythm==='tv'||S.rhythm==='bav3'){const fp=st.focus||(S.rhythm==='tv'?{x:262,y:240}:{x:250,y:200});fo.setAttribute('cx',fp.x);fo.setAttribute('cy',fp.y);fo.setAttribute('opacity',st.focus?1:.5)}else fo.setAttribute('opacity',0);
+ const dg=document.getElementById('dots');dg.innerHTML='';for(const p of st.dots)el(dg,'circle',{cx:p.x,cy:p.y,r:5.5,fill:'#fff',stroke:'#ffd34d','stroke-width':3});
+ if((S.patch||[]).includes('tamp')){const k=B.filter(b=>b.tQ!=null&&b.tQ<=t).length;document.getElementById('heart').setAttribute('transform',`translate(${k%2?-6:6} 0)`)}else document.getElementById('heart').setAttribute('transform','');
+ const v=vecAt(t);const L=LEADS[lead];const pr=dot(v,L.v);const c=pr>=0?'#22c993':'#ff4d6d';
+ const fx=FC[0]+v[0]*FS,fy=FC[1]+v[1]*FS,mag=Math.hypot(v[0],v[1]);Sa('fvec',{x1:FC[0],y1:FC[1],x2:fx,y2:fy,opacity:mag>.04?1:0});
+ const hx=HC[0]+v[0]*HS,hy=HC[1]-v[2]*HS,mh=Math.hypot(v[0],v[2]);Sa('hvec',{x1:HC[0],y1:HC[1],x2:hx,y2:hy,opacity:mh>.04?1:0});
+ if(L.pl==='F'){const ux=Math.cos(rad(L.ang)),uy=Math.sin(rad(L.ang));Sa('fsel',{x1:FC[0]-ux*140,y1:FC[1]-uy*122,x2:FC[0]+ux*140,y2:FC[1]+uy*122,opacity:1});Sa('feye',{cx:FC[0]+ux*140,cy:FC[1]+uy*122,opacity:1});Sa('feyet',{x:FC[0]+ux*140,y:FC[1]+uy*122+4,opacity:1});
+  Sa('fproj',{x1:FC[0],y1:FC[1],x2:FC[0]+ux*pr*FS,y2:FC[1]+uy*pr*FS,stroke:c,opacity:Math.abs(pr)>.03?.85:0});Sa('fdash',{x1:fx,y1:fy,x2:FC[0]+ux*pr*FS,y2:FC[1]+uy*pr*FS,opacity:mag>.04?1:0});Sa('hproj',{opacity:0});Sa('hdash',{opacity:0})}
+ else{const ux=Math.cos(rad(L.ang)),uz=Math.sin(rad(L.ang));for(const i of ['fsel','feye','feyet','fproj','fdash'])Sa(i,{opacity:0});
+  Sa('hproj',{x1:HC[0],y1:HC[1],x2:HC[0]+ux*pr*HS,y2:HC[1]-uz*pr*HS,stroke:c,opacity:Math.abs(pr)>.03?.85:0});Sa('hdash',{x1:hx,y1:hy,x2:HC[0]+ux*pr*HS,y2:HC[1]-uz*pr*HS,opacity:mh>.04?1:0})}
+ for(const k in LEADS){const s=k===lead;if(LEADS[k].pl==='F'){Sa('fl'+k,{fill:s?'#c4b5fd':'#6b7083','font-size':s?15:12});Sa('fax'+k,{stroke:s?'#5b4a9a':'#3a3e52'})}else{Sa('he'+k,{fill:s?'#a78bfa':'#2f3347',stroke:s?'#e9e3ff':'#6b7083'});Sa('hax'+k,{stroke:s?'#a78bfa':'#3a3e52','stroke-width':s?2.5:1})}}}
+// ---------- tracé ----------
+const PCH={P:'#4f9dff',PQ:'#4f9dff',Q:'#ff4d6d',T:'#22c993',ST:'#ff9f1c',I:'#8a8fa3'};
+const cv=$('#ecg'),cx=cv.getContext('2d');
+function paper(c,W,Hh,ms){c.fillStyle='#fff6f6';c.fillRect(0,0,W,Hh);const sm=W/(ms/40);
+ for(let i=0;i*sm<=W;i++){const big=i%5===0;c.strokeStyle=big?'#f2b8c0':'#fbe0e4';c.lineWidth=big?1.4:.7;c.beginPath();c.moveTo(i*sm,0);c.lineTo(i*sm,Hh);c.stroke()}
+ for(let i=0;i*sm<=Hh;i++){const big=i%5===0;c.strokeStyle=big?'#f2b8c0':'#fbe0e4';c.lineWidth=big?1.4:.7;c.beginPath();c.moveTo(0,i*sm);c.lineTo(W,i*sm);c.stroke()}return sm}
+function trace(c,W,Hh,ld,upto,lw,colored,ms){const sm=W/(ms/40),base=Hh*.55,sc=sm*10,L=LEADS[ld].v;let prev=null;const step=ms>2500?3:2;
+ for(let tt=0;tt<=upto;tt+=step){const x=tt/ms*W,y=base-dot(vecAt(tt),L)*sc;
+  if(prev){c.strokeStyle=colored?PCH[phaseAt(tt).ph]:'#2b1d1d';c.lineWidth=lw;c.beginPath();c.moveTo(prev[0],prev[1]);c.lineTo(x,y);c.stroke()}prev=[x,y]}return prev}
+function drawECG(t){const W=cv.width,Hh=cv.height;paper(cx,W,Hh,D);cx.lineCap='round';cx.lineJoin='round';const p=trace(cx,W,Hh,lead,t,5,true,D);
+ if(p){cx.fillStyle='#ffb020';cx.beginPath();cx.arc(p[0],p[1],11,0,7);cx.fill();cx.strokeStyle='rgba(255,176,32,.35)';cx.lineWidth=2;cx.beginPath();cx.moveTo(p[0],0);cx.lineTo(p[0],Hh);cx.stroke()}
+ cx.fillStyle='#3a2a2a';cx.font='bold 44px system-ui';cx.fillText(lead,24,56);cx.font='24px system-ui';cx.fillStyle='#7a5a5a';cx.fillText('25 mm/s · 10 mm/mV',24,92)}
+function drawMini(){const box=$('#mini');box.innerHTML='';for(const k of Object.keys(LEADS)){const d=document.createElement('div');d.className=k===lead?'sel':'';const c=document.createElement('canvas');c.width=400;c.height=180;d.appendChild(c);const s=document.createElement('span');s.textContent=k;d.appendChild(s);d.onclick=()=>setLead(k);box.appendChild(d);const gg=c.getContext('2d');paper(gg,400,180,D);gg.lineCap='round';trace(gg,400,180,k,D,2,false,D)}}
+// ---------- UI ----------
+let lead='DII',t=0,play=true,speed=.3,last=performance.now(),idx=0,theme='all';
+function info(){const L=LEADS[lead];$('#ttl').textContent='Tracé de '+lead+' · '+(L.pl==='F'?'plan frontal':'plan horizontal');
+ $('#info').innerHTML=`<div class="pill"><small>Où est l'électrode</small>${L.pos}</div><div class="pill"><small>Territoire regardé</small><b>${L.ter}</b> · ${L.art}</div><div class="pill"><small>Image en miroir</small>${L.mir}</div>`}
+function narrate(t){const ph=phaseAt(t);const v=vecAt(t);const pr=dot(v,LEADS[lead].v);const mag=Math.hypot(...v);
+ $('#pdot').style.background=PCH[ph.ph];$('#pname').textContent=ph.nm;let ex='';
+ if(mag>.06){const r=pr/mag;ex=r>.35?` <b style="color:var(--pos)">→ En ${lead}, le vecteur s'approche : le tracé monte.</b>`:r<-.35?` <b style="color:var(--neg)">→ En ${lead}, le vecteur s'éloigne : le tracé descend.</b>`:` <b style="color:var(--mute)">→ En ${lead}, le vecteur est presque perpendiculaire : peu de déflexion.</b>`}
+ $('#ptext').innerHTML=' '+ph.tx+ex}
+function setLead(k){lead=k;document.querySelectorAll('#leads button').forEach(b=>b.classList.toggle('on',b.dataset.l===k));info();drawMini();render()}
+function list(){return SC.map((s,i)=>i).filter(i=>theme==='all'||SC[i].th===theme)}
+function setScn(i){idx=i;S=SC[i];B=build(S);t=0;const c=TH[S.th][1];document.documentElement.style.setProperty('--c',c);
+ $('#tag').textContent=TH[S.th][0];$('#sname').textContent=S.name;$('#mech').innerHTML=S.mech;$('#leg').innerHTML=S.leg.map(x=>`<li>${x}</li>`).join('');$('#ret').innerHTML=S.ret;$('#scn').value=i;
+ decorate();try{location.hash='p'+i}catch(e){}setLead(S.defLead||'DII')}
+function themes(){const c=$('#themes');c.innerHTML='';const mk=(k,lab,colr)=>{const b=document.createElement('button');b.textContent=lab;b.style.setProperty('--c',colr);b.className=theme===k?'on':'';b.onclick=()=>{theme=k;themes();fillSel();setScn(list()[0])};c.appendChild(b)};
+ mk('all','Tout ('+SC.length+')','#ffb020');for(const k in TH){const n=SC.filter(s=>s.th===k).length;if(n)mk(k,TH[k][0]+' · '+n,TH[k][1])}}
+function fillSel(){const s=$('#scn');s.innerHTML='';for(const i of list()){const o=document.createElement('option');o.value=i;o.textContent=TH[SC[i].th][0]+' — '+SC[i].name;s.appendChild(o)}}
+$('#scn').onchange=e=>setScn(+e.target.value);
+$('#prevS').onclick=()=>{const l=list();setScn(l[(l.indexOf(idx)-1+l.length)%l.length])};$('#nextS').onclick=()=>{const l=list();setScn(l[(l.indexOf(idx)+1)%l.length])};
+const lb=$('#leads');for(const k of Object.keys(LEADS)){const b=document.createElement('button');b.textContent=k;b.dataset.l=k;b.onclick=()=>setLead(k);lb.appendChild(b)}
+$('#play').onclick=()=>{play=!play;$('#play').textContent=play?'⏸ Pause':'▶ Lecture';last=performance.now()};$('#restart').onclick=()=>{t=0;render()};
+$('#speed').oninput=e=>speed=+e.target.value;
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();t=(e.clientX-r.left)/r.width*D;play=false;$('#play').textContent='▶ Lecture';render()});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')$('#nextS').click();else if(e.key==='ArrowLeft')$('#prevS').click();else if(e.key===' '){e.preventDefault();$('#play').click()}});
+function render(){drawHeart(t);drawECG(t);narrate(t)}
+function loop(now){const dt=now-last;last=now;if(play){t+=dt*speed;if(t>D)t=0}render();requestAnimationFrame(loop)}
+buildFront();buildHoriz();themes();fillSel();
+{const m=/p(\d+)/.exec(location.hash||'');setScn(m&&SC[+m[1]]?+m[1]:0)}
+requestAnimationFrame(loop);
+window.__t=v=>{t=v;play=false;render()};window.__s=setScn;window.__l=setLead;
+
+</script></body></html>

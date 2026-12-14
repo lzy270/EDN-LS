@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Helminthes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Carte mentale : nœud central, 3 branches (nématodes, cestodes, trématodes) en colonnes, fiches par parasite, encadré des réflexes. */
+:root{--bg:#f6f4f1;--paper:#fff;--ink:#1d1a1a;--mute:#6c6461;--line:#e2dcd6;
+--n:#2f7d5b;--n-s:#e3f3ea;--c:#b5552b;--c-s:#fbe9df;--t:#5a4bb0;--t-s:#ecebfb}
+@media (prefers-color-scheme:dark){:root{--bg:#141213;--paper:#1d1a1b;--ink:#f1ebe7;--mute:#a69d99;--line:#332d2e;--n:#5dcaa5;--n-s:#123026;--c:#f0997b;--c-s:#3a1f14;--t:#afa9ec;--t-s:#25213f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 44px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hub{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:14px;text-align:center}
+.core{background:var(--ink);color:var(--paper);border-radius:999px;padding:12px 26px;font-size:22px;font-weight:700}
+.sub{color:var(--mute);max-width:70ch}
+.tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative}
+.br{border-radius:18px;padding:12px;border:1.5px solid}
+.br>h2{margin:0 0 2px;font-size:18px}
+.br>p{margin:0 0 10px;color:var(--mute);font-size:13px}
+.N{border-color:var(--n);background:var(--n-s)}.N h2,.N h3{color:var(--n)}
+.C{border-color:var(--c);background:var(--c-s)}.C h2,.C h3{color:var(--c)}
+.T{border-color:var(--t);background:var(--t-s)}.T h2,.T h3{color:var(--t)}
+.grp{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:12px 2px 6px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:8px}
+.card h3{margin:0 0 4px;font-size:15px}
+.card h3 i{font-weight:400;color:var(--mute);font-size:13px}
+.row{display:grid;grid-template-columns:22px 1fr;gap:4px;font-size:13.5px}
+.row b{font-weight:600}
+.tt{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:600}
+.box{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.box h2{margin:0 0 6px;font-size:17px}
+.box ul{margin:0;padding-left:18px}
+@media (max-width:900px){.tree{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="hub"><div class="core">Helminthes</div><div class="sub">Vers parasites, en 3 familles. Pour chacun : 🦶 contamination · 🩺 clinique · 🔬 diagnostic · 💊 traitement. Items 172 (parasitoses digestives) et 174 (migrants).</div></div>
+<div class="tree">
+
+<section class="br N"><h2>Nématodes</h2><p>Vers ronds · traitement-clé : albendazole, ivermectine</p>
+<div class="grp">Intestinaux</div>
+<div class="card"><h3>Oxyurose <i>Enterobius vermicularis</i></h3>
+<div class="row"><span>🦶</span><span>Mains sales, auto-réinfestation, collectivités d'enfants</span></div>
+<div class="row"><span>🩺</span><span><b>Prurit anal vespéral</b>, troubles du sommeil, vulvite</span></div>
+<div class="row"><span>🔬</span><span><b>Scotch-test anal</b> le matin (EPS peu utile)</span></div>
+<div class="row"><span>💊</span><span><span class="tt">Albendazole DU, à refaire J15-J21</span> · traiter toute la famille, ongles courts, linge lavé</span></div></div>
+<div class="card"><h3>Ascaridiose <i>Ascaris lumbricoides</i></h3>
+<div class="row"><span>🦶</span><span>Péril fécal : crudités, eau souillée</span></div>
+<div class="row"><span>🩺</span><span>Phase larvaire : <b>syndrome de Löffler</b> (toux, infiltrat labile, éosinophilie). Puis troubles digestifs ; complications : occlusion, angiocholite</span></div>
+<div class="row"><span>🔬</span><span>Éosinophilie précoce ; EPS (œufs) après 2 mois</span></div>
+<div class="row"><span>💊</span><span><span class="tt">Albendazole DU</span> (ou flubendazole)</span></div></div>
+<div class="card"><h3>Ankylostomose <i>Ancylostoma, Necator</i></h3>
+<div class="row"><span>🦶</span><span>Larves à travers la peau (marche pieds nus, zone tropicale)</span></div>
+<div class="row"><span>🩺</span><span><b>Anémie ferriprive</b> (spoliation sanguine), troubles digestifs</span></div>
+<div class="row"><span>🔬</span><span>EPS ; éosinophilie</span></div>
+<div class="row"><span>💊</span><span><span class="tt">Albendazole</span> + fer</span></div></div>
+<div class="card"><h3>Anguillulose <i>Strongyloides stercoralis</i></h3>
+<div class="row"><span>🦶</span><span>Transcutanée ; <b>auto-infestation</b> → persiste des décennies</span></div>
+<div class="row"><span>🩺</span><span>Larva currens, troubles digestifs, éosinophilie. <b>Anguillulose maligne</b> sous corticoïdes ou HTLV-1 (mortelle)</span></div>
+<div class="row"><span>🔬</span><span>EPS avec <b>Baermann</b>, sérologie</span></div>
+<div class="row"><span>💊</span><span><span class="tt">Ivermectine DU</span> · systématique avant corticoïdes ou immunosuppresseurs chez un sujet ayant vécu en zone tropicale</span></div></div>
+<div class="grp">Tissulaires</div>
+<div class="card"><h3>Toxocarose <i>Toxocara canis/cati</i></h3>
+<div class="row"><span>🦶</span><span>Œufs des chiens et chats : géophagie (enfant), crudités</span></div>
+<div class="row"><span>🩺</span><span>Larva migrans viscérale : fièvre, hépatomégalie, asthme ; atteinte oculaire</span></div>
+<div class="row"><span>🔬</span><span><b>Hyperéosinophilie</b> + sérologie</span></div>
+<div class="row"><span>💊</span><span><span class="tt">Albendazole</span> si symptomatique</span></div></div>
+<div class="card"><h3>Trichinellose <i>Trichinella</i></h3>
+<div class="row"><span>🦶</span><span>Viande crue : porc, <b>sanglier</b>, cheval</span></div>
+<div class="row"><span>🩺</span><span>Diarrhée puis <b>fièvre + myalgies + œdème du visage</b></span></div>
+<div class="row"><span>🔬</span><span>Éosinophilie, <b>CPK ↑</b>, sérologie</span></div>
+<div class="row"><span>💊</span><span><span class="tt">Albendazole</span> + corticoïdes · cas groupés : enquête</span></div></div>
+</section>
+
+<section class="br C"><h2>Cestodes</h2><p>Vers plats segmentés (« tænias ») · traitement-clé : praziquantel, albendazole</p>
+<div class="grp">Ver adulte dans l'intestin</div>
+<div class="card"><h3>Tæniasis <i>T. saginata (bœuf), T. solium (porc)</i></h3>
+<div class="row"><span>🦶</span><span>Viande crue ou peu cuite (larves = cysticerques)</span></div>
+<div class="row"><span>🩺</span><span>Souvent asymptomatique : <b>anneaux dans les selles ou les sous-vêtements</b>, troubles digestifs</span></div>
+<div class="row"><span>🔬</span><span>Anneaux, scotch-test, EPS ; éosinophilie modérée</span></div>
+<div class="row"><span>💊</span><span><span class="tt">Praziquantel DU</span> (ou niclosamide)</span></div></div>
+<div class="grp">Larve dans les tissus (impasse)</div>
+<div class="card"><h3>Cysticercose <i>larve de T. solium</i></h3>
+<div class="row"><span>🦶</span><span>Ingestion d'<b>œufs</b> (péril fécal humain)</span></div>
+<div class="row"><span>🩺</span><span>Neurocysticercose : <b>épilepsie</b>, HTIC ; nodules sous-cutanés</span></div>
+<div class="row"><span>🔬</span><span>Scanner/IRM cérébrale (kystes, calcifications), sérologie</span></div>
+<div class="row"><span>💊</span><span><span class="tt">Albendazole + corticoïdes</span> + antiépileptiques</span></div></div>
+<div class="card"><h3>Hydatidose <i>Echinococcus granulosus</i></h3>
+<div class="row"><span>🦶</span><span>Œufs des <b>chiens</b> (zones d'élevage ovin, Maghreb)</span></div>
+<div class="row"><span>🩺</span><span><b>Kyste hydatique</b> du foie (2/3), du poumon ; rupture = choc anaphylactique</span></div>
+<div class="row"><span>🔬</span><span>Échographie (classification), sérologie</span></div>
+<div class="row"><span>💊</span><span><span class="tt">Chirurgie ou PAIR + albendazole</span> · pas de ponction à l'aveugle</span></div></div>
+<div class="card"><h3>Échinococcose alvéolaire <i>E. multilocularis</i></h3>
+<div class="row"><span>🦶</span><span>Œufs des <b>renards</b> : baies sauvages, pissenlits (Est de la France)</span></div>
+<div class="row"><span>🩺</span><span>Pseudo-tumeur hépatique infiltrante, ictère</span></div>
+<div class="row"><span>🔬</span><span>Imagerie, sérologie</span></div>
+<div class="row"><span>💊</span><span><span class="tt">Chirurgie + albendazole au long cours</span></span></div></div>
+</section>
+
+<section class="br T"><h2>Trématodes</h2><p>Vers plats non segmentés (« douves ») · traitement-clé : praziquantel</p>
+<div class="grp">Sang</div>
+<div class="card"><h3>Bilharzioses <i>Schistosoma</i></h3>
+<div class="row"><span>🦶</span><span><b>Baignade en eau douce</b> (Afrique surtout) : furcocercaires à travers la peau</span></div>
+<div class="row"><span>🩺</span><span>Dermatite (« des nageurs ») → <b>fièvre de Katayama</b> (invasion, éosinophilie) → phase d'état : <b>S. haematobium</b> = urogénitale (hématurie terminale) ; <b>S. mansoni</b> = intestinale et hépatique (fibrose, HTP)</span></div>
+<div class="row"><span>🔬</span><span>Sérologie ; œufs dans urines ou selles après 2-3 mois ; éosinophilie</span></div>
+<div class="row"><span>💊</span><span><span class="tt">Praziquantel</span> · à refaire à distance si traité à la phase d'invasion (inactif sur les jeunes vers)</span></div></div>
+<div class="grp">Foie</div>
+<div class="card"><h3>Distomatose hépatique <i>Fasciola hepatica</i></h3>
+<div class="row"><span>🦶</span><span><b>Cresson sauvage</b>, pissenlits (prairies humides, bétail)</span></div>
+<div class="row"><span>🩺</span><span>Fièvre, hépatalgie, urticaire puis angiocholite</span></div>
+<div class="row"><span>🔬</span><span><b>Hyperéosinophilie</b>, sérologie ; œufs dans les selles tardivement</span></div>
+<div class="row"><span>💊</span><span><span class="tt">Triclabendazole</span> (pas le praziquantel)</span></div></div>
+<div class="box" style="margin-top:12px">
+<h2>Pour retenir les traitements</h2>
+<ul>
+<li><b>Ronds</b> (nématodes) → albendazole ; <b>anguillule</b> → ivermectine</li>
+<li><b>Plats</b> (tænias, bilharzies) → praziquantel</li>
+<li><b>Kystes</b> (hydatique, cysticerque, alvéolaire) → albendazole ± chirurgie</li>
+<li><b>Fasciola</b> → triclabendazole</li>
+</ul></div>
+</section>
+</div>
+
+<div class="box"><h2>Réflexes d'examen</h2><ul>
+<li><b>Hyperéosinophilie</b> = penser helminthe, surtout en phase d'invasion ou tissulaire (Löffler, Katayama, trichinellose, toxocarose, distomatose). Les protozoaires (amibe, giardia) n'en donnent pas.</li>
+<li><b>EPS répété 3 fois</b> (œufs, larves) : souvent négatif en phase d'invasion → <b>sérologie</b>.</li>
+<li><b>Migrant</b> (item 174) : NFS (éosinophilie), sérologies anguillulose et bilharziose selon l'origine ; traitement présomptif possible (ivermectine, albendazole, praziquantel si exposition à l'eau douce en Afrique).</li>
+<li><b>Avant corticoïdes</b> chez un sujet ayant vécu en zone tropicale : ivermectine (anguillulose maligne).</li>
+</ul></div>
+</div></body></html>
