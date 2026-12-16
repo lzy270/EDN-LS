@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<title>20 QCM · Item 64 · Troubles bipolaires de l'adolescent et de l'adulte</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout : copie d'examen — énoncé à gauche, question à droite ; correction en 2 colonnes avec cours collant */
+:root{
+  --bg:#f6f7f9; --paper:#ffffff; --ink:#18212b; --muted:#5d6876; --line:#dfe3e8; --soft:#eef1f5;
+  --accent:#1f4e8c; --accent-soft:#e6eef9;
+  --ok:#1d7a46; --ok-soft:#e3f4ea; --ko:#b42318; --ko-soft:#fdeceb; --mid:#a15c00; --mid-soft:#fdf1df;
+  --rkA:#c62828; --rkB:#d9822b;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --paper:#18202a; --ink:#e7ecf2; --muted:#9aa6b4; --line:#2b3542; --soft:#1e2833;
+  --accent:#7fb0f0; --accent-soft:#1c2d45;
+  --ok:#5fd08f; --ok-soft:#143323; --ko:#ff8a80; --ko-soft:#3a1a18; --mid:#f2b45a; --mid-soft:#3a2a12;
+  --rkA:#ff7a7a; --rkB:#f2a65a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --paper:#18202a; --ink:#e7ecf2; --muted:#9aa6b4; --line:#2b3542; --soft:#1e2833;
+  --accent:#7fb0f0; --accent-soft:#1c2d45;
+  --ok:#5fd08f; --ok-soft:#143323; --ko:#ff8a80; --ko-soft:#3a1a18; --mid:#f2b45a; --mid-soft:#3a2a12;
+  --rkA:#ff7a7a; --rkB:#f2a65a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{font-family:var(--f-display);font-weight:800;font-size:17px}
+.brand small{display:block;font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--muted)}
+.spacer{flex:1}
+.steps{display:flex;gap:4px;flex-wrap:wrap}
+.steps span{font:700 11px var(--f-mono);padding:3px 7px;border-radius:5px;background:var(--soft);color:var(--muted)}
+.steps span.on{background:var(--accent);color:var(--paper)}
+.steps span.done{background:var(--accent-soft);color:var(--accent)}
+.timer{font:700 18px var(--f-mono);font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:8px;background:var(--soft)}
+.timer.low{background:var(--ko-soft);color:var(--ko)}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:9px 16px;font-weight:700}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.btn.ghost{background:transparent}
+.btn.small{padding:5px 10px;font-size:13px}
+main{padding-block:24px 64px}
+[hidden]{display:none!important}
+
+/* start */
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px;display:grid;gap:18px;max-width:780px}
+.hero h1{font-size:clamp(26px,4vw,36px)}
+.hero p{margin:0;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.rule{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:14px}
+.rule b{display:block;font-family:var(--f-display);font-size:15px;margin-bottom:2px}
+.dplist{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.dplist li{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.dplist .id{font:700 12px var(--f-mono);color:var(--accent);min-width:34px}
+.dplist .n{color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* exam */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.panel h2{font-size:20px}
+.panel .meta{font-size:13px;color:var(--muted);margin-top:2px}
+.enonce{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);max-height:calc(100vh - 100px);overflow:auto}
+.enonce p{margin:.6em 0}
+.enonce .add{border-left:3px solid var(--accent);padding-left:12px;margin-top:14px}
+.imgs{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.imgs img{max-height:320px;width:auto;max-width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:#000}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.qnum{font:700 13px var(--f-mono);color:var(--accent)}
+.tag{font:700 11px var(--f-mono);padding:2px 7px;border-radius:5px;background:var(--soft);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rk{display:inline-grid;place-items:center;width:20px;height:20px;border:2px solid;border-radius:4px;font:700 11px var(--f-mono);vertical-align:middle}
+.rk.a{color:var(--rkA)} .rk.b{color:var(--rkB)}
+.ctx{background:var(--soft);border-radius:10px;padding:2px 14px;margin-bottom:12px}
+.ctx p{margin:.6em 0}
+.qtext{font-size:18px;font-weight:700;margin:6px 0 14px}
+.opts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.opt label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--paper)}
+.opt label:hover{border-color:var(--accent)}
+.opt input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.opt .L{font:700 14px var(--f-mono);color:var(--muted);min-width:16px}
+.opt input:checked ~ .L{color:var(--accent)}
+.opt label:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.qroc input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit}
+.zonebox{position:relative;display:inline-block;max-width:100%;cursor:crosshair}
+.zonebox img{display:block;max-width:100%;border-radius:8px}
+.zonebox .pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;background:#e5484d;box-shadow:0 0 0 2px #e5484d;pointer-events:none}
+.zonebox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.confirm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--mid-soft);border-radius:10px;padding:10px 12px;font-size:14px}
+.note{font-size:13px;color:var(--muted)}
+
+/* results */
+.score{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.big{font:800 64px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.big small{font-size:24px;color:var(--muted)}
+.bars{display:grid;gap:10px}
+.barrow{display:grid;grid-template-columns:44px 1fr 70px;gap:10px;align-items:center;font-size:14px}
+.barrow .track{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.barrow .fill{height:100%;background:var(--accent)}
+.barrow .v{font:700 13px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.grid-q{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.grid-q button{font:700 12px var(--f-mono);border:0;border-radius:6px;padding:6px 8px;min-width:58px}
+.s1{background:var(--ok-soft);color:var(--ok)} .s0{background:var(--ko-soft);color:var(--ko)} .sp{background:var(--mid-soft);color:var(--mid)}
+
+/* correction */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:7px 12px;font-weight:700;font-size:14px}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.corr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.course{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);max-height:calc(100vh - 100px);overflow:auto;font-size:14.5px}
+.course h3{font-size:18px;margin-bottom:6px}
+.course h4{font-size:15px;margin:16px 0 4px;display:flex;gap:8px;align-items:center}
+.course ul{padding-left:18px;margin:4px 0}
+.course li{margin:3px 0}
+.course .small,.small{font-size:13px;color:var(--muted)}
+table.mini{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+table.mini th{background:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:12px}
+.figs figure{margin:0}
+.figs img{width:100%;height:100px;object-fit:cover;border-radius:6px;cursor:zoom-in}
+.figs figcaption{font-size:11.5px;color:var(--muted)}
+.cq{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.cq:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.pts{margin-left:auto;font:700 13px var(--f-mono);padding:3px 8px;border-radius:6px}
+.copt{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:22px 22px 1fr;gap:4px 10px;align-items:start}
+.copt + .copt{margin-top:6px}
+.copt .mk{font:700 14px var(--f-mono)}
+.copt .tx{font-weight:700}
+.copt .ex{grid-column:3;font-size:14.5px;color:var(--ink)}
+.copt.good{border-color:var(--ok);background:var(--ok-soft)}
+.copt.miss{border-color:var(--mid);background:var(--mid-soft)}
+.copt.bad{border-color:var(--ko);background:var(--ko-soft)}
+.mine{font:700 11px var(--f-mono);color:var(--muted)}
+.retenir{margin-top:12px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:14.5px}
+.retenir b.h{display:block;font-family:var(--f-display);color:var(--accent);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.free{border-radius:10px;padding:10px 14px;font-size:14.5px}
+.coursebtn{display:none}
+details.enon{background:var(--soft);border-radius:10px;padding:8px 14px;margin-bottom:16px}
+details.enon summary{cursor:pointer;font-weight:700}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.tblwrap{overflow-x:auto}
+table.abg{border-collapse:collapse;font:13px var(--f-mono);margin:8px 0}
+table.abg td{padding:3px 10px;border-bottom:1px dotted var(--line)}
+table.abg td:last-child{font-weight:700;text-align:center}
+table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
+
+@media (max-width:860px){
+  .exam,.corr{grid-template-columns:1fr}
+  .enonce,.course{position:static;max-height:none}
+  .corr .course{order:-1}
+  .course.collapsed .cbody{display:none}
+  .coursebtn{display:inline-block}
+  .score{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.qnav{display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}.qnav-dp{display:flex;align-items:center;gap:3px;flex-wrap:wrap}.qnav-id{font:700 11px var(--f-mono);color:var(--muted);margin-right:3px}.qn{min-width:26px;height:26px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;font:700 11px var(--f-mono);padding:0 4px}.qn.done{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft)}.qn.cur{outline:2px solid var(--accent)}.qn:disabled{opacity:.35;cursor:not-allowed}.navrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.navrow .spacer{flex:1}.lockmsg{background:var(--soft);border-radius:8px;padding:8px 12px;font-size:14px}.savedmsg{color:var(--ok);font-size:14px}
+.offi{background:var(--soft);border-left:3px solid var(--accent);border-radius:8px;padding:8px 12px;margin:6px 0 10px}.offi p{margin:4px 0}.tcs{background:var(--soft);border-radius:10px;padding:10px 14px;margin-bottom:10px}.tcs p{margin:4px 0}
+</style>
+
+<header class="bar"><div class="wrap">
+  <div class="brand">QCM · Item 64 · Troubles bipolaires de l'adolescent et de l'adulte<small>10 QI + 1 dossier progressif de 10 Q · d'après le Collège et LiSA 2026</small></div>
+  <div class="spacer"></div>
+  <div class="steps" id="steps"></div>
+  <div class="timer" id="timer" hidden>40:00</div>
+  <button class="btn small ghost" id="btnPause" hidden>Pause</button>
+</div></header>
+
+<main class="wrap">
+  <!-- Accueil -->
+  <section id="vStart">
+    <div class="hero">
+      <div>
+        <h1>20 QCM : troubles bipolaires de l'adolescent et de l'adulte</h1>
+        <p>10 questions isolées puis un cas clinique progressif de 10 questions : critères de l'épisode maniaque et hypomaniaque, types I et II, cyclothymie, cycles rapides, causes secondaires, bilan, modalités d'hospitalisation, thymorégulateurs, lithium (bilan, surveillance, interactions, intoxication) et grossesse. Correction détaillée proposition par proposition.</p>
+      </div>
+      <ul class="dplist" id="dpList"></ul><p class="note" style="margin-top:6px">Clique sur un dossier pour commencer par lui. Pendant l'épreuve, les étiquettes en haut à droite (QI, DP1…) et la grille de numéros permettent de changer de dossier à tout moment.</p>
+      <div class="rules">
+        <div class="rule"><b>30 minutes</b>Le chrono tourne pendant l'épreuve. À zéro, la copie est rendue.</div>
+        <div class="rule"><b>Navigation type LUNESS</b>Questions isolées et TCS : navigation libre, réponses modifiables jusqu'à la fin. DP et KFP (🔒) : on peut revenir relire, mais une réponse validée est verrouillée, et la question suivante s'ouvre une fois la précédente validée.</div>
+        <div class="rule"><b>Notation EDN</b>QRM : 1 / 0,5 / 0,2 / 0 selon 0, 1, 2 ou ≥ 3 erreurs ; indispensable oubliée ou inacceptable cochée : 0. QRP : bonnes réponses cochées ÷ réponses attendues. QROC : barème officiel.</div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="btnStart">Commencer l'épreuve</button>
+        <button class="btn" id="btnResume" hidden>Reprendre</button>
+        <button class="btn ghost" id="btnDirect">Voir directement la correction</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Épreuve -->
+  <section id="vExam" hidden>
+    <div class="exam">
+      <div class="panel enonce" id="enonce"></div>
+      <div class="panel" id="qpanel"></div>
+    </div>
+  </section>
+
+  <!-- Résultats -->
+  <section id="vRes" hidden>
+    <div class="panel">
+      <div class="score">
+        <div><div class="big" id="sBig">0</div><div class="note" id="sSub"></div></div>
+        <div class="bars" id="sBars"></div>
+      </div>
+      <div class="grid-q" id="sGrid"></div>
+      <div class="actions"><button class="btn primary" id="btnCorr">Voir la correction détaillée</button><button class="btn" id="btnAgain">Repasser l'épreuve</button></div>
+    </div>
+  </section>
+
+  <!-- Correction -->
+  <section id="vCorr" hidden>
+    <div class="row" style="margin-bottom:12px"><h2 style="font-size:22px">Correction</h2><div class="spacer"></div><button class="btn small" id="btnBackRes">Résultats</button><button class="btn small" id="btnHome">Accueil</button></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="corr">
+      <div class="panel" id="corrMain"></div>
+      <aside class="panel course" id="course"></aside>
+    </div>
+  </section>
+</main>
+<div class="zoom" id="zoom" hidden><img alt="Image agrandie" id="zoomImg"></div>
+
+<script>
+const IMGS={};
+var img=function(k,alt){return `<img src="${IMGS[k]}" alt="${alt||""}" data-zoom>`};
+const EXAM = {"title": "20 QCM · Item 64 Troubles bipolaires", "dps": [{"id": "QI", "titre": "10 questions isolées", "items": "Item 64 · Troubles bipolaires de l'adolescent et de l'adulte", "free": true, "intro": "<p>10 questions isolées, difficulté alternée (●○○ facile, ●●○ moyen, ●●● difficile). Navigation libre, réponses modifiables jusqu'à la fin.<\/p>", "cours": "<h4>L'essentiel de l'item 64<\/h4><ul>\n<li><b>Épisode maniaque<\/b> (DSM-5) : humeur élevée, expansive ou irritable + augmentation de l'énergie, <b>≥ 7 jours<\/b> (ou toute durée si hospitalisation) ; ≥ 3 symptômes (4 si humeur seulement irritable) : estime de soi ↑ / idées de grandeur, ↓ besoin de sommeil, logorrhée, fuite des idées / tachypsychie, distractibilité, ↑ activité orientée ou agitation, conduites à risque (dépenses, sexualité, investissements). Retentissement marqué, ou hospitalisation, ou caractéristiques psychotiques.<\/li>\n<li><b>Hypomanie<\/b> : mêmes symptômes, <b>≥ 4 jours<\/b>, changement net observable par l'entourage, <b>sans<\/b> altération marquée, sans hospitalisation, sans symptôme psychotique.<\/li>\n<li><b>Type I<\/b> = au moins 1 épisode maniaque. <b>Type II<\/b> = ≥ 1 hypomanie + ≥ 1 épisode dépressif caractérisé, jamais de manie. <b>Cyclothymie<\/b> : ≥ 2 ans (1 an chez l'enfant/ado) de symptômes hypomaniaques et dépressifs infra-cliniques. <b>Cycles rapides<\/b> : ≥ 4 épisodes/an.<\/li>\n<li>Début typique 15-25 ans ; forte composante génétique ; risque suicidaire majeur ; comorbidités addictives et anxieuses fréquentes ; ALD (affection de longue durée).<\/li>\n<li>Déclencheurs : privation de sommeil, antidépresseurs (virage), corticoïdes, toxiques (cocaïne, amphétamines, cannabis), post-partum, événements de vie.<\/li>\n<li>Manie secondaire à rechercher : hyperthyroïdie, Cushing / corticoïdes, L-dopa, tumeur ou lésion frontale, SEP, épilepsie, VIH, syphilis, toxiques. Bilan : NFS, ionogramme, glycémie, calcémie, TSH, créatinine, toxiques urinaires, β-hCG, ECG ; imagerie cérébrale au 1er épisode ou si atypie.<\/li>\n<li><b>Manie<\/b> : hospitalisation (souvent sans consentement si refus), arrêt de l'antidépresseur, <b>thymorégulateur<\/b> (lithium, valproate) ou <b>antipsychotique de 2e génération<\/b> ; benzodiazépine en appoint. <b>Dépression bipolaire<\/b> : jamais d'antidépresseur seul ; quétiapine, lithium, lamotrigine (prévention dépressive).<\/li>\n<li><b>Lithium<\/b> : bilan préthérapeutique (NFS, ionogramme, créatinine/DFG, calcémie, TSH, glycémie, BU/protéinurie, β-hCG, ECG). Lithémie 12 h après la dernière prise ; cible d'entretien 0,5-0,8 mmol/L (forme LI) ou 0,8-1,2 (forme LP). EI : tremblement fin, polyuro-polydipsie (diabète insipide néphrogénique), hypothyroïdie, hyperparathyroïdie, prise de poids, atteinte rénale, troubles de conduction. ↑ lithémie : AINS, IEC/ARA2, diurétiques (thiazidiques), déshydratation, régime désodé. Intoxication : troubles digestifs, tremblement grossier, ataxie, dysarthrie, confusion, myoclonies, convulsions, coma → hydratation, épuration extrarénale si grave. Tératogène (maladie d'Ebstein).<\/li>\n<li><b>Valproate<\/b> : tératogène majeur (anomalies de fermeture du tube neural, troubles neurodéveloppementaux) → pas chez la femme en âge de procréer sauf échec des alternatives + programme de prévention de la grossesse ; hépatotoxicité, pancréatite, thrombopénie.<\/li>\n<li>Toujours : psychoéducation, régularité du sommeil, sevrage des toxiques, évaluation du risque suicidaire, implication de l'entourage.<\/li><\/ul>", "qs": [{"type": "qru", "rang": "A", "q": "Quelle est la durée minimale des symptômes pour retenir un épisode hypomaniaque (DSM-5) ?", "opts": ["24 heures", "4 jours consécutifs", "7 jours", "14 jours", "1 mois"], "ok": [1], "expl": ["<b>Faux.<\/b> Trop court.", "<b>Vrai.<\/b> Critère DSM-5 de l'hypomanie.", "<b>Faux.<\/b> C'est la durée de l'épisode maniaque.", "<b>Faux.<\/b> C'est la durée de l'épisode dépressif caractérisé.", "<b>Faux.<\/b> Aucun épisode thymique n'exige 1 mois."], "label": "QRU · ●○○ facile", "retenir": "Hypomanie ≥ 4 j ; manie ≥ 7 j (ou toute durée si hospitalisation) ; EDC ≥ 2 semaines."}, {"type": "qrm", "rang": "A", "q": "Concernant le trouble bipolaire de type II, quelles propositions sont exactes ?", "opts": ["Il comporte au moins un épisode hypomaniaque", "Il comporte au moins un épisode dépressif caractérisé", "Un seul épisode maniaque est compatible avec le diagnostic", "Le diagnostic est souvent porté tardivement", "Il s'agit d'une forme bénigne au risque suicidaire faible"], "ok": [0, 1, 3], "expl": ["<b>Vrai.<\/b> Critère obligatoire.", "<b>Vrai.<\/b> Critère obligatoire.", "<b>Faux.<\/b> Faux : une seule manie fait passer en type I.", "<b>Vrai.<\/b> L'hypomanie est peu remarquée, le patient consulte pour ses dépressions.", "<b>Faux.<\/b> Faux : le risque suicidaire y est au moins aussi élevé que dans le type I."], "label": "QRM · ●○○ facile", "retenir": "Type II = hypomanie(s) + EDC, jamais de manie ; diagnostic tardif, risque suicidaire élevé."}, {"type": "qru", "rang": "B", "q": "On parle de trouble bipolaire « à cycles rapides » à partir de :", "opts": ["2 épisodes thymiques par an", "3 épisodes thymiques par an", "4 épisodes thymiques par an", "6 épisodes thymiques par an", "12 épisodes thymiques par an"], "ok": [2], "expl": ["<b>Faux.<\/b> Insuffisant.", "<b>Faux.<\/b> Insuffisant.", "<b>Vrai.<\/b> Définition DSM-5 (spécificateur « cycles rapides »).", "<b>Faux.<\/b> Seuil trop élevé.", "<b>Faux.<\/b> Seuil trop élevé (on parle parfois de cycles ultra-rapides)."], "label": "QRU · ●●○ moyen", "retenir": "Cycles rapides ≥ 4 épisodes / an : facteurs favorisants = antidépresseurs, hypothyroïdie, toxiques."}, {"type": "qrm", "rang": "A", "q": "Parmi ces situations, lesquelles peuvent être responsables d'un tableau maniaque secondaire ?", "opts": ["Corticothérapie à forte dose", "Hyperthyroïdie", "Prise de cocaïne", "Tumeur frontale", "Hypothyroïdie profonde"], "ok": [0, 1, 2, 3], "expl": ["<b>Vrai.<\/b> Cause iatrogène classique.", "<b>Vrai.<\/b> Cause endocrinienne à éliminer (TSH).", "<b>Vrai.<\/b> Toxique psychostimulant.", "<b>Vrai.<\/b> Cause neurologique : imagerie si 1er épisode ou atypie.", "<b>Faux.<\/b> Faux : elle donne plutôt un tableau dépressif ou un ralentissement."], "label": "QRM · ●●○ moyen", "retenir": "Manie secondaire : corticoïdes, L-dopa, hyperthyroïdie, lésion frontale, SEP, VIH, syphilis, toxiques."}, {"type": "qrm", "rang": "A", "q": "Concernant la cyclothymie, quelles propositions sont exactes ?", "opts": ["Les symptômes évoluent depuis au moins 2 ans chez l'adulte", "Les symptômes hypomaniaques ne remplissent pas les critères d'un épisode hypomaniaque", "Chez l'enfant et l'adolescent, la durée requise est d'1 an", "Un épisode dépressif caractérisé est nécessaire au diagnostic", "Elle ne fait pas partie du spectre bipolaire"], "ok": [0, 1, 2], "expl": ["<b>Vrai.<\/b> Critère de durée.", "<b>Vrai.<\/b> Ce sont des symptômes infra-cliniques.", "<b>Vrai.<\/b> Critère pédiatrique.", "<b>Faux.<\/b> Faux : s'il survient, on requalifie le diagnostic.", "<b>Faux.<\/b> Faux : elle en fait partie et peut évoluer vers un type I ou II."], "label": "QRM · ●○○ facile", "retenir": "Cyclothymie : ≥ 2 ans (1 an chez l'enfant), oscillations infra-cliniques, sans épisode caractérisé."}, {"type": "qrm", "rang": "A", "q": "QRP : quels sont les effets indésirables classiques du lithium ? (5 réponses attendues)", "opts": ["Tremblement fin des extrémités", "Polyuro-polydipsie", "Hypothyroïdie", "Agranulocytose", "Prise de poids", "Hypocalcémie", "Altération de la fonction rénale au long cours", "Syndrome extrapyramidal tardif"], "ok": [0, 1, 2, 4, 6], "expl": ["<b>Vrai.<\/b> EI fréquent dose-dépendant.", "<b>Vrai.<\/b> Diabète insipide néphrogénique.", "<b>Vrai.<\/b> Surveillance de la TSH.", "<b>Faux.<\/b> Faux : c'est la clozapine ; le lithium donne plutôt une hyperleucocytose.", "<b>Vrai.<\/b> EI fréquent.", "<b>Faux.<\/b> Faux : hypercalcémie par hyperparathyroïdie.", "<b>Vrai.<\/b> Néphropathie interstitielle chronique.", "<b>Faux.<\/b> Faux : propre aux antipsychotiques."], "label": "QRP (5 réponses) · ●●○ moyen", "qrp": true, "retenir": "Lithium : tremblement, PUPD, hypothyroïdie, hypercalcémie, poids, rein, conduction cardiaque."}, {"type": "qrm", "rang": "A", "q": "Un patient bipolaire de type I, stabilisé sous lithium, présente un épisode dépressif caractérisé. Quelles propositions sont exactes ?", "opts": ["Un antidépresseur en monothérapie est le traitement de première intention", "On vérifie la lithémie et l'observance", "On vérifie la TSH", "La quétiapine fait partie des options", "Le risque suicidaire doit être évalué"], "ok": [1, 2, 3, 4], "expl": ["<b>Faux.<\/b> Faux : risque de virage maniaque et d'accélération des cycles.", "<b>Vrai.<\/b> Une sous-dose explique souvent la rechute.", "<b>Vrai.<\/b> Hypothyroïdie induite par le lithium : cause de dépression.", "<b>Vrai.<\/b> Antipsychotique efficace dans la dépression bipolaire.", "<b>Vrai.<\/b> Systématique devant tout épisode dépressif."], "label": "QRM · ●●○ moyen", "retenir": "Dépression bipolaire : jamais d'antidépresseur seul ; lithémie, TSH, quétiapine/lamotrigine, risque suicidaire."}, {"type": "qru", "rang": "A", "q": "Une patiente de 27 ans, bipolaire de type I, sans contraception efficace, demande un traitement de fond. Quel médicament est à éviter en priorité ?", "opts": ["Lithium", "Quétiapine", "Aripiprazole", "Valproate de sodium", "Olanzapine"], "ok": [3], "expl": ["<b>Faux.<\/b> Utilisable avec surveillance ; tératogénicité cardiaque à connaître mais moindre.", "<b>Faux.<\/b> Utilisable.", "<b>Faux.<\/b> Utilisable.", "<b>Vrai.<\/b> Tératogène majeur + troubles neurodéveloppementaux : contre-indiqué sauf échec des alternatives et programme de prévention de la grossesse.", "<b>Faux.<\/b> Utilisable (surveillance métabolique)."], "label": "QRU · ●●○ moyen", "retenir": "Valproate : pas chez la femme en âge de procréer sans programme de prévention de la grossesse."}, {"type": "qrm", "rang": "B", "q": "Concernant l'épisode maniaque ou dépressif « avec caractéristiques mixtes », quelles propositions sont exactes ?", "opts": ["Il associe à l'épisode des symptômes du pôle opposé", "Il expose à un risque suicidaire élevé", "Les antidépresseurs y sont le traitement de choix", "Il est plus fréquent chez les femmes et en cas de comorbidité addictive", "Il exclut le diagnostic de trouble bipolaire"], "ok": [0, 1, 3], "expl": ["<b>Vrai.<\/b> Définition DSM-5.", "<b>Vrai.<\/b> Association énergie / désespoir : situation à haut risque.", "<b>Faux.<\/b> Faux : ils aggravent l'instabilité.", "<b>Vrai.<\/b> Données classiques.", "<b>Faux.<\/b> Faux : il fait partie du trouble bipolaire."], "label": "QRM · ●●● difficile", "retenir": "Caractéristiques mixtes = symptômes du pôle opposé ; risque suicidaire ++, éviter les antidépresseurs."}, {"type": "qrm", "rang": "A", "q": "Quels sont les facteurs pouvant déclencher un épisode chez un patient bipolaire ?", "opts": ["Privation de sommeil", "Post-partum", "Introduction d'un antidépresseur", "Arrêt brutal du lithium", "Activité physique régulière"], "ok": [0, 1, 2, 3], "expl": ["<b>Vrai.<\/b> Déclencheur majeur (voyages, nuits blanches, travail de nuit).", "<b>Vrai.<\/b> Période à haut risque.", "<b>Vrai.<\/b> Virage de l'humeur.", "<b>Vrai.<\/b> Risque de rechute (rebond maniaque).", "<b>Faux.<\/b> Faux : protectrice au contraire."], "label": "QRM · ●○○ facile", "retenir": "Déclencheurs : sommeil, post-partum, antidépresseurs, arrêt du thymorégulateur, toxiques, stress."}]}, {"id": "DP", "titre": "Cas clinique · épisode maniaque (10 Q progressives)", "items": "Item 64 · Troubles bipolaires de l'adolescent et de l'adulte", "intro": "<p>M. B., 24 ans, étudiant, est amené aux urgences par la police à 3 h du matin : il haranguait les passants dans la rue. Sa sœur rapporte qu'il ne dort plus que 2 h par nuit depuis 8 jours « sans être fatigué », qu'il a dépensé 4 000 € en matériel informatique et qu'il dit avoir « inventé un algorithme qui va sauver l'humanité ». Aux urgences il parle sans s'arrêter, passe du coq à l'âne, plaisante avec tout le monde puis devient irritable quand on le contredit. Il refuse toute hospitalisation : « Je n'ai jamais été aussi bien. »<\/p><p>Antécédent : un épisode dépressif à 19 ans traité 6 mois par sertraline. Pas de traitement actuel. Cannabis occasionnel.<\/p>", "cours": "<h4>L'essentiel de l'item 64<\/h4><ul>\n<li><b>Épisode maniaque<\/b> (DSM-5) : humeur élevée, expansive ou irritable + augmentation de l'énergie, <b>≥ 7 jours<\/b> (ou toute durée si hospitalisation) ; ≥ 3 symptômes (4 si humeur seulement irritable) : estime de soi ↑ / idées de grandeur, ↓ besoin de sommeil, logorrhée, fuite des idées / tachypsychie, distractibilité, ↑ activité orientée ou agitation, conduites à risque (dépenses, sexualité, investissements). Retentissement marqué, ou hospitalisation, ou caractéristiques psychotiques.<\/li>\n<li><b>Hypomanie<\/b> : mêmes symptômes, <b>≥ 4 jours<\/b>, changement net observable par l'entourage, <b>sans<\/b> altération marquée, sans hospitalisation, sans symptôme psychotique.<\/li>\n<li><b>Type I<\/b> = au moins 1 épisode maniaque. <b>Type II<\/b> = ≥ 1 hypomanie + ≥ 1 épisode dépressif caractérisé, jamais de manie. <b>Cyclothymie<\/b> : ≥ 2 ans (1 an chez l'enfant/ado) de symptômes hypomaniaques et dépressifs infra-cliniques. <b>Cycles rapides<\/b> : ≥ 4 épisodes/an.<\/li>\n<li>Début typique 15-25 ans ; forte composante génétique ; risque suicidaire majeur ; comorbidités addictives et anxieuses fréquentes ; ALD (affection de longue durée).<\/li>\n<li>Déclencheurs : privation de sommeil, antidépresseurs (virage), corticoïdes, toxiques (cocaïne, amphétamines, cannabis), post-partum, événements de vie.<\/li>\n<li>Manie secondaire à rechercher : hyperthyroïdie, Cushing / corticoïdes, L-dopa, tumeur ou lésion frontale, SEP, épilepsie, VIH, syphilis, toxiques. Bilan : NFS, ionogramme, glycémie, calcémie, TSH, créatinine, toxiques urinaires, β-hCG, ECG ; imagerie cérébrale au 1er épisode ou si atypie.<\/li>\n<li><b>Manie<\/b> : hospitalisation (souvent sans consentement si refus), arrêt de l'antidépresseur, <b>thymorégulateur<\/b> (lithium, valproate) ou <b>antipsychotique de 2e génération<\/b> ; benzodiazépine en appoint. <b>Dépression bipolaire<\/b> : jamais d'antidépresseur seul ; quétiapine, lithium, lamotrigine (prévention dépressive).<\/li>\n<li><b>Lithium<\/b> : bilan préthérapeutique (NFS, ionogramme, créatinine/DFG, calcémie, TSH, glycémie, BU/protéinurie, β-hCG, ECG). Lithémie 12 h après la dernière prise ; cible d'entretien 0,5-0,8 mmol/L (forme LI) ou 0,8-1,2 (forme LP). EI : tremblement fin, polyuro-polydipsie (diabète insipide néphrogénique), hypothyroïdie, hyperparathyroïdie, prise de poids, atteinte rénale, troubles de conduction. ↑ lithémie : AINS, IEC/ARA2, diurétiques (thiazidiques), déshydratation, régime désodé. Intoxication : troubles digestifs, tremblement grossier, ataxie, dysarthrie, confusion, myoclonies, convulsions, coma → hydratation, épuration extrarénale si grave. Tératogène (maladie d'Ebstein).<\/li>\n<li><b>Valproate<\/b> : tératogène majeur (anomalies de fermeture du tube neural, troubles neurodéveloppementaux) → pas chez la femme en âge de procréer sauf échec des alternatives + programme de prévention de la grossesse ; hépatotoxicité, pancréatite, thrombopénie.<\/li>\n<li>Toujours : psychoéducation, régularité du sommeil, sevrage des toxiques, évaluation du risque suicidaire, implication de l'entourage.<\/li><\/ul>", "qs": [{"type": "qrm", "rang": "A", "q": "Quels symptômes relevez-vous en faveur d'un syndrome maniaque ?", "opts": ["Réduction du besoin de sommeil", "Logorrhée", "Fuite des idées", "Idées de grandeur", "Ralentissement psychomoteur"], "ok": [0, 1, 2, 3], "expl": ["<b>Vrai.<\/b> Dort 2 h « sans être fatigué ».", "<b>Vrai.<\/b> Parle sans s'arrêter.", "<b>Vrai.<\/b> « Coq à l'âne ».", "<b>Vrai.<\/b> « Algorithme qui va sauver l'humanité ».", "<b>Faux.<\/b> Faux : il est au contraire accéléré."], "label": "QRM · ●○○ facile", "retenir": "Sommeil ↓ sans fatigue, logorrhée, tachypsychie, grandeur, dépenses, irritabilité."}, {"type": "qru", "rang": "A", "ctx": "L'examen somatique est normal. Il n'y a pas de confusion. Les idées de grandeur sont inébranlables.", "q": "Quel est le diagnostic syndromique le plus précis ?", "opts": ["Épisode hypomaniaque", "Épisode maniaque avec caractéristiques psychotiques", "Bouffée délirante aiguë", "Épisode dépressif avec caractéristiques mixtes", "Trouble schizo-affectif"], "ok": [1], "expl": ["<b>Faux.<\/b> Faux : durée ≥ 7 j, retentissement majeur, nécessité d'hospitalisation, éléments délirants.", "<b>Vrai.<\/b> Idées de grandeur inébranlables = délire congruent à l'humeur.", "<b>Faux.<\/b> Faux : le syndrome thymique est au premier plan.", "<b>Faux.<\/b> Faux.", "<b>Faux.<\/b> Faux : il faudrait des symptômes psychotiques en dehors des épisodes thymiques."], "label": "QRU · ●●○ moyen", "retenir": "Manie + délire de grandeur congruent = épisode maniaque avec caractéristiques psychotiques."}, {"type": "qrm", "rang": "A", "q": "QRP : quels examens prescrivez-vous en première intention ? (5 réponses attendues)", "opts": ["Recherche de toxiques urinaires", "TSH", "Ionogramme sanguin, glycémie, calcémie", "EEG systématique", "Imagerie cérébrale", "ECG", "Ponction lombaire systématique"], "ok": [0, 1, 2, 4, 5], "expl": ["<b>Vrai.<\/b> Cocaïne, amphétamines, cannabis.", "<b>Vrai.<\/b> Éliminer une hyperthyroïdie.", "<b>Vrai.<\/b> Causes métaboliques et bilan avant traitement.", "<b>Faux.<\/b> Faux : seulement si suspicion d'épilepsie.", "<b>Vrai.<\/b> 1er épisode maniaque : éliminer une lésion (frontale notamment).", "<b>Vrai.<\/b> Avant antipsychotique / thymorégulateur.", "<b>Faux.<\/b> Faux : seulement si orientation (fièvre, confusion, signes neuro)."], "label": "QRP (5 réponses) · ●●○ moyen", "qrp": true, "retenir": "1er épisode : toxiques, TSH, iono/glycémie/calcémie, NFS, créatinine, β-hCG si femme, ECG, imagerie cérébrale."}, {"type": "qrm", "rang": "A", "ctx": "Le bilan est normal. Le patient refuse l'hospitalisation. Sa sœur est présente et accepte de signer une demande.", "q": "Concernant les soins psychiatriques à la demande d'un tiers (SPDT), quelles propositions sont exactes ?", "opts": ["Les troubles doivent rendre le consentement impossible", "L'état doit imposer des soins immédiats assortis d'une surveillance médicale constante ou régulière", "La sœur peut être le tiers", "En procédure classique, un seul certificat médical suffit", "Le préfet doit signer l'admission"], "ok": [0, 1, 2], "expl": ["<b>Vrai.<\/b> Premier critère légal.", "<b>Vrai.<\/b> Second critère légal.", "<b>Vrai.<\/b> Membre de la famille agissant dans l'intérêt du patient.", "<b>Faux.<\/b> Faux : 2 certificats de moins de 15 jours (1 seul en procédure d'urgence ou de péril imminent).", "<b>Faux.<\/b> Faux : c'est le directeur de l'établissement (le préfet = SDRE)."], "label": "QRM · ●●○ moyen", "retenir": "SPDT : consentement impossible + soins immédiats ; demande du tiers + 2 certificats (1 si urgence) ; décision du directeur."}, {"type": "qrm", "rang": "A", "q": "Quel traitement proposez-vous en phase aiguë ?", "opts": ["Un antipsychotique de 2e génération ou un thymorégulateur", "Une benzodiazépine en appoint si agitation ou insomnie", "Un antidépresseur pour prévenir la dépression qui suivra", "Un environnement calme avec réduction des stimulations", "Une sortie rapide dès que le patient le demande"], "ok": [0, 1, 3], "expl": ["<b>Vrai.<\/b> Traitement de 1re intention de la manie.", "<b>Vrai.<\/b> Traitement symptomatique transitoire.", "<b>Faux.<\/b> Faux : contre-indiqué en phase maniaque.", "<b>Vrai.<\/b> Mesure non médicamenteuse utile.", "<b>Faux.<\/b> Faux : il est en SPDT, la levée suit la procédure légale."], "label": "QRM · ●●○ moyen", "retenir": "Manie : AP2G ou thymorégulateur (lithium, valproate) ± BZD ; jamais d'antidépresseur."}, {"type": "qrm", "rang": "A", "ctx": "Après amélioration, on discute d'un traitement par lithium au long cours.", "q": "QRP : que comporte le bilan préthérapeutique du lithium ? (5 réponses attendues)", "opts": ["Créatininémie et DFG", "TSH", "Calcémie", "Échographie cardiaque", "ECG", "Sérologie VIH systématique", "Bandelette urinaire ou protéinurie"], "ok": [0, 1, 2, 4, 6], "expl": ["<b>Vrai.<\/b> Élimination rénale ; atteinte rénale au long cours.", "<b>Vrai.<\/b> Risque d'hypothyroïdie.", "<b>Vrai.<\/b> Risque d'hyperparathyroïdie.", "<b>Faux.<\/b> Faux : pas systématique.", "<b>Vrai.<\/b> Troubles de conduction.", "<b>Faux.<\/b> Faux : non spécifique du lithium.", "<b>Vrai.<\/b> Évaluation rénale."], "label": "QRP (5 réponses) · ●●○ moyen", "qrp": true, "retenir": "Bilan lithium : NFS, iono, créatinine/DFG, calcémie, TSH, glycémie, BU, ECG, β-hCG."}, {"type": "qrm", "rang": "A", "ctx": "Le patient est sous lithium LP depuis 6 mois. Il se blesse au genou ; son médecin traitant lui prescrit de l'ibuprofène. Une semaine plus tard il présente des vomissements, une diarrhée, un tremblement grossier et une démarche ébrieuse.", "q": "Quelles propositions sont exactes ?", "opts": ["Une intoxication au lithium est probable", "L'AINS a pu augmenter la lithémie", "Une lithémie en urgence est nécessaire", "Il faut poursuivre le lithium et ajouter un diurétique", "Une épuration extrarénale peut être indiquée"], "ok": [0, 1, 2, 4], "expl": ["<b>Vrai.<\/b> Signes digestifs + neurologiques (tremblement grossier, ataxie).", "<b>Vrai.<\/b> Diminution de la clairance rénale du lithium.", "<b>Vrai.<\/b> Confirmer et grader l'intoxication.", "<b>Faux.<\/b> Faux : arrêt du lithium ; les diurétiques augmentent la lithémie.", "<b>Vrai.<\/b> Si intoxication grave (troubles de conscience, convulsions, insuffisance rénale)."], "label": "QRM · ●●● difficile", "retenir": "↑ lithémie : AINS, IEC/ARA2, diurétiques, déshydratation, régime sans sel. Intox → arrêt, hydratation, dialyse si grave."}, {"type": "qroc", "rang": "B", "q": "Le lithium pris au 1er trimestre de grossesse expose à une malformation cardiaque caractéristique. Laquelle ?", "label": "QROC · ●●○ moyen", "keys": ["ebstein"], "attendu": "Maladie (anomalie) d'Ebstein", "expl": "Malformation de la valve tricuspide. En pratique : grossesse programmée, discussion bénéfice/risque, échographie cardiaque fœtale ; ne pas arrêter brutalement.", "retenir": "Lithium + grossesse = maladie d'Ebstein."}, {"type": "qroc", "rang": "A", "ctx": "À 1 an, le patient se plaint de boire 5 L par jour et de se lever plusieurs fois la nuit pour uriner. Glycémie normale.", "q": "Quel mécanisme évoquez-vous (en 3 mots) ?", "label": "QROC · ●●○ moyen", "keys": ["insipide nephrogenique", "diabete insipide", "insipide"], "attendu": "Diabète insipide néphrogénique", "expl": "Le lithium diminue la sensibilité du tube collecteur à l'ADH (hormone antidiurétique) : polyuro-polydipsie, résistante à la desmopressine.", "retenir": "PUPD sous lithium = diabète insipide néphrogénique."}, {"type": "qrm", "rang": "A", "q": "Quel est le diagnostic final et quelles mesures complètent la prise en charge au long cours ?", "opts": ["Trouble bipolaire de type I", "Psychoéducation du patient et de son entourage", "Régularité des rythmes de sommeil", "Demande de prise en charge en ALD", "Arrêt du thymorégulateur après 3 mois sans symptôme"], "ok": [0, 1, 2, 3], "expl": ["<b>Vrai.<\/b> Un épisode maniaque suffit.", "<b>Vrai.<\/b> Réduit le risque de rechute.", "<b>Vrai.<\/b> Facteur de stabilisation majeur.", "<b>Vrai.<\/b> Affection de longue durée.", "<b>Faux.<\/b> Faux : traitement prolongé, au moins plusieurs années après un 1er épisode maniaque."], "label": "QRM · ●○○ facile", "retenir": "TB I : traitement de fond prolongé, psychoéducation, sommeil, sevrage toxiques, ALD."}]}]};
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const L="ABCDEFGHIJKLMNOPQRST";
+const KEY="qcm20-64-v1";
+const TOTAL=30*60;
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
+let S=null, tick=null, paused=false;
+function fresh(){return{pos:0,ans:{},left:TOTAL,done:false,override:{}}}
+function img(k,alt){return `<img src="${IMGS[k]}" alt="${alt||''}" data-zoom>`}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fmt(t){t=Math.max(0,t|0);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+function show(id){["vStart","vExam","vRes","vCorr"].forEach(v=>$("#"+v).hidden=v!==id);window.scrollTo(0,0)}
+function antibio(){const r=[["Amoxicilline","S"],["Imipénème","S"],["Gentamicine","S"],["Vancomycine","S"],["Cotrimoxazole","R"],["Teicoplanine","S"],["Linézolide","S"],["Lévofloxacine","R"],["Nitrofurantoïne","R"]];
+ return `<div class="tblwrap"><table class="abg"><tr><td colspan="2"><b>ECBU</b> · urines 2e jet</td></tr><tr><td>Hématies</td><td>50/mm³</td></tr><tr><td>Cellules épithéliales</td><td>absence</td></tr><tr><td>Leucocytes</td><td>150/mm³</td></tr><tr><td>CGP en courtes chaînettes</td><td>quelques</td></tr><tr><td>Culture : <i>Enterococcus faecalis</i></td><td>10⁵/mL</td></tr><tr><td colspan="2"><b>Antibiogramme</b></td></tr>${r.map(([a,b])=>`<tr><td>${a}</td><td class="${b}">${b}</td></tr>`).join("")}</table></div>`}
+
+/* ---------- accueil ---------- */
+$("#dpList").innerHTML=EXAM.dps.map((dp,d)=>`<li data-jd="${d}" style="cursor:pointer" title="Commencer par ce dossier"><span class="id">${dp.id}</span><span>${dp.titre}</span><span class="n">${dp.qs.length} Q</span></li>`).join("");
+const saved=store.get();
+if(saved&&!saved.done&&Object.keys(saved.ans).length){$("#btnResume").hidden=false}
+if(saved&&saved.done){$("#btnResume").hidden=false;$("#btnResume").textContent="Voir mes résultats"}
+$("#btnStart").onclick=()=>{S=fresh();store.set(S);startExam()};
+$("#btnResume").onclick=()=>{S=saved;if(S.done)results();else startExam()};
+$("#btnDirect").onclick=()=>{S=S||saved||fresh();openCorr(0)};
+
+/* ---------- épreuve ---------- */
+function steps(){const el=$("#steps");if(!S||$("#vExam").hidden&&!S.done){el.innerHTML="";return}
+ const cur=Q[S.pos]?Q[S.pos].d:-1;
+ el.innerHTML=EXAM.dps.map((dp,d)=>{const qs=Q.filter(x=>x.d===d);const done=qs.every(x=>S.ans[x.d+"-"+x.i]!==undefined);return `<span data-jd="${d}" style="cursor:pointer" title="Aller à ${dp.titre}" class="${d===cur&&!S.done?'on':done?'done':''}">${dp.id}</span>`}).join("")}
+function startExam(){show("vExam");$("#timer").hidden=false;$("#btnPause").hidden=false;paused=false;$("#btnPause").textContent="Pause";renderQ();runTimer()}
+function runTimer(){clearInterval(tick);tick=setInterval(()=>{if(paused||!S||S.done)return;S.left--;drawTimer();if(S.left%5===0)store.set(S);if(S.left<=0){finish()}},1000);drawTimer()}
+function drawTimer(){const t=$("#timer");t.textContent=fmt(S.left);t.classList.toggle("low",S.left<=300)}
+$("#btnPause").onclick=()=>{paused=!paused;$("#btnPause").textContent=paused?"Reprendre":"Pause";$("#qpanel").style.filter=paused?"blur(6px)":"";$("#enonce").style.filter=paused?"blur(6px)":""};
+
+function enonceHTML(d,upto){const dp=EXAM.dps[d];let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items}</div>${dp.intro}`;
+ if(dp.introImg)h+=`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`;
+ dp.qs.forEach((q,i)=>{if(i<upto&&q.ctx){h+=`<div class="add"><div class="note">Ajouté en Q${i+1}</div>${q.ctx}${q.img?`<div class="imgs">${q.img.map(k=>img(k)).join("")}</div>`:""}${q.table==="antibio"?antibio():""}</div>`}});return h}
+
+function isFree(dp){return dp.free||/^(QI|SQI|TCS)/.test(dp.id)}
+function opened(n){const {d,i,dp}=Q[n];if(isFree(dp))return true;for(let k=0;k<i;k++){if(S.ans[d+"-"+k]===undefined)return false}return true}
+function navHTML(){return `<div class="qnav">`+EXAM.dps.map((dp,d)=>`<div class="qnav-dp"><span class="qnav-id">${dp.id}${isFree(dp)?"":" 🔒"}</span>`+Q.map((x,n)=>({x,n})).filter(o=>o.x.d===d).map(({x,n})=>{const k=x.d+"-"+x.i;const done=S.ans[k]!==undefined;const ok=opened(n);return `<button class="qn${n===S.pos?" cur":""}${done?" done":""}" data-n="${n}" ${ok?"":"disabled"} title="${ok?"":"Validez les questions précédentes du dossier"}">${x.i+1}</button>`}).join("")+`</div>`).join("")+`</div>`}
+function renderQ(){
+ if(S.pos>=Q.length)S.pos=Q.length-1;
+ const {d,i,q,dp}=Q[S.pos];steps();
+ const k=d+"-"+i, prev=S.ans[k], answered=prev!==undefined, free=isFree(dp), locked=answered&&!free;
+ $("#enonce").innerHTML=enonceHTML(d,i);
+ const type=q.label||{qrm:"QRM",qru:"QRU",qroc:"QROC",qzone:"QZONE",info:"QZONE · neutralisée",tcs:"TCS"}[q.type];
+ let h=navHTML();
+ h+=`<div class="qhead"><span class="qnum">${dp.id} · Q${i+1}/${dp.qs.length}</span><span class="tag">${type}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}<span class="spacer"></span><span class="note">${S.pos+1} / ${Q.length}</span></div>`;
+ if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+ if(q.img&&q.type!=="qzone")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+ if(q.table==="antibio")h+=antibio();
+ h+=`<div class="qtext">${q.q}</div>`;
+ const pa=Array.isArray(prev)?prev:[];
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const t=q.type==="qrm"?"checkbox":"radio";
+  h+=`<ul class="opts">${q.opts.map((o,j)=>`<li class="opt"><label for="o${j}"><input type="${t}" name="opt" id="o${j}" value="${j}" ${pa.includes(j)?"checked":""} ${locked?"disabled":""}><span class="L">${L[j]}</span><span>${o}</span></label></li>`).join("")}</ul>`}
+ else if(q.type==="qroc"){h+=`<div class="qroc"><label class="note" for="qroc">Réponse courte (quelques mots)</label><input id="qroc" autocomplete="off" placeholder="Votre réponse" value="${answered&&prev?esc(prev):""}" ${locked?"disabled":""}></div>`}
+ else if(q.type==="self"){h+=`<p class="note">Question d'image : la seule copie du sujet est annotée, l'image est donc donnée en correction. Réfléchis à ta réponse, puis valide ; tu t'auto-noteras en correction.</p>`}
+
+ else if(q.type==="info"){h+=`<p class="note">Question neutralisée à l'épreuve : validez pour continuer (1 point pour tous).</p>`}
+ let st="";
+ if(locked)st=`<p class="lockmsg">🔒 Réponse validée : dans un dossier progressif, elle n'est plus modifiable. Vous pouvez la relire.</p>`;
+ else if(answered&&free)st=`<p class="savedmsg">✓ Réponse enregistrée. Vous pouvez la modifier jusqu'à la fin de l'épreuve.</p>`;
+ else if(!free)st=`<p class="note">Dossier progressif : une fois validée, la réponse ne pourra plus être modifiée.</p>`;
+ h+=st;
+ const nAns=Object.keys(S.ans).length;
+ h+=`<div class="actions navrow"><button class="btn" id="bPrev" ${S.pos===0?"disabled":""}>◀ Précédente</button>${locked?"":`<button class="btn primary" id="btnVal">${answered?"Enregistrer la modification":"Valider"}</button>`}<button class="btn" id="bNext" ${S.pos>=Q.length-1||!opened(S.pos+1)?"disabled":""}>Suivante ▶</button><span class="spacer"></span><button class="btn ghost" id="bEnd">Terminer l'épreuve (${nAns}/${Q.length})</button></div>`;
+ h+=`<div class="confirm" id="conf" hidden><span id="confTxt">Réponse définitive ?</span><button class="btn primary small" id="ok">Confirmer</button><button class="btn small" id="no">Modifier</button></div>`;
+ $("#qpanel").innerHTML=h;
+ $("#qpanel").querySelectorAll(".qn").forEach(b=>b.onclick=()=>{S.pos=+b.dataset.n;store.set(S);renderQ();window.scrollTo(0,0)});
+ $("#bPrev").onclick=()=>{S.pos--;store.set(S);renderQ();window.scrollTo(0,0)};
+ $("#bNext").onclick=()=>{S.pos++;store.set(S);renderQ();window.scrollTo(0,0)};
+ $("#bEnd").onclick=()=>{const left=Q.length-Object.keys(S.ans).length;if(confirmEnd(left))finish()};
+ if(locked)return;
+ let a=null,empty=true;
+ const read=()=>{if(q.type==="qrm")a=[...document.querySelectorAll("input[name=opt]:checked")].map(x=>+x.value);
+  else if(q.type==="qru"||q.type==="tcs"){const c=document.querySelector("input[name=opt]:checked");a=c?[+c.value]:[]}
+  else if(q.type==="qroc")a=$("#qroc").value.trim();
+  else a=true;
+  empty=(Array.isArray(a)&&!a.length)||a===""||a==null};
+ const save=()=>{S.ans[k]=empty?null:a;if(S.pos<Q.length-1&&opened(S.pos+1))S.pos++;store.set(S);renderQ();window.scrollTo(0,0)};
+ $("#btnVal").onclick=()=>{read();
+  if(free){save();return}
+  $("#confTxt").textContent=(empty?"Aucune réponse : la question vaudra 0. ":"")+"Réponse définitive (non modifiable ensuite) ?";
+  $("#btnVal").hidden=true;$("#conf").hidden=false;$("#ok").focus()};
+ $("#no").onclick=()=>{$("#conf").hidden=true;$("#btnVal").hidden=false};
+ $("#ok").onclick=save;
+}
+function confirmEnd(left){const box=$("#conf");$("#confTxt").textContent=(left?left+" question(s) sans réponse. ":"")+"Rendre la copie et voir la note ?";box.hidden=false;const v=$("#btnVal");if(v)v.hidden=true;$("#ok").onclick=()=>finish();$("#no").onclick=()=>{box.hidden=true;if(v)v.hidden=false};return false}
+function jumpDp(d){const n=Q.findIndex(x=>x.d===d);if(n<0)return;let m=n;while(m+1<Q.length&&Q[m+1].d===d&&S.ans[Q[m].d+"-"+Q[m].i]!==undefined)m++;S.pos=m;store.set(S);if($("#vExam").hidden)startExam();else{renderQ();window.scrollTo(0,0)}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-jd]");if(!t)return;if(!S||S.done){S=fresh();store.set(S)}jumpDp(+t.dataset.jd)});
+
+/* ---------- notation ---------- */
+function inPoly(x,y,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim()}
+function grade(d,i){const q=EXAM.dps[d].qs[i];let a=S.ans[d+"-"+i];const k=d+"-"+i;
+ if(S.override&&S.override[k]!==undefined)return S.override[k];
+ if(a==null)return 0;
+ if(q.type==="qru")return a.length===1&&a[0]===q.ok[0]?1:0;
+ if(q.type==="tcs")return a.length===1?q.w[a[0]]:0;
+ if(q.type==="qrm"){if(q.neut)a=a.filter(x=>!q.neut.includes(x));if(!a.length)return 0;
+  if((q.inacc||[]).some(x=>a.includes(x)))return 0;
+  if((q.indisp||[]).some(x=>!a.includes(x)))return 0;
+  let n=0;for(let k2=0;k2<q.opts.length;k2++){if(a.includes(k2)!==q.ok.includes(k2))n++}
+  if(/QRP/i.test((q.label||'')+' '+(q.q||'')+' '+(q.tag||''))||q.qrp||q.opts.length>5){const g=a.filter(x=>q.ok.includes(x)).length,ex=Math.max(0,a.length-q.ok.length);return Math.max(0,(g-ex)/q.ok.length)}return n===0?1:n===1?.5:n===2?.2:0}
+ if(q.type==="info")return 1;
+ if(q.type==="self")return 0;
+ if(q.type==="qroc"){const s=norm(a);if(q.kw){let m=0;q.kw.forEach(([kk,v])=>{if(s.includes(norm(kk)))m=Math.max(m,v)});return m}return q.keys.some(kk=>s.includes(norm(kk)))?1:0}
+ if(q.type==="qzone"){return inPoly(a.x*q.zoneW,a.y*q.zoneH,q.zone)?1:0}
+ return 0}
+function f1(x){return (Math.round(x*100)/100).toString().replace(".",",")}
+
+function finish(){clearInterval(tick);S.done=true;store.set(S);$("#timer").hidden=true;$("#btnPause").hidden=true;results()}
+function results(){show("vRes");steps();let tot=0,max=Q.length;const byDp=EXAM.dps.map(()=>[0,0]),byR={A:[0,0],B:[0,0]};
+ Q.forEach(({d,i,q})=>{const g=grade(d,i);tot+=g;byDp[d][0]+=g;byDp[d][1]++;if(q.rang){byR[q.rang][0]+=g;byR[q.rang][1]++}});
+ $("#sBig").innerHTML=`${f1(tot/max*20)}<small> / 20</small>`;
+ const used=TOTAL-S.left;
+ $("#sSub").textContent=`${f1(tot)} points sur ${max} · temps utilisé ${fmt(used)}`;
+ $("#sBars").innerHTML=EXAM.dps.map((dp,d)=>`<div class="barrow"><span class="mono">${dp.id}</span><div class="track"><div class="fill" style="width:${byDp[d][0]/byDp[d][1]*100}%"></div></div><span class="v">${f1(byDp[d][0])}/${byDp[d][1]}</span></div>`).join("")+
+  ["A","B"].filter(r=>byR[r][1]).map(r=>`<div class="barrow"><span><span class="rk ${r.toLowerCase()}">${r}</span></span><div class="track"><div class="fill" style="width:${byR[r][0]/byR[r][1]*100}%;background:var(--rk${r})"></div></div><span class="v">${f1(byR[r][0])}/${byR[r][1]}</span></div>`).join("");
+ $("#sGrid").innerHTML=Q.map(({d,i,dp},n)=>{const g=grade(d,i);return `<button class="${g===1?'s1':g===0?'s0':'sp'}" data-go="${d}-${i}">${dp.id.replace("DP","")}.${i+1} · ${f1(g)}</button>`}).join("");
+ $("#sGrid").querySelectorAll("button").forEach(b=>b.onclick=()=>{const[d,i]=b.dataset.go.split("-").map(Number);openCorr(d,i)});
+}
+$("#btnCorr").onclick=()=>openCorr(0);
+$("#btnAgain").onclick=()=>{store.clear();S=fresh();store.set(S);startExam()};
+$("#btnBackRes").onclick=()=>{if(S&&S.done)results();else show("vStart")};
+$("#btnHome").onclick=()=>{show("vStart")};
+
+/* ---------- correction ---------- */
+let curD=0;
+function openCorr(d,i){show("vCorr");steps();curD=d;
+ $("#tabs").innerHTML=EXAM.dps.map((dp,k)=>`<button role="tab" aria-selected="${k===d}" data-d="${k}">${dp.id}</button>`).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>openCorr(+b.dataset.d));
+ drawCorr(d);
+ if(i!==undefined){const el=document.getElementById("cq-"+d+"-"+i);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),30)}
+}
+function drawCorr(d){const dp=EXAM.dps[d];const answered=S&&Object.keys(S.ans).length>0;
+ let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items}</div><details class="enon"><summary>Énoncé initial</summary>${dp.intro}${dp.introImg?`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`:""}</details>`;
+ dp.qs.forEach((q,i)=>{const k=d+"-"+i;const a=S?S.ans[k]:undefined;const has=a!==undefined;const g=has?grade(d,i):null;
+  const type=q.label||{qrm:"QRM",qru:"QRU",qroc:"QROC",qzone:"QZONE",info:"QZONE · neutralisée",tcs:"TCS"}[q.type];
+  h+=`<div class="cq" id="cq-${k}"><div class="qhead"><span class="qnum">Q${i+1}</span><span class="tag">${type}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}${has?`<span class="pts ${g===1?'s1':g===0?'s0':'sp'}">${f1(g)} pt</span>`:""}</div>`;
+  if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+  if(q.img&&q.type!=="qzone")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+  if(q.table==="antibio")h+=antibio();
+  h+=`<div class="qtext">${q.q}</div>`;
+  if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const mine=Array.isArray(a)?a:[];
+   q.opts.forEach((o,j)=>{const ok=q.ok.includes(j),me=mine.includes(j);
+    let cls=has?(ok&&me?"good":ok&&!me?"miss":!ok&&me?"bad":""):(ok?"good":"");
+    let tagx=(q.indisp||[]).includes(j)?" · indispensable":(q.inacc||[]).includes(j)?" · inacceptable":"";
+    h+=`<div class="copt ${cls}"><span class="mk">${ok?"✓":"✗"}</span><span class="mk">${L[j]}</span><span class="tx">${o}${has&&me?` <span class="mine">· coché${tagx}</span>`:tagx?`<span class="mine">${tagx}</span>`:""}</span>${Array.isArray(q.expl)?`<div class="ex">${q.expl[j]}</div>`:""}</div>`});if(!Array.isArray(q.expl))h+=`<div style="margin-top:10px">${q.expl}</div>`;
+  } else if(q.type==="qroc"){
+   h+=`<div class="free ${has?(g===1?'s1':g?'sp':'s0'):''}" style="background:${has?'':'var(--soft)'}"><b>Votre réponse :</b> ${has&&a?esc(a):"<i>aucune</i>"}<br><b>Attendu :</b> ${q.attendu}</div>`;
+   if(has)h+=`<div class="row" style="margin-top:8px"><span class="note">Correction automatique par mots-clés.</span><button class="btn small" data-ov="${k}" data-v="${g?0:1}">${g?"Compter faux":"Ma réponse est juste"}</button></div>`;
+   h+=`<div style="margin-top:10px">${q.expl}</div>`;
+  } else if(q.type==="self"){
+   h+=`${q.cimg?`<div class="imgs">${img(q.cimg)}</div>`:""}<p><b>Attendu :</b> ${q.attendu}</p>${q.expl}`;if(has)h+=`<div class="row" style="margin-top:8px"><span class="note">Auto-évaluation :</span><button class="btn small" data-ov="${k}" data-v="1">J'avais juste</button><button class="btn small" data-ov="${k}" data-v="0.5">À moitié</button><button class="btn small" data-ov="${k}" data-v="0">J'avais faux</button></div>`;
+  } else if(q.type==="info"){
+   h+=`<p><b>Attendu :</b> ${q.attendu}</p>${q.expl}`;
+  } else if(q.type==="qzone"){
+   const pts=q.zone.map(p=>`${p[0]/q.zoneW*100},${p[1]/q.zoneH*100}`).join(" ");
+   h+=`<div class="zonebox" style="cursor:default"><img src="${IMGS[q.img[0]]}" alt="Scanner abdominal"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts}" fill="rgba(46,160,90,.35)" stroke="#2ea05a" stroke-width=".6"/></svg>${has&&a?`<div class="pin" style="left:${a.x*100}%;top:${a.y*100}%"></div>`:""}</div>`;
+   h+=`<p><b>Attendu :</b> ${q.attendu}</p>${q.expl}`;
+  }
+  if(q.fig)h+=`<div class="imgs" style="align-items:flex-end">${img(q.fig[0],q.fig[1])}<span class="note" style="max-width:260px">${q.fig[1]}</span></div>`;
+  h+=(q.retenir?`<div class="retenir"><b class="h">À retenir</b>${q.retenir}</div>`:"")+`</div>`;
+ });
+ if(!answered)h=`<p class="note" style="margin-top:0">Mode correction seule : les bonnes réponses sont en vert.</p>`+h;
+ $("#corrMain").innerHTML=h;
+ $("#corrMain").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);drawCorr(d)});
+ $("#course").innerHTML=`<div class="row"><h3>Cours résumé · ${dp.id}</h3><span class="spacer"></span><button class="btn small coursebtn" id="cToggle">Afficher</button></div><div class="cbody">${dp.cours.replace(/data-img="(\w+)"/g,(m,k)=>`src="${IMGS[k]}" data-zoom`)}</div><p class="small" style="margin-top:14px">Sources : Collège de la discipline (référentiel ECOS/EDN) ; LiSA 2026, fiche de l'item 64.</p>`;
+ const c=$("#course");if(matchMedia("(max-width:860px)").matches){c.classList.add("collapsed");const t=$("#cToggle");t.onclick=()=>{c.classList.toggle("collapsed");t.textContent=c.classList.contains("collapsed")?"Afficher":"Masquer"}}
+}
+
+/* ---------- zoom ---------- */
+document.addEventListener("click",e=>{const t=e.target;if(t.matches&&t.matches("img[data-zoom]")){$("#zoomImg").src=t.src;$("#zoom").hidden=false}});
+$("#zoom").onclick=()=>{$("#zoom").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#zoom").hidden=true});
+})();
+</script>
+
