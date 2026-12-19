@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Neurologie · confs en arbres QROC</title>
-<meta name="claude:search" content="Conférences de neurologie de la fac en deux modes : QCM interactifs notés façon EDN et arbres décisionnels en QROC où l’on répond avant de voir la correction, avec une fiche à retenir par dossier.">
+<meta name="claude:search" content="Conférences de neurologie de la fac : arbres décisionnels à choix avec cas cliniques notés, QCM interactifs notés façon EDN et arbres en QROC où l’on répond avant de voir la correction, avec une fiche à retenir par dossier.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 /* VOICE conf de fac qu'on refait seul, ton de tuteur
@@ -104,21 +104,22 @@ textarea:focus-visible,button:focus-visible{outline:3px solid var(--neu);outline
 .fpan{margin-top:14px}.fpan .lbl{font:800 12px Figtree,sans-serif;letter-spacing:.06em;color:#c2410c;text-transform:uppercase}
 </style>
 <header class="wrap top">
-  <h1>Neurologie : confs en QCM et en arbres QROC</h1>
-  <p>Choisis une conf puis un dossier. Deux modes pour chaque dossier : <b>☑️ QCM interactif</b> (la conf telle quelle, notée façon EDN) et <b>🌳 Arbre QROC</b> (tu réponds avec tes mots avant de voir la correction). La fiche à droite reprend l'essentiel.</p>
+  <h1>Neurologie : confs en QCM et en arbres</h1>
+  <p>Choisis une conf. En haut, <b>🌳 l'arbre du Collège</b> couvre tous les cas des items de la conf (explorer ou <b>🩺 cas cliniques</b> notés). En dessous, les dossiers de la conf, chacun en <b>☑️ QCM interactif</b> (la conf telle quelle, notée façon EDN) et en <b>🌱 Arbre QROC</b> (tu réponds avec tes mots avant de voir la correction). La fiche à droite reprend l'essentiel.</p>
   <div class="groups" id="groups" aria-label="Confs"></div>
-  <nav class="items" id="items" aria-label="Dossiers"></nav>
 </header>
 <main class="wrap">
+  <section id="big" hidden></section>
+  <div id="dosW"><h2 class="cx-sep">Dossiers de la conf : QCM interactif et QROC</h2><nav class="items" id="items" aria-label="Dossiers"></nav>
   <div class="grid">
     <section class="tree" id="tree" aria-live="polite"></section>
     <article class="fiche" id="fiche"></article>
-  </div>
+  </div></div>
   <section class="miss" id="manque">
     <h2>Ce qui manque encore pour le partiel</h2>
-    <p class="note" style="margin:0 0 10px">Ces deux confs couvrent l'AVC, la polyradiculonévrite, le canal carpien et huit items de digestif. Voilà ce qui reste du programme de chaque UE sans conf ni fiche de ma part. Compare avec ta liste d'items de fac : c'est elle qui fait foi.</p>
+    <p class="note" style="margin:0 0 10px">Conf neuro 1 (10/12) : AVC, polyradiculonévrite, neuropathies, canal carpien. Conf neuro 2 (18/12) : SEP, épilepsie, céphalées, migraine, algies de la face, hémorragie méningée. Compare avec ta liste d'items de fac : c'est elle qui fait foi.</p>
     <div class="cols">
-      <div data-ue="neuro"><h3>Neurologie</h3><ul><li>Épilepsie de l'adulte, état de mal</li><li>Céphalées, migraine, algie vasculaire, HSA</li><li>Sclérose en plaques</li><li>Maladie de Parkinson</li><li>Myasthénie</li><li>Troubles cognitifs, Alzheimer, confusion</li><li>Hypertension intracrânienne, tumeurs cérébrales</li><li>Compression médullaire, syndrome de la queue de cheval</li><li>Paralysie faciale, vertiges</li><li>Traumatisme crânien, coma</li><li>Autres neuropathies (diabète, alcool), SLA</li></ul></div>
+      <div data-ue="neuro"><h3>Neurologie</h3><ul><li>Conf neuro 3 (08/01) : Parkinson (106), mouvements anormaux (107), démences (108), confusion (343)</li><li>Myasthénie</li><li>Troubles cognitifs, Alzheimer, confusion</li><li>Hypertension intracrânienne, tumeurs cérébrales</li><li>Compression médullaire, syndrome de la queue de cheval</li><li>Paralysie faciale, vertiges</li><li>Traumatisme crânien, coma</li><li>Autres neuropathies (diabète, alcool), SLA</li></ul></div>
       <div data-ue="dig"><h3>Hépato-gastro et chirurgie digestive</h3><ul><li>Hémorragie digestive</li><li>RGO, hernie hiatale, ulcère (fait), vomissements (fait)</li><li>Pancréatite aiguë (fiche faite)</li><li>Lithiase biliaire, cholécystite, angiocholite</li><li>Hépatites virales, cirrhose et complications, ascite</li><li>Tumeurs du foie</li><li>MICI, diarrhées aiguës et chroniques, maladie cœliaque</li><li>Occlusion, appendicite, péritonite, hernies pariétales</li><li>Ischémie mésentérique, ictère, dysphagie</li><li>Fissure, abcès et fistule anale, cancer de l'anus</li></ul></div>
       <div data-ue="psy"><h3>Psychiatrie et addictologie</h3><ul><li>Aucune conf reçue pour l'instant</li><li>Envoie-les-moi quand tu les as : dépression, troubles bipolaires, schizophrénie, troubles anxieux, risque suicidaire, alcool, tabac, cannabis, opioïdes…</li></ul></div>
     </div>
@@ -127,22 +128,26 @@ textarea:focus-visible,button:focus-visible{outline:3px solid var(--neu);outline
 <script>window.UE="neuro"</script>
 <script src="data.js"></script>
 <script src="qcm_nd.js"></script>
+<script src="big_neuro2.js"></script>
+<script src="college.js"></script>
 <script>{
 const $=s=>document.querySelector(s);
 let cur=null,node=null,path=[];const done=new Set(JSON.parse((()=>{try{return localStorage.getItem("qrocDone")||"[]"}catch(e){return"[]"}})()));
 function save(){try{localStorage.setItem("qrocDone",JSON.stringify([...done]))}catch(e){}}
-const ALL=[...(window.IT||[]).map(i=>Object.assign(i,{g:i.u==="neuro"?"Neuro · 10/12":"Gastro · conf 2026"})),...(window.IT2||[])].filter(i=>i.u===window.UE);const GR=[...new Set(ALL.map(i=>i.g))];
+const ALL=[...(window.IT||[]).map(i=>Object.assign(i,{g:i.u==="neuro"?"Neuro · 10/12":"Gastro · conf 2026"})),...(window.IT2||[])].filter(i=>i.u===window.UE);const BG=Object.keys(window.BIG||{}).filter(k=>window.BIG[k].u===window.UE);const GR=[...new Set([...BG.filter(k=>!ALL.some(i=>i.g===k)),...ALL.map(i=>i.g)])];let CURG=null;
 const CL={neuro:"n",dig:"d",cardio:"c",pneumo:"p",infectio:"i"};
-function nav(){const g=cur.g;$("#groups").innerHTML=GR.map(x=>{const L=ALL.filter(i=>i.g===x),d=L.filter(i=>done.has(i.id)).length;return `<button class="gr" data-g="${x}" aria-pressed="${x===g}">${x}<small>${d}/${L.length}</small></button>`}).join("");
- document.querySelectorAll("#groups .gr").forEach(b=>b.onclick=()=>open(ALL.find(i=>i.g===b.dataset.g).id));
+function nav(){const g=CURG;$("#groups").innerHTML=GR.map(x=>{const L=ALL.filter(i=>i.g===x),d=L.filter(i=>done.has(i.id)).length;return `<button class="gr" data-g="${x}" aria-pressed="${x===g}">${x}<small>${L.length?d+"/"+L.length:"arbre"}</small></button>`}).join("");
+ document.querySelectorAll("#groups .gr").forEach(b=>b.onclick=()=>openG(b.dataset.g));
+ $("#dosW").hidden=!ALL.some(i=>i.g===g);
  $("#items").innerHTML=ALL.filter(i=>i.g===g).map(i=>`<button class="it ${CL[i.u]}" data-id="${i.id}" aria-pressed="${cur&&cur.id===i.id}">${i.t}${done.has(i.id)?'<span class="tick">✓</span>':""}</button>`).join("");
  document.querySelectorAll("#items .it").forEach(b=>b.onclick=()=>open(b.dataset.id))}
-function open(id){cur=ALL.find(i=>i.id===id);start();nav();fiche();try{history.replaceState(null,"","#"+id)}catch(e){}}
+function openG(g){const f=ALL.find(i=>i.g===g);if(f){open(f.id);return}const gc=CURG!==g;CURG=g;cur=null;nav();if(gc)window.renderBig(g);try{history.replaceState(null,"","#"+encodeURIComponent(g))}catch(e){}}
+function open(id){cur=ALL.find(i=>i.id===id);const gc=CURG!==cur.g;CURG=cur.g;start();nav();fiche();if(gc)window.renderBig(CURG);try{history.replaceState(null,"","#"+id)}catch(e){}}
 let MODE="arbre",QS=null;
 const qcmOf=i=>i.qcm||(window.QCM||{})[i.id]||null;
-function modeBar(){const has=!!qcmOf(cur);return `<div class="modes"><button data-m="arbre" aria-pressed="${MODE==="arbre"||!has}">🌳 Arbre QROC</button>${has?`<button data-m="qcm" aria-pressed="${MODE==="qcm"}">☑️ QCM interactif</button>`:""}</div>`}
+function modeBar(){const has=!!qcmOf(cur);if(!cur.n)return `<div class="modes"><button data-m="qcm" aria-pressed="true">☑️ QCM interactif</button></div>`;return `<div class="modes"><button data-m="arbre" aria-pressed="${MODE==="arbre"||!has}">🌱 Arbre QROC</button>${has?`<button data-m="qcm" aria-pressed="${MODE==="qcm"}">☑️ QCM interactif</button>`:""}</div>`}
 function bindModes(){document.querySelectorAll(".modes [data-m]").forEach(b=>b.onclick=()=>{MODE=b.dataset.m;start()})}
-function start(){if(MODE==="qcm"&&qcmOf(cur)){QS={i:0,a:{},v:{}};qcmView()}else{path=[];go(cur.start)}}
+function start(){if((MODE==="qcm"||!cur.n)&&qcmOf(cur)){QS={i:0,a:{},v:{}};qcmView()}else{path=[];go(cur.start)}}
 function note(q,sel){const ok=q.ok,n=q.opts.length,g=sel.filter(x=>ok.includes(x)).length,bad=sel.filter(x=>!ok.includes(x)).length,miss=ok.length-g;
  if(n>5)return Math.max(0,g/ok.length);if(ok.length===1)return(g===1&&bad===0)?1:0;const d=bad+miss;return d===0?1:d===1?.5:d===2?.2:0}
 function qcmView(){const L=qcmOf(cur),q=L[QS.i],v=QS.v[QS.i],sel=QS.a[QS.i]||[],L5="ABCDEFGHIJKL";
@@ -205,7 +210,7 @@ function panF(){const id=FL.sel;const N=cur.n[id];if(!N){$("#fpan").innerHTML=""
 function end(){go(cur.start)}
 function fiche(){const F=cur.f;$("#fiche").innerHTML=`<h2 style="color:${{neuro:"var(--neu)",dig:"var(--dig)",cardio:"#c8323b",pneumo:"#1f6fb8",infectio:"#1f8a5b"}[cur.u]}">${cur.t}</h2><p class="src">${F.src}</p>${F.s.map(([h,l])=>`<h4>${h}</h4><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")}${F.pg?`<div class="box r"><b class="t">Pièges</b>${F.pg}</div>`:""}`}
 document.querySelectorAll('#manque [data-ue]').forEach(d=>d.hidden=d.dataset.ue!==window.UE);if(!['neuro','dig'].includes(window.UE))document.getElementById('manque').hidden=true;else document.querySelector('#manque .cols').style.gridTemplateColumns='minmax(0,1fr)';
-const h=location.hash.slice(1);open(ALL.find(i=>i.id===h)?h:ALL[0].id);
+const h=decodeURIComponent(location.hash.slice(1));if(ALL.find(i=>i.id===h))open(h);else openG(GR.includes(h)?h:GR[GR.length-1]);
 }</script>
 </body>
 </html>

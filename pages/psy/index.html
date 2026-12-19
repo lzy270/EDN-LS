@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Psychiatrie et addictologie · confs en arbres QROC</title>
+<meta name="claude:search" content="Conférences de psychiatrie et d’addictologie de la fac : arbres décisionnels à choix avec cas cliniques notés, QCM interactifs notés façon EDN et arbres en QROC où l’on répond avant de voir la correction, avec une fiche à retenir par dossier.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* VOICE conf de fac qu'on refait seul, ton de tuteur
+   IDEA la conférence en face à face : on te pose la question, tu réponds, puis on corrige et on avance dans l'arbre
+   PICTURE une carte de question centrale, le chemin parcouru au-dessus, la fiche de l'item à côté
+   COLOUR blanc, violet neuro, orange digestif, vert = bonne branche, rouge = urgence
+   TYPE Figtree 800 titres + Source Sans 3
+   LAYOUT barre d'items, arbre à gauche, fiche à droite ; empilé sur téléphone */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10151b);--ink:light-dark(#17202a,#e8edf2);--mut:light-dark(#5a6774,#9eabb7);--line:light-dark(#e0e6ec,#28323d);--surf:light-dark(#f5f7fa,#161e27);--neu:light-dark(#6a3fc8,#b49bff);--neuS:light-dark(#efe9fd,#241c3d);--dig:light-dark(#d6621a,#ff9d5c);--digS:light-dark(#fff0e5,#38241a);--ok:light-dark(#1f8a52,#4cc38a);--okS:light-dark(#e3f5eb,#15301f);--ko:light-dark(#c62f3a,#f07272);--koS:light-dark(#fde6e7,#3a1c1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Figtree,"Segoe UI",sans-serif;margin:0;text-wrap:balance}
+button,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,3vw);padding-right:max(16px,3vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding-top:24px;padding-bottom:4px}
+.top h1{font-size:clamp(30px,4.6vw,44px);font-weight:800;line-height:1.05}
+.top p{color:var(--mut);margin:8px 0 0;max-width:80ch}
+.items{display:flex;gap:6px;overflow-x:auto;padding:14px 0 10px;flex-wrap:wrap}
+.it{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px;cursor:pointer;min-height:42px}
+.it.n{border-color:color-mix(in srgb,var(--neu) 45%,transparent)}.it.d{border-color:color-mix(in srgb,var(--dig) 45%,transparent)}
+.it.c{border-color:#e5383b80}.it.p{border-color:#1f6fb880}.it.i{border-color:#1f8a5b80}.it[aria-pressed=true].c{background:#c8323b;color:#fff}.it[aria-pressed=true].p{background:#1f6fb8;color:#fff}.it[aria-pressed=true].i{background:#1f8a5b;color:#fff}
+.groups{display:flex;gap:6px;flex-wrap:wrap;padding-top:14px}.gr{border:0;background:var(--surf);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px;cursor:pointer;min-height:40px;color:var(--mut)}.gr[aria-pressed=true]{background:var(--ink);color:var(--bg)}.gr small{font-weight:600;opacity:.75;margin-left:4px}
+.modes{display:flex;gap:6px;margin-bottom:12px}.modes button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;min-height:42px}.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}.dots button{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}.dots button.cur{border-color:var(--ink);border-width:2.5px}.dots button.s1{background:var(--okS);border-color:var(--ok)}.dots button.s0{background:var(--koS);border-color:var(--ko)}.dots button.sm{background:#fff3d6;border-color:#c98a00}
+.op{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:7px;cursor:pointer;background:var(--bg)}.op input{width:20px;height:20px;margin-top:3px;flex:none}.op.g{border-color:var(--ok);background:var(--okS)}.op.b{border-color:var(--ko);background:var(--koS)}.op .ex{display:block;font-size:15px;color:var(--mut);margin-top:2px}.op .lt{font-weight:800;min-width:18px}
+.score{font:800 18px Figtree,sans-serif;margin-top:10px}
+.ret{margin:10px 0 0}.faux{margin-top:8px;font-size:15.5px}.faux summary{cursor:pointer;font-weight:700;color:var(--ko)}
+.it[aria-pressed=true].n{background:var(--neu);color:#fff;border-color:var(--neu)}.it[aria-pressed=true].d{background:var(--dig);color:#fff;border-color:var(--dig)}
+.it.y{border-color:#0f766e80}.it[aria-pressed=true].y{background:#0f766e;color:#fff;border-color:#0f766e}.fiche h4 span{font:800 11px Figtree,sans-serif;background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px;color:var(--mut)}
+.it .tick{color:var(--ok);margin-left:4px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start;padding-bottom:40px}
+@media(max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}}
+.tree{border:1px solid var(--line);border-radius:16px;background:var(--surf);padding:18px}
+.path{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.path span{font-size:13px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mut)}
+.case{background:var(--bg);border-left:4px solid var(--mut);border-radius:0 10px 10px 0;padding:10px 14px;margin-bottom:14px;font-size:16px}
+.qc{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.qc .lbl{font:800 13px Figtree,sans-serif;color:var(--mut);letter-spacing:.02em}
+.qc h3{font-size:21px;margin:4px 0 12px;line-height:1.25}
+textarea{width:100%;min-height:76px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surf);font-size:16px;resize:vertical}
+textarea:focus-visible,button:focus-visible{outline:3px solid var(--neu);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.b{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px;background:var(--ink);color:var(--bg)}
+.b.g{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.ans{margin-top:12px;border-radius:12px;padding:12px 14px;background:var(--okS);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.ans b.t{display:block;font-family:Figtree,sans-serif;color:var(--ok);margin-bottom:2px}
+.ans ul{margin:4px 0 0;padding-left:1.15em}.ans li{margin:3px 0}
+.urg{background:var(--koS);border-color:color-mix(in srgb,var(--ko) 35%,transparent)}.urg b.t{color:var(--ko)}
+.br{margin-top:12px}.br p{margin:0 0 6px;font-weight:700}
+.br button{display:block;width:100%;text-align:left;margin:0 0 6px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600;min-height:44px}
+.br button:hover{border-color:var(--ok)}
+.end{text-align:center;padding:18px}
+.fiche{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
+.fiche h2{font-size:24px;margin-bottom:2px}.fiche .src{font-size:14px;color:var(--mut);margin:0 0 10px}
+.fiche h4{font-size:17px;margin:16px 0 4px}
+.fiche ul{margin:0;padding-left:1.15em}.fiche li{margin:4px 0}
+.box{border-radius:12px;padding:10px 14px;margin-top:12px}
+.box.r{background:var(--koS)}.box.v{background:var(--okS)}
+.box b.t{display:block;font-family:Figtree,sans-serif}
+.miss{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:40px;background:var(--surf)}
+.miss h2{font-size:24px;margin-bottom:8px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols ul{margin:4px 0 0;padding-left:1.1em}
+.note{font-size:14px;color:var(--mut)}
+
+.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.fbar .hint{color:var(--mut);font-size:13.5px;margin-left:auto}
+.fbtn{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;min-height:40px}.fbtn.pri{background:#c2410c;border-color:#c2410c;color:#fff}
+.wrapT{overflow-x:auto;padding:6px 2px 14px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.ftree{min-width:max-content;padding:10px 14px;--ln:#8a9aab}
+.ftree ul{padding-top:16px;position:relative;margin:0;display:flex;justify-content:center;padding-left:0}
+.ftree li{list-style:none;position:relative;padding:16px 6px 0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.ftree li::before,.ftree li::after{content:"";position:absolute;top:0;right:50%;border-top:2px solid var(--ln);width:50%;height:16px}
+.ftree li::after{right:auto;left:50%;border-left:2px solid var(--ln)}
+.ftree li:only-child::after,.ftree li:only-child::before{display:none}.ftree li:only-child{padding-top:0}
+.ftree li:first-child::before,.ftree li:last-child::after{border:0 none}
+.ftree li:last-child::before{border-right:2px solid var(--ln);border-radius:0 8px 0 0}.ftree li:first-child::after{border-radius:8px 0 0 0}
+.ftree ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--ln);width:0;height:16px}
+.ftree>ul{padding-top:0}
+.fe{display:inline-block;font-size:12px;font-weight:700;color:var(--mut);background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:2px 9px;max-width:180px;line-height:1.3}
+.fe.click{cursor:pointer;border-style:dashed}.fe.click:hover{border-color:#c2410c}.fe .plus{color:#c2410c}
+.farr{width:2px;height:10px;background:var(--ln);margin:0 auto}.fah{width:0;height:0;border:6px solid transparent;border-top:8px solid var(--ln);border-bottom:0;margin:0 auto 2px}
+.nd{display:inline-block;max-width:220px;border-radius:11px;padding:8px 11px;border:2px solid #94a3b8;background:var(--surf);text-align:left;cursor:pointer;font-size:13.5px;line-height:1.35;transition:transform .1s,box-shadow .1s}
+.nd:hover{box-shadow:0 2px 10px rgba(0,0,0,.12);transform:translateY(-1px)}
+.nd .t{display:block;font-weight:800;font-size:13.5px}.nd .s{display:block;color:var(--mut);font-size:12px;margin-top:2px}.nd .more{display:block;font-size:11.5px;color:#c2410c;font-weight:700;margin-top:4px}
+.nd.c-g{background:light-dark(#e8f7ee,#12301f);border-color:light-dark(#17803d,#5fd08f)}.nd.c-g .t{color:light-dark(#17803d,#5fd08f)}
+.nd.c-o{background:light-dark(#fff1e3,#3a2a12);border-color:light-dark(#b45309,#f2b45a)}.nd.c-o .t{color:light-dark(#b45309,#f2b45a)}
+.nd.c-r{background:light-dark(#fdecec,#3a1a18);border-color:light-dark(#b91c1c,#ff8a80)}.nd.c-r .t{color:light-dark(#b91c1c,#ff8a80)}
+.nd.c-v{background:light-dark(#f2ecfd,#2a1f45);border-color:light-dark(#6d28d9,#c4a6ff)}.nd.c-v .t{color:light-dark(#6d28d9,#c4a6ff)}
+.nd.c-b{background:light-dark(#eaf2fe,#15284a);border-color:light-dark(#1d4ed8,#7fb0ff)}.nd.c-b .t{color:light-dark(#1d4ed8,#7fb0ff)}
+.nd.sel{outline:3px solid #c2410c;outline-offset:2px}
+.flg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:10px 2px 0}.flg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.fpan{margin-top:14px}.fpan .lbl{font:800 12px Figtree,sans-serif;letter-spacing:.06em;color:#c2410c;text-transform:uppercase}
+</style>
+<header class="wrap top">
+  <h1>Psy-addicto : confs en QCM et en arbres</h1>
+  <p>Choisis une conf. En haut, <b>🌳 l'arbre du Collège</b> couvre tous les cas des items de la conf (explorer ou <b>🩺 cas cliniques</b> notés). En dessous, les dossiers de la conf, chacun en <b>☑️ QCM interactif</b> (la conf telle quelle, notée façon EDN) et en <b>🌱 Arbre QROC</b> (tu réponds avec tes mots avant de voir la correction). La fiche à droite reprend l'essentiel.</p>
+  <div class="groups" id="groups" aria-label="Confs"></div>
+</header>
+<main class="wrap">
+  <section id="big" hidden></section>
+  <div id="dosW"><h2 class="cx-sep">Dossiers de la conf : QCM interactif et QROC</h2><nav class="items" id="items" aria-label="Dossiers"></nav>
+  <div class="grid">
+    <section class="tree" id="tree" aria-live="polite"></section>
+    <article class="fiche" id="fiche"></article>
+  </div></div>
+  <section class="miss" id="manque">
+    <h2>Ce qui manque encore pour le partiel</h2>
+    <p class="note" style="margin:0 0 10px">Cette conf (16/12, Dr Oudin) couvre toute l'addictologie : items 71 et 75 à 80. L'arbre à choix et ses cas cliniques viennent du diaporama, les QCM des annales 2017-2025 du dossier, corrigé avec le LiSA. Les questions dont l'énoncé ou les propositions étaient incomplets dans les rapports n'ont pas été reprises.</p>
+    <div class="cols">
+      <div><h3>Même conf, pas reçu</h3><ul><li>Troubles bipolaires (64)</li><li>Dépression (66)</li><li>Envoie-moi leurs supports si tu les as.</li></ul></div>
+      <div><h3>Conf psy-addicto 3 (11/01)</h3><ul><li>Schizophrénie (63), trouble délirant (65), agitation (351)</li><li>Grossesse et post-partum (69), sujet âgé (70), risque suicidaire (353)</li></ul></div>
+      <div><h3>Priorités annales addicto</h3><ul><li>Alcool (11 exercices) + tabac (9) = la moitié du module</li><li>Puis TCA (8) et benzodiazépines (6)</li></ul></div>
+    </div>
+  </section>
+</main>
+<script>window.UE="psy"</script>
+<script src="data2.js"></script>
+<script src="big_addicto.js"></script>
+<script src="college.js"></script>
+<script>{
+const $=s=>document.querySelector(s);
+let cur=null,node=null,path=[];const done=new Set(JSON.parse((()=>{try{return localStorage.getItem("qrocDone")||"[]"}catch(e){return"[]"}})()));
+function save(){try{localStorage.setItem("qrocDone",JSON.stringify([...done]))}catch(e){}}
+const ALL=[...(window.IT||[]).map(i=>Object.assign(i,{g:i.u==="neuro"?"Neuro · 10/12":"Gastro · conf 2026"})),...(window.IT2||[])].filter(i=>i.u===window.UE);const BG=Object.keys(window.BIG||{}).filter(k=>window.BIG[k].u===window.UE);const GR=[...new Set([...BG.filter(k=>!ALL.some(i=>i.g===k)),...ALL.map(i=>i.g)])];let CURG=null;
+const CL={psy:"y",neuro:"n",dig:"d",cardio:"c",pneumo:"p",infectio:"i"};
+function nav(){const g=CURG;$("#groups").innerHTML=GR.map(x=>{const L=ALL.filter(i=>i.g===x),d=L.filter(i=>done.has(i.id)).length;return `<button class="gr" data-g="${x}" aria-pressed="${x===g}">${x}<small>${L.length?d+"/"+L.length:"arbre"}</small></button>`}).join("");
+ document.querySelectorAll("#groups .gr").forEach(b=>b.onclick=()=>openG(b.dataset.g));
+ $("#dosW").hidden=!ALL.some(i=>i.g===g);
+ $("#items").innerHTML=ALL.filter(i=>i.g===g).map(i=>`<button class="it ${CL[i.u]}" data-id="${i.id}" aria-pressed="${cur&&cur.id===i.id}">${i.t}${done.has(i.id)?'<span class="tick">✓</span>':""}</button>`).join("");
+ document.querySelectorAll("#items .it").forEach(b=>b.onclick=()=>open(b.dataset.id))}
+function openG(g){const f=ALL.find(i=>i.g===g);if(f){open(f.id);return}const gc=CURG!==g;CURG=g;cur=null;nav();if(gc)window.renderBig(g);try{history.replaceState(null,"","#"+encodeURIComponent(g))}catch(e){}}
+function open(id){cur=ALL.find(i=>i.id===id);const gc=CURG!==cur.g;CURG=cur.g;start();nav();fiche();if(gc)window.renderBig(CURG);try{history.replaceState(null,"","#"+id)}catch(e){}}
+let MODE="arbre",QS=null;
+const qcmOf=i=>i.qcm||(window.QCM||{})[i.id]||null;
+function modeBar(){const has=!!qcmOf(cur);if(!cur.n)return `<div class="modes"><button data-m="qcm" aria-pressed="true">☑️ QCM interactif</button></div>`;return `<div class="modes"><button data-m="arbre" aria-pressed="${MODE==="arbre"||!has}">🌱 Arbre QROC</button>${has?`<button data-m="qcm" aria-pressed="${MODE==="qcm"}">☑️ QCM interactif</button>`:""}</div>`}
+function bindModes(){document.querySelectorAll(".modes [data-m]").forEach(b=>b.onclick=()=>{MODE=b.dataset.m;start()})}
+function start(){if((MODE==="qcm"||!cur.n)&&qcmOf(cur)){QS={i:0,a:{},v:{}};qcmView()}else{path=[];go(cur.start)}}
+function note(q,sel){const ok=q.ok,n=q.opts.length,g=sel.filter(x=>ok.includes(x)).length,bad=sel.filter(x=>!ok.includes(x)).length,miss=ok.length-g;
+ if(n>5)return Math.max(0,g/ok.length);if(ok.length===1)return(g===1&&bad===0)?1:0;const d=bad+miss;return d===0?1:d===1?.5:d===2?.2:0}
+function qcmView(){const L=qcmOf(cur),q=L[QS.i],v=QS.v[QS.i],sel=QS.a[QS.i]||[],L5="ABCDEFGHIJKL";
+ const dots=L.map((x,i)=>{const s=QS.v[i]===undefined?"":QS.v[i]===1?"s1":QS.v[i]===0?"s0":"sm";return `<button class="${s} ${i===QS.i?"cur":""}" data-i="${i}">${i+1}</button>`}).join("");
+ const nv=Object.keys(QS.v).length,tot=Object.values(QS.v).reduce((a,b)=>a+b,0);
+ $("#tree").innerHTML=modeBar()+`<div class="dots">${dots}</div>${L[0].cas?`<div class="case">${L[0].cas}</div>`:""}${q.cas&&QS.i>0?`<div class="case">${q.cas}</div>`:""}
+ <div class="qc"><div class="lbl">Question ${QS.i+1}/${L.length} · ${q.opts.length>5?"QRP":q.ok.length===1?"QRU":"QRM"}</div><h3>${q.q}</h3>
+ ${q.opts.map((o,i)=>{const c=sel.includes(i),cls=v===undefined?"":q.ok.includes(i)?"g":c?"b":"";return `<label class="op ${cls}"><input type="checkbox" data-o="${i}" ${c?"checked":""} ${v!==undefined?"disabled":""}><span><span class="lt">${L5[i]}.</span> ${o}${v!==undefined&&q.expl&&q.expl[i]?`<span class="ex">${q.expl[i]}</span>`:""}</span></label>`}).join("")}
+ ${v===undefined?`<div class="btns"><button class="b" id="val">Valider</button></div>`:`<div class="score" style="color:${v===1?"var(--ok)":v===0?"var(--ko)":"#c98a00"}">Note : ${Math.round(v*100)/100} / 1</div>${q.retenir?`<p class="ret"><b>À retenir :</b> ${q.retenir}</p>`:""}`}
+ <div class="btns"><button class="b g" id="pv" ${QS.i===0?"disabled":""}>← Précédente</button><button class="b g" id="nx2">${QS.i===L.length-1?"Fin":"Suivante →"}</button></div>
+ <p class="note">Score du dossier : ${Math.round(tot*100)/100} / ${nv} validée(s) sur ${L.length}. Une question validée se relit mais ne se modifie plus.</p></div>`;
+ bindModes();
+ document.querySelectorAll(".dots [data-i]").forEach(b=>b.onclick=()=>{QS.i=+b.dataset.i;qcmView()});
+ document.querySelectorAll("[data-o]").forEach(c=>c.onchange=()=>{const i=+c.dataset.o,s=new Set(QS.a[QS.i]||[]);c.checked?s.add(i):s.delete(i);QS.a[QS.i]=[...s]});
+ const vb=$("#val");if(vb)vb.onclick=()=>{QS.v[QS.i]=note(q,QS.a[QS.i]||[]);if(Object.keys(QS.v).length===L.length){done.add(cur.id);save();nav()}qcmView()};
+ $("#pv").onclick=()=>{if(QS.i>0){QS.i--;qcmView()}};$("#nx2").onclick=()=>{if(QS.i<L.length-1){QS.i++;qcmView()}else{const t=Object.values(QS.v).reduce((a,b)=>a+b,0);$("#tree").insertAdjacentHTML("beforeend",`<div class="ans"><b class="t">Dossier : ${Math.round(t*100)/100} / ${L.length}</b>Repasse en mode arbre pour fixer le raisonnement.</div>`)}}}
+let FL={open:new Set(),rev:new Set(),sel:null,all:false};
+const kidsF=id=>{const N=cur.n[id];if(!N)return[];if(N.br)return N.br.map(x=>({lab:x[0],to:x[1]}));if(N.next&&cur.n[N.next])return[{lab:"puis",to:N.next}];return[]};
+const strip=s=>String(s||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+const cut=(s,n)=>s.length>n?s.slice(0,n-1)+"…":s;
+function catF(N){if(N.u)return"r";const t=strip(N.q+" "+N.a+" "+(N.s||""));
+ if(/diagnostics? différentiels?|autre cause|étiologi|évoquer|faux ami/i.test(N.q))return"v";
+ if(/traitement|traiter|prescri|antibio|posologie|conduite à tenir|prise en charge|dose|mg\b/i.test(N.q))return"o";
+ if(/examen|bilan|imagerie|IRM|scanner|TDM|écho|ECG|biolog|ponction|dosage|diagnostic|score|signe|sémiolog/i.test(N.q))return"b";
+ if(/surveill|suivi|prévention|éducation|pronostic/i.test(N.q))return"g";return"b"}
+function boxF(id){const N=cur.n[id];const r=FL.rev.has(id);const cls="nd "+(r?"c-"+catF(N):"")+(FL.sel===id?" sel":"");
+ const t=r&&N.s?N.s:cut(strip(N.q),110);
+ return `<div class="${cls}" data-id="${id}" tabindex="0"><span class="t">${t}</span>${r?`<span class="s">${cut(strip(N.q),70)}</span><span class="more">voir la réponse</span>`:`<span class="s">▸ cliquer pour répondre</span>`}</div>`}
+function subF(id){const ks=kidsF(id);if(!ks.length)return"";if(!FL.all&&!FL.rev.has(id))return"";
+ const anyOpen=!FL.all&&ks.length>1&&ks.some(k=>FL.open.has(k.to));
+ return "<ul>"+ks.map(k=>{const lab=k.lab==="puis"?"puis":cut(k.lab,70);
+  if(ks.length>1&&!FL.all&&!FL.open.has(k.to))return `<li><span class="fe click" data-to="${k.to}" data-p="${id}" tabindex="0">${lab}<br><span class="plus">＋ ouvrir</span></span></li>`;
+  return `<li><span class="fe">${lab}</span><div class="farr"></div><div class="fah"></div>${boxF(k.to)}${subF(k.to)}</li>`}).join("")+"</ul>"}
+function closeF(id){kidsF(id).forEach(k=>{FL.open.delete(k.to);closeF(k.to)})}
+function go(n){FL={open:new Set([n]),rev:new Set(),sel:n,all:false};drawF()}
+function drawF(){const st=cur.start;
+ $("#tree").innerHTML=modeBar()+`<div class="fbar"><button class="fbtn pri" id="fRe">↺ Repartir du début</button><button class="fbtn" id="fAll">${FL.all?"Replier":"Tout déplier"}</button><span class="hint">Case grise = question · case colorée = réponse vue</span></div>
+ <div class="wrapT"><div class="ftree"><ul><li>${boxF(st)}${subF(st)}</li></ul></div></div>
+ <div class="flg"><span><i style="background:#17803d"></i>suivi / bénin</span><span><i style="background:#b45309"></i>prise en charge</span><span><i style="background:#b91c1c"></i>grave / urgence</span><span><i style="background:#6d28d9"></i>autre cause</span><span><i style="background:#1d4ed8"></i>diagnostic / bilan</span></div>
+ <div class="fpan" id="fpan"></div>`;
+ bindModes();
+ document.querySelectorAll("#tree .nd").forEach(el=>{el.onclick=()=>selF(el.dataset.id);el.onkeydown=e=>{if(e.key==="Enter")selF(el.dataset.id)}});
+ document.querySelectorAll("#tree .fe.click").forEach(el=>{const f=()=>pickF(el.dataset.p,+el.dataset.to);el.onclick=f;el.onkeydown=e=>{if(e.key==="Enter")f()}});
+ $("#fRe").onclick=()=>go(cur.start);$("#fAll").onclick=()=>{FL.all=!FL.all;drawF()};
+ panF();requestAnimationFrame(()=>{const el=document.querySelector(`#tree .nd[data-id="${FL.sel}"]`),w=document.querySelector(".wrapT");if(el&&w){const r=el.getBoundingClientRect(),R=w.getBoundingClientRect();w.scrollLeft+=r.left+r.width/2-(R.left+R.width/2)}})}
+function pickF(p,to){kidsF(p).forEach(k=>{if(k.to!==to){FL.open.delete(k.to);closeF(k.to)}});FL.open.add(to);FL.sel=to;drawF()}
+function selF(id){FL.sel=+id||id;drawF();const p=$("#fpan");if(p)p.scrollIntoView({behavior:"smooth",block:"nearest"})}
+function panF(){const id=FL.sel;const N=cur.n[id];if(!N){$("#fpan").innerHTML="";return}const r=FL.rev.has(id);
+ let h=`<div class="qc"><div class="lbl">Pour répondre</div>${N.cas?`<div class="case">${N.cas}</div>`:""}<h3>${N.q}</h3>`;
+ if(!r)h+=`<textarea id="rep" placeholder="Ta réponse, en quelques mots…" aria-label="Ta réponse"></textarea><div class="btns"><button class="b" id="show">Voir la réponse</button></div>`;
+ else{h+=`<div class="ans ${N.u?"urg":""}"><b class="t">${N.u?"Réponse · urgence":"Réponse"}</b>${N.a}</div>`;
+  const ks=kidsF(id);if(ks.length>1)h+=`<div class="br"><p>${N.bq||"Et ensuite ?"}</p>${ks.map(k=>`<button data-to="${k.to}">${k.lab}</button>`).join("")}</div>`;
+  else if(ks.length===1)h+=`<div class="btns"><button class="b" id="fnx">Question suivante ↓</button></div>`;
+  else h+=`<div class="btns"><button class="b g" id="fend">Branche terminée ✓ · repartir du début</button></div>`}
+ $("#fpan").innerHTML=h+"</div>";
+ const s=$("#show");if(s)s.onclick=()=>{FL.rev.add(id);FL.open.add(id);if(!kidsF(id).length){done.add(cur.id);save();nav()}drawF()};
+ document.querySelectorAll("#fpan .br button").forEach(b=>b.onclick=()=>pickF(id,+b.dataset.to));
+ const n=$("#fnx");if(n)n.onclick=()=>{const k=kidsF(id)[0];FL.open.add(k.to);FL.sel=k.to;drawF()};
+ const e=$("#fend");if(e)e.onclick=()=>go(cur.start)}
+function end(){go(cur.start)}
+function fiche(){const F=cur.f;$("#fiche").innerHTML=`<h2 style="color:${{psy:"#0f766e",neuro:"var(--neu)",dig:"var(--dig)",cardio:"#c8323b",pneumo:"#1f6fb8",infectio:"#1f8a5b"}[cur.u]}">${cur.t}</h2><p class="src">${F.src}</p>${F.s.map(([h,l])=>`<h4>${h}</h4><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")}${F.pg?`<div class="box r"><b class="t">Pièges</b>${F.pg}</div>`:""}`}
+document.querySelectorAll('#manque [data-ue]').forEach(d=>d.hidden=d.dataset.ue!==window.UE);if(!['neuro','dig'].includes(window.UE))document.getElementById('manque').hidden=true;else document.querySelector('#manque .cols').style.gridTemplateColumns='minmax(0,1fr)';
+const h=decodeURIComponent(location.hash.slice(1));if(ALL.find(i=>i.id===h))open(h);else openG(GR.includes(h)?h:GR[GR.length-1]);
+}</script>
+</body>
+</html>

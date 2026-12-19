@@ -7395,6 +7395,36 @@
     "mat": "Gastro",
     "fx": 1,
     "nq": 18
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "271",
+    "n": "RGO, hernie hiatale",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 20
+   },
+   {
+    "k": "rev",
+    "m": 50,
+    "l": "J30",
+    "i": "358",
+    "n": "Pancréatite aiguë",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 30
+   },
+   {
+    "k": "rev",
+    "m": 40,
+    "l": "J30",
+    "i": "272",
+    "n": "Ulcère gastrique et duodénal, gastrite",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 24
    }
   ]
  },
@@ -7532,6 +7562,26 @@
     "mat": "Neuro",
     "fx": 1,
     "nq": 18
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "274",
+    "n": "Vomissements",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 18
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "308",
+    "n": "Tumeurs du pancréas",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 20
    }
   ]
  },
@@ -7659,6 +7709,26 @@
     "mat": "Neuro",
     "fx": 1,
     "nq": 16
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "303",
+    "n": "Tumeurs de l'estomac",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 20
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "305",
+    "n": "Tumeurs de l'œsophage",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 18
    }
   ]
  },
@@ -7898,6 +7968,26 @@
     "mat": "Infectio",
     "fx": 1,
     "nq": 38
+   },
+   {
+    "k": "rev",
+    "m": 40,
+    "l": "J30",
+    "i": "269",
+    "n": "Douleurs abdominales aiguës",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 24
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "273",
+    "n": "Dysphagie",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 18
    }
   ]
  },
@@ -8056,18 +8146,13 @@
   "end": 1305,
   "pb": [
    [
-    645,
     660,
-    "Pause"
+    900,
+    "🚗 Conduite 12h-14h (trajets compris, déjeuner sur la route)"
    ],
    [
-    765,
-    825,
-    "Déjeuner"
-   ],
-   [
-    960,
-    975,
+    1020,
+    1035,
     "Pause"
    ],
    [
@@ -8142,6 +8227,26 @@
     "mat": "Pneumo",
     "fx": 1,
     "nq": 40
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "356",
+    "n": "Appendicite",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 18
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "103",
+    "n": "Vertige",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 18
    }
   ]
  },
@@ -8245,6 +8350,36 @@
     "mat": "Infectio",
     "fx": 1,
     "nq": 16
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "357",
+    "n": "Péritonite aiguë (fait en conf)",
+    "mat": "Infectio",
+    "fx": 1,
+    "nq": 0
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "281",
+    "n": "Pancréatite chronique",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 20
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "177",
+    "n": "Prescription des anti-infectieux",
+    "mat": "Infectio",
+    "fx": 1,
+    "nq": 18
    }
   ]
  },
@@ -8401,6 +8536,25 @@
     "mat": "Infectio",
     "fx": 1,
     "nq": 40
+   },
+   {
+    "k": "rev",
+    "m": 40,
+    "l": "J30",
+    "i": "99",
+    "n": "Migraine, névralgie du trijumeau",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 24
+   },
+   {
+    "k": "rev",
+    "m": 25,
+    "l": "J30",
+    "i": "174",
+    "n": "Infections chez les migrants",
+    "mat": "Infectio",
+    "fx": 1
    }
   ]
  },
@@ -8506,6 +8660,36 @@
     "mat": "Infectio",
     "fx": 1,
     "nq": 25
+   },
+   {
+    "k": "rev",
+    "m": 40,
+    "l": "J30",
+    "i": "343",
+    "n": "État confusionnel, trouble de conscience",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 24
+   },
+   {
+    "k": "rev",
+    "m": 40,
+    "l": "J30",
+    "i": "92",
+    "n": "Déficit moteur et/ou sensitif des membres",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 24
+   },
+   {
+    "k": "rev",
+    "m": 40,
+    "l": "J30",
+    "i": "96",
+    "n": "Neuropathies périphériques",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 24
    }
   ]
  },
@@ -8642,6 +8826,16 @@
     "fx": 1,
     "m": 0,
     "nq": 0
+   },
+   {
+    "k": "rev",
+    "m": 25,
+    "l": "J30",
+    "i": "289",
+    "n": "Hernie pariétale",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 16
    }
   ]
  },
@@ -8765,6 +8959,35 @@
     "mat": "Psy",
     "fx": 1,
     "nq": 16
+   },
+   {
+    "k": "rev",
+    "m": 40,
+    "l": "J30",
+    "i": "354",
+    "n": "Syndrome occlusif",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 24
+   },
+   {
+    "k": "rev",
+    "m": 40,
+    "l": "J30",
+    "i": "100",
+    "n": "Céphalée aiguë et chronique",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 24
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "207",
+    "n": "Opacités et masses intrathoraciques",
+    "mat": "Pneumo",
+    "fx": 1
    }
   ]
  },
@@ -8842,6 +9065,46 @@
     "mat": "Infectio",
     "fx": 1,
     "nq": 34
+   },
+   {
+    "k": "rev",
+    "m": 50,
+    "l": "J30",
+    "i": "105",
+    "n": "Épilepsie",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 30
+   },
+   {
+    "k": "rev",
+    "m": 50,
+    "l": "J30",
+    "i": "104",
+    "n": "Sclérose en plaques",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 30
+   },
+   {
+    "k": "rev",
+    "m": 40,
+    "l": "J30",
+    "i": "304",
+    "n": "Tumeurs du foie",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 24
+   },
+   {
+    "k": "rev",
+    "m": 20,
+    "l": "J30",
+    "i": "91",
+    "n": "Déficit neurologique récent",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 12
    }
   ]
  },
@@ -9075,6 +9338,43 @@
     "mat": "Cardio",
     "fx": 1,
     "nq": 40
+   },
+   {
+    "k": "rev",
+    "m": 55,
+    "l": "J30",
+    "i": "230",
+    "n": "Douleur thoracique",
+    "mat": "Cardio",
+    "fx": 1
+   },
+   {
+    "k": "rev",
+    "m": 55,
+    "l": "J30",
+    "i": "146",
+    "n": "Vaccinations",
+    "mat": "Infectio",
+    "fx": 1
+   },
+   {
+    "k": "rev",
+    "m": 55,
+    "l": "J30",
+    "i": "360",
+    "n": "Pneumothorax",
+    "mat": "Pneumo",
+    "fx": 1
+   },
+   {
+    "k": "rev",
+    "m": 25,
+    "l": "J30",
+    "i": "284",
+    "n": "Colopathie fonctionnelle",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 14
    }
   ]
  },
@@ -9280,6 +9580,35 @@
     "mat": "Infectio",
     "fx": 1,
     "nq": 23
+   },
+   {
+    "k": "rev",
+    "m": 55,
+    "l": "J30",
+    "i": "225",
+    "n": "Artériopathies",
+    "mat": "Cardio",
+    "fx": 1
+   },
+   {
+    "k": "rev",
+    "m": 55,
+    "l": "J30",
+    "i": "149",
+    "n": "Angines",
+    "mat": "Infectio",
+    "fx": 1,
+    "nq": 40
+   },
+   {
+    "k": "rev",
+    "m": 55,
+    "l": "J30",
+    "i": "340",
+    "n": "Accidents vasculaires cérébraux",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 30
    }
   ]
  },
@@ -9499,6 +9828,35 @@
     "mat": "Gastro",
     "fx": 1,
     "nq": 36
+   },
+   {
+    "k": "rev",
+    "m": 55,
+    "l": "J30",
+    "i": "209",
+    "n": "BPCO",
+    "mat": "Pneumo",
+    "fx": 1
+   },
+   {
+    "k": "rev",
+    "m": 40,
+    "l": "J30",
+    "i": "151",
+    "n": "Méningites",
+    "mat": "Infectio",
+    "fx": 1,
+    "nq": 25
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "95",
+    "n": "Radiculalgie et syndrome canalaire",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 18
    }
   ]
  },
@@ -9541,6 +9899,76 @@
     "k": "fin",
     "m": 120,
     "t": "Tour final pneumo : relecture des fiches, encadrés rang A"
+   },
+   {
+    "k": "rev",
+    "m": 50,
+    "l": "J30",
+    "i": "64",
+    "n": "Troubles bipolaires",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 30
+   },
+   {
+    "k": "rev",
+    "m": 50,
+    "l": "J30",
+    "i": "78",
+    "n": "Addiction cannabis, cocaïne, opiacés…",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 30
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "101",
+    "n": "Paralysie faciale",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 18
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "93",
+    "n": "Compression médullaire, queue de cheval",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 20
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "98",
+    "n": "Myasthénie",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 18
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "170",
+    "n": "Paludisme",
+    "mat": "Infectio",
+    "fx": 1,
+    "nq": 17
+   },
+   {
+    "k": "rev",
+    "m": 25,
+    "l": "J30",
+    "i": "109",
+    "n": "Troubles de la marche et de l'équilibre",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 16
    }
   ]
  },
@@ -9589,6 +10017,86 @@
     "m": 90,
     "t": "Annale cardio NOV25 (l'an dernier) en conditions réelles, chrono 60 min, puis correction",
     "u": "https://claude.ai/artifact/Hrt3rs2EfmCk19DbgjKDNL"
+   },
+   {
+    "k": "rev",
+    "m": 40,
+    "l": "J30",
+    "i": "353",
+    "n": "Risque et conduite suicidaires",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 24
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "351",
+    "n": "Agitation et délire aigu",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 18
+   },
+   {
+    "k": "rev",
+    "m": 20,
+    "l": "J30",
+    "i": "144",
+    "n": "Deuil normal et pathologique",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 12
+   },
+   {
+    "k": "rev",
+    "m": 55,
+    "l": "J30",
+    "i": "66",
+    "n": "Dépression, anxiété, TOC, TSPT, personnalité",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 30
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "341",
+    "n": "Hémorragie méningée",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 18
+   },
+   {
+    "k": "rev",
+    "m": 25,
+    "l": "J30",
+    "i": "15",
+    "n": "Soins psychiatriques sans consentement",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 16
+   },
+   {
+    "k": "rev",
+    "m": 25,
+    "l": "J30",
+    "i": "352",
+    "n": "Crise d'angoisse, attaque de panique",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 14
+   },
+   {
+    "k": "rev",
+    "m": 20,
+    "l": "J30",
+    "i": "62",
+    "n": "Organisation des soins en psychiatrie",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 12
    }
   ]
  },
@@ -9632,6 +10140,86 @@
     "m": 90,
     "t": "Annale cardio JUIL24 en conditions réelles, chrono 60 min, puis correction",
     "u": "https://claude.ai/artifact/DHRTqUuotmwWBdcsrTG3AV"
+   },
+   {
+    "k": "rev",
+    "m": 25,
+    "l": "J30",
+    "i": "58",
+    "n": "Sexualité normale et ses troubles",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 16
+   },
+   {
+    "k": "rev",
+    "m": 25,
+    "l": "J30",
+    "i": "68",
+    "n": "Troubles du comportement de l'enfant et de l'ado",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 16
+   },
+   {
+    "k": "rev",
+    "m": 20,
+    "l": "J30",
+    "i": "121",
+    "n": "Handicap psychique",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 12
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "71",
+    "n": "Troubles des conduites alimentaires",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 20
+   },
+   {
+    "k": "rev",
+    "m": 50,
+    "l": "J30",
+    "i": "74",
+    "n": "Psychotropes : prescription et surveillance",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 30
+   },
+   {
+    "k": "rev",
+    "m": 25,
+    "l": "J30",
+    "i": "65",
+    "n": "Trouble délirant persistant",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 14
+   },
+   {
+    "k": "rev",
+    "m": 25,
+    "l": "J30",
+    "i": "73",
+    "n": "Psychothérapies",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 14
+   },
+   {
+    "k": "rev",
+    "m": 50,
+    "l": "J30",
+    "i": "63",
+    "n": "Troubles schizophréniques",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 30
    }
   ]
  },
@@ -9674,6 +10262,96 @@
     "k": "fin",
     "m": 240,
     "t": "Examen blanc T1 chronométré : cardio, pneumo, infectio (3 × 1 h 30 le matin, comme le 22), correction l'après-midi"
+   },
+   {
+    "k": "rev",
+    "m": 25,
+    "l": "J15",
+    "i": "61",
+    "n": "Classifications des troubles mentaux",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 12
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J7",
+    "i": "286",
+    "n": "Diarrhée aiguë de l'adulte et de l'enfant (fait en conf)",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 0
+   },
+   {
+    "k": "rev",
+    "m": 25,
+    "l": "J15",
+    "i": "219",
+    "n": "Pathologie du fer chez l'adulte et l'enfant",
+    "mat": "Gastro",
+    "fx": 1,
+    "nq": 16
+   },
+   {
+    "k": "rev",
+    "m": 25,
+    "l": "J15",
+    "i": "60",
+    "n": "Facteurs de risque, prévention en psychiatrie",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 12
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "69",
+    "n": "Troubles psychiques grossesse et post-partum (fait en conf)",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 0
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "70",
+    "n": "Troubles psychiques du sujet âgé (fait en conf)",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 0
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "55",
+    "n": "Développement psychomoteur",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 18
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "67",
+    "n": "Troubles du neurodéveloppement",
+    "mat": "Psy",
+    "fx": 1,
+    "nq": 20
+   },
+   {
+    "k": "rev",
+    "m": 30,
+    "l": "J30",
+    "i": "97",
+    "n": "Syndrome de Guillain-Barré",
+    "mat": "Neuro",
+    "fx": 1,
+    "nq": 18
    }
   ]
  },
