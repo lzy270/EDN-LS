@@ -59,7 +59,18 @@ input[type=range]{accent-color:#ffd166}
 .vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}
 @media(max-width:560px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 .vc{background:#000;border-radius:10px;overflow:hidden;align-self:start}
-.vc canvas{display:block;width:100%;cursor:crosshair;touch-action:none}
+.vc{position:relative}.vc canvas{display:block;width:100%;cursor:crosshair;touch-action:none}
+.zoom{position:absolute;bottom:44px;right:8px;z-index:2;width:36px;height:36px;border-radius:9px;border:1px solid #2b3743;background:rgba(14,20,27,.85);color:#e6edf3;font-size:18px;cursor:pointer}
+.zoom:hover{border-color:#ffd166}
+.vgrid.solo{grid-template-columns:minmax(0,1fr)}.vgrid.solo .vc:not(.big){display:none}.vgrid.solo .org{max-height:340px}
+.vgrid.solo .vc.big canvas{max-height:78vh;object-fit:contain}
+.tabs{display:flex;gap:4px;margin-bottom:8px}.tabs button{flex:1;border:1px solid #2b3743;background:#0e141b;color:#9aa8b5;border-radius:8px;padding:6px;font-weight:700;font-size:14px;cursor:pointer;min-height:36px}
+.tabs button[aria-selected=true]{background:#e6edf3;color:#0e141b}
+.eth{font-size:13.5px;color:#9aa8b5;margin-bottom:6px}.eth b{color:#ffd166}
+.etw{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px}#bfrise{width:64px;height:300px;border-radius:6px;cursor:ns-resize;touch-action:none}
+.chip.on{border-color:#ffd166;color:#ffd166}.emp{font-size:14px;color:#9aa8b5;margin:4px 0}
+select.pill{appearance:auto}
+kbd{font:700 12.5px ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px}
 .vc input{display:block;width:calc(100% - 16px);margin:2px 8px 6px;height:26px}
 .org{background:#0b1117;border-radius:10px;padding:10px;max-height:520px;overflow:auto}
 .org h4{font-size:15px;color:#9aa8b5;margin:0 0 8px}
@@ -95,13 +106,17 @@ input[type=range]{accent-color:#ffd166}
         <button class="pill" id="bnm" aria-pressed="true">Noms</button>
         <button class="pill" id="bcr" aria-pressed="true">Croix</button>
         <button class="pill" id="bplay" aria-pressed="false">▶ Défilé</button>
+        <select id="bspeed" class="pill" aria-label="Vitesse du défilé"><option value="160">Lent</option><option value="90" selected>Normal</option><option value="45">Rapide</option></select>
+        <button class="pill" id="bdrag" aria-pressed="false">Glisser : viser</button>
         <span class="lab" id="bload" style="color:#ffd166"></span>
       </div>
       <div class="vgrid" id="bgrid">
-        <div class="vc"><canvas id="bv-ax" aria-label="Coupe axiale"></canvas><input type="range" id="bs-ax" min="0" max="100" aria-label="Coupe axiale"></div>
-        <div class="vc"><canvas id="bv-co" aria-label="Coupe coronale"></canvas><input type="range" id="bs-co" min="0" max="100" aria-label="Coupe coronale"></div>
-        <div class="vc"><canvas id="bv-sa" aria-label="Coupe sagittale"></canvas><input type="range" id="bs-sa" min="0" max="100" aria-label="Coupe sagittale"></div>
-        <div class="org"><h4>Organes de cet examen</h4><div id="borg"></div></div>
+        <div class="vc" data-pl="ax"><button class="zoom" data-pl="ax" title="Agrandir (F)" aria-label="Agrandir la coupe axiale">⤢</button><canvas id="bv-ax" aria-label="Coupe axiale"></canvas><input type="range" id="bs-ax" min="0" max="100" aria-label="Coupe axiale"></div>
+        <div class="vc" data-pl="co"><button class="zoom" data-pl="co" title="Agrandir (F)" aria-label="Agrandir la coupe coronale">⤢</button><canvas id="bv-co" aria-label="Coupe coronale"></canvas><input type="range" id="bs-co" min="0" max="100" aria-label="Coupe coronale"></div>
+        <div class="vc" data-pl="sa"><button class="zoom" data-pl="sa" title="Agrandir (F)" aria-label="Agrandir la coupe sagittale">⤢</button><canvas id="bv-sa" aria-label="Coupe sagittale"></canvas><input type="range" id="bs-sa" min="0" max="100" aria-label="Coupe sagittale"></div>
+        <div class="org"><div class="tabs" id="btabs" role="tablist"><button role="tab" data-tab="etage" aria-selected="true">À cet étage</button><button role="tab" data-tab="org" aria-selected="false">Tous les organes</button></div>
+          <div id="betage"><div class="eth" id="bet-h"></div><div class="etw"><canvas id="bfrise" aria-label="Frise des étages : étendue tête-pieds de chaque organe, par système"></canvas><div id="bet-l"></div></div></div>
+          <div id="borg" hidden></div></div>
       </div>
       <div class="legend" id="bleg"></div>
     </div>
