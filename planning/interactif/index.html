@@ -289,6 +289,10 @@ function spreadLate(){
     TASKS.filter(u=>u.i===t.i&&lvl(u.l)>L&&!done[u.key]&&!String(u.date).startsWith('~')&&u.date<=d).forEach(u=>{
       load[u.date]=(load[u.date]||0)-u.m;u.date=fix(add(d,Math.max(1,lvl(u.l)-L)),u.i);load[u.date]=(load[u.date]||0)+u.m});
   });
+  // Garde-fou : pour chaque item, J1 < J3 < J7 < J15 < J30, quel que soit le retard
+  const byI={};live.forEach(t=>{if(t.i&&!done[t.key]&&lvl(t.l)>0)(byI[t.i]=byI[t.i]||[]).push(t)});
+  Object.values(byI).forEach(a=>{a.sort((x,y)=>lvl(x.l)-lvl(y.l));for(let k=1;k<a.length;k++){const p=a[k-1],u=a[k];
+    if(u.date<=p.date&&!(u.date===p.date&&u.plan===p.plan)){load[u.date]=(load[u.date]||0)-u.m;u.date=fix(add(p.date,1),u.i);load[u.date]=(load[u.date]||0)+u.m}}});
   // Les Rappels passent en dernier : ils prennent la place libre et ne repoussent jamais un vrai J.
   // S'il n'y a plus de place avant le prochain J de l'item, le Rappel se fait en même temps que ce J.
   live.filter(isRap).sort((a,b)=>a.plan<b.plan?-1:a.plan>b.plan?1:0).forEach(t=>{
