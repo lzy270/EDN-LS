@@ -205,7 +205,7 @@ table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
 
 <header class="bar"><div class="wrap">
   <a class="home" href="../../index.html">← EDN LS</a>
-  <div class="brand">Annale infectio · UE6 · juillet 2026 (rattrapage)<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude</small></div>
+  <div class="brand">Annale infectio · UE6 · juillet 2026 (rattrapage)<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude, chiffres recoupés avec LiSA</small></div>
   <div class="spacer"></div>
   <div class="steps" id="steps"></div>
   <span class="modepill" id="modePill" hidden></span>
@@ -522,7 +522,7 @@ const EXAM = {
 ]
 ],
 "attendu": "Paludisme simple à plasmodium falciparum",
-"expl": "<p>Conscience normale, bilirubine à 45 (sous 50), créatinine normale, parasitémie à <b>3 %<\/b> (sous 4 %) : pas de critère de gravité.<\/p>",
+"expl": "<p>Conscience normale, bilirubine à 45 (sous 50), créatinine normale, parasitémie à <b>3 %<\/b> (sous 4 %) : pas de critère de gravité. Attention, au-dessus de <b>2 %<\/b> de parasitémie, on <b>hospitalise<\/b> quand même.<\/p>",
 "retenir": "Grave dès <b>4 %<\/b> de parasitémie ou un signe neurologique."
 },
 {
@@ -723,7 +723,7 @@ const EXAM = {
 2,
 4
 ],
-"expl": "<p>Laver, déclarer dans les <b>24 à 48 h<\/b>, sérologies. Anti-HBs au-dessus de 10 une fois : protégé à vie. Patient source avec charge virale VIH <b>indétectable<\/b> : pas de prophylaxie. Le VHA n'est pas un risque sanguin.<\/p>",
+"expl": "<p>Laver, déclarer dans les <b>24 à 48 h<\/b>, sérologies. Anti-HBs au-dessus de <b>10<\/b> aujourd'hui, ou au-dessus de <b>100<\/b> une fois dans le passé : protégé, rien à faire (ici 768). Patient source avec charge virale VIH <b>indétectable<\/b> : pas de prophylaxie. Le VHA n'est pas un risque sanguin.<\/p>",
 "retenir": "<span class=\"note\">Item 366<\/span> · AES = <b>VIH, VHB, VHC<\/b>."
 },
 {
@@ -883,8 +883,8 @@ const EXAM = {
 "ok": [
 2
 ],
-"expl": "<p>Chez la <b>femme jeune<\/b> sans risque, une bandelette positive suffit. Chez la femme, c'est sa valeur prédictive <b>négative<\/b> qui est bonne ; chez l'homme, la positive.<\/p>",
-"retenir": "<span class=\"note\">Item 161<\/span> · Femme : BU négative <b>élimine<\/b>. Homme : BU positive <b>affirme<\/b>."
+"expl": "<p>Chez la <b>femme jeune<\/b> sans risque, une bandelette positive suffit. ⚠️ LiSA 2026 dit que chez un patient <b>qui a des signes<\/b>, homme ou femme, c'est la valeur prédictive <b>positive<\/b> qui est excellente, et qu'une bandelette négative n'élimine rien : la proposition A, notée fausse, se discute donc.<\/p>",
+"retenir": "<span class=\"note\">Item 161<\/span> · Signes urinaires + BU négative = on n'élimine <b>pas<\/b> l'infection."
 },
 {
 "type": "qrm",
@@ -938,7 +938,7 @@ const EXAM = {
 1,
 3
 ],
-"expl": "<p>Chez l'adulte, l'angine est virale dans <b>75 à 90 %<\/b> des cas. Test rapide si le score de Mac Isaac est à 2 ou plus. Il détecte le <b>streptocoque A<\/b>. Positif : amoxicilline seule, 6 jours.<\/p>",
+"expl": "<p>L'angine est <b>le plus souvent virale<\/b> : 50 à 90 % des cas selon LiSA, surtout chez l'adulte. Test rapide si le score de Mac Isaac est à 2 ou plus. Il détecte le <b>streptocoque A<\/b>. Positif : amoxicilline seule, 6 jours.<\/p>",
 "retenir": "<span class=\"note\">Item 149<\/span> · TDR négatif = <b>pas d'antibiotique<\/b>."
 },
 {
@@ -1030,7 +1030,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-infectio-juil26-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE6, rattrapage de juillet 2026) ; explications, points à retenir et mini-cours rédigés par Claude, à vérifier dans ton Collège en cas de doute";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE6, rattrapage de juillet 2026) ; explications, points à retenir et mini-cours rédigés par Claude, principaux chiffres et seuils recoupés avec les fiches LiSA 2026 ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;

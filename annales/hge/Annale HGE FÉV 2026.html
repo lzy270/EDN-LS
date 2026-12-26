@@ -205,7 +205,7 @@ table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
 
 <header class="bar"><div class="wrap">
   <a class="home" href="../../index.html">← EDN LS</a>
-  <div class="brand">Annale HGE · UE8.1 · février 2026<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude</small></div>
+  <div class="brand">Annale HGE · UE8.1 · février 2026<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude, chiffres recoupés avec LiSA</small></div>
   <div class="spacer"></div>
   <div class="steps" id="steps"></div>
   <span class="modepill" id="modePill" hidden></span>
@@ -1607,7 +1607,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-hge-fev26-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE8.1, février 2026) ; explications, points à retenir et mini-cours rédigés par Claude, à vérifier dans ton Collège en cas de doute";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE8.1, février 2026) ; explications, points à retenir et mini-cours rédigés par Claude, principaux chiffres et seuils recoupés avec les fiches LiSA 2026 ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;

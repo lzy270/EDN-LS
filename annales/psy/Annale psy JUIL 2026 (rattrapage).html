@@ -205,7 +205,7 @@ table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
 
 <header class="bar"><div class="wrap">
   <a class="home" href="../../index.html">← EDN LS</a>
-  <div class="brand">Annale psy · UE3 · juillet 2026 (rattrapage)<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude</small></div>
+  <div class="brand">Annale psy · UE3 · juillet 2026 (rattrapage)<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude, chiffres recoupés avec LiSA</small></div>
   <div class="spacer"></div>
   <div class="steps" id="steps"></div>
   <span class="modepill" id="modePill" hidden></span>
@@ -903,7 +903,7 @@ const EXAM = {
 0,
 1
 ],
-"expl": "<p>La question demande les <b>fausses<\/b>. Le corrigé classe donc comme inexacts le chiffre de 15 à 25 % et la fréquence maximale au premier trimestre. L'anxiété de grossesse porte surtout sur le bébé, l'accouchement et la capacité à être mère.<\/p>",
+"expl": "<p>La question demande les <b>fausses<\/b>. Les troubles anxieux touchent <b>5 à 15 %<\/b> des femmes enceintes (pas 15 à 25), avec deux pics : au <b>premier et au dernier<\/b> trimestre. La proposition B n'en citait qu'un, d'où son classement parmi les fausses. L'anxiété de grossesse porte surtout sur le bébé, l'accouchement et la capacité à être mère.<\/p>",
 "retenir": "<span class=\"note\">Item 69<\/span> · EDC anténatal = environ <b>10 %<\/b>."
 },
 {
@@ -995,8 +995,8 @@ const EXAM = {
 3,
 4
 ],
-"expl": "<p>L'EDC de la grossesse est le plus souvent <b>léger à modéré<\/b>. Le déni touche environ <b>1 à 3 grossesses pour 1 000<\/b>, sans profil type.<\/p>",
-"retenir": "<span class=\"note\">Item 69<\/span> · Déni = <b>1 à 3 pour 1 000<\/b>, toute femme."
+"expl": "<p>L'EDC de la grossesse est le plus souvent <b>léger à modéré<\/b>. Le déni touche environ <b>3 grossesses pour 1 000<\/b>, sans profil type.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Déni = <b>3 pour 1 000<\/b>, toute femme."
 },
 {
 "type": "qrm",
@@ -1180,7 +1180,7 @@ const EXAM = {
 3,
 4
 ],
-"expl": "<p>La question demande les fausses : « jamais » vers la schizophrénie est faux. Le chiffre de 50 % de récidive est aussi noté faux. Devant le tableau confusionnel, on cherche une <b>thrombophlébite cérébrale<\/b>, une infection, un toxique.<\/p>",
+"expl": "<p>La question demande les fausses : « jamais » vers la schizophrénie est faux. La récidive à une grossesse suivante est de <b>20 à 30 %<\/b> pour l'épisode psychotique bref ; les 50 %, c'est pour l'épisode <b>maniaque<\/b>. Devant le tableau confusionnel, on cherche une <b>thrombophlébite cérébrale<\/b>, une infection, un toxique.<\/p>",
 "retenir": "<span class=\"note\">Item 69<\/span> · Confusion du post-partum = <b>éliminer l'organique<\/b>."
 },
 {
@@ -1400,7 +1400,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-psy-juil26-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE3, rattrapage de juillet 2026) ; explications, points à retenir et mini-cours rédigés par Claude, à vérifier dans ton Collège en cas de doute";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE3, rattrapage de juillet 2026) ; explications, points à retenir et mini-cours rédigés par Claude, principaux chiffres et seuils recoupés avec les fiches LiSA 2026 ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;

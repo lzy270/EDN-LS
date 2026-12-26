@@ -1091,7 +1091,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-minterne-juil26-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.2, rattrapage de juillet 2026) ; explications, points à retenir et mini-cours rédigés par Claude, à vérifier dans ton Collège en cas de doute";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.2, rattrapage de juillet 2026) ; explications, points à retenir et mini-cours rédigés par Claude, pas encore recoupés avec LiSA ni les Collèges ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;
