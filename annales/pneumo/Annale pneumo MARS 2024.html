@@ -205,7 +205,7 @@ table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
 
 <header class="bar"><div class="wrap">
   <a class="home" href="../../index.html">← EDN LS</a>
-  <div class="brand">Annale pneumo · UE7.1 · mars 2024<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude</small></div>
+  <div class="brand">Annale pneumo · UE7.1 · mars 2024<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude, points clés recoupés avec LiSA et le Collège</small></div>
   <div class="spacer"></div>
   <div class="steps" id="steps"></div>
   <span class="modepill" id="modePill" hidden></span>
@@ -397,7 +397,7 @@ const EXAM = {
 {
 "id": "mDP1",
 "titre": "Du maçon fumeur au nodule",
-"items": "209, 309, 184",
+"items": "209, 309, 207",
 "free": false,
 "intro": "<p>Vous recevez en consultation M. B., âgé de 76 ans. Le patient dit n’avoir aucun antécédent. Il fume depuis l’âge de 16 ans, environ 20 cigarettes par jour. Il est ancien maçon. Il vous est adressé par son médecin généraliste pour une dyspnée d’effort avec toux. Il a une toux chronique quotidienne avec expectorations matinales, propres. Il a une dyspnée d’effort mMRC 3. Il n’a pas d’hémoptysie, pas d’altération de l’état général, de fièvre ou autre symptôme. Il rapporte 2 bronchites traînantes chaque hiver traitées par antibiothérapie et corticothérapie. Il n’a pas d’allergie. Le patient a réalisé les EFR suivantes avant de vous consulter.<\/p>",
 "qs": [
@@ -437,8 +437,8 @@ const EXAM = {
 "indisp": [
 1
 ],
-"expl": "<p>L'arrêt du tabac est la mesure clé. Pas d'antibiotique « de réserve ». Deux propositions ont été neutralisées. ⚠️ Le schéma Prevenar 13 puis Pneumovax est <b>ancien<\/b> : aujourd'hui, une seule dose de vaccin 20-valent.<\/p><details class=\"offi\"><summary><b>Commentaires du corrigé officiel<\/b><\/summary><ul><li><b>C.<\/b> Seul l'arrêt du tabac permet d'améliorer le pronostic de la maladie. Le schéma de la vaccination anti-pneumococcique est : Prevenar13 puis 2 mois après Pneumovax. La BPCO n'est pas une complication liée à l'amiante.<\/li><\/ul><\/details>",
-"retenir": "Pneumocoque adulte à risque : <b>1 dose de VPC20<\/b>."
+"expl": "<p>L'arrêt du tabac est la mesure clé. Pas d'antibiotique « de réserve ». Deux propositions ont été neutralisées. ⚠️ Le schéma Prevenar 13 puis Pneumovax est <b>ancien<\/b> : le Collège 2026 recommande un vaccin conjugué <b>20- ou 21-valent<\/b>.<\/p><details class=\"offi\"><summary><b>Commentaires du corrigé officiel<\/b><\/summary><ul><li><b>C.<\/b> Seul l'arrêt du tabac permet d'améliorer le pronostic de la maladie. Le schéma de la vaccination anti-pneumococcique est : Prevenar13 puis 2 mois après Pneumovax. La BPCO n'est pas une complication liée à l'amiante.<\/li><\/ul><\/details>",
+"retenir": "Pneumocoque dans la BPCO : vaccin conjugué <b>20- ou 21-valent<\/b>."
 },
 {
 "type": "qrm",
@@ -528,7 +528,7 @@ const EXAM = {
 ]
 ],
 "attendu": "asphyxie",
-"expl": "<p>Le danger est l'<b>asphyxie<\/b> : 150 mL suffisent à remplir l'espace mort bronchique.<\/p>",
+"expl": "<p>Le danger est l'<b>asphyxie<\/b> : les voies aériennes proximales ne contiennent qu'environ <b>200 mL<\/b>.<\/p>",
 "retenir": "On meurt <b>noyé<\/b>, pas exsangue."
 },
 {
@@ -839,7 +839,7 @@ const EXAM = {
 4
 ],
 "expl": "<p>Calcitriol et calcium montent, lymphocytes baissent. L'hypergammaglobulinémie est <b>polyclonale<\/b> ; monoclonale, ce serait un myélome.<\/p>",
-"retenir": "<span class=\"note\">Item 210<\/span> · <b>Poly<\/b>clonale = sarcoïdose."
+"retenir": "<span class=\"note\">Item 211<\/span> · <b>Poly<\/b>clonale = sarcoïdose."
 },
 {
 "type": "qrm",
@@ -926,7 +926,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-pneumo-mars24-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, mars 2024) ; explications et points à retenir rédigés par Claude ; en cas de doute, ton Collège fait foi";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, mars 2024) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Collège de pneumologie (CEP 2026) ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;

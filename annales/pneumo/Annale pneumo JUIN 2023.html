@@ -205,7 +205,7 @@ table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
 
 <header class="bar"><div class="wrap">
   <a class="home" href="../../index.html">← EDN LS</a>
-  <div class="brand">Annale pneumo · UE7.1 · juin 2023<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude</small></div>
+  <div class="brand">Annale pneumo · UE7.1 · juin 2023<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude, points clés recoupés avec LiSA et le Collège</small></div>
   <div class="spacer"></div>
   <div class="steps" id="steps"></div>
   <span class="modepill" id="modePill" hidden></span>
@@ -398,7 +398,7 @@ const EXAM = {
 {
 "id": "mDP2",
 "titre": "Toux chronique et micronodules : la sarcoïdose",
-"items": "204, 207, 210",
+"items": "204, 207, 211",
 "free": false,
 "intro": "<p>Monsieur Z est un patient de 46 ans, et vous consulte pour une toux évoluant depuis 6 mois. Il a pour antécédent une hypertension artérielle, traitée par inhibiteur calcique, nicardipidine depuis 2 ans. Né à Haïti, il est marié, père de 6 enfants, vit dans un HLM et travaille dans le bâtiment. Il retourne à Haïti tous les ans. Son tabagisme est estimé à 5 paquets années mais sevré depuis 10 ans. Comme animal de compagnie, il a un caniche. Il n’a pas d’allergie connue.<\/p>",
 "qs": [
@@ -492,7 +492,7 @@ const EXAM = {
 3,
 4
 ],
-"expl": "<p>Un lavage à lymphocytes CD4 évoque la sarcoïdose mais ne la <b>prouve<\/b> pas : il faut un granulome. On continue du moins au plus invasif : glandes salivaires, transbronchique, ponction sous écho-endoscopie. La médiastinoscopie est devenue rare.<\/p><details class=\"offi\"><summary><b>Commentaires du corrigé officiel<\/b><\/summary><ul><li><b>E.<\/b> même si les données du lavage sont typiques, elles ne permettent pas de retenir à elles seules le diagnostic de sarcoïdose. la médiastinoscopie est maintenant rarement réalisée du fait de l'echo-endoscopie qui est moins invasive et à proposer en premiere intention.<\/li><\/ul><\/details>",
+"expl": "<p>Un lavage à lymphocytes CD4 évoque la sarcoïdose mais ne la <b>prouve<\/b> pas : il faut un granulome. On biopsie d'abord un site accessible (peau, ganglion), puis on passe par l'endoscopie bronchique (ponction sous écho-endoscopie, biopsies bronchiques) ; les glandes salivaires rapportent moins (environ 40 %). La médiastinoscopie est devenue rare.<\/p><details class=\"offi\"><summary><b>Commentaires du corrigé officiel<\/b><\/summary><ul><li><b>E.<\/b> même si les données du lavage sont typiques, elles ne permettent pas de retenir à elles seules le diagnostic de sarcoïdose. la médiastinoscopie est maintenant rarement réalisée du fait de l'echo-endoscopie qui est moins invasive et à proposer en premiere intention.<\/li><\/ul><\/details>",
 "retenir": "Diagnostic = <b>granulome sans nécrose<\/b> + tableau + exclusion du reste."
 },
 {
@@ -581,7 +581,7 @@ const EXAM = {
 3,
 4
 ],
-"expl": "<p>Tabac, morphotype longiligne, sexe masculin. Ni l'effort ni la trompette ne sont des facteurs prouvés.<\/p>",
+"expl": "<p>Tabac, morphotype longiligne, sexe masculin. Pour le Collège, l'effort et la glotte fermée ne sont <b>pas<\/b> des causes.<\/p>",
 "retenir": "<span class=\"note\">Item 360<\/span> · Le pneumothorax survient le plus souvent <b>au repos<\/b>."
 },
 {
@@ -940,7 +940,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-pneumo-juin23-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, juin 2023) ; explications et points à retenir rédigés par Claude ; en cas de doute, ton Collège fait foi";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, juin 2023) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Collège de pneumologie (CEP 2026) ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;

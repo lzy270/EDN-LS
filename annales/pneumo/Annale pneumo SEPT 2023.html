@@ -205,7 +205,7 @@ table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
 
 <header class="bar"><div class="wrap">
   <a class="home" href="../../index.html">← EDN LS</a>
-  <div class="brand">Annale pneumo · UE7.1 · septembre 2023<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude</small></div>
+  <div class="brand">Annale pneumo · UE7.1 · septembre 2023<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude, points clés recoupés avec LiSA et le Collège</small></div>
   <div class="spacer"></div>
   <div class="steps" id="steps"></div>
   <span class="modepill" id="modePill" hidden></span>
@@ -367,7 +367,7 @@ const EXAM = {
 0,
 3
 ],
-"expl": "<p>Essoufflé à la toilette et à 80 m : NYHA <b>III<\/b>, soit mMRC 3 (arrêt vers 100 m), pas 2. La BPCO ne se dit qu'avec des EFR. Un pneumothorax guéri ne laisse pas de séquelle.<\/p>",
+"expl": "<p>Essoufflé à la toilette et à 80 m : NYHA <b>III<\/b>, soit mMRC 3 (arrêt vers 90 à 100 m), pas 2. La BPCO ne se dit qu'avec des EFR. Un pneumothorax guéri ne laisse pas de séquelle.<\/p>",
 "retenir": "mMRC 3 = s'arrête vers <b>100 m<\/b>."
 },
 {
@@ -524,7 +524,7 @@ const EXAM = {
 3,
 4
 ],
-"expl": "<p>Toutes justes : 90 % des cancers bronchiques, mais aussi vessie, ORL, rétine. Deux malades BPCO sur trois <b>s'ignorent<\/b>.<\/p>",
+"expl": "<p>Toutes justes pour le corrigé : 90 % des cancers bronchiques (LiSA parle de 80 % des décès par ce cancer), mais aussi vessie, ORL, rétine. Deux malades BPCO sur trois <b>s'ignorent<\/b>.<\/p>",
 "retenir": "Vessie : 1re cause = <b>tabac<\/b>."
 },
 {
@@ -543,7 +543,7 @@ const EXAM = {
 3,
 4
 ],
-"expl": "<p>Les substituts sont <b>autorisés<\/b> pendant la grossesse si l'arrêt simple échoue. 1 cigarette ≈ 1 mg. Varénicline et bupropion : surveiller l'<b>humeur<\/b>.<\/p>",
+"expl": "<p>Les substituts sont <b>autorisés<\/b> pendant la grossesse si l'arrêt simple échoue. 1 cigarette ≈ 1 mg. Varénicline en 2e intention, bupropion en dernier : surveiller l'<b>humeur<\/b>.<\/p>",
 "retenir": "Substituts : 1re intention, <b>même enceinte<\/b>."
 }
 ],
@@ -957,7 +957,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-pneumo-sept23-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, septembre 2023) ; explications et points à retenir rédigés par Claude ; en cas de doute, ton Collège fait foi";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, septembre 2023) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Collège de pneumologie (CEP 2026) ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;

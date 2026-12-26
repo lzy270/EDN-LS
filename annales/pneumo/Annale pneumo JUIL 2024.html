@@ -205,7 +205,7 @@ table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
 
 <header class="bar"><div class="wrap">
   <a class="home" href="../../index.html">← EDN LS</a>
-  <div class="brand">Annale pneumo · UE7.1 · juillet 2024<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude</small></div>
+  <div class="brand">Annale pneumo · UE7.1 · juillet 2024<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude, points clés recoupés avec LiSA et le Collège</small></div>
   <div class="spacer"></div>
   <div class="steps" id="steps"></div>
   <span class="modepill" id="modePill" hidden></span>
@@ -307,8 +307,8 @@ const EXAM = {
 0,
 3
 ],
-"expl": "<p>Repères : cuillère à café 5 mL, cuillère à soupe <b>15<\/b>, demi-crachoir 50, crachoir <b>100<\/b>, haricot 500. Deux cuillères à soupe = 30 mL : faible abondance.<\/p>",
-"retenir": "Haricot = <b>500<\/b>, crachoir = <b>100<\/b>, cuillère à soupe = <b>15 mL<\/b>."
+"expl": "<p>Repères : cuillère à café 5 mL, cuillère à soupe <b>10<\/b> (Collège et LiSA), demi-crachoir 50, crachoir ou verre <b>100<\/b>, haricot 500. Deux cuillères à soupe = une vingtaine de mL : faible abondance (moins de 50).<\/p>",
+"retenir": "Haricot = <b>500<\/b>, crachoir = <b>100<\/b>, cuillère à soupe = <b>10 mL<\/b>."
 },
 {
 "type": "qrm",
@@ -669,7 +669,7 @@ const EXAM = {
 0,
 4
 ],
-"expl": "<p>La 1re cause de pneumothorax secondaire est la <b>BPCO<\/b>. Sur poumon malade, un petit pneumothorax peut être très mal toléré. La pleurodèse se propose dès le <b>2e épisode<\/b>.<\/p>",
+"expl": "<p>La 1re cause de pneumothorax secondaire est la <b>BPCO<\/b>. Sur poumon malade, un petit pneumothorax peut être très mal toléré. La pleurodèse se propose en cas de <b>récidive<\/b>, ou si l'air persiste après 3 à 5 jours de drainage.<\/p>",
 "retenir": "<span class=\"note\">Item 360<\/span> · Récidive du même côté = <b>pleurodèse<\/b>."
 },
 {
@@ -800,7 +800,7 @@ const EXAM = {
 4
 ],
 "expl": "<p>Contrôle : symptômes de jour et de <b>nuit<\/b>, gêne, consommation de Ventoline, exacerbations, fonction. L'antihistaminique traite la rhinite.<\/p>",
-"retenir": "<span class=\"note\">Item 188<\/span> · Plus de <b>2<\/b> bouffées par semaine = pas contrôlé."
+"retenir": "<span class=\"note\">Item 188<\/span> · Contrôlé = <b>ACT ≥ 20<\/b>, moins de 2 cures de corticoïdes par an, VEMS ≥ 80 %."
 },
 {
 "type": "qrm",
@@ -1011,7 +1011,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-pneumo-juil24-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, juillet 2024) ; explications et points à retenir rédigés par Claude ; en cas de doute, ton Collège fait foi";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, juillet 2024) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Collège de pneumologie (CEP 2026) ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;

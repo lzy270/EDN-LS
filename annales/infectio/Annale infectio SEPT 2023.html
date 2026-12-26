@@ -205,7 +205,7 @@ table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
 
 <header class="bar"><div class="wrap">
   <a class="home" href="../../index.html">← EDN LS</a>
-  <div class="brand">Annale infectio · UE6 · septembre 2023<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude</small></div>
+  <div class="brand">Annale infectio · UE6 · septembre 2023<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude, points clés recoupés avec LiSA et le Pilly</small></div>
   <div class="spacer"></div>
   <div class="steps" id="steps"></div>
   <span class="modepill" id="modePill" hidden></span>
@@ -404,7 +404,7 @@ const EXAM = {
 "insep23_2"
 ],
 "expl": "<p>Destruction osseuse autour de l'articulation métatarso-phalangienne : <b>ostéite<\/b>.<\/p>",
-"retenir": "Radio normale au début : <b>refaire à 2-4 semaines<\/b>."
+"retenir": "Radio normale au début : les signes ont <b>2 à 3 semaines<\/b> de retard."
 },
 {
 "type": "qrm",
@@ -559,7 +559,7 @@ const EXAM = {
 {
 "id": "KFP1",
 "titre": "Conseils avant un voyage au Burkina Faso",
-"items": "176, 143, 170",
+"items": "175, 146, 170",
 "free": false,
 "intro": "<p>Une jeune femme de 26 ans sans antécédent en dehors de cystites à répétition vous consulte à votre cabinet car elle part en voyage au Burkina Faso pour un festival de cinéma dans la capitale et souhaite des conseils pour se préparer. Le séjour va durer 2 semaines. Elle n’ira pas voyager en brousse et sera logée dans un hôtel de classe internationale. Elle vous montre son carnet de santé et vous observez qu’elle n’a eu qu’une seule dose de vaccin rougeole à l’âge de 1 an, que son dernier rappel de DTP-coqueluche (DTPc) remonte à l’âge de 12 ans et qu’elle n’a pas été vaccinée contre l’hépatite B.<\/p>",
 "qs": [
@@ -704,7 +704,7 @@ const EXAM = {
 10,
 11
 ],
-"expl": "<p>Crachats purulents : antibiotique, bronchodilatateurs, kiné, et glycémie car les corticoïdes la feront monter. SpO2 à 94 % : <b>pas<\/b> d'oxygène à 4 L. Pas d'EFR pendant la crise. ⚠️ La cure de corticoïde est plutôt de <b>5 jours<\/b> aujourd'hui.<\/p>",
+"expl": "<p>Crachats franchement purulents : antibiotique (5 jours), bronchodilatateurs, kiné, et glycémie car les corticoïdes la feront monter. SpO2 à 94 % : <b>pas<\/b> d'oxygène à 4 L. Pas d'EFR pendant la crise. ⚠️ La cure de corticoïde est de <b>5 jours<\/b> pour LiSA et le Collège, en 2e intention.<\/p>",
 "retenir": "Anthonisen : <b>purulence<\/b> = antibiotique."
 },
 {
@@ -1028,7 +1028,7 @@ const EXAM = {
 2,
 3
 ],
-"expl": "<p>Le test rapide cherche les antigènes du streptocoque A. Positif : <b>amoxicilline 6 jours<\/b>, sans acide clavulanique. Les complications sont rares, bien moins de 10 %.<\/p>",
+"expl": "<p>Le test rapide cherche les antigènes du streptocoque A. Positif : <b>amoxicilline 6 jours<\/b>, sans acide clavulanique. Les complications sont rares, environ 1 %.<\/p>",
 "retenir": "<span class=\"note\">Item 149<\/span> · Streptocoque A = <b>amoxicilline 6 jours<\/b>."
 },
 {
@@ -1183,7 +1183,7 @@ const EXAM = {
 "ok": [
 3
 ],
-"expl": "<p>La <b>thrombopénie<\/b> est présente dans plus de 8 accès sur 10 : très évocateur dans ce contexte.<\/p><details class=\"offi\"><summary><b>Commentaires du corrigé officiel<\/b><\/summary><ul><li><b>D.<\/b> la thrombopénie est très fréquente (&gt;80% des cas) dans l'accès palustre : sa présence dans un contexte épidémiologique compatible est très en faveur du diagnostic<\/li><\/ul><\/details>",
+"expl": "<p>La <b>thrombopénie<\/b> est quasi constante dans l'accès palustre : très évocateur dans ce contexte.<\/p><details class=\"offi\"><summary><b>Commentaires du corrigé officiel<\/b><\/summary><ul><li><b>D.<\/b> la thrombopénie est très fréquente (&gt;80% des cas) dans l'accès palustre : sa présence dans un contexte épidémiologique compatible est très en faveur du diagnostic<\/li><\/ul><\/details>",
 "retenir": "Fièvre du voyageur + plaquettes basses = <b>paludisme<\/b>."
 }
 ],
@@ -1199,7 +1199,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-infectio-sept23-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE6, septembre 2023) ; explications et points à retenir rédigés par Claude ; en cas de doute, ton Collège fait foi";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE6, septembre 2023) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Pilly étudiant (chapitres en ligne, 2020) ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;

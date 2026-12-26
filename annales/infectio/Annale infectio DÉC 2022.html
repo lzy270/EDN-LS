@@ -205,7 +205,7 @@ table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
 
 <header class="bar"><div class="wrap">
   <a class="home" href="../../index.html">← EDN LS</a>
-  <div class="brand">Annale infectio · UE6 · décembre 2022<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude</small></div>
+  <div class="brand">Annale infectio · UE6 · décembre 2022<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude, points clés recoupés avec LiSA et le Pilly</small></div>
   <div class="spacer"></div>
   <div class="steps" id="steps"></div>
   <span class="modepill" id="modePill" hidden></span>
@@ -523,7 +523,7 @@ const EXAM = {
 {
 "id": "DP2",
 "titre": "Pyélonéphrite puis IST",
-"items": "161, 162, 143",
+"items": "161, 162, 146",
 "free": false,
 "intro": "<p>Vous recevez aux urgences, une femme de 29 ans, sans antécédent, qui se présente pour fièvre et lombalgies. A l’interrogatoire, elle signale l’apparition brutale d’une fièvre à 39°C depuis 3 jours, avec asthénie, myalgies, brûlures urinaires et douleur lombaire droite.<\/p>",
 "qs": [
@@ -584,7 +584,7 @@ const EXAM = {
 4
 ],
 "expl": "<p>Ceftriaxone puis retour à domicile avec réévaluation à 48-72 h. L'amoxicilline-acide clavulanique ne se donne pas en probabiliste.<\/p>",
-"retenir": "PNA simple : <b>C3G injectable<\/b> ou fluoroquinolone."
+"retenir": "PNA simple : <b>C3G injectable<\/b> ou fluoroquinolone (sauf si prise dans les 6 mois)."
 },
 {
 "type": "qrm",
@@ -810,8 +810,8 @@ const EXAM = {
 2,
 3
 ],
-"expl": "<p>Bactérienne si 2 critères : douleur qui <b>persiste<\/b> après 48 h de traitement, douleur <b>unilatérale<\/b> ou augmentée tête penchée, rhinorrhée purulente ; ou obstruction de plus de 10 jours.<\/p>",
-"retenir": "<span class=\"note\">Item 150<\/span> · Sinusite : <b>10 jours<\/b>, un seul côté, échec du symptomatique."
+"expl": "<p>Bactérienne si <b>2 critères majeurs sur 3<\/b> : douleur qui <b>persiste<\/b> après 48 h de traitement ; douleur <b>unilatérale<\/b>, pulsatile ou augmentée tête penchée ; rhinorrhée de plus en plus purulente. La fièvre à J3 et les signes au-delà de 10 jours sont des critères <b>mineurs<\/b> : ils renforcent.<\/p>",
+"retenir": "<span class=\"note\">Item 148<\/span> · Sinusite = <b>2 majeurs sur 3<\/b> : persiste, d'un côté, purulent."
 },
 {
 "type": "qrm",
@@ -967,7 +967,7 @@ const EXAM = {
 "ok": [
 1
 ],
-"expl": "<p>1re : infection <b>urinaire<\/b>, surtout sur sonde ; puis pneumopathies, site opératoire et bactériémies.<\/p>",
+"expl": "<p>1re : infection <b>urinaire<\/b> (30 %), surtout sur sonde ; puis site opératoire et pneumopathies (15 % chacun), bactériémies (10 %).<\/p>",
 "retenir": "<span class=\"note\">Item 4<\/span> · Première infection nosocomiale = <b>urinaire<\/b>."
 },
 {
@@ -1019,7 +1019,7 @@ const EXAM = {
 3
 ],
 "expl": "<p>Personne âgée : pneumocoque, méningocoque et <b>Listeria<\/b>. E. coli K1 est celui du nouveau-né.<\/p>",
-"retenir": "<span class=\"note\">Item 151<\/span> · Après 50 ans, ajouter l'<b>amoxicilline<\/b> pour Listeria."
+"retenir": "<span class=\"note\">Item 151<\/span> · Listeria <b>suspectée<\/b> (terrain, début progressif, tronc cérébral) = ajouter l'<b>amoxicilline<\/b>."
 },
 {
 "type": "qrm",
@@ -1091,7 +1091,7 @@ const EXAM = {
 4
 ],
 "expl": "<p>Vaccins : diphtérie, coqueluche, méningocoque, tuberculose (BCG). Aucun contre la <b>légionelle<\/b>.<\/p>",
-"retenir": "<span class=\"note\">Item 143<\/span> · Pas de vaccin <b>légionelle<\/b>."
+"retenir": "<span class=\"note\">Item 146<\/span> · Pas de vaccin <b>légionelle<\/b>."
 },
 {
 "type": "qrm",
@@ -1144,7 +1144,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-infectio-dec22-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE6, décembre 2022) ; explications et points à retenir rédigés par Claude ; en cas de doute, ton Collège fait foi";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE6, décembre 2022) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Pilly étudiant (chapitres en ligne, 2020) ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;
