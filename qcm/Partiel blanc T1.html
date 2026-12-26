@@ -1,6 +1,6 @@
 <!DOCTYPE html><meta charset="utf-8">
 <title>Partiel blanc T1 · cardio, pneumo, infectio</title>
-<meta name="claude:search" content="Partiel blanc du T1 (cardiologie, pneumologie, maladies infectieuses) : épreuve tirée au sort dans 1 580 questions, dossiers progressifs et questions isolées, chrono, notation EDN, bilan par item.">
+<meta name="claude:search" content="Partiel blanc : épreuve tirée au sort dans toute la banque de QCM, dossiers progressifs et questions isolées, chrono, notation EDN, bilan par item.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
@@ -196,7 +196,7 @@ table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
         <button data-v="cardio">Cardio</button><button data-v="pneumo">Pneumo</button><button data-v="infectio">Infectio</button></div></div>
       <div class="fs"><span class="lab">Tirage</span><div class="opts2">
         <label><input type="checkbox" id="fWeak"> Insister sur mes points faibles</label></div></div>
-      <p class="note" id="pbCount" aria-live="polite"></p>
+      <p class="note">Pour t'entraîner comme le jour J (1 h 30 par matière), garde une seule matière et le format complet.</p><p class="note" id="pbCount" aria-live="polite"></p>
       <div class="actions"><button class="btn primary" id="btnStart">Tirer une épreuve</button><button class="btn" id="btnResume" hidden>Reprendre l'épreuve en cours</button></div>
       <div id="pbHist"></div>
     </div></div>
@@ -249,19 +249,20 @@ const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="pb-t1-v1";
 let TOTAL=0,EXAM={dps:[]},Q=[];
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
-const MAT={cardio:"Cardiologie",pneumo:"Pneumologie",infectio:"Maladies infectieuses"},FMT={full:[3,30,90],mid:[1,20,45],mini:[0,10,15]};
+const MAT={"cardio": "Cardiologie", "pneumo": "Pneumologie", "infectio": "Maladies infectieuses"},FMT={full:[3,30,90],mid:[1,20,45],mini:[0,10,15]};
 const by={};BANK.forEach(b=>by[b.n]=b);
 const mem={get(k,d){try{return JSON.parse(localStorage.getItem("pb-t1-"+k))||d}catch(e){return mem.m[k]||d}},set(k,v){mem.m[k]=v;try{localStorage.setItem("pb-t1-"+k,JSON.stringify(v))}catch(e){}},m:{}};
-const O=Object.assign({fmt:"full",mat:["cardio","pneumo","infectio"],weak:true},mem.get("opt",{}));
+const O=Object.assign({fmt:"full",mat:["cardio", "pneumo", "infectio"],weak:true},mem.get("opt",{}));
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const pool=()=>BANK.filter(b=>O.mat.includes(b.m));
+const pool=()=>BANK.filter(b=>O.mat.includes(b.m)&&(!b.j||b.j<=today()));
 function pick(arr,w){let s=0;const c=arr.map(x=>s+=w(x));const r=Math.random()*s;return arr[c.findIndex(x=>r<x)]}
 function makeDraw(){const P=pool(),st=mem.get("stat",{}),seen=mem.get("seen",{});const [nd,nq]=FMT[O.fmt];
  const wi=b=>{const s=st[b.n];return O.weak&&s&&s[1]?1+4*(1-s[0]/s[1]):O.weak?1.5:1};
  const mats=O.mat.filter(m=>P.some(b=>b.m===m)).sort(()=>Math.random()-.5),dps=[],qi=[],used={};
- for(let k=0;k<nd;k++){const m=mats[k%mats.length];const c=P.filter(b=>b.m===m&&!dps.includes(b.n));if(c.length)dps.push(pick(c,b=>wi(b)/(1+3*(seen[b.n+"d"]||0))).n)}
- dps.sort((a,b)=>["cardio","pneumo","infectio"].indexOf(by[a].m)-["cardio","pneumo","infectio"].indexOf(by[b].m));
- for(let k=0;k<nq;k++){const m=mats[k%mats.length];let c=P.filter(b=>b.m===m&&!dps.includes(b.n));if(!c.length)c=P.filter(b=>b.m===m);
+ for(let k=0;k<nd;k++){const m=mats[k%mats.length];const c=P.filter(b=>b.m===m&&b.dp.length&&!dps.includes(b.n)&&(BANK.filter(z=>z.m===m&&z.dp.length).length>4||!seen[b.n+"d"]));if(c.length)dps.push(pick(c,b=>wi(b)/(1+3*(seen[b.n+"d"]||0))).n)}
+ dps.sort((a,b)=>["cardio", "pneumo", "infectio"].indexOf(by[a].m)-["cardio", "pneumo", "infectio"].indexOf(by[b].m));
+ const tq=nq+10*(nd-dps.length);
+ for(let k=0;k<tq;k++){const m=mats[k%mats.length];let c=P.filter(b=>b.m===m&&!dps.includes(b.n));if(!c.length)c=P.filter(b=>b.m===m);
   const min=Math.min(...c.map(b=>used[b.n]||0));c=c.filter(b=>(used[b.n]||0)===min);const b=pick(c,wi);used[b.n]=(used[b.n]||0)+1;
   const fr=b.qi.map((_,x)=>x).filter(x=>!qi.some(z=>z[0]===b.n&&z[1]===x));if(!fr.length)continue;const x=pick(fr,x=>1/(1+20*(seen[b.n+"."+x]||0)));qi.push([b.n,x])}
  qi.sort(()=>Math.random()-.5);return {fmt:O.fmt,dps,qi}}
@@ -281,13 +282,13 @@ function antibio(){const r=[["Amoxicilline","S"],["Imipénème","S"],["Gentamici
 
 /* ---------- accueil ---------- */
 function home(){const sv=store.get();const r=$("#btnResume");r.hidden=!(sv&&sv.draw);if(sv)r.textContent=sv.done?"Revoir ma dernière copie":"Reprendre l'épreuve en cours";
- $("#pbIntro").textContent=`Une épreuve différente à chaque fois, tirée dans ${(BANK.length*20).toLocaleString("fr-FR")} questions sur ${BANK.length} items.`;
+ $("#pbIntro").textContent=`Une épreuve différente à chaque fois, tirée dans ${(1580).toLocaleString("fr-FR")} questions sur ${BANK.length} items.`;
  document.querySelectorAll("#fFmt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===O.fmt));document.querySelectorAll("#fMat button").forEach(b=>b.setAttribute("aria-pressed",O.mat.includes(b.dataset.v)));
- $("#fWeak").checked=O.weak;const P=pool();$("#pbCount").textContent=`${P.length} items peuvent tomber.`;$("#btnStart").disabled=!P.length;
+ $("#fWeak").checked=O.weak;const P=pool();$("#pbCount").textContent=`${P.length} items peuvent tomber.`+(()=>{const w=BANK.filter(b=>O.mat.includes(b.m)&&b.j>today()).length;return w?` ${w} mis de côté : leur J0 n'est pas encore passé.`:""})()+(O.mat.length===1&&O.mat[0]==="hge"?" Peu de dossiers existent en hépato-gastro : ils sont complétés par des questions isolées.":"");$("#btnStart").disabled=!P.length;
  const H=mem.get("hist",[]);$("#pbHist").innerHTML=H.length?`<h3 style="margin-top:22px">Mes dernières notes</h3><ul class="itl">${H.slice(-6).reverse().map(x=>`<li><span>${x.d.split("-").reverse().join("/")} · ${({full:"complet",mid:"moyen",mini:"mini"})[x.f]}</span><span class="v"><b>${f1(x.n)}</b> / 20</span></li>`).join("")}</ul>`:""}
 const so=()=>{mem.set("opt",O);home()};
 document.querySelectorAll("#fFmt button").forEach(b=>b.onclick=()=>{O.fmt=b.dataset.v;so()});
-document.querySelectorAll("#fMat button").forEach(b=>b.onclick=()=>{const v=b.dataset.v;const n=O.mat.includes(v)?O.mat.filter(x=>x!==v):O.mat.concat(v);if(n.length)O.mat=["cardio","pneumo","infectio"].filter(x=>n.includes(x));so()});
+document.querySelectorAll("#fMat button").forEach(b=>b.onclick=()=>{const v=b.dataset.v;const n=O.mat.includes(v)?O.mat.filter(x=>x!==v):O.mat.concat(v);if(n.length)O.mat=["cardio", "pneumo", "infectio"].filter(x=>n.includes(x));so()});
 $("#fWeak").onchange=e=>{O.weak=e.target.checked;so()};
 const go=()=>{const D=makeDraw();setExam(D);S=fresh(D);store.set(S);startExam()};
 $("#btnStart").onclick=go;
@@ -392,7 +393,7 @@ function results(){show("vRes");steps();let tot=0,max=Q.length;const byDp=EXAM.d
  $("#sBars").innerHTML=EXAM.dps.map((dp,d)=>`<div class="barrow"><span class="mono">${dp.id}</span><div class="track"><div class="fill" style="width:${byDp[d][0]/byDp[d][1]*100}%"></div></div><span class="v">${f1(byDp[d][0])}/${byDp[d][1]}</span></div>`).join("")+
   ["A","B"].filter(r=>byR[r][1]).map(r=>`<div class="barrow"><span><span class="rk ${r.toLowerCase()}">${r}</span></span><div class="track"><div class="fill" style="width:${byR[r][0]/byR[r][1]*100}%;background:var(--rk${r})"></div></div><span class="v">${f1(byR[r][0])}/${byR[r][1]}</span></div>`).join("");
  const bi={},bm={};Q.forEach(({d,i,q})=>{const g=grade(d,i);const x=bi[q.src]=bi[q.src]||[0,0];x[0]+=g;x[1]++;const m=bm[by[q.src].m]=bm[by[q.src].m]||[0,0];m[0]+=g;m[1]++});
- $("#sBars").innerHTML+=Object.keys(MAT).filter(m=>bm[m]).map(m=>`<div class="barrow"><span>${({cardio:"Cardio",pneumo:"Pneumo",infectio:"Infectio"})[m]}</span><div class="track"><div class="fill" style="width:${bm[m][0]/bm[m][1]*100}%"></div></div><span class="v">${f1(bm[m][0])}/${bm[m][1]}</span></div>`).join("");
+ $("#sBars").innerHTML+=Object.keys(MAT).filter(m=>bm[m]).map(m=>`<div class="barrow"><span>${({"cardio": "Cardio", "pneumo": "Pneumo", "infectio": "Infectio"})[m]}</span><div class="track"><div class="fill" style="width:${bm[m][0]/bm[m][1]*100}%"></div></div><span class="v">${f1(bm[m][0])}/${bm[m][1]}</span></div>`).join("");
  let R=$("#sItems");if(!R){R=document.createElement("div");R.id="sItems";$("#sGrid").after(R)}
  const w=Object.entries(bi).filter(([,x])=>x[0]/x[1]<.6).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]);
  R.innerHTML=`<h3 style="margin-top:22px">Items à revoir</h3>`+(w.length?`<ul class="itl">${w.map(([n,x])=>`<li>${link(n)}<span class="v">${f1(x[0])} / ${x[1]}</span></li>`).join("")}</ul>`:`<p>Aucun item sous 60 %. Bravo.</p>`);
