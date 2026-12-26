@@ -497,7 +497,7 @@ const EXAM = {
 3,
 4
 ],
-"expl": "<p>VEMS à moins de 0,5 L : la chirurgie est impossible, même localisé. Fibroscopie utile car la lésion est proximale. Extension : cerveau, abdomen, TEP-scanner.<\/p><details class=\"offi\"><summary><b>Commentaires du corrigé officiel<\/b><\/summary><ul><li><b>B.<\/b> Au vu de la localisation proximal, la fibroscopie bronchique pourrait permettre d'avoir une documentation histologique de la masse.<\/li><li><b>C.<\/b> Le patient a un état respiratoire trop précaire pour être accessible à une chirurgie. Son VEMS est &lt; 1L. Or, pour être accessible à une chirurgie, un patient doit avoir un VEMS prévu post-chirurgical &gt; 1L.<\/li><\/ul><\/details>",
+"expl": "<p>VEMS à moins de 0,5 L : la chirurgie est impossible, même localisé (le Collège l'exclut si le VEMS prévu après l'opération est sous 1 L ou sous 30 %). Fibroscopie utile car la lésion est proximale. Extension : cerveau, abdomen, TEP-scanner.<\/p><details class=\"offi\"><summary><b>Commentaires du corrigé officiel<\/b><\/summary><ul><li><b>B.<\/b> Au vu de la localisation proximal, la fibroscopie bronchique pourrait permettre d'avoir une documentation histologique de la masse.<\/li><li><b>C.<\/b> Le patient a un état respiratoire trop précaire pour être accessible à une chirurgie. Son VEMS est &lt; 1L. Or, pour être accessible à une chirurgie, un patient doit avoir un VEMS prévu post-chirurgical &gt; 1L.<\/li><\/ul><\/details>",
 "retenir": "Bilan d'opérabilité = <b>VEMS et DLCO<\/b>."
 }
 ],
@@ -926,7 +926,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-pneumo-mars24-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, mars 2024) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Collège de pneumologie (CEP 2026) ; en cas de doute, ton Collège fait foi";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, mars 2024) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Collège de pneumologie (chapitres officiels en ligne, 2023 et 2026) ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;

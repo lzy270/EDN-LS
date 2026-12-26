@@ -524,7 +524,7 @@ const EXAM = {
 3,
 4
 ],
-"expl": "<p>Toutes justes pour le corrigé : 90 % des cancers bronchiques (LiSA parle de 80 % des décès par ce cancer), mais aussi vessie, ORL, rétine. Deux malades BPCO sur trois <b>s'ignorent<\/b>.<\/p>",
+"expl": "<p>Toutes justes pour le corrigé : 90 % des cancers bronchiques (environ 85 % pour le Collège, 80 % des décès par ce cancer pour LiSA), mais aussi vessie, ORL, rétine. Deux malades BPCO sur trois <b>s'ignorent<\/b>.<\/p>",
 "retenir": "Vessie : 1re cause = <b>tabac<\/b>."
 },
 {
@@ -835,8 +835,8 @@ const EXAM = {
 1,
 2
 ],
-"expl": "<p>Les apnées <b>centrales<\/b> viennent surtout de l'insuffisance cardiaque et des opiacés. La <b>polygraphie<\/b> n'a pas d'EEG (électroencéphalogramme) : c'est la polysomnographie qui l'a.<\/p>",
-"retenir": "<span class=\"note\">Item 110<\/span> · IAH (index apnées-hypopnées) &gt; <b>30<\/b> = sévère."
+"expl": "<p>Les apnées <b>centrales<\/b> font chercher une cause cardiaque, neurologique ou médicamenteuse (opiacés). La <b>polygraphie<\/b> n'a pas d'EEG (électroencéphalogramme) : c'est la polysomnographie qui l'a.<\/p>",
+"retenir": "<span class=\"note\">Item 110<\/span> · IAH (index apnées-hypopnées) ≥ <b>30<\/b> = sévère."
 },
 {
 "type": "qrm",
@@ -957,7 +957,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-pneumo-sept23-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, septembre 2023) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Collège de pneumologie (CEP 2026) ; en cas de doute, ton Collège fait foi";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, septembre 2023) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Collège de pneumologie (chapitres officiels en ligne, 2023 et 2026) ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;

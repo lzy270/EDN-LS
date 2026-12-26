@@ -1011,7 +1011,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-pneumo-juil24-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, juillet 2024) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Collège de pneumologie (CEP 2026) ; en cas de doute, ton Collège fait foi";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, juillet 2024) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Collège de pneumologie (chapitres officiels en ligne, 2023 et 2026) ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;

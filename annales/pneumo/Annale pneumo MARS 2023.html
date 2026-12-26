@@ -604,7 +604,7 @@ const EXAM = {
 0,
 1
 ],
-"expl": "<p>La PPC (pression positive continue) réduit la somnolence et la tension. À IAH 34, l'orthèse n'est qu'un <b>2e choix<\/b>. C'est l'<b>alcool<\/b>, pas le tabac, dont l'arrêt améliore l'IAH.<\/p><details class=\"offi\"><summary><b>Commentaires du corrigé officiel<\/b><\/summary><ul><li><b>D.<\/b> le traitement de premiere intention à proposer est la PPC si IAH&gt;30. Si refus ou mauvaise tolérance on peut alors proposer l'orthèse<\/li><li><b>E.<\/b> il s'agit de l'alcool<\/li><\/ul><\/details>",
+"expl": "<p>La PPC (pression positive continue) réduit la somnolence et la tension. À IAH 34, l'orthèse ne vient qu'en cas de refus ou d'intolérance ; elle est en 1er choix entre 15 et 29 sans somnolence sévère ni comorbidité grave. C'est l'<b>alcool<\/b> du soir qu'on évite, avec les benzodiazépines et les morphiniques ; le tabac ne fait pas partie des mesures contre les apnées.<\/p><details class=\"offi\"><summary><b>Commentaires du corrigé officiel<\/b><\/summary><ul><li><b>D.<\/b> le traitement de premiere intention à proposer est la PPC si IAH&gt;30. Si refus ou mauvaise tolérance on peut alors proposer l'orthèse<\/li><li><b>E.<\/b> il s'agit de l'alcool<\/li><\/ul><\/details>",
 "retenir": "<span class=\"note\">Item 110<\/span> · IAH ≥ 30 = <b>PPC d'abord<\/b>."
 },
 {
@@ -941,7 +941,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-pneumo-mars23-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, mars 2023) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Collège de pneumologie (CEP 2026) ; en cas de doute, ton Collège fait foi";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, mars 2023) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Collège de pneumologie (chapitres officiels en ligne, 2023 et 2026) ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;

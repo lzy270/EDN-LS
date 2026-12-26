@@ -858,8 +858,8 @@ const EXAM = {
 1,
 2
 ],
-"expl": "<p>Les apnées <b>centrales<\/b> viennent surtout de l'insuffisance cardiaque et des opiacés. La <b>polygraphie<\/b> n'a pas d'EEG (électroencéphalogramme) : c'est la polysomnographie qui l'a.<\/p>",
-"retenir": "<span class=\"note\">Item 110<\/span> · IAH (index apnées-hypopnées) &gt; <b>30<\/b> = sévère."
+"expl": "<p>Les apnées <b>centrales<\/b> font chercher une cause cardiaque, neurologique ou médicamenteuse (opiacés). La <b>polygraphie<\/b> n'a pas d'EEG (électroencéphalogramme) : c'est la polysomnographie qui l'a.<\/p>",
+"retenir": "<span class=\"note\">Item 110<\/span> · IAH (index apnées-hypopnées) ≥ <b>30<\/b> = sévère."
 },
 {
 "type": "qrm",
@@ -877,7 +877,7 @@ const EXAM = {
 4
 ],
 "expl": "<p>Tabac actif et passif, <b>radon<\/b>, pollution, amiante, silice, diesel. L'exposition aux oiseaux donne une pneumopathie d'hypersensibilité, pas un cancer.<\/p>",
-"retenir": "<span class=\"note\">Item 309<\/span> · 2e cause après le tabac : le <b>radon<\/b>."
+"retenir": "<span class=\"note\">Item 309<\/span> · Hors tabac et métier : <b>radon<\/b> (surtout chez le non-fumeur) et pollution."
 },
 {
 "type": "qrm",
@@ -914,7 +914,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-pneumo-dec22-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, décembre 2022) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Collège de pneumologie (CEP 2026) ; en cas de doute, ton Collège fait foi";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE7.1, décembre 2022) ; explications et points à retenir rédigés par Claude, points clés recoupés avec LiSA 2026 et le Collège de pneumologie (chapitres officiels en ligne, 2023 et 2026) ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;
