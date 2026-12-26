@@ -205,7 +205,7 @@ table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
 
 <header class="bar"><div class="wrap">
   <a class="home" href="../../index.html">← EDN LS</a>
-  <div class="brand">Annale anglais · UE12.1 · juillet 2026 (rattrapage)<small>DFA1 · Bobigny · corrigé officiel + explications rédigées par Claude</small></div>
+  <div class="brand">Annale anglais · UE12.1 · juillet 2026 (rattrapage)<small>DFA1 · Bobigny · corrigé officiel + explications</small></div>
   <div class="spacer"></div>
   <div class="steps" id="steps"></div>
   <span class="modepill" id="modePill" hidden></span>
@@ -225,7 +225,7 @@ table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
       <div class="modes">
         <button class="mode" id="btnExam">
           <h3><span class="ic">⏱</span>Mode examen</h3>
-          <p>Conditions réelles, comme sur LUNESS.</p>
+          <p>Conditions réelles, comme sur UNESS.</p>
           <ul><li>Chrono de <b>60 minutes</b>, copie rendue à zéro</li><li>Aucune correction pendant l'épreuve</li><li>Note sur 20 et correction détaillée à la fin</li></ul>
           <span class="go">Commencer l'examen →</span>
         </button>
@@ -242,7 +242,7 @@ table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
       </div>
       <details class="more panel" style="padding:18px 22px"><summary>Règles de navigation et de notation</summary>
         <div class="rules" style="margin-top:14px">
-          <div class="rule"><b>Navigation type LUNESS</b>Questions isolées et TCS : navigation libre, réponses modifiables jusqu'à la fin (en examen). DP et KFP (🔒) : on peut revenir relire, mais une réponse validée est verrouillée, et la question suivante s'ouvre une fois la précédente validée.</div>
+          <div class="rule"><b>Navigation type UNESS</b>Questions isolées et TCS : navigation libre, réponses modifiables jusqu'à la fin (en examen). DP et KFP (🔒) : on peut revenir relire, mais une réponse validée est verrouillée, et la question suivante s'ouvre une fois la précédente validée.</div>
           <div class="rule"><b>Notation EDN</b>QCM ≤ 5 propositions : 1 / 0,5 / 0,2 / 0 selon 0, 1, 2 ou ≥ 3 discordances ; indispensable oubliée ou inacceptable cochée : 0. QRP (&gt; 5 propositions) : bonnes réponses cochées ÷ réponses attendues. QRU : 1 ou 0.</div>
           <div class="rule"><b>Sauvegarde</b>Ta progression est gardée sur cet appareil : tu peux fermer la page et reprendre plus tard.</div>
         </div>
@@ -731,7 +731,7 @@ const $=s=>document.querySelector(s);
 const L="ABCDEFGHIJKLMNOPQRST";
 const KEY="annale-anglais-juil26-v1";
 const TOTAL=60*60;
-const SOURCES="corrigé officiel de l'épreuve (DFA1 UE12.1, rattrapage de juillet 2026) ; explications, points à retenir et mini-cours rédigés par Claude, pas encore recoupés avec LiSA ni les Collèges ; en cas de doute, ton Collège fait foi";
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE12.1, rattrapage de juillet 2026) ; explications, points à retenir et mini-cours, pas encore recoupés avec LiSA ni les Collèges ; en cas de doute, ton Collège fait foi";
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
 const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
 let S=null,tick=null,paused=false;
