@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Annale anglais JUILLET 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#eef2f7; --paper:#ffffff; --ink:#1b2430; --muted:#5b6675; --line:#d9e0ea; --soft:#f2f5f9;
+  --nav:#0d2f57; --nav-ink:#ffffff; --nav-muted:#a9bdd6;
+  --accent:#0a62c9; --accent-soft:#e7f0fc; --accent-ink:#ffffff;
+  --ok:#1d7a46; --ok-soft:#e5f5ec; --ko:#b42318; --ko-soft:#fdeceb; --mid:#a15c00; --mid-soft:#fdf2e0;
+  --rkA:#c62828; --rkB:#d9822b;
+  --f-body:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px; --sh:0 1px 2px rgba(16,32,60,.06),0 2px 8px rgba(16,32,60,.05);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e141b; --paper:#161f2a; --ink:#e6ecf3; --muted:#9aa7b6; --line:#28344296; --soft:#1c2734;
+  --nav:#0a1a2e; --nav-muted:#8ea6c4; --accent:#6aa8f0; --accent-soft:#16304f; --accent-ink:#0a1a2e;
+  --ok:#5fd08f; --ok-soft:#133022; --ko:#ff8a80; --ko-soft:#381a18; --mid:#f2b45a; --mid-soft:#382a12;
+  --rkA:#ff7a7a; --rkB:#f2a65a; --sh:none; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body);margin:0}
+h1,h2,h3,h4{text-wrap:balance;margin:0;line-height:1.25;font-weight:700}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+/* barre UNESS */
+header.bar{position:sticky;top:0;z-index:5;background:var(--nav);color:var(--nav-ink);padding-top:env(safe-area-inset-top,0px)}
+header.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.home{color:var(--nav-ink);text-decoration:none;font-weight:700;font-size:14px;border:1px solid #ffffff33;border-radius:8px;padding:6px 10px;white-space:nowrap}
+.home:hover{background:#ffffff14}
+.brand{font-weight:700;font-size:17px;line-height:1.25}
+.brand small{display:block;font-weight:400;font-size:12.5px;color:var(--nav-muted)}
+.spacer{flex:1}
+.steps{display:flex;gap:5px;flex-wrap:wrap}
+.steps span{font:700 11.5px var(--f-mono);padding:4px 8px;border-radius:6px;background:#ffffff14;color:var(--nav-muted)}
+.steps span.on{background:var(--nav-ink);color:var(--nav)}
+.steps span.done{background:#ffffff2e;color:var(--nav-ink)}
+.modepill{font:700 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:#ffffff1f;color:var(--nav-ink)}
+.timer{font:700 19px var(--f-mono);font-variant-numeric:tabular-nums;padding:5px 12px;border-radius:8px;background:#ffffff1a;color:var(--nav-ink)}
+.timer.low{background:#e5484d;color:#fff}
+.timer.sw{font-size:15px;opacity:.85}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 18px;font-weight:700;font-size:16px;transition:border-color .15s,background .15s}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:disabled{opacity:.45}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.07)}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 12px;font-size:14px}
+.btn.onnav{background:transparent;border-color:#ffffff40;color:var(--nav-ink)}
+main{padding-block:32px 80px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;min-width:0;box-shadow:var(--sh)}
+.note{font-size:14.5px;color:var(--muted)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* accueil */
+.hero{display:grid;gap:26px;max-width:900px;margin:0 auto}
+.hero h1{font-size:clamp(28px,4vw,38px)}
+.hero .lead{margin:8px 0 0;color:var(--muted);font-size:17.5px}
+.dplist{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.dplist li{display:flex;gap:14px;align-items:baseline;padding:10px 12px;border-radius:9px;cursor:pointer}
+.dplist li:hover{background:var(--soft)}
+.dplist .id{font:700 12.5px var(--f-mono);color:var(--accent);min-width:44px}
+.dplist .n{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.mode{border:2px solid var(--line);border-radius:var(--r);padding:20px 22px;background:var(--paper);text-align:left;display:grid;gap:8px;color:var(--ink)}
+.mode:hover{border-color:var(--accent)}
+.mode h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.mode h3 .ic{font-size:22px}
+.mode p{margin:0;color:var(--muted);font-size:15.5px}
+.mode ul{margin:2px 0 0;padding-left:18px;font-size:15px;color:var(--ink)}
+.mode .go{margin-top:6px;font-weight:700;color:var(--accent)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rule{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:15px}
+.rule b{display:block;font-size:15.5px;margin-bottom:3px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--accent)}
+
+/* épreuve */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px;align-items:start}
+.panel h2{font-size:21px}
+.panel .meta{font-size:14px;color:var(--muted);margin-top:4px}
+.enonce{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);max-height:calc(100vh - 110px);overflow:auto}
+.enonce p{margin:.7em 0}
+.enonce .add{border-left:3px solid var(--accent);padding-left:14px;margin-top:18px}
+.imgs{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.imgs img{max-height:340px;width:auto;max-width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#000}
+.qnav{display:flex;flex-wrap:wrap;gap:10px 18px;margin:-4px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.qnav-dp{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.qnav-id{font:700 11.5px var(--f-mono);color:var(--muted);margin-right:4px}
+.qn{min-width:30px;height:30px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:7px;font:700 12px var(--f-mono);padding:0 5px}
+.qn.done{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.qn.g1{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.qn.g0{background:var(--ko-soft);color:var(--ko);border-color:transparent}
+.qn.gp{background:var(--mid-soft);color:var(--mid);border-color:transparent}
+.qn.cur{outline:2px solid var(--accent);outline-offset:1px}
+.qn:disabled{opacity:.35}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.qnum{font:700 13.5px var(--f-mono);color:var(--accent)}
+.tag{font:700 11.5px var(--f-mono);padding:3px 8px;border-radius:6px;background:var(--soft);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rk{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid;border-radius:5px;font:700 11px var(--f-mono);vertical-align:middle}
+.rk.a{color:var(--rkA)} .rk.b{color:var(--rkB)}
+.ctx{background:var(--soft);border-radius:10px;padding:4px 16px;margin-bottom:16px}
+.ctx p{margin:.7em 0}
+.qtext{font-size:19px;font-weight:700;margin:8px 0 18px;line-height:1.45}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:11px;cursor:pointer;background:var(--paper);transition:border-color .12s,background .12s}
+.opt label:hover{border-color:var(--accent)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .L{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);font:700 13px var(--f-mono);color:var(--muted)}
+.opt input[type=checkbox] ~ .L{border-radius:7px}
+.opt label:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.opt input:checked ~ .L{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt input:focus-visible ~ .L{outline:3px solid var(--accent);outline-offset:2px}
+.opt label:has(input:disabled){cursor:default}
+.opt .ot{padding-top:2px}
+.qroc input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:inherit}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.confirm{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--mid-soft);border-radius:11px;padding:12px 14px;font-size:15px;margin-top:14px}
+.lockmsg{background:var(--soft);border-radius:9px;padding:10px 14px;font-size:15px;margin:16px 0 0}
+.savedmsg{color:var(--ok);font-size:15px;margin:16px 0 0}
+.inline-corr{margin-top:22px;border-top:2px dashed var(--line);padding-top:20px}
+.inline-corr .verdict{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700;font-size:17px}
+
+/* résultats */
+.score{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.big{font:700 68px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.big small{font-size:26px;color:var(--muted)}
+.bars{display:grid;gap:12px}
+.barrow{display:grid;grid-template-columns:52px 1fr 76px;gap:12px;align-items:center;font-size:15px}
+.barrow .track{height:11px;border-radius:6px;background:var(--soft);overflow:hidden}
+.barrow .fill{height:100%;background:var(--accent)}
+.barrow .v{font:700 13px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.grid-q{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.grid-q button{font:700 12.5px var(--f-mono);border:0;border-radius:7px;padding:7px 9px;min-width:66px}
+.s1{background:var(--ok-soft);color:var(--ok)} .s0{background:var(--ko-soft);color:var(--ko)} .sp{background:var(--mid-soft);color:var(--mid)}
+
+/* correction */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:8px 14px;font-weight:700;font-size:15px}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.corr{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:start}
+.corr.solo{grid-template-columns:minmax(0,1fr);max-width:900px}
+.course{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);max-height:calc(100vh - 110px);overflow:auto;font-size:15.5px}
+.course h3{font-size:19px;margin-bottom:6px}
+.course h4{font-size:16px;margin:18px 0 6px;display:flex;gap:8px;align-items:center}
+.course ul{padding-left:20px;margin:6px 0}
+.course li{margin:4px 0}
+.course .small,.small{font-size:14px;color:var(--muted)}
+table.mini{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.mini th{background:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:14px}
+.figs figure{margin:0}
+.figs img{width:100%;height:100px;object-fit:cover;border-radius:7px;cursor:zoom-in}
+.figs figcaption{font-size:12px;color:var(--muted)}
+.cq{border-top:1px solid var(--line);padding-top:26px;margin-top:26px}
+.cq:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.pts{margin-left:auto;font:700 13.5px var(--f-mono);padding:4px 10px;border-radius:7px}
+.copt{border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:grid;grid-template-columns:22px 24px 1fr;gap:6px 12px;align-items:start}
+.copt + .copt{margin-top:8px}
+.copt .mk{font:700 14px var(--f-mono)}
+.copt .tx{font-weight:700}
+.copt .ex{grid-column:3;font-size:15.5px;color:var(--ink)}
+.copt.good{border-color:var(--ok);background:var(--ok-soft)}
+.copt.miss{border-color:var(--mid);background:var(--mid-soft)}
+.copt.bad{border-color:var(--ko);background:var(--ko-soft)}
+.mine{font:700 11.5px var(--f-mono);color:var(--muted)}
+.retenir{margin-top:16px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:11px;padding:12px 16px;font-size:15.5px}
+.retenir b.h{display:block;color:var(--accent);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.free{border-radius:11px;padding:12px 16px;font-size:15.5px}
+.offi{background:var(--soft);border-left:3px solid var(--accent);border-radius:0;padding:10px 14px;margin:8px 0 12px}.offi p{margin:4px 0}
+.coursebtn{display:none}
+details.enon{background:var(--soft);border-radius:11px;padding:10px 16px;margin:14px 0 22px}
+details.enon summary{cursor:pointer;font-weight:700}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.86);display:grid;place-items:center;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.tblwrap{overflow-x:auto}
+table.abg{border-collapse:collapse;font:13px var(--f-mono);margin:8px 0}
+table.abg td{padding:3px 10px;border-bottom:1px dotted var(--line)}
+table.abg td:last-child{font-weight:700;text-align:center}
+table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
+.zonebox{position:relative;display:inline-block;max-width:100%;cursor:crosshair}
+.zonebox img{display:block;max-width:100%;border-radius:8px}
+.zonebox .pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;background:#e5484d;box-shadow:0 0 0 2px #e5484d;pointer-events:none}
+.zonebox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (max-width:900px){
+  body{font-size:16.5px}
+  .panel{padding:20px}
+  .exam,.corr{grid-template-columns:1fr}
+  .enonce,.course{position:static;max-height:none}
+  .corr .course{order:-1}
+  .course.collapsed .cbody{display:none}
+  .coursebtn{display:inline-block}
+  .score{grid-template-columns:1fr;gap:20px}
+  .brand small{display:none}
+  .steps{order:5;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<header class="bar"><div class="wrap">
+  <a class="home" href="../../index.html">← EDN LS</a>
+  <div class="brand">Annale anglais · UE12.1 · juillet 2026 (rattrapage)<small>DFA1 · Bobigny · corrigé officiel + explications d'après les Collèges</small></div>
+  <div class="spacer"></div>
+  <div class="steps" id="steps"></div>
+  <span class="modepill" id="modePill" hidden></span>
+  <div class="timer" id="timer" hidden>00:00</div>
+  <button class="btn small onnav" id="btnPause" hidden>Pause</button>
+</div></header>
+
+<main class="wrap">
+  <section id="vStart">
+    <div class="hero">
+      <div class="panel">
+        <h1>1 épreuve, 25 questions</h1>
+        <p class="lead">Sujet de rattrapage de l'UE12.1 Anglais médical de juillet 2026, tel quel. La note suit le corrigé officiel ; ses points discutables sont signalés par ⚠️.</p>
+        <ul class="dplist" id="dpList" style="margin-top:20px"></ul>
+        <p class="note" style="margin:10px 0 0">Clique sur un dossier pour commencer par lui. Pendant l'épreuve, la grille de numéros permet de changer de dossier à tout moment.</p>
+      </div>
+      <div class="modes">
+        <button class="mode" id="btnExam">
+          <h3><span class="ic">⏱</span>Mode examen</h3>
+          <p>Conditions réelles, comme sur LUNESS.</p>
+          <ul><li>Chrono de <b>60 minutes</b>, copie rendue à zéro</li><li>Aucune correction pendant l'épreuve</li><li>Note sur 20 et correction détaillée à la fin</li></ul>
+          <span class="go">Commencer l'examen →</span>
+        </button>
+        <button class="mode" id="btnTrain">
+          <h3><span class="ic">📖</span>Mode entraînement</h3>
+          <p>Pour apprendre en avançant.</p>
+          <ul><li>Pas de compte à rebours (simple chrono indicatif)</li><li>Correction et « À retenir » juste après chaque question</li><li>Note sur 20 à la fin quand même</li></ul>
+          <span class="go">Commencer l'entraînement →</span>
+        </button>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="btnResume" hidden>Reprendre</button>
+        <button class="btn ghost" id="btnDirect">Voir directement la correction</button>
+      </div>
+      <details class="more panel" style="padding:18px 22px"><summary>Règles de navigation et de notation</summary>
+        <div class="rules" style="margin-top:14px">
+          <div class="rule"><b>Navigation type LUNESS</b>Questions isolées et TCS : navigation libre, réponses modifiables jusqu'à la fin (en examen). DP et KFP (🔒) : on peut revenir relire, mais une réponse validée est verrouillée, et la question suivante s'ouvre une fois la précédente validée.</div>
+          <div class="rule"><b>Notation EDN</b>QCM ≤ 5 propositions : 1 / 0,5 / 0,2 / 0 selon 0, 1, 2 ou ≥ 3 discordances ; indispensable oubliée ou inacceptable cochée : 0. QRP (&gt; 5 propositions) : bonnes réponses cochées ÷ réponses attendues. QRU : 1 ou 0.</div>
+          <div class="rule"><b>Sauvegarde</b>Ta progression est gardée sur cet appareil : tu peux fermer la page et reprendre plus tard.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="vExam" hidden>
+    <div class="exam">
+      <div class="panel enonce" id="enonce"></div>
+      <div class="panel" id="qpanel"></div>
+    </div>
+  </section>
+
+  <section id="vRes" hidden>
+    <div class="panel" style="max-width:1000px;margin:0 auto">
+      <div class="score">
+        <div><div class="big" id="sBig">0</div><div class="note" id="sSub" style="margin-top:6px"></div></div>
+        <div class="bars" id="sBars"></div>
+      </div>
+      <div class="grid-q" id="sGrid"></div>
+      <div class="actions"><button class="btn primary" id="btnCorr">Voir la correction détaillée</button><button class="btn" id="btnAgain">Repasser l'épreuve</button><button class="btn ghost" id="btnHome2">Accueil</button></div>
+    </div>
+  </section>
+
+  <section id="vCorr" hidden>
+    <div class="row" style="margin-bottom:16px"><h2 style="font-size:24px">Correction</h2><div class="spacer"></div><button class="btn small" id="btnBackRes">Résultats</button><button class="btn small" id="btnHome">Accueil</button></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="corr" id="corrGrid">
+      <div class="panel" id="corrMain"></div>
+      <aside class="panel course" id="course"></aside>
+    </div>
+  </section>
+</main>
+<div class="zoom" id="zoom" hidden><img alt="Image agrandie" id="zoomImg"></div>
+
+<script>
+
+const IMGS = {};
+var img=function(k,alt){return `<img src="${IMGS[k]}" alt="${alt||""}" data-zoom>`};
+const EXAM = {
+"title": "Annale anglais · UE12.1 · juillet 2026 (rattrapage)",
+"dps": [
+{
+"id": "SQI1",
+"titre": "25 mots et expressions d'anglais scientifique",
+"items": "Anglais · lecture critique d'article",
+"free": true,
+"intro": "<p>25 questions isolées, sans lien entre elles.<\/p>",
+"qs": [
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): essai randomisé contrôlé (pas de majuscule)<\/p>",
+"kw": [
+[
+"randomized control",
+1
+],
+[
+"randomised control",
+1
+]
+],
+"attendu": "randomized control trial",
+"expl": "<p>On écrit <i>randomized<\/i> (États-Unis) ou <i>randomised<\/i> (Royaume-Uni). La forme la plus courante est <b>randomized controlled trial<\/b> (RCT), avec « controlled » ; le corrigé écrit « control ».<\/p>",
+"retenir": "<b>RCT<\/b> = essai contrôlé randomisé."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): sources et procédure de sélection (pas de majuscule)<\/p>",
+"kw": [
+[
+"data source",
+1
+],
+[
+"sources and study selection",
+1
+]
+],
+"attendu": "data sources and study selection",
+"expl": "<p>Rubrique d'un résumé de méta-analyse : d'où viennent les études et comment elles ont été choisies.<\/p>",
+"retenir": "<b>Data sources<\/b> and study selection."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): recueil et synthèse de données (pas de majuscule)<\/p>",
+"kw": [
+[
+"data extraction",
+1
+],
+[
+"extraction and synthesis",
+1
+]
+],
+"attendu": "data extraction and synthesis",
+"expl": "<p><i>Extraction<\/i> pour récupérer les données des articles, <i>synthesis<\/i> pour les combiner.<\/p>",
+"retenir": "<b>Data extraction<\/b> = méta-analyse, data collection = étude."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): schéma expérimental de l'étude (pas de majuscule)<\/p>",
+"kw": [
+[
+"design",
+1
+]
+],
+"attendu": "design",
+"expl": "<p>Un seul mot suffit : <b>design<\/b>. On trouve aussi <i>study design<\/i>.<\/p>",
+"retenir": "Attention, « design » n'est <b>pas<\/b> le dessin."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): ont été randomisés (pas de majuscule)<\/p>",
+"kw": [
+[
+"underwent randomi",
+1
+],
+[
+"were randomi",
+1
+],
+[
+"randomized",
+1
+]
+],
+"attendu": "underwent randomization",
+"expl": "<p><i>Undergo<\/i> = subir. On dit aussi <i>were randomized<\/i>.<\/p>",
+"retenir": "<b>Undergo, underwent, undergone<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): étude croisée (pas de majuscule)<\/p>",
+"kw": [
+[
+"cross over",
+1
+],
+[
+"crossover",
+1
+]
+],
+"attendu": "cross-over study",
+"expl": "<p>Chaque patient reçoit les deux traitements l'un après l'autre et devient son propre témoin.<\/p>",
+"retenir": "<b>Cross-over<\/b> = étude croisée."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): étude d'évaluation (pas de majuscule)<\/p>",
+"kw": [
+[
+"evaluation study",
+1
+],
+[
+"assessment study",
+1
+]
+],
+"attendu": "evaluation study",
+"expl": "<p>Traduction directe : <b>evaluation study<\/b>.<\/p>",
+"retenir": "Évaluation = <b>evaluation<\/b> ou assessment."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): ont été répartis (pas de majuscule)<\/p>",
+"kw": [
+[
+"assigned",
+1
+]
+],
+"attendu": "were assigned to",
+"expl": "<p>Les patients <b>were assigned to<\/b> un groupe.<\/p>",
+"retenir": "<b>Assigned to<\/b> = réparti dans."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): n'ont pas accepté de (pas de majuscule)<\/p>",
+"kw": [
+[
+"unwilling",
+1
+],
+[
+"declined",
+1
+],
+[
+"refused",
+1
+]
+],
+"attendu": "were unwilling to",
+"expl": "<p><i>Unwilling<\/i> = pas disposé. Le contraire : <i>willing to<\/i>.<\/p>",
+"retenir": "<b>Declined to<\/b> fonctionne aussi à l'écrit."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): principal paramètre d'évaluation (pas de majuscule, au singulier)<\/p>",
+"kw": [
+[
+"main outcome",
+1
+],
+[
+"primary outcome",
+1
+],
+[
+"primary endpoint",
+1
+],
+[
+"primary end point",
+1
+],
+[
+"main endpoint",
+1
+]
+],
+"attendu": "main outcome measure",
+"expl": "<p>Aussi appelé <i>primary endpoint<\/i> ou <i>primary outcome<\/i>.<\/p>",
+"retenir": "Critère de jugement principal = <b>primary outcome<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): critères d'éligibilité (pas de majuscule)<\/p>",
+"kw": [
+[
+"eligibility criteri",
+1
+]
+],
+"attendu": "eligibility criteria for selecting studies",
+"expl": "<p><b>Eligibility criteria<\/b> = critères d'éligibilité, ici pour choisir les études.<\/p>",
+"retenir": "Inclusion + exclusion = <b>eligibility<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): ont été évalués pour vérifier leur admissibilité (pas de majuscule)<\/p>",
+"kw": [
+[
+"assessed for eligib",
+1
+],
+[
+"evaluated for eligib",
+1
+]
+],
+"attendu": "were assessed for eligibility",
+"expl": "<p>Première case du diagramme de flux : combien de patients ont été <b>évalués<\/b>.<\/p>",
+"retenir": "<b>Assessed for eligibility<\/b> = haut du flow chart."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): conclusion et pertinence clinique (pas de majuscule)<\/p>",
+"kw": [
+[
+"conclusion and relevance",
+1
+],
+[
+"conclusions and relevance",
+1
+],
+[
+"relevance",
+1
+]
+],
+"attendu": "conclusion and relevance",
+"expl": "<p>Dernière rubrique du résumé dans le JAMA : <b>conclusions and relevance<\/b>.<\/p>",
+"retenir": "<b>Relevance<\/b> = pertinence, pas révélation."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): ont été assignés à (pas de majuscule)<\/p>",
+"kw": [
+[
+"allocated",
+1
+],
+[
+"assigned",
+1
+]
+],
+"attendu": "were allocated to",
+"expl": "<p><i>Allocate<\/i> = attribuer. <b>Allocation concealment<\/b> : on cache l'attribution avant l'inclusion.<\/p>",
+"retenir": "<b>Allocated to<\/b> ≈ assigned to."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): répercussion thérapeutique (pas de majuscule)<\/p>",
+"kw": [
+[
+"therapeutic impact",
+1
+],
+[
+"impact",
+1
+]
+],
+"attendu": "therapeutic impact",
+"expl": "<p><b>Therapeutic impact<\/b>. « Impact » est masculin en français, neutre en anglais.<\/p>",
+"retenir": "Répercussion = <b>impact<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): principales mesures d'exposition (pas de majuscule)<\/p>",
+"kw": [
+[
+"exposure",
+1
+]
+],
+"attendu": "main exposure measures",
+"expl": "<p>Dans une étude de cohorte ou cas-témoins, on mesure une <b>exposure<\/b>.<\/p>",
+"retenir": "Exposition = <b>exposure<\/b>, pas « exposition »."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): évènement indésirable (pas de majuscule)<\/p>",
+"kw": [
+[
+"adverse event",
+1
+]
+],
+"attendu": "adverse event",
+"expl": "<p><b>Adverse event<\/b> : événement survenu, lié ou non au traitement. <i>Side effect<\/i> : effet lié au médicament.<\/p>",
+"retenir": "Grave = <b>serious<\/b> adverse event."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): n'ont pas satisfait au critères d'inclusion (pas de majuscule)<\/p>",
+"kw": [
+[
+"not meet",
+1
+],
+[
+"not fulfil",
+1
+]
+],
+"attendu": "did not meet inclusion criteria",
+"expl": "<p><i>Meet a criterion<\/i> = remplir un critère. Pluriel : <i>criteria<\/i>.<\/p>",
+"retenir": "One <b>criterion<\/b>, two <b>criteria<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): ont été perdus de vue (pas de majuscule)<\/p>",
+"kw": [
+[
+"lost to follow",
+1
+]
+],
+"attendu": "were lost to follow-up",
+"expl": "<p><b>Lost to follow-up<\/b>, avec « to ». Trop de perdus de vue = biais d'attrition.<\/p>",
+"retenir": "<b>Follow-up<\/b> = suivi."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): ont obtenu une rémission (pas de majuscule)<\/p>",
+"kw": [
+[
+"achieved remission",
+1
+],
+[
+"achieved a remission",
+1
+],
+[
+"remission",
+1
+]
+],
+"attendu": "achieved remission",
+"expl": "<p><i>Achieve<\/i> = atteindre, obtenir. Ce n'est pas « achever ».<\/p>",
+"retenir": "Faux ami : <b>achieve<\/b> = réussir."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s):structure de soins en ambulatoire (pas de majuscule)<\/p>",
+"kw": [
+[
+"community clinic",
+1
+],
+[
+"outpatient clinic",
+1
+],
+[
+"outpatient",
+1
+]
+],
+"attendu": "community clinic",
+"expl": "<p>Structure de proximité, hors hôpital. Ambulatoire se dit aussi <i>outpatient<\/i>.<\/p>",
+"retenir": "<b>Outpatient<\/b> ≠ inpatient."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s):évolution naturelle de la maladie (pas de majuscule)<\/p>",
+"kw": [
+[
+"natural history",
+1
+]
+],
+"attendu": "natural history",
+"expl": "<p><b>Natural history<\/b> : ce que devient la maladie sans traitement.<\/p>",
+"retenir": "Natural <b>history<\/b> of the disease."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): recueil de données (pas de majuscule)<\/p>",
+"kw": [
+[
+"data collection",
+1
+]
+],
+"attendu": "data collection",
+"expl": "<p><b>Data collection<\/b>. « Data » est un pluriel : <i>data were collected<\/i>.<\/p>",
+"retenir": "<b>Data were<\/b>, pas data was."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): population cible (pas de majuscule)<\/p>",
+"kw": [
+[
+"target population",
+1
+]
+],
+"attendu": "target population",
+"expl": "<p><b>Target population<\/b> : celle à qui on veut appliquer les résultats.<\/p>",
+"retenir": "Cible = <b>target<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Comment traduire en anglais scientifique le(s) mot(s) suivant(s): seuil (pas de majuscule)<\/p>",
+"kw": [
+[
+"threshold",
+1
+],
+[
+"cutoff",
+1
+],
+[
+"cut off",
+1
+]
+],
+"attendu": "threshold",
+"expl": "<p><b>Threshold<\/b>, un seul h entre s et o. Seuil de significativité : <i>significance threshold<\/i>.<\/p>",
+"retenir": "thres<b>h<\/b>old : un seul « h » au milieu."
+}
+],
+"cours": "<h3>Quatre faux amis<\/h3><ul><li><b>Eventually<\/b> = finalement. <b>Actually<\/b> = en fait. <b>Evidence<\/b> = preuve. <b>Sensible<\/b> = raisonnable.<\/li><\/ul>"
+}
+]
+};
+
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const L="ABCDEFGHIJKLMNOPQRST";
+const KEY="annale-anglais-juil26-v1";
+const TOTAL=60*60;
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE12.1, rattrapage de juillet 2026) ; explications et points à retenir rédigés à partir du vocabulaire usuel des articles scientifiques";
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
+let S=null,tick=null,paused=false;
+function fresh(mode){return{pos:0,ans:{},left:TOTAL,el:0,done:false,override:{},mode:mode||"exam"}}
+const TRAIN=()=>S&&S.mode==="train";
+function img(k,alt){return IMGS[k]?`<img src="${IMGS[k]}" alt="${alt||''}" data-zoom>`:""}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fmt(t){t=Math.max(0,t|0);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+function show(id){["vStart","vExam","vRes","vCorr"].forEach(v=>$("#"+v).hidden=v!==id);window.scrollTo(0,0);if(id!=="vExam"){$("#timer").hidden=true;$("#btnPause").hidden=true;$("#modePill").hidden=true}}
+function antibio(){const r=[["Amoxicilline","S"],["Imipénème","S"],["Gentamicine","S"],["Vancomycine","S"],["Cotrimoxazole","R"],["Teicoplanine","S"],["Linézolide","S"],["Lévofloxacine","R"],["Nitrofurantoïne","R"]];
+ return `<div class="tblwrap"><table class="abg"><tr><td colspan="2"><b>ECBU</b> · urines 2e jet</td></tr><tr><td>Hématies</td><td>50/mm³</td></tr><tr><td>Cellules épithéliales</td><td>absence</td></tr><tr><td>Leucocytes</td><td>150/mm³</td></tr><tr><td>CGP en courtes chaînettes</td><td>quelques</td></tr><tr><td>Culture : <i>Enterococcus faecalis</i></td><td>10⁵/mL</td></tr><tr><td colspan="2"><b>Antibiogramme</b></td></tr>${r.map(([a,b])=>`<tr><td>${a}</td><td class="${b}">${b}</td></tr>`).join("")}</table></div>`}
+const TYPE=q=>q.label||{qrm:"QRM",qru:"QRU",qroc:"QROC",qzone:"QZONE",info:"Neutralisée",tcs:"TCS",self:"Image"}[q.type]||q.type;
+
+/* accueil */
+$("#dpList").innerHTML=EXAM.dps.map((dp,d)=>`<li data-jd="${d}" title="Commencer par ce dossier"><span class="id">${dp.id}</span><span>${dp.titre}</span><span class="n">${dp.qs.length} Q</span></li>`).join("");
+const saved=store.get();
+if(saved&&!saved.done&&Object.keys(saved.ans).length){$("#btnResume").hidden=false;$("#btnResume").textContent="Reprendre ("+(saved.mode==="train"?"entraînement":"examen")+", "+Object.keys(saved.ans).length+"/"+Q.length+")"}
+if(saved&&saved.done){$("#btnResume").hidden=false;$("#btnResume").textContent="Voir mes derniers résultats"}
+$("#btnExam").onclick=()=>{S=fresh("exam");store.set(S);startExam()};
+$("#btnTrain").onclick=()=>{S=fresh("train");store.set(S);startExam()};
+$("#btnResume").onclick=()=>{S=saved;S.mode=S.mode||"exam";if(S.el==null)S.el=0;if(S.done)results();else startExam()};
+$("#btnDirect").onclick=()=>{S=S||saved||fresh();openCorr(0)};
+
+/* épreuve */
+function steps(){const el=$("#steps");if(!S||$("#vExam").hidden){el.innerHTML="";return}
+ const cur=Q[S.pos]?Q[S.pos].d:-1;
+ el.innerHTML=EXAM.dps.map((dp,d)=>{const qs=Q.filter(x=>x.d===d);const done=qs.every(x=>S.ans[x.d+"-"+x.i]!==undefined);return `<span data-jd="${d}" style="cursor:pointer" title="Aller à ${esc(dp.titre)}" class="${d===cur?'on':done?'done':''}">${dp.id}</span>`}).join("")}
+function startExam(){show("vExam");$("#timer").hidden=false;$("#btnPause").hidden=false;$("#modePill").hidden=false;$("#modePill").textContent=TRAIN()?"Entraînement":"Examen";$("#timer").classList.toggle("sw",TRAIN());paused=false;$("#btnPause").textContent="Pause";setBlur(false);renderQ();runTimer()}
+function runTimer(){clearInterval(tick);tick=setInterval(()=>{if(paused||!S||S.done||$("#vExam").hidden)return;if(TRAIN()){S.el++}else{S.left--}drawTimer();if((S.el+S.left)%5===0)store.set(S);if(!TRAIN()&&S.left<=0)finish()},1000);drawTimer()}
+function drawTimer(){const t=$("#timer");if(TRAIN()){t.textContent="⏱ "+fmt(S.el);t.classList.remove("low");t.title="Temps passé (indicatif)"}else{t.textContent=fmt(S.left);t.classList.toggle("low",S.left<=300);t.title="Temps restant"}}
+function setBlur(b){$("#qpanel").style.filter=b?"blur(7px)":"";$("#enonce").style.filter=b?"blur(7px)":""}
+$("#btnPause").onclick=()=>{paused=!paused;$("#btnPause").textContent=paused?"Reprendre":"Pause";setBlur(paused)};
+
+function enonceHTML(d,upto){const dp=EXAM.dps[d];let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items||""}</div>${dp.intro||""}`;
+ if(dp.introImg)h+=`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`;
+ dp.qs.forEach((q,i)=>{if(i<upto&&q.ctx){h+=`<div class="add"><div class="note">Ajouté en Q${i+1}</div>${q.ctx}${q.img?`<div class="imgs">${q.img.map(k=>img(k)).join("")}</div>`:""}${q.table==="antibio"?antibio():""}</div>`}});return h}
+function isFree(dp){return dp.free||/^(QI|SQI|TCS)/.test(dp.id)}
+function opened(n){if(n>=Q.length)return false;const {d,i,dp}=Q[n];if(isFree(dp))return true;for(let k=0;k<i;k++){if(S.ans[d+"-"+k]===undefined)return false}return true}
+function gcls(g){return g===1?"g1":g===0?"g0":"gp"}
+function navHTML(){return `<div class="qnav">`+EXAM.dps.map((dp,d)=>`<div class="qnav-dp"><span class="qnav-id">${dp.id}${isFree(dp)?"":" 🔒"}</span>`+Q.map((x,n)=>({x,n})).filter(o=>o.x.d===d).map(({x,n})=>{const k=x.d+"-"+x.i;const done=S.ans[k]!==undefined;const ok=opened(n);const c=done?(TRAIN()?" "+gcls(grade(x.d,x.i)):" done"):"";return `<button class="qn${n===S.pos?" cur":""}${c}" data-n="${n}" ${ok?"":"disabled"} title="${ok?"Question "+(x.i+1):"Valide d'abord les questions précédentes du dossier"}">${x.i+1}</button>`}).join("")+`</div>`).join("")+`</div>`}
+function renderQ(){
+ if(S.pos>=Q.length)S.pos=Q.length-1;
+ const {d,i,q,dp}=Q[S.pos];steps();
+ const k=d+"-"+i,prev=S.ans[k],answered=prev!==undefined,free=isFree(dp),locked=answered&&(!free||TRAIN());
+ $("#enonce").innerHTML=enonceHTML(d,i);
+ let h=navHTML();
+ h+=`<div class="qhead"><span class="qnum">${dp.id} · Q${i+1}/${dp.qs.length}</span><span class="tag">${TYPE(q)}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}<span class="spacer"></span><span class="note">${S.pos+1} / ${Q.length}</span></div>`;
+ if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+ if(q.img&&q.type!=="qzone"&&q.type!=="self")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+ if(q.table==="antibio")h+=antibio();
+ h+=`<div class="qtext">${q.q}</div>`;
+ const pa=Array.isArray(prev)?prev:[];
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const t=q.type==="qrm"?"checkbox":"radio";
+  h+=`<ul class="opts">${q.opts.map((o,j)=>`<li class="opt"><label for="o${j}"><input type="${t}" name="opt" id="o${j}" value="${j}" ${pa.includes(j)?"checked":""} ${locked?"disabled":""}><span class="L">${L[j]}</span><span class="ot">${o}</span></label></li>`).join("")}</ul>`}
+ else if(q.type==="qroc"){h+=`<div class="qroc"><label class="note" for="qroc">Réponse courte (quelques mots)</label><input id="qroc" autocomplete="off" placeholder="Ta réponse" value="${answered&&prev?esc(prev):""}" ${locked?"disabled":""}></div>`}
+ else if(q.type==="self"){h+=`<p class="note">Question d'image : l'image est donnée en correction. Réfléchis à ta réponse, puis valide ; tu t'auto-noteras en correction.</p>`}
+ else if(q.type==="info"){h+=`<p class="note">Question neutralisée à l'épreuve : valide pour continuer (1 point pour tous).</p>`}
+ if(TRAIN()&&answered){h+=`<div class="inline-corr">${verdict(d,i)}${cqBody(d,i,true)}</div>`}
+ else if(locked)h+=`<p class="lockmsg">🔒 Réponse validée : dans un dossier progressif, elle n'est plus modifiable. Tu peux la relire.</p>`;
+ else if(answered&&free)h+=`<p class="savedmsg">✓ Réponse enregistrée. Tu peux la modifier jusqu'à la fin de l'épreuve.</p>`;
+ else if(!free&&!TRAIN())h+=`<p class="note" style="margin:16px 0 0">Dossier progressif : une fois validée, la réponse ne pourra plus être modifiée.</p>`;
+ const nAns=Object.keys(S.ans).length;
+ const nextOk=S.pos<Q.length-1&&opened(S.pos+1);
+ const valLabel=TRAIN()?"Valider et voir la correction":answered?"Enregistrer la modification":"Valider";
+ h+=`<div class="actions"><button class="btn" id="bPrev" ${S.pos===0?"disabled":""}>◀ Précédente</button>${locked?"":`<button class="btn primary" id="btnVal">${valLabel}</button>`}<button class="btn${locked&&TRAIN()?" primary":""}" id="bNext" ${nextOk?"":"disabled"}>Suivante ▶</button><span class="spacer"></span><button class="btn ghost" id="bEnd">Terminer (${nAns}/${Q.length})</button></div>`;
+ h+=`<div class="confirm" id="conf" hidden><span id="confTxt"></span><button class="btn primary small" id="ok">Confirmer</button><button class="btn small" id="no">Annuler</button></div>`;
+ $("#qpanel").innerHTML=h;
+ $("#qpanel").querySelectorAll(".qn").forEach(b=>b.onclick=()=>go(+b.dataset.n));
+ $("#bPrev").onclick=()=>go(S.pos-1);
+ $("#bNext").onclick=()=>go(S.pos+1);
+ $("#bEnd").onclick=()=>{const left=Q.length-Object.keys(S.ans).length;ask((left?left+" question(s) sans réponse. ":"")+"Rendre la copie et voir la note ?",finish)};
+ $("#qpanel").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);renderQ()});
+ if(locked)return;
+ let a=null,empty=true;
+ const read=()=>{if(q.type==="qrm")a=[...document.querySelectorAll("input[name=opt]:checked")].map(x=>+x.value);
+  else if(q.type==="qru"||q.type==="tcs"){const c=document.querySelector("input[name=opt]:checked");a=c?[+c.value]:[]}
+  else if(q.type==="qroc")a=$("#qroc").value.trim();
+  else a=true;
+  empty=(Array.isArray(a)&&!a.length)||a===""||a==null};
+ const save=()=>{S.ans[k]=empty?null:a;if(!TRAIN()&&S.pos<Q.length-1&&opened(S.pos+1))S.pos++;store.set(S);renderQ();if(!TRAIN())window.scrollTo(0,0);else{const c=document.querySelector(".inline-corr");if(c)c.scrollIntoView({behavior:"smooth",block:"start"})}};
+ $("#btnVal").onclick=()=>{read();
+  if(TRAIN()){if(empty){ask("Aucune réponse cochée : la question vaudra 0. Voir quand même la correction ?",save)}else save();return}
+  if(free){save();return}
+  ask((empty?"Aucune réponse : la question vaudra 0. ":"")+"Réponse définitive (non modifiable ensuite) ?",save)};
+ const qr=$("#qroc");if(qr)qr.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#btnVal").click()}});
+}
+function ask(txt,fn){const box=$("#conf"),v=$("#btnVal");$("#confTxt").textContent=txt;box.hidden=false;if(v)v.hidden=true;$("#ok").onclick=()=>{box.hidden=true;fn()};$("#no").onclick=()=>{box.hidden=true;if(v)v.hidden=false};$("#ok").focus()}
+function go(n){if(n<0||n>=Q.length||!opened(n))return;S.pos=n;store.set(S);renderQ();window.scrollTo(0,0)}
+function jumpDp(d){const n=Q.findIndex(x=>x.d===d);if(n<0)return;let m=n;while(m+1<Q.length&&Q[m+1].d===d&&S.ans[Q[m].d+"-"+Q[m].i]!==undefined)m++;S.pos=m;store.set(S);if($("#vExam").hidden)startExam();else{renderQ();window.scrollTo(0,0)}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-jd]");if(!t)return;if(!S||S.done){S=fresh("exam");store.set(S)}jumpDp(+t.dataset.jd)});
+
+/* notation */
+function inPoly(x,y,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function grade(d,i){const q=EXAM.dps[d].qs[i];let a=S.ans[d+"-"+i];const k=d+"-"+i;
+ if(S.override&&S.override[k]!==undefined)return S.override[k];
+ if(q.type==="info")return 1;
+ if(a==null)return 0;
+ if(q.type==="qru")return a.length===1&&a[0]===q.ok[0]?1:0;
+ if(q.type==="tcs")return a.length===1?(q.w[a[0]]||0):0;
+ if(q.type==="qrm"){if(q.neut)a=a.filter(x=>!q.neut.includes(x));if(!a.length)return 0;
+  if((q.inacc||[]).some(x=>a.includes(x)))return 0;
+  if((q.indisp||[]).some(x=>!a.includes(x)))return 0;
+  if(/QRP/i.test((q.label||'')+' '+(q.tag||''))||q.qrp||q.opts.length>5){const g=a.filter(x=>q.ok.includes(x)).length;return Math.max(0,g/q.ok.length)}
+  let n=0;for(let k2=0;k2<q.opts.length;k2++){if(a.includes(k2)!==q.ok.includes(k2))n++}
+  return n===0?1:n===1?.5:n===2?.2:0}
+ if(q.type==="self")return 0;
+ if(q.type==="qroc"){const s=norm(a);if(q.kw){let m=0;q.kw.forEach(([kk,v])=>{if(s.includes(norm(kk)))m=Math.max(m,v)});return m}return (q.keys||[]).some(kk=>s.includes(norm(kk)))?1:0}
+ if(q.type==="qzone"){return a&&inPoly(a.x*q.zoneW,a.y*q.zoneH,q.zone)?1:0}
+ return 0}
+function f1(x){return (Math.round(x*100)/100).toString().replace(".",",")}
+function verdict(d,i){const g=grade(d,i);const t=g===1?"✓ Bonne réponse":g===0?"✗ Réponse fausse":"≈ Réponse partielle";return `<div class="verdict"><span class="pts ${g===1?'s1':g===0?'s0':'sp'}" style="margin:0">${f1(g)} pt</span>${t}</div>`}
+
+function finish(){clearInterval(tick);S.done=true;store.set(S);results()}
+function results(){show("vRes");let tot=0,max=Q.filter(x=>!x.q.skip).length;const byDp=EXAM.dps.map(()=>[0,0]),byR={A:[0,0],B:[0,0]};
+ Q.forEach(({d,i,q})=>{const g=grade(d,i);tot+=g;byDp[d][0]+=g;byDp[d][1]++;if(q.rang&&byR[q.rang]){byR[q.rang][0]+=g;byR[q.rang][1]++}});
+ $("#sBig").innerHTML=`${f1(tot/max*20)}<small> / 20</small>`;
+ try{localStorage.setItem("annD2score:"+KEY,JSON.stringify({s:Math.round(tot/max*200)/10,m:S.mode,d:Date.now()}))}catch(e){}
+ const used=S.mode==="train"?S.el:TOTAL-S.left;
+ $("#sSub").textContent=`${f1(tot)} points sur ${max} · ${S.mode==="train"?"mode entraînement":"mode examen"} · temps ${fmt(used)}`;
+ $("#sBars").innerHTML=EXAM.dps.map((dp,d)=>`<div class="barrow"><span class="mono">${dp.id}</span><div class="track"><div class="fill" style="width:${byDp[d][0]/byDp[d][1]*100}%"></div></div><span class="v">${f1(byDp[d][0])}/${byDp[d][1]}</span></div>`).join("")+
+  ["A","B"].filter(r=>byR[r][1]).map(r=>`<div class="barrow"><span><span class="rk ${r.toLowerCase()}">${r}</span></span><div class="track"><div class="fill" style="width:${byR[r][0]/byR[r][1]*100}%;background:var(--rk${r})"></div></div><span class="v">${f1(byR[r][0])}/${byR[r][1]}</span></div>`).join("");
+ $("#sGrid").innerHTML=Q.map(({d,i,dp})=>{const g=grade(d,i);return `<button class="${g===1?'s1':g===0?'s0':'sp'}" data-go="${d}-${i}">${dp.id}.${i+1} · ${f1(g)}</button>`}).join("");
+ $("#sGrid").querySelectorAll("button").forEach(b=>b.onclick=()=>{const[d,i]=b.dataset.go.split("-").map(Number);openCorr(d,i)});
+}
+$("#btnCorr").onclick=()=>openCorr(0);
+$("#btnAgain").onclick=()=>{store.clear();show("vStart");$("#btnResume").hidden=true};
+$("#btnBackRes").onclick=()=>{if(S&&S.done)results();else show("vStart")};
+$("#btnHome").onclick=()=>show("vStart");$("#btnHome2").onclick=()=>show("vStart");
+
+/* correction */
+function cqBody(d,i,inline){const q=EXAM.dps[d].qs[i];const k=d+"-"+i;const a=S?S.ans[k]:undefined;const has=a!==undefined;const g=has?grade(d,i):null;let h="";
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const mine=Array.isArray(a)?a:[];
+  q.opts.forEach((o,j)=>{const ok=q.type==="tcs"?(q.w&&q.w[j]===Math.max(...q.w)):q.ok.includes(j),me=mine.includes(j);
+   const cls=has?(ok&&me?"good":ok&&!me?"miss":!ok&&me?"bad":""):(ok?"good":"");
+   const tagx=(q.indisp||[]).includes(j)?" · indispensable":(q.inacc||[]).includes(j)?" · inacceptable":q.type==="tcs"&&q.w?" · "+f1(q.w[j])+" pt":"";
+   const ex=Array.isArray(q.expl)?q.expl[j]:"";
+   h+=`<div class="copt ${cls}"><span class="mk">${ok?"✓":"✗"}</span><span class="mk">${L[j]}</span><span class="tx">${o}${has&&me?` <span class="mine">· coché${tagx}</span>`:tagx?` <span class="mine">${tagx}</span>`:""}</span>${ex?`<div class="ex">${ex}</div>`:""}</div>`});
+  if(q.expl&&!Array.isArray(q.expl))h+=`<div style="margin-top:12px">${q.expl}</div>`;
+ } else if(q.type==="qroc"){
+  h+=`<div class="free ${has?(g===1?'s1':g?'sp':'s0'):''}" style="${has?'':'background:var(--soft)'}"><b>Ta réponse :</b> ${has&&a?esc(a):"<i>aucune</i>"}<br><b>Attendu :</b> ${q.attendu||""}</div>`;
+  if(has)h+=`<div class="row" style="margin-top:10px"><span class="note">Correction automatique par mots-clés.</span><button class="btn small" data-ov="${k}" data-v="${g?0:1}">${g?"Compter faux":"Ma réponse est juste"}</button></div>`;
+  if(q.expl)h+=`<div style="margin-top:12px">${q.expl}</div>`;
+ } else if(q.type==="self"){
+  h+=`${q.cimg?`<div class="imgs">${img(q.cimg)}</div>`:(q.img?`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`:"")}<p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;if(has)h+=`<div class="row" style="margin-top:10px"><span class="note">Auto-évaluation :</span><button class="btn small" data-ov="${k}" data-v="1">J'avais juste</button><button class="btn small" data-ov="${k}" data-v="0.5">À moitié</button><button class="btn small" data-ov="${k}" data-v="0">J'avais faux</button></div>`;
+ } else if(q.type==="info"){
+  h+=`<p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;
+ } else if(q.type==="qzone"){
+  const pts=q.zone.map(p=>`${p[0]/q.zoneW*100},${p[1]/q.zoneH*100}`).join(" ");
+  h+=`<div class="zonebox" style="cursor:default"><img src="${IMGS[q.img[0]]}" alt="Image de la question"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts}" fill="rgba(46,160,90,.35)" stroke="#2ea05a" stroke-width=".6"/></svg>${has&&a?`<div class="pin" style="left:${a.x*100}%;top:${a.y*100}%"></div>`:""}</div><p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;
+ }
+ if(q.fig)h+=`<div class="imgs" style="align-items:flex-end">${img(q.fig[0],q.fig[1])}<span class="note" style="max-width:260px">${q.fig[1]}</span></div>`;
+ if(q.retenir)h+=`<div class="retenir"><b class="h">À retenir</b>${q.retenir}</div>`;
+ return h}
+let curD=0;
+function openCorr(d,i){show("vCorr");curD=d;
+ $("#tabs").innerHTML=EXAM.dps.map((dp,k)=>`<button role="tab" aria-selected="${k===d}" data-d="${k}">${dp.id}</button>`).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>openCorr(+b.dataset.d));
+ drawCorr(d);
+ if(i!==undefined){const el=document.getElementById("cq-"+d+"-"+i);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),30)}
+}
+function drawCorr(d){const dp=EXAM.dps[d];const answered=S&&Object.keys(S.ans).length>0;
+ let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items||""}</div><details class="enon"><summary>Énoncé initial</summary>${dp.intro||""}${dp.introImg?`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`:""}</details>`;
+ if(!answered)h+=`<p class="note" style="margin-top:0">Mode correction seule : les bonnes réponses sont en vert.</p>`;
+ dp.qs.forEach((q,i)=>{const k=d+"-"+i;const has=S&&S.ans[k]!==undefined;const g=has?grade(d,i):null;
+  h+=`<div class="cq" id="cq-${k}"><div class="qhead"><span class="qnum">Q${i+1}</span><span class="tag">${TYPE(q)}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}${has?`<span class="pts ${g===1?'s1':g===0?'s0':'sp'}">${f1(g)} pt</span>`:""}</div>`;
+  if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+  if(q.img&&q.type!=="qzone"&&q.type!=="self")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+  if(q.table==="antibio")h+=antibio();
+  h+=`<div class="qtext">${q.q}</div>`+cqBody(d,i)+`</div>`;
+ });
+ $("#corrMain").innerHTML=h;
+ $("#corrMain").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);drawCorr(d)});
+ const c=$("#course"),grid=$("#corrGrid");
+ if(dp.cours){grid.classList.remove("solo");c.hidden=false;
+  c.innerHTML=`<div class="row"><h3>Cours résumé · ${dp.id}</h3><span class="spacer"></span><button class="btn small coursebtn" id="cToggle">Afficher</button></div><div class="cbody">${dp.cours.replace(/data-img="(\w+)"/g,(m,k)=>`src="${IMGS[k]}" data-zoom`)}</div>${SOURCES?`<p class="small" style="margin-top:16px">Sources : ${SOURCES}</p>`:""}`;
+  if(matchMedia("(max-width:900px)").matches){c.classList.add("collapsed");const t=$("#cToggle");t.onclick=()=>{c.classList.toggle("collapsed");t.textContent=c.classList.contains("collapsed")?"Afficher":"Masquer"}}
+ }else{c.hidden=true;grid.classList.add("solo");if(SOURCES)$("#corrMain").insertAdjacentHTML("beforeend",`<p class="small" style="margin-top:26px">Sources : ${SOURCES}</p>`)}
+}
+
+/* zoom */
+document.addEventListener("click",e=>{const t=e.target;if(t.matches&&t.matches("img[data-zoom]")){$("#zoomImg").src=t.src;$("#zoom").hidden=false}});
+$("#zoom").onclick=()=>{$("#zoom").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#zoom").hidden=true});
+})();
+</script>
+<script data-goatcounter="https://annalesddeux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<div class="weng" style="position:fixed;right:10px;bottom:8px;font:600 11px/1 -apple-system,Segoe UI,sans-serif;color:#94a3b8;opacity:.75;letter-spacing:.5px;pointer-events:none;z-index:9999">L. Weng</div>
+</body></html>

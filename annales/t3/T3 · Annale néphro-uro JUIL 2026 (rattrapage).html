@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Annale néphro-uro JUILLET 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#eef2f7; --paper:#ffffff; --ink:#1b2430; --muted:#5b6675; --line:#d9e0ea; --soft:#f2f5f9;
+  --nav:#0d2f57; --nav-ink:#ffffff; --nav-muted:#a9bdd6;
+  --accent:#0a62c9; --accent-soft:#e7f0fc; --accent-ink:#ffffff;
+  --ok:#1d7a46; --ok-soft:#e5f5ec; --ko:#b42318; --ko-soft:#fdeceb; --mid:#a15c00; --mid-soft:#fdf2e0;
+  --rkA:#c62828; --rkB:#d9822b;
+  --f-body:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px; --sh:0 1px 2px rgba(16,32,60,.06),0 2px 8px rgba(16,32,60,.05);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e141b; --paper:#161f2a; --ink:#e6ecf3; --muted:#9aa7b6; --line:#28344296; --soft:#1c2734;
+  --nav:#0a1a2e; --nav-muted:#8ea6c4; --accent:#6aa8f0; --accent-soft:#16304f; --accent-ink:#0a1a2e;
+  --ok:#5fd08f; --ok-soft:#133022; --ko:#ff8a80; --ko-soft:#381a18; --mid:#f2b45a; --mid-soft:#382a12;
+  --rkA:#ff7a7a; --rkB:#f2a65a; --sh:none; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body);margin:0}
+h1,h2,h3,h4{text-wrap:balance;margin:0;line-height:1.25;font-weight:700}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+/* barre UNESS */
+header.bar{position:sticky;top:0;z-index:5;background:var(--nav);color:var(--nav-ink);padding-top:env(safe-area-inset-top,0px)}
+header.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.home{color:var(--nav-ink);text-decoration:none;font-weight:700;font-size:14px;border:1px solid #ffffff33;border-radius:8px;padding:6px 10px;white-space:nowrap}
+.home:hover{background:#ffffff14}
+.brand{font-weight:700;font-size:17px;line-height:1.25}
+.brand small{display:block;font-weight:400;font-size:12.5px;color:var(--nav-muted)}
+.spacer{flex:1}
+.steps{display:flex;gap:5px;flex-wrap:wrap}
+.steps span{font:700 11.5px var(--f-mono);padding:4px 8px;border-radius:6px;background:#ffffff14;color:var(--nav-muted)}
+.steps span.on{background:var(--nav-ink);color:var(--nav)}
+.steps span.done{background:#ffffff2e;color:var(--nav-ink)}
+.modepill{font:700 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:#ffffff1f;color:var(--nav-ink)}
+.timer{font:700 19px var(--f-mono);font-variant-numeric:tabular-nums;padding:5px 12px;border-radius:8px;background:#ffffff1a;color:var(--nav-ink)}
+.timer.low{background:#e5484d;color:#fff}
+.timer.sw{font-size:15px;opacity:.85}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 18px;font-weight:700;font-size:16px;transition:border-color .15s,background .15s}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:disabled{opacity:.45}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.07)}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 12px;font-size:14px}
+.btn.onnav{background:transparent;border-color:#ffffff40;color:var(--nav-ink)}
+main{padding-block:32px 80px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;min-width:0;box-shadow:var(--sh)}
+.note{font-size:14.5px;color:var(--muted)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* accueil */
+.hero{display:grid;gap:26px;max-width:900px;margin:0 auto}
+.hero h1{font-size:clamp(28px,4vw,38px)}
+.hero .lead{margin:8px 0 0;color:var(--muted);font-size:17.5px}
+.dplist{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.dplist li{display:flex;gap:14px;align-items:baseline;padding:10px 12px;border-radius:9px;cursor:pointer}
+.dplist li:hover{background:var(--soft)}
+.dplist .id{font:700 12.5px var(--f-mono);color:var(--accent);min-width:44px}
+.dplist .n{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.mode{border:2px solid var(--line);border-radius:var(--r);padding:20px 22px;background:var(--paper);text-align:left;display:grid;gap:8px;color:var(--ink)}
+.mode:hover{border-color:var(--accent)}
+.mode h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.mode h3 .ic{font-size:22px}
+.mode p{margin:0;color:var(--muted);font-size:15.5px}
+.mode ul{margin:2px 0 0;padding-left:18px;font-size:15px;color:var(--ink)}
+.mode .go{margin-top:6px;font-weight:700;color:var(--accent)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rule{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:15px}
+.rule b{display:block;font-size:15.5px;margin-bottom:3px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--accent)}
+
+/* épreuve */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px;align-items:start}
+.panel h2{font-size:21px}
+.panel .meta{font-size:14px;color:var(--muted);margin-top:4px}
+.enonce{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);max-height:calc(100vh - 110px);overflow:auto}
+.enonce p{margin:.7em 0}
+.enonce .add{border-left:3px solid var(--accent);padding-left:14px;margin-top:18px}
+.imgs{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.imgs img{max-height:340px;width:auto;max-width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#000}
+.qnav{display:flex;flex-wrap:wrap;gap:10px 18px;margin:-4px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.qnav-dp{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.qnav-id{font:700 11.5px var(--f-mono);color:var(--muted);margin-right:4px}
+.qn{min-width:30px;height:30px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:7px;font:700 12px var(--f-mono);padding:0 5px}
+.qn.done{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.qn.g1{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.qn.g0{background:var(--ko-soft);color:var(--ko);border-color:transparent}
+.qn.gp{background:var(--mid-soft);color:var(--mid);border-color:transparent}
+.qn.cur{outline:2px solid var(--accent);outline-offset:1px}
+.qn:disabled{opacity:.35}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.qnum{font:700 13.5px var(--f-mono);color:var(--accent)}
+.tag{font:700 11.5px var(--f-mono);padding:3px 8px;border-radius:6px;background:var(--soft);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rk{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid;border-radius:5px;font:700 11px var(--f-mono);vertical-align:middle}
+.rk.a{color:var(--rkA)} .rk.b{color:var(--rkB)}
+.ctx{background:var(--soft);border-radius:10px;padding:4px 16px;margin-bottom:16px}
+.ctx p{margin:.7em 0}
+.qtext{font-size:19px;font-weight:700;margin:8px 0 18px;line-height:1.45}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:11px;cursor:pointer;background:var(--paper);transition:border-color .12s,background .12s}
+.opt label:hover{border-color:var(--accent)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .L{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);font:700 13px var(--f-mono);color:var(--muted)}
+.opt input[type=checkbox] ~ .L{border-radius:7px}
+.opt label:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.opt input:checked ~ .L{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt input:focus-visible ~ .L{outline:3px solid var(--accent);outline-offset:2px}
+.opt label:has(input:disabled){cursor:default}
+.opt .ot{padding-top:2px}
+.qroc input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:inherit}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.confirm{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--mid-soft);border-radius:11px;padding:12px 14px;font-size:15px;margin-top:14px}
+.lockmsg{background:var(--soft);border-radius:9px;padding:10px 14px;font-size:15px;margin:16px 0 0}
+.savedmsg{color:var(--ok);font-size:15px;margin:16px 0 0}
+.inline-corr{margin-top:22px;border-top:2px dashed var(--line);padding-top:20px}
+.inline-corr .verdict{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700;font-size:17px}
+
+/* résultats */
+.score{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.big{font:700 68px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.big small{font-size:26px;color:var(--muted)}
+.bars{display:grid;gap:12px}
+.barrow{display:grid;grid-template-columns:52px 1fr 76px;gap:12px;align-items:center;font-size:15px}
+.barrow .track{height:11px;border-radius:6px;background:var(--soft);overflow:hidden}
+.barrow .fill{height:100%;background:var(--accent)}
+.barrow .v{font:700 13px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.grid-q{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.grid-q button{font:700 12.5px var(--f-mono);border:0;border-radius:7px;padding:7px 9px;min-width:66px}
+.s1{background:var(--ok-soft);color:var(--ok)} .s0{background:var(--ko-soft);color:var(--ko)} .sp{background:var(--mid-soft);color:var(--mid)}
+
+/* correction */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:8px 14px;font-weight:700;font-size:15px}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.corr{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:start}
+.corr.solo{grid-template-columns:minmax(0,1fr);max-width:900px}
+.course{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);max-height:calc(100vh - 110px);overflow:auto;font-size:15.5px}
+.course h3{font-size:19px;margin-bottom:6px}
+.course h4{font-size:16px;margin:18px 0 6px;display:flex;gap:8px;align-items:center}
+.course ul{padding-left:20px;margin:6px 0}
+.course li{margin:4px 0}
+.course .small,.small{font-size:14px;color:var(--muted)}
+table.mini{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.mini th{background:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:14px}
+.figs figure{margin:0}
+.figs img{width:100%;height:100px;object-fit:cover;border-radius:7px;cursor:zoom-in}
+.figs figcaption{font-size:12px;color:var(--muted)}
+.cq{border-top:1px solid var(--line);padding-top:26px;margin-top:26px}
+.cq:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.pts{margin-left:auto;font:700 13.5px var(--f-mono);padding:4px 10px;border-radius:7px}
+.copt{border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:grid;grid-template-columns:22px 24px 1fr;gap:6px 12px;align-items:start}
+.copt + .copt{margin-top:8px}
+.copt .mk{font:700 14px var(--f-mono)}
+.copt .tx{font-weight:700}
+.copt .ex{grid-column:3;font-size:15.5px;color:var(--ink)}
+.copt.good{border-color:var(--ok);background:var(--ok-soft)}
+.copt.miss{border-color:var(--mid);background:var(--mid-soft)}
+.copt.bad{border-color:var(--ko);background:var(--ko-soft)}
+.mine{font:700 11.5px var(--f-mono);color:var(--muted)}
+.retenir{margin-top:16px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:11px;padding:12px 16px;font-size:15.5px}
+.retenir b.h{display:block;color:var(--accent);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.free{border-radius:11px;padding:12px 16px;font-size:15.5px}
+.offi{background:var(--soft);border-left:3px solid var(--accent);border-radius:0;padding:10px 14px;margin:8px 0 12px}.offi p{margin:4px 0}
+.coursebtn{display:none}
+details.enon{background:var(--soft);border-radius:11px;padding:10px 16px;margin:14px 0 22px}
+details.enon summary{cursor:pointer;font-weight:700}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.86);display:grid;place-items:center;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.tblwrap{overflow-x:auto}
+table.abg{border-collapse:collapse;font:13px var(--f-mono);margin:8px 0}
+table.abg td{padding:3px 10px;border-bottom:1px dotted var(--line)}
+table.abg td:last-child{font-weight:700;text-align:center}
+table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
+.zonebox{position:relative;display:inline-block;max-width:100%;cursor:crosshair}
+.zonebox img{display:block;max-width:100%;border-radius:8px}
+.zonebox .pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;background:#e5484d;box-shadow:0 0 0 2px #e5484d;pointer-events:none}
+.zonebox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (max-width:900px){
+  body{font-size:16.5px}
+  .panel{padding:20px}
+  .exam,.corr{grid-template-columns:1fr}
+  .enonce,.course{position:static;max-height:none}
+  .corr .course{order:-1}
+  .course.collapsed .cbody{display:none}
+  .coursebtn{display:inline-block}
+  .score{grid-template-columns:1fr;gap:20px}
+  .brand small{display:none}
+  .steps{order:5;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<header class="bar"><div class="wrap">
+  <a class="home" href="../../index.html">← EDN LS</a>
+  <div class="brand">Annale néphro-uro · UE8.4 · juillet 2026 (rattrapage)<small>DFA1 · Bobigny · corrigé officiel + explications d'après les Collèges</small></div>
+  <div class="spacer"></div>
+  <div class="steps" id="steps"></div>
+  <span class="modepill" id="modePill" hidden></span>
+  <div class="timer" id="timer" hidden>00:00</div>
+  <button class="btn small onnav" id="btnPause" hidden>Pause</button>
+</div></header>
+
+<main class="wrap">
+  <section id="vStart">
+    <div class="hero">
+      <div class="panel">
+        <h1>7 épreuves, 50 questions</h1>
+        <p class="lead">Sujet de rattrapage de l'UE8.4 Néphrologie et urologie de juillet 2026, tel quel. La note suit le corrigé officiel ; ses points discutables sont signalés par ⚠️.</p>
+        <ul class="dplist" id="dpList" style="margin-top:20px"></ul>
+        <p class="note" style="margin:10px 0 0">Clique sur un dossier pour commencer par lui. Pendant l'épreuve, la grille de numéros permet de changer de dossier à tout moment.</p>
+      </div>
+      <div class="modes">
+        <button class="mode" id="btnExam">
+          <h3><span class="ic">⏱</span>Mode examen</h3>
+          <p>Conditions réelles, comme sur LUNESS.</p>
+          <ul><li>Chrono de <b>60 minutes</b>, copie rendue à zéro</li><li>Aucune correction pendant l'épreuve</li><li>Note sur 20 et correction détaillée à la fin</li></ul>
+          <span class="go">Commencer l'examen →</span>
+        </button>
+        <button class="mode" id="btnTrain">
+          <h3><span class="ic">📖</span>Mode entraînement</h3>
+          <p>Pour apprendre en avançant.</p>
+          <ul><li>Pas de compte à rebours (simple chrono indicatif)</li><li>Correction et « À retenir » juste après chaque question</li><li>Note sur 20 à la fin quand même</li></ul>
+          <span class="go">Commencer l'entraînement →</span>
+        </button>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="btnResume" hidden>Reprendre</button>
+        <button class="btn ghost" id="btnDirect">Voir directement la correction</button>
+      </div>
+      <details class="more panel" style="padding:18px 22px"><summary>Règles de navigation et de notation</summary>
+        <div class="rules" style="margin-top:14px">
+          <div class="rule"><b>Navigation type LUNESS</b>Questions isolées et TCS : navigation libre, réponses modifiables jusqu'à la fin (en examen). DP et KFP (🔒) : on peut revenir relire, mais une réponse validée est verrouillée, et la question suivante s'ouvre une fois la précédente validée.</div>
+          <div class="rule"><b>Notation EDN</b>QCM ≤ 5 propositions : 1 / 0,5 / 0,2 / 0 selon 0, 1, 2 ou ≥ 3 discordances ; indispensable oubliée ou inacceptable cochée : 0. QRP (&gt; 5 propositions) : bonnes réponses cochées ÷ réponses attendues. QRU : 1 ou 0.</div>
+          <div class="rule"><b>Sauvegarde</b>Ta progression est gardée sur cet appareil : tu peux fermer la page et reprendre plus tard.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="vExam" hidden>
+    <div class="exam">
+      <div class="panel enonce" id="enonce"></div>
+      <div class="panel" id="qpanel"></div>
+    </div>
+  </section>
+
+  <section id="vRes" hidden>
+    <div class="panel" style="max-width:1000px;margin:0 auto">
+      <div class="score">
+        <div><div class="big" id="sBig">0</div><div class="note" id="sSub" style="margin-top:6px"></div></div>
+        <div class="bars" id="sBars"></div>
+      </div>
+      <div class="grid-q" id="sGrid"></div>
+      <div class="actions"><button class="btn primary" id="btnCorr">Voir la correction détaillée</button><button class="btn" id="btnAgain">Repasser l'épreuve</button><button class="btn ghost" id="btnHome2">Accueil</button></div>
+    </div>
+  </section>
+
+  <section id="vCorr" hidden>
+    <div class="row" style="margin-bottom:16px"><h2 style="font-size:24px">Correction</h2><div class="spacer"></div><button class="btn small" id="btnBackRes">Résultats</button><button class="btn small" id="btnHome">Accueil</button></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="corr" id="corrGrid">
+      <div class="panel" id="corrMain"></div>
+      <aside class="panel course" id="course"></aside>
+    </div>
+  </section>
+</main>
+<div class="zoom" id="zoom" hidden><img alt="Image agrandie" id="zoomImg"></div>
+
+<script>
+
+const IMGS = {"t26": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCALpAqoDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7Ioopu9AdrOA31oAloqPzov8Anov50edF/wA9F/OgCSio/Oi/56L+dJ50X/PRfzoAloqLzov+ei/nR50X/PRfzoAloqLzov8Anov50edF/wA9F/OgCWiovOi/56L+dHnRf89F/OgCWiovOi/56L+dHnRf89F/OgCWiovOi/56L+dHnRf89F/OgCWiovOi/wCei/nR50X/AD0X86AJaKi86L/nov50edF/z0X86AJaKi86L/nov50edF/z0X86AJaKi86L/nov50edF/z0X86AJaKi86L/AJ6L+dHnRf8APRfzoAloqLzov+ei/nR50X/PRfzoAloqLzov+ei/nR50X/PRfzoAloqLzov+ei/nR50X/PRfzoAloqLzov8Anov50edF/wA9F/OgCWiovOi/56L+dHnRf89F/OgCWiovOi/56L+dHnRf89F/OgCWiovOi/56L+dHnRf89F/OgCWiovOi/wCei/nR50X/AD0X86AJaKi86L/nov50edF/z0X86AJaKi86L/nov50edF/z0X86AJaKi86L/nov50edF/z0X86AJaKi86L/AJ6L+dHnRf8APRfzoAloqLzov+ei/nR50X/PRfzoAloqLzov+ei/nR50X/PRfzoAloqLzov+ei/nR50X/PRfzoAloqLzov8Anov50edF/wA9F/OgCWiovOi/56L+dHnRf89F/OgCWiovOi/56L+dHnRf89F/OgCWiovOi/56L+dHnRf89F/OgCWiovOi/wCei/nR50X/AD0X86AJaKi86L/nov50edF/z0X86AJaKi86L/nov50edF/z0X86AJaKi86L/nov50edF/z0X86AJaKi86L/AJ6L+dHnRf8APRfzoAloqLzov+ei/nR50X/PRfzoAloqLzov+ei/nR50X/PRfzoAloqLzov+ei/nR50X/PRfzoAloqLzov8Anov50edF/wA9F/OgCWiovOi/56L+dOEiN91gfxoAfUR+8frUtRH7x+tNAO/havNfDvhqz19tTvtQlu2l+2ypuWdl+VW+XivSux+lcj4B/wCQdqf/AF/zf+hUgH/8K/0P/npef9/2o/4V/oP9+8/8CWrrqKAOR/4V/oP9+8/8CWpf+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqP8AhX+g/wB69/8AAlq62igDkv8AhX+g/wB69/8AAlqP+Ff6D/evf/Alq62igDkv+Ff6D/evf/AlqxNW0C18O61oU+mT3KtPeLFJvmZgVr0iuP8AGX/IQ8O/9f4/lQB2FRH7x+tSLUZ+8frTQD2+4a5DwD/yDtT/AOv+b/0Kuvf7h+lch4A/5Bup/wDX/N/6FSA7GiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigArj/GX/ACEPDv8A1/j+VdhXG+M/+Qj4d/6/1/lQB2K/dqM/eP1qUdKiP3j9aaAe/wBw/SuQ8Af8g3U/+v8Am/8AQq69/uH6VyHgD/kG6n/1/wA3/oVIDsaKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACuN8Z/wDIR8O/9f6/yrsq43xn/wAhHw7/ANf6/wAqAOyHSoj94/WpR0qI/eP1poB7/cP0rkPAH/IN1P8A6/5v/Qq69/uH6VyHgD/kG6n/ANf83/oVIDsaKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACuN8Z/8AIR8O/wDX+v8AKuyrjfGf/IR8O/8AX+v8qAOyHSoj94/WpR0qI/eP1poB7/cP0rkPAH/IN1P/AK/5v/Qq69/uH6VyHgD/AJBup/8AX/N/6FSA7GiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigArjfGf/IR8O/8AX+v8q7KuN8Z/8hHw7/1/r/KgDsh0qI/eP1qUdKiP3j9aaAe/3D9K5DwB/wAg3U/+v+b/ANCrr3+4fpXIeAP+Qbqf/X/N/wChUgOxooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKDQBWkvbSEbpbmOMZ28uOtSpNFIu6ORGB9DXiWsM194migtr62VUvJvNWZ/k2sqrRNeS+HZ3sYvEI+xIib5kfe/3vm20Ae3O6ou52Cr6k0xZ4nlMSurOoyQDXnXiPUNM1f4cvbrrO+4ZA6N5yq7MP71avhe4gufEd00E6TqlnbqzK27nbQB21FFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFcb4z/wCQj4d/6/1/lXZVxvjP/kI+Hf8Ar/X+VAHZDpUR+8frUo6VEfvH600A9/uH6VyHgD/kG6n/ANf83/oVde/3D9K5DwB/yDdT/wCv+b/0KkB2NFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABWbrmoR6VoF7qEqlkgiZio71pVy/j0geAtX/wCuDUAVvCVjp2o+ErDUJ9PhZ7hN/wAw3Hk+tb/9h6R/0DYP++BWN8Ozu+HOiN/07rXV0AZv9h6Pn/kG2/8A3wKsW1hZ2e77JaxwbuuxcZq1RQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVxvjP/kI+Hf8Ar/X+VdlXG+M/+Qj4d/6/1/lQB2Q6VEfvH61KOlRH7x+tNAPf7h+lch4A/wCQbqf/AF/zf+hV17/cP0rkPAH/ACDdT/6/5v8A0KkB2NFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRSbqAFopN1LQAUUUUAFFFFABRRRQAUUitmgnFAC0Um6loAKKKKACiiigAFcX8QQz6BDFuwrzKrL/AHhXaCuN8fc6XYofutdoDTh8SKhuWvAqKngqwjX7q7wP++jXT1y3guRf7Nu7SP7lrcuiV1NEtwe4tFFFIkKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK43xn/AMhHw7/1/r/KuyrjfGf/ACEfDv8A1/r/ACoA7IdKiP3j9alHSoj94/WmgHv9w/SuQ8Af8g3U/wDr/m/9Crr3+4fpXIeAP+Qbqf8A1/zf+hUgOxooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigANMY081E9AA7/u2avF/i14w1/QdLdtKvjA396vY3+5Xz58cedLdf9qvSy6nGdZRkSy78C/G/iPxLBerrV8bvym+XP8ADXtF/eSwWTtEdrV87fs3j91qf+8tfQOq/wDHia1zGlCOIaiTEamoXTackrSqrMKx7PW9Rk1KWJrncq9OKuxf8gmL/drnrDjVpa5IQjYo7Oa/uEs2feu7H92qGl6reXdrNJK/zIeKluP+Qe30rL0Q/wChXX1apUdLlG1p2oXUll5jlZGyfmrwn40/ELxX4d8S6VZ6PqBghnI37f8Aer2zSW/4l3/Amr5o/aE3L4w0X/eX/wBCr0MsownWtNEOR9WaJM9xollPK253hRif7xxWk1ZXh3jw1p3/AFwT/wBBrVavIn8bLAfep1NH3qdUAFFFFABRRRQAneuO8ejOmWO77v2tK7HvXF/EBPM0/TV3bV+2Jmqh8SLh8aJvBSqI9V2/8/rf0rrhXG+BWVl1navy/bn/AJLXZClLcJ7i0UUUiAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigArjfGf/ACEfDv8A1/r/ACrsq43xn/yEfDv/AF/r/KgDsh0qI/eP1qUdKiP3j9aaAe/3D9K5DwB/yDdT/wCv+b/0Kuvf7h+lch4A/wCQbqf/AF/zf+hUgOxooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACs+21axur+5sYJla5tcebH3XNaFeZeG2/4vZ4mX/p3ioA9NooooAKKKKACiiigApjD/AGafRQBCyblavM/iJ8N7/wAW2Dw2d9HE56b1r1AUvWtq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FABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQA1vu155pitJqmtr91Ptjbv++Vr0NvuV5zpPmPqmtorbUW9bLf8BWt6G514bcNY+eXSo0TbCt8n/Aq9GFec62377SkTot4lejj7tFde8LE/GLRRRWByhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXG+M/+Qj4d/wCv9f5V2Vcb4z/5CPh3/r/X+VAHZDpUR+8frUo6VEfvH600A9/uH6VyHgD/AJBup/8AX/N/6FXXv9w/SuQ8Af8AIN1P/r/m/wDQqQHY0UUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAHJaL++8UeIHl5KOqKzfwrtrXgWNZX/AHi1j6IufEHiP/rsv/oNadsirOzNH3rWGzJuU/BW7/hHNrfK3nP/ADrp65fww+y91izVdsVvc/J/wKuorIoKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAYxwpJrzXSHkfUtb3R7YmvGZW/vfKtei3J22kzeiGvP/DrCbSFlK7dzuzt/ebdXThtzswvxDNXXe+mMv8Az+JXpK9K871keZcaQwX5FvExXogoxL94nE/GOooormOUKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK43xn/yEfDv/AF/r/KuyrjfGf/IR8O/9f6/yoA7IdKiP3j9alHSoj94/WmgHv9w/SuQ8Af8AIN1P/r/m/wDQq69/uH6VyHgD/kG6n/1/zf8AoVIDsaKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACms2FJ9KdUcv8Aqn/3TQByfhl3nuNY1OPb5V1N8n/AflrXt5ZzLtZvl3VleCSq+GXZvu+fL/6FWxbXEDy7VX5t1aw2AyvDe/8A4SHxGv8A08r/AOg11dct4b/5GHxL/wBfY/8AQa6msgCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAK1422wnb0Q1574bl87w7btt2JufP8A301eg33/ACD7j/rm1ee+FwW8N2284Rd3/oTV14bc7MJ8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hVl1C6v/ALRbpFDBEp27mdtzN/wGtBdN1qLxBcaRbX2orZXUkUM1wrNuZVXcz7v4fu7aAPe/PiyB5qfN05oE0TyNGrqzjqoPNfO32PV9HtbTV4/7TlZL15RFvb5IV/8Aiq3PA76rrvxMGsJcv/Z7W3mzIm7art/A27rQB7lRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXFeM/+Ql4e/6/1/rXa1xXjP8A5CXh7/r/AF/rQB2i/dqM/eP1qRfu1GfvH600A9/uH6VyHgD/AJBup/8AX/N/6FXXv9w/SuQ8Af8AIN1P/r/m/wDQqQHY0UUUAFFFFABSEZpaKAI1hiClVjUKeoxUUllaTbPNto5Nhym5B8tWaKAOe1/wtp/iJov7Qkm8pBjykbAb61fttH0y2tbe1hsIVitxiNdg+StKigCLyIv+eSf980CCJfuxIPwqWigCHyINu3ylx9KbBa21su23gjiH/TNAtWKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACuK8Z/8hLw9/wBf6/1rta4rxn/yEvD3/X+v9aAO0X7tRn7x+tSL92oz94/WmgHv9w/SuQ8Af8g3U/8Ar/m/9Crr3+4fpXIeAP8AkG6n/wBf83/oVIDsaKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACuK8Z/8hLw9/wBf6/1rta4rxn/yEvD3/X+v9aAO0X7tRn7x+tSL92oz94/WmgHv9w/SuQ8Af8g3U/8Ar/m/9Crr3+4fpXIeAP8AkG6n/wBf83/oVIDsaKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACuK8Z/8hLw9/wBf6/1rta4rxn/yEvD3/X+v9aAO0X7tRn7x+tSL92oz94/WmgHv9w/SuQ8Af8g3U/8Ar/m/9CrOsNe8YnxHrWmT6VbXMVvL+4dJNnyN93dWf4J1HxNFYahs0WKTdfTE4m6fNSA9SoqlYTXk9mkl5bLbTt95A27bVygBaKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK4rxn/yEvD3/AF/r/Wu1rivGf/IS8Pf9f6/1oA7Rfu1GfvH61Iv3ajP3j9aaA5nSP+R313/gH/oNQ+A/+PPU/wDr/m/9CqbSP+R313/gH/oNQ+A/+PPU/wDr/m/9CpAdjRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVxXjP/AJCXh7/r/X+tdrXFeM/+Ql4e/wCv9f60Adov3ajP3j9akX7tRn7x+tNAczpH/I767/wD/wBBqHwH/wAeep/9f83/AKFWpZaZLa+IdT1Bm+S4C7fwFZfgP/jz1P8A6/5v/QqQHY0UUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFcV4z/wCQl4e/6/1/rXa1xXjT/kI+Hm9L9f60AdqOlRH7x+tSL92oz94/WmgJNtcd/wAIJBHcXEtnrWo2a3EjSukUmBk12VFIDj/+EIl/6GjV/wDv9R/whEv/AENGr/8Af6uwooA4/wD4QiX/AKGjV/8Av9R/whEv/Q0av/3+rsKKAOP/AOEIl/6GjV/+/wBR/wAIRL/0NGr/APf6uwooA4//AIQiX/oaNX/7/Uf8IRL/ANDRq/8A3+rsKKAOP/4QiX/oaNX/AO/1H/CES/8AQ0av/wB/q7CigDj/APhCJf8AoaNX/wC/1H/CES/9DRq//f6uwooA4/8A4QiX/oaNX/7/AFH/AAhEv/Q0av8A9/q7CigDj/8AhCJf+ho1f/v9R/whEv8A0NGr/wDf6uwooA4//hCJf+ho1f8A7/Uf8IRL/wBDRq//AH+rsKKAOP8A+EIl/wCho1f/AL/Uf8IRL/0NGr/9/q7CigDj/wDhCJf+ho1f/v8AUf8ACES/9DRq/wD3+rsKKAOP/wCEIl/6GjV/+/1H/CES/wDQ0av/AN/q7CigDj/+EIl/6GjV/wDv9R/whEv/AENGr/8Af6uwooA4/wD4QiX/AKGjV/8Av9R/whEv/Q0av/3+rsKKAOP/AOEIl/6GjV/+/wBR/wAIRL/0NGr/APf6uwooA4//AIQiX/oaNX/7/Uf8IRL/ANDRq/8A3+rsKKAOP/4QiX/oaNX/AO/1H/CES/8AQ0av/wB/q7CigDj/APhCJf8AoaNX/wC/1H/CES/9DRq//f6uwooA4/8A4QiX/oaNX/7/AFH/AAhEv/Q0av8A9/q7CigDj/8AhCJf+ho1f/v9R/whEv8A0NGr/wDf6uwooA4//hCJf+ho1f8A7/Uf8IRL/wBDRq//AH+rsKKAOP8A+EIl/wCho1f/AL/Uf8IRL/0NGr/9/q7CigDj/wDhCJf+ho1f/v8AUf8ACES/9DRq/wD3+rsKKAOP/wCEIl/6GjV/+/1H/CES/wDQ0av/AN/q7CigDj/+EIl/6GjV/wDv9R/whEv/AENGr/8Af6uwooA4/wD4QiX/AKGjV/8Av9R/whEv/Q0av/3+rsKKAOP/AOEIl/6GjV/+/wBR/wAIRL/0NGr/APf6uwooA4//AIQiX/oaNX/7/Uf8IRL/ANDRq/8A3+rsKKAOP/4QiX/oaNX/AO/1H/CES/8AQ0av/wB/q7CigDj/APhCJf8AoaNX/wC/1H/CES/9DRq//f6uwooA4/8A4QiX/oaNX/7/AFH/AAhEv/Q0av8A9/q7CigDj/8AhCJf+ho1f/v9R/whEv8A0NGr/wDf6uwooA4//hCJf+ho1f8A7/Uf8IRL/wBDRq//AH+rsKKAOP8A+EIl/wCho1f/AL/Uf8IRL/0NGr/9/q7CigDj/wDhCJf+ho1f/v8AUf8ACES/9DRq/wD3+rsKKAOP/wCEIl/6GjV/+/1H/CES/wDQ0av/AN/q7CigDj/+EIl/6GjV/wDv9R/whEv/AENGr/8Af6uwooA4/wD4QiX/AKGjV/8Av9R/whEv/Q0av/3+rsKKAOP/AOEIl/6GjV/+/wBR/wAIRL/0NGr/APf6uwooA4//AIQiX/oaNX/7/Uf8IRL/ANDRq/8A3+rsKKAOP/4QiX/oaNX/AO/1JD4Et01O1v7rWNQvTavvSOaXcua7GigA6VEfvH61LUR+8frTQH//2Q=="};
+var img=function(k,alt){return `<img src="${IMGS[k]}" alt="${alt||""}" data-zoom>`};
+const EXAM = {
+"title": "Annale néphro-uro · UE8.4 · juillet 2026 (rattrapage)",
+"dps": [
+{
+"id": "DP1",
+"titre": "Chute et séjour au sol prolongé chez une femme de 84 ans",
+"items": "Items 267, 348",
+"free": false,
+"intro": "<p>Une femme de 84 ans est adressée aux urgences après une chute à domicile.<\/p><p>Ses antécédents sont :<\/p><p>Une HTA depuis 15 ans<\/p><p>Un diabète de type 2 depuis 10 ans sans complications cardio-vasculaires, oculaire ou néphrologique (créatinine plasmatique normale, 2 mois plus tot).<\/p><p>Autonomie normale.<\/p><p>Ses traitements sont<\/p><p>Amlodipine, sulfamide hypoglycémiant.<\/p><p>Elle précise avoir chuté la veille au soir en se prenant les pieds dans un tapis. Elle est restée au sol jusqu’au matin, moment où sa fille la retrouvée « coincée entre le mur et son lit ». Elle l’a alors amenée aux urgences.<\/p>",
+"qs": [
+{
+"type": "qrm",
+"q": "<p>Dés les premiers échanges et au 1ier coup d’œil, elle parait en déshydratation extracellulaire.<\/p><p>Quels signes cliniques vous permettent de suggérer cette conclusion ?<\/p>",
+"opts": [
+"Une soif intense",
+"Des yeux « creux »",
+"Une langue sèche",
+"Des veines jugulaires plates en expiration",
+"Une empreinte des plis des draps dans le dos"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"expl": "<p>Pli cutané, veines plates, tachycardie, hypotension orthostatique. ⚠️ La soif intense et la langue sèche traduisent surtout un manque d'eau <b>intracellulaire<\/b>, mais le corrigé les accepte.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Déshydratation extracellulaire (clinique)<\/p><p>soif<\/p><p>PA \"basse\", hypotension orthostatique, tachycardie, augmentation de la fréquence cardiaque en orthostatisme, veines (jugulaires) plates<\/p><p>pli cutané, \"yeux\" creux, pommettes saillantes . .<\/p><p>perte de poids<\/p><p>muqueuse séche / hypotonie des globes oculaires<\/p><\/details>",
+"retenir": "<b>Veines plates<\/b> = extracellulaire."
+},
+{
+"type": "qrm",
+"q": "<p>Vous observez effectivement une franche déshydratation extracellulaire, ainsi que des signes de dermabrasion sur le coude, la hanche et le genou droits, une mobilité réduite des releveurs et du jambier antérieur droits.<\/p><p>Vous redoutez une rhabdomyolyse après ce séjour au sol prolongé.<\/p><p>Quels marqueurs biologiques plasmatiques confirmeraient cette hypothèse ?<\/p>",
+"opts": [
+"Augmentation des ASAT",
+"Augmentation des GGT",
+"Augmentation des LDH",
+"Augmentation des CPK",
+"Augmentation de la bilirubine libre"
+],
+"ok": [
+0,
+2,
+3
+],
+"expl": "<p>Le muscle libère <b>CPK<\/b>, ASAT, LDH, potassium et phosphore. La GGT et la bilirubine viennent du foie et du sang.<\/p>",
+"retenir": "Rhabdomyolyse = <b>CPK<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>La bandelette montre : protéinurie traces, hématurie ++++, glucose -, cétone 0, nitrite 0<\/p><p>Dans ce contexte clinique, quelle molécule ou cellule peut expliquer une hématurie à la bandelette ++++ ? (1 mot)<\/p>",
+"kw": [
+[
+"myoglobin",
+1
+]
+],
+"attendu": "myoglobine",
+"expl": "<p>La bandelette réagit à l'<b>hème<\/b> : hématies, hémoglobine ou <b>myoglobine<\/b>. Ici pas d'hématies à l'examen des urines, donc myoglobinurie.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>La bandelette urinaire (\"hématurie\") est uniquement un examen de dépistage qui détecte la présence d'hème dans les urines. Des cellules (hématies) ou des protéines (myoglobine / hémoglobine) contiennent des molécules d'hème.<\/p><p>Ainsi la bandelette urinaire peut être +++ en cas de<\/p><p>hématurie<\/p><p>myoglobinurie<\/p><p>hémoglobinurie<\/p><\/details>",
+"retenir": "Bandelette positive <b>sans hématies<\/b> = myoglobine."
+},
+{
+"type": "qroc",
+"q": "<p>Les premiers examens biologiques montrent<\/p><p>Sang<\/p><p>[créatinine] 200 µmo/L, [urée] 10 mmol/L, [Na] 149 mmol/L, [K] 6.7 mmol/L, [Bicarbonates] 20 mmol/L, [chlore] 100 mmmol/L, [protides] 90 g/L, [glucose] 3 mmol/L,<\/p><p>ASAT 25 N, ALAT 10 N, CPK 30N, GT et PA, bilirubines normales<\/p><p>NFS : Hb 180 g/L, leucocytes 8 G/L, plaquettes 150 G/L<\/p><p>Urines<\/p><p>[créatinine] 8 mmol/L, [urée] 250 mmol/L, [Na] 12 mmol/L, [K] 25 mmol/L, Hématies 5 000 /ml, leucocytes 4 000 /ml, [albuminurie] 10 mg/L<\/p><p>Décrire l’état d’hydratation de la patiente (2 mots)<\/p>",
+"kw": [
+[
+"deshydratation globale",
+1
+],
+[
+"globale",
+1
+],
+[
+"deshydrat",
+0.5
+]
+],
+"attendu": "déshydratation globale",
+"expl": "<p>Protides à 90 (extracellulaire) et sodium à 149 (intracellulaire) : <b>déshydratation globale<\/b>.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Déshydratation extracellulaire (DEC) = voir supra<\/p><p>Déshydratation intracellulaire (DIC) dont témoigne l'hyperosmolalité plasmatique (= [Na]px2 + [glucose)p = 149 x 2 + 3 = 301 mosmol/L (&gt; 290)<\/p><p>DEC + DIC = Déshydratation globale<\/p><\/details>",
+"retenir": "Protides = <b>dehors<\/b>, sodium = dedans."
+},
+{
+"type": "qroc",
+"q": "<p>Quel examen manque pour apprécier la gravité de la situation ? ( 1 abréviations ou 1 à 3 mots)<\/p>",
+"kw": [
+[
+"ecg",
+1
+],
+[
+"electrocardio",
+1
+]
+],
+"attendu": "ECG (électrocardiogramme)",
+"expl": "<p>Potassium à 6,7 : <b>ECG tout de suite<\/b>. On cherche ondes T pointues, PR allongé, QRS larges. Le corrigé officiel n'a pas saisi la réponse, mais son commentaire la confirme.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Hyperkaliémie / signe de gravité = trouble de la conduction (ECG)<\/p><\/details>",
+"retenir": "Kaliémie haute = <b>ECG<\/b> avant tout."
+},
+{
+"type": "qru",
+"q": "<p>Quel est le « cadre étiologique » le plus probable de l’insuffisance rénale aiguë ?<\/p>",
+"opts": [
+"Insuffisance rénale aiguë obstructive",
+"Insuffisance rénale aiguë médicamenteuse",
+"Insuffisance aiguë fonctionnelle",
+"Nécrose tubulaire aiguë",
+"Insuffisance rénale aiguë glomérulaire"
+],
+"ok": [
+2
+],
+"expl": "<p>Na urinaire à 12, U/P urée à 25, U/P créatinine à 40, Na/K sous 1 : le rein se défend, c'est <b>fonctionnel<\/b>. Le commentaire officiel écrit « Na supérieur à 20 », c'est une coquille pour « inférieur ».<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Argument en faveur insuffisance rénale fonctionnelle<\/p><p>le contexte clinique : déshydratation extracellulaire<\/p><p>[Na]u &gt; 20 mmol/L, [urée]u/[urée]p &gt; 10, [créatinine]u/[créatinine]p &gt; 30, [Na]u/[K]u &lt; 1<\/p><\/details>",
+"retenir": "Fonctionnel = Na urinaire <b>sous 20<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>L’ECG montre : une tachycardie sinusale, des ondes T pointues et amples dans plusieurs dérivations, un espace PR à 16 ms.<\/p><p>Quels traitements (2 réponses) débutez-vous aux urgences ?<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"Gluconate de Calcium IV",
+"Kayexalate",
+"Aérosol de bétamimétique",
+"Hémodialyse",
+"Bicarbonates de Na isotonique"
+],
+"ok": [
+0,
+2
+],
+"expl": "<p><b>Gluconate de calcium<\/b> pour protéger le cœur, <b>bêta-2 mimétique<\/b> pour faire rentrer le potassium. L'insuline demanderait beaucoup de glucose ici, la glycémie étant à 3. Le Kayexalate agit trop lentement.<\/p>",
+"retenir": "Calcium = <b>protège<\/b>, ne baisse pas le potassium."
+},
+{
+"type": "qru",
+"q": "<p>En attendant une place en hospitalisation de médecine, elle reste 24 heures sur un brancard, perfusée avec 2500 ml de glucosé 5 % sur 24 heures.<\/p><p>24 heures après son arrivée, pas de défaillance hémodynamique, pulmonaire ou neurologique.<\/p><p>Mais biologiquement la situation s’est aggravée<\/p><p>[créatinine] 280 µmol/L, [Na] 144 mmol/L, [K] 4.54 mmol/L<\/p><p>le ionogramme urinaire plaide, alors en faveur d’une insuffisance rénale aiguë organique.<\/p><p>Quelle thérapeutique auraient pu éviter cette aggravation ?<\/p>",
+"opts": [
+"Perfusion initiale uniquement de NaCl 0.9 %",
+"Perfusion initiale uniquement de glucosé 10 %",
+"Perfusion initiale de manitol",
+"Hémodialyse dés son admission à l’hôpital",
+"Perfusion initiale de glucosé 5 % et NaCl 0.9 %"
+],
+"ok": [
+4
+],
+"expl": "<p>Déshydratation globale : il manque de l'eau <b>et<\/b> du sel. Le glucosé seul n'a pas rempli les vaisseaux, le rein est passé en nécrose tubulaire. Il fallait <b>les deux<\/b>.<\/p>",
+"retenir": "Globale = <b>NaCl 0,9 % + glucosé 5 %<\/b>."
+}
+],
+"cours": "<h3>Hyperkaliémie menaçante<\/h3><ul><li>1. <b>Calcium IV<\/b>. 2. <b>Insuline + glucose<\/b>, salbutamol. 3. <b>Éliminer<\/b> : diurétique, chélateur, dialyse.<\/li><\/ul>"
+},
+{
+"id": "DP2",
+"titre": "Insuffisance rénale et douleurs lombaires chez un homme de 65 ans",
+"items": "Items 267, 268, 320, 348",
+"free": false,
+"intro": "<p>Un homme de 65 ans est adressé en hospitalisation pour la découverte d’une insuffisance rénale dans un contexte d’asthénie depuis 2 semaines.<\/p><p>Ses antécédents sont<\/p><p>un diabète de type 2 depuis 15 ans, sans complications oculaires (FO, 4 mois plus tôt), ou vasculaires connues ;<\/p><p>une HTA traitée depuis 5 ans, bien contrôlée ;<\/p><p>un dyslipidémie traitée ;<\/p><p>une résection de prostate par voie endoscopique 2 ans plus tôt (adénome).<\/p><p>Le traitement en cours comporte<\/p><p>metformine 1 g x 2,<\/p><p>amlodipine 10 mg,<\/p><p>atorvasatine.<\/p><p>Le dernier bilan biologiques (2 mois plus tôt)<\/p><p>[créatinine]p 80 µmol/L,<\/p><p>Hb A1c 6.8 %<\/p><p>ratio [albuminurie]/[créatininurie] 20 mg/g<\/p>",
+"qs": [
+{
+"type": "qru",
+"q": "<p>Dans ce contexte, quelle est la 1ière cause d’insuffisance rénale aiguë à évoquer ?<\/p>",
+"opts": [
+"Insuffisance rénale fonctionnelle",
+"Glomérulonéphrite rapidement progressive",
+"Nécrose tubulaire aiguë",
+"Insuffisance rénale aiguë obstructive",
+"Néphropathie tubulo-interstielle aiguë"
+],
+"ok": [
+3
+],
+"expl": "<p>Homme de plus de 50 ans, antécédent de prostate : <b>obstacle<\/b> d'abord. C'est la cause qu'on ne doit jamais manquer, d'où l'échographie systématique.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Par arguments de fréquence, :<\/p><p>en absence d'arguments anamnestiques en faveur d'une modification du volume extracellulaire,<\/p><p>en absence de prise de néphrotoxique récent,<\/p><p>compte tenu des ATCD (RTUP)<\/p><p>et surtout de l'âge (&gt; 50 ans) et du sexe (homme),<\/p><p>la 1ière cause d'IRA est évoqué est une IRA obstructive.<\/p><\/details>",
+"retenir": "IRA = <b>échographie<\/b> pour tous."
+},
+{
+"type": "qru",
+"q": "<p>Le patient précise qu’outre l’asthénie, il se plaint de douleur lombaire basse depuis 10 jours, insomniante.<\/p><p>Les premières données de l’examen clinique sont<\/p><p>Poids 70 kg, taille 1.78 m, température 37°, PA 125/80 mmHg, fréquence cardiaque 100 /min, saturation en 02 95 %, pâleur conjonctivale, pas d’ictère.<\/p><p>Pas de globe vésical, pas de contact lombaire.<\/p><p>Examen neurologique normal.<\/p><p>L’échographie rénale objective : 2 reins de 120 mm de haut, épaisseur corticale 18 mm, contours réguliers, bonne différenciation cortico-médullaire, pas de dilatation des cavités pyélocalicielles, vessie à paroi fine, pas de résidu post-mictionnel.<\/p><p>Dans ce contexte clinique, quelle maladie pourrait expliquer cette présentation clinique ?<\/p>",
+"opts": [
+"Vascularite à ANCA",
+"Lupus erythémateux disséminé",
+"Myélome",
+"Purpura rhumatoïde",
+"Syndrome urémique et hémolytique"
+],
+"ok": [
+2
+],
+"expl": "<p>Douleurs osseuses insomniantes, anémie, rein : <b>myélome<\/b>. Retiens CRAB : calcium, rein, anémie, os (<i>bone<\/i>).<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>IRA (sans obstacle urologique / échographie rénale normale) + douleur osseuse + anémie (paleur conjonctival) + âge = évoquer un myélome (3/4 critères CRAB)<\/p><\/details>",
+"retenir": "<b>CRAB<\/b> = myélome."
+},
+{
+"type": "qru",
+"q": "<p>Les examens complémentaires biologiques objectivent :<\/p><p>Sang :<\/p><p>[créatinine]p 300 µmol/L, [urée] 30 mmol/L, [Na] 138 mmol/L, [K] 5.4 mmol/L, [Chlore] 100 mmol/L, [HCO3-] 15 mmol/L, [glucose] 6 mmol/L, [protides] 96 g/L, [calcium] 3.5 mmol/L.<\/p><p>NFS : Hb 80 g/L, Hématocrite 37 %, leucocytes 8 G/L, plaquettes 90 G/L, réticulocytes 50 G/L<\/p><p>Urines<\/p><p>ratio [albuminurie]/[créatininurie] 4 mg/mmol, ratio [protéinurie]/[créatininurie] 200 mg/mmol, leucocytes 5 / mm3, leucocytes 8 000 /ml<\/p><p>[créatinine] 6 mmol/L, [urée] 100 mmol/L, [Na] 50 mmol/L, [K] 20 mmol/L.<\/p><p>En prenant en compte cette nouvelles informations, quel syndrome est le plus approprié pour décrire la situation clinico- biologique ?<\/p>",
+"opts": [
+"Glomérulonéphrite rapidement progressive",
+"Syndrome urémique et hémolytique",
+"Insuffisance rénale fonctionnelle par perte extra-rénale de Na",
+"Insuffisance rénale organique",
+"Syndrome néphrotique impur"
+],
+"ok": [
+3
+],
+"expl": "<p>Na urinaire à 50, U/P urée à 3, U/P créatinine à 20 : <b>organique<\/b>. Peu d'albumine, donc pas glomérulaire. Anémie arégénérative, donc pas de microangiopathie.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>1/ Insuffisance rénale organique (D) = [Na]u &gt; 20 mmol/L, ratio [Na]u/[K]u &gt; 1, ratio [urée]u/[urée]p &lt; 10, ratio [créatinine]u/[créatinine]p &lt; 30 (ces valeurs éliminent la réponse C)<\/p><p>2/ En absence d'albuminurie significative = sont écartées les glomérulopathies (A et E)<\/p><p>3/ L'anémie étant arégénérative (réticulocytes &lt; 140 G/L) = écarte un SHU (syndrome urémique et hémolytique = anémie hémolytique = régénérative) (B)<\/p><\/details>",
+"retenir": "U/P créatinine sous 30 = <b>organique<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Dans ce contexte clinique comment expliquez vous la dissociation entre les résultats du ratio [protéinurie]/[créatininurie] et [albuminurie]/[créatininurie] ? (Réponse en 3 à 6 mots)<\/p>",
+"kw": [
+[
+"chaines legeres",
+1
+],
+[
+"chaine legere",
+1
+],
+[
+"bence jones",
+1
+]
+],
+"attendu": "chaines légères libres d’immunoglobuline",
+"expl": "<p>La protéinurie totale est haute, l'albumine presque nulle : ce sont d'autres protéines, les <b>chaînes légères<\/b> d'immunoglobulines. La bandelette, qui ne voit que l'albumine, reste négative.<\/p>",
+"retenir": "Bandelette négative + protéinurie = <b>chaînes légères<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Vous recevez les résultats de l’électrophorèse des protides (photo)<\/p><p>Dés lors le diagnostic de myélome est fortement suspecté.<\/p><p>Quel autre examen complémentaire demandez-vous pour le confirmer ?<\/p>",
+"opts": [
+"Biopsie ostéo-médullaire",
+"Myélogramme",
+"Biopsie rénale",
+"Biopsie des glandes salivaires accessoire",
+"Immunophénotypage des lymphocytes circulants"
+],
+"ok": [
+1
+],
+"img": [
+"t26"
+],
+"expl": "<p>Le tracé montre un <b>pic étroit<\/b> en zone gamma (34 g/L). On confirme par <b>myélogramme<\/b> : au moins 10 % de plasmocytes.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Affirmer le myélome = plasmocytes médullaire &gt; 10 % (myélogramme)<\/p><\/details>",
+"retenir": "Pic + <b>10 % de plasmocytes<\/b> + CRAB = myélome."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Les gaz du sang (en artériel) : PH 7.32, PCO2 30 mmHg (5.2 Kpa) , PO2 92 mmHg (10 Kpa), Saturation en 02 96 %, [HCO3-] 15 mmol/L<\/p><p>Décrire l’équilibre acido-basique ? (3 réponses vraies)<\/p>",
+"opts": [
+"Acidémie",
+"Acidose métabolique",
+"Compensation respiratoire partielle",
+"Trou anionique normal",
+"Alcalose respiratoire"
+],
+"ok": [
+0,
+1,
+2
+],
+"expl": "<p>pH à 7,32, bicarbonates à 15, PCO2 à 30 : <b>acidose métabolique<\/b> à compensation partielle. Trou anionique : 138 − (100 + 15) = <b>23<\/b>, donc augmenté.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>PH &lt; 7.38 = acidémie<\/p><p>[HCO3]p &lt; 22 mmol/L = acidose métabolique<\/p><p>PCO2 abaissé = compensation respiratoire (partielle = car l'hyperventilation ne normalise par le PH)<\/p><\/details>",
+"retenir": "TA = Na − (Cl + HCO3), normal <b>8 à 16<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Quelle est la cause la plus probable de cette acidose métabolique à trou anionique augmenté ? (2 à 4 mots)<\/p>",
+"kw": [
+[
+"metformine",
+1
+],
+[
+"lactique",
+0.5
+]
+],
+"attendu": "intoxication à la metformine",
+"expl": "<p>Metformine et rein qui lâche : <b>acidose lactique<\/b> à évoquer. ⚠️ Le lactate se révèle ensuite peu élevé (3 mmol/L) : l'insuffisance rénale elle-même participe sûrement à cette acidose.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Acidose métabolique à trou anionique augmentée + traitement en cours par metformine<\/p><p>= évocateur d'acidose lactique par surdosage en metformine (diminution) de l'élimination rénale<\/p><p>= l'acidose cétose diabétique n'est pas évoqué en absence d'hyperglycémie<\/p><\/details>",
+"retenir": "Metformine + IRA = <b>arrêter tout de suite<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Le taux de lactate est peu augmenté (3 mmol/L).<\/p><p>Dans ce contexte clinique, quelle est votre prise en charge au cours des 6 première heures ? (2 réponses vraies)<\/p>",
+"opts": [
+"Perfusion IV de bicarbonates de Na isotonique 1.4 %",
+"Perfusion IV de glucosé 5 %",
+"Perfusion IV de NaCl 0.9 %",
+"Administration IV de gluconate de calcium",
+"Administration IV de biphosphonates"
+],
+"ok": [
+2,
+4
+],
+"expl": "<p>Calcium à 3,5 : <b>NaCl 0,9 %<\/b> abondant puis <b>bisphosphonate<\/b> IV. Pas de bicarbonates, qui favorisent la baisse du calcium ionisé et la surcharge. Le calcium IV serait absurde.<\/p>",
+"retenir": "Hypercalcémie = <b>sel + bisphosphonate<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Malgré la réhydratation IV, la correction de l’hypercalcémie en moins de 48 heures, l’insuffisance rénale persiste.<\/p><p>Dans ce contexte, quelle est la cause la plus probable de cette insuffisance rénale aiguë persistante ?<\/p>",
+"opts": [
+"Nécrose tubulaire aiguë",
+"Précipitation intra-tubulaire de chaines légères d’immunoglobuline",
+"Amylose AL",
+"Syndrome de Fanconi",
+"Néphrite interstitielle aiguë immuno-allergique"
+],
+"ok": [
+1
+],
+"expl": "<p><b>Néphropathie à cylindres myélomateux<\/b> : les chaînes légères précipitent dans les tubules. Favorisée par déshydratation, hypercalcémie, <b>AINS et produits iodés<\/b>.<\/p>",
+"retenir": "Myélome = <b>ni AINS ni iode<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>En fait, 5 ans plus tôt, avait été découverte de façon fortuite une gammapathie monoclonale IgG lambda.<\/p><p>Quels examens complémentaires auraient pu être proposés régulièrement pour rechercher une évolution vers un myélome ? (3 réponses)<\/p><p><b>3 réponses attendues.<\/b><\/p>",
+"opts": [
+"[créatinine]p",
+"[phosphate]p",
+"[calcium]p",
+"NFS",
+"Phosphatases alcalines"
+],
+"ok": [
+0,
+2,
+3
+],
+"expl": "<p>MGUS (gammapathie de signification indéterminée) : on surveille le <b>CRAB<\/b> et le pic. Risque de transformation d'environ 1 % par an.<\/p>",
+"retenir": "MGUS = <b>1 % par an<\/b>."
+}
+],
+"cours": "<h3>Myélome et rein<\/h3><ul><li><b>Cylindres<\/b> : insuffisance aiguë, chaînes légères. <b>Amylose AL<\/b> et dépôts : syndrome néphrotique, donc albumine.<\/li><\/ul>"
+},
+{
+"id": "DP3",
+"titre": "Malaise chez une femme de 25 ans",
+"items": "Item 267",
+"free": false,
+"intro": "<p>Une femme de 25 ans est admise au service d'accueil des urgences (SAU) en raison d’un malaise sur la voie publique.<\/p><p>Elle mentionne : aucun antécédent médico-chirurgical, aucun traitement.<\/p><p>A l’examen clinique<\/p><p>poids 48 kg, taille 1.70 m, PA 98/65 mmHg, 125 battements /minutes, saturation en 02 98 %, apyrétique. Glsgow 15/15.<\/p>",
+"qs": [
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quels autres signes cliniques (4) dans ce contexte pourraient évoquer une déshydratation extracellulaire ?<\/p><p><b>4 réponses attendues.<\/b><\/p>",
+"opts": [
+"Soif",
+"Veines plates",
+"Augmentation de la fréquence cardiaque en orthostatisme",
+"Hypertonie des globes oculaires",
+"Pli cutané"
+],
+"ok": [
+0,
+1,
+2,
+4
+],
+"expl": "<p>Soif, veines plates, tachycardie debout, pli cutané. Les globes oculaires sont <b>hypotoniques<\/b>, pas hypertoniques.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Déshydratation extracellulaire (clinique)<\/p><p>soif<\/p><p>PA \"basse\", hypotension orthostatique, tachycardie, augmentation de la fréquence cardiaque en orthostatisme, veines (jugulaires) plates<\/p><p>pli cutané, \"yeux\" creux, pommettes saillantes . .<\/p><p>perte de poids<\/p><p>muqueuse séche / hypotonie des globes oculaires<\/p><\/details>",
+"retenir": "Yeux mous = <b>déshydratée<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>La déshydratation extracellulaire est confirmée par l’examen clinique exhaustif.<\/p><p>Les premiers examens biologiques objectivent<\/p><p>Sang<\/p><p>[créatinine]p 148 µmol/L, [urée] 10 mmol/L, [Na] 118 mmol/L, [K] 2.4 mmol/L, [Chlore] 65 mmol/L, [HCO3] 45 mmol/L, [glucose] 5.6 mmol/L, [protides] 90 g/L, [albumine] 46 g/L, [calcium] 2.7 mmol/L<\/p><p>NFS : Hb 170 g/L, Hématocrite 57 %, leucocytes 8 G/L, plaquettes 250 G/L<\/p><p>Dans ce contexte clinico-biologique, quelles sont les propositions pouvant être considérées comme vraies ? (2 réponses)<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"Hémoconcentration",
+"Polyglobulie",
+"Trou anionique augmenté",
+"Hypoglycémie",
+"Probable fausse hypercalcémie"
+],
+"ok": [
+0,
+4
+],
+"expl": "<p>Protides, albumine et hématocrite hauts : tout est <b>concentré<\/b>. Le calcium total monte avec l'albumine : fausse hypercalcémie, on corrige ou on dose le calcium ionisé. Trou anionique : 118 − (65 + 45) = 8, normal.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Fausse hypercalcémie = augmentation du calcium total (calcium total = Ca++ ionisé + Ca lié à l'albumine)<\/p><p>L'albumine étant augmentée, la calcémie totale est augmentée (sans modification du calcium ionisé)<\/p><\/details>",
+"retenir": "Albumine haute = <b>calcium corrigé<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Afin de préciser l’origine de l’augmentation du taux plasmatique de bicarbonates plasmatiques, un gaz du sang est effectué :<\/p><p>PH 7.61, PCO2 46 mmHg (5.2 Kpa), PO2 92 mmHg (10 Kpa), Saturation en 02 96 %, [HCO3-] 45 mmol/L<\/p><p>Comment interprétez-vous les résultats des gaz du sang ? (2 réponses vraies)<\/p>",
+"opts": [
+"Alcalose mixte",
+"Acidose respiratoire",
+"Compensation respiratoire partielle",
+"Hypoventilation alvéolaire",
+"Compensation métabolique"
+],
+"ok": [
+2,
+3
+],
+"expl": "<p>pH à 7,61 et bicarbonates à 45 : <b>alcalose métabolique<\/b>. Le poumon retient du CO2 (PCO2 à 46) pour compenser.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>PH &gt; 7.42 = alcalose<\/p><p>|HCO3] &gt; 28 mmol/L = métabolique<\/p><p>PCO2 &gt; 42 mmHg = hypoventilation alvéolaire = compensation respiratoire / partielle (car cette hypoventilation ne permet de corriger la valeur du PH)<\/p><\/details>",
+"retenir": "Alcalose métabolique = on <b>respire moins<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Dans ce contexte clinique, en absence d’anamnèse précise vous suspectez la prise « cachée » de furosemide.<\/p><p>Quels résultats du ionogramme urinaire seraient en faveur de ce diagnostic ? (2 réponses vraies)<\/p>",
+"opts": [
+"[Na] 10 mmol/L",
+"[urée]u 200 mmol/L",
+"[créatinine]u 3 mmol/L",
+"[albuminurie] 450 mg/L",
+"[osmolalité]u 200 mosmol/L"
+],
+"ok": [
+2,
+4
+],
+"expl": "<p>Sous diurétique, le rein ne concentre plus : urines <b>diluées<\/b> (osmolalité basse, créatinine basse) et sodium urinaire haut.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Prise de diurétique =<\/p><p>perte rénale de Na à l'origine d'une déshydratation extracelulaire par perte rénale de Na = [Na]u &gt; 20 mmol/L<\/p><p>défaut de concentration des urines (par abolition du gradient papillaire osmotique) = rapport [urée]u/[urée]p &lt; 10, rapport [créatinine]u/[créatinine]p &lt; 30, pas d'augmentation de l'osmolalité urinaire (ratio [osmolalité]u/[osmolalité]p &lt; 2<\/p><\/details>",
+"retenir": "Diurétique = sodium et <b>chlore urinaires hauts<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Les résultats des examens biologiques urinaires sont les suivants<\/p><p>[Na]u 5 mmol/L, [K]u 20 mmol/L, [Chlore] indosable, [urée] 200 mml/L, [créatinine] 8 mmol/L<\/p><p>En prenant en compte l’ensemble des données cliniques et biologiques, quelle pathologie suspectez-vous en première intention ? (1 mot)<\/p>",
+"kw": [
+[
+"vomi",
+1
+]
+],
+"attendu": "vomissement",
+"expl": "<p>Alcalose, hypokaliémie, déshydratation, et <b>chlore urinaire indosable<\/b> : la perte est digestive haute, donc des <b>vomissements<\/b>. Chez une femme jeune et mince, penser à des vomissements provoqués, avec tact.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Les urines sont concentrées, \"pauvre\" en Na + IRA fonctionnelle = déshydratation extracellulaire par perte rénale de Na (= réponse rénale \"adaptée\") + [chlore]u indosable + alcalose métabolique = vomissement<\/p><\/details>",
+"retenir": "Chlore urinaire <b>nul<\/b> = vomissements."
+},
+{
+"type": "qroc",
+"q": "<p>Dans ce contexte clinique, comment interprétez-vous l’état du volume intracellulaire ?<\/p>",
+"kw": [
+[
+"hyperhydratation intracellulaire",
+1
+],
+[
+"hyperhydratation cellulaire",
+1
+],
+[
+"hyperhydrat",
+0.5
+],
+[
+"augment",
+0.5
+]
+],
+"attendu": "hyperhydratation intracellulaire",
+"expl": "<p>Osmolalité calculée à 242 : <b>hyperhydratation intracellulaire<\/b>, alors que l'extracellulaire est déshydraté. Les deux compartiments se jugent séparément.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Osmolalité plasmatique calculée = [Na]p x 2 + [glucose]p = 118 x 2 +5.6 = 241.6 mosmol/L<\/p><p>&lt; 285 mosmol/L = hypo-osmolalité plasmatique = hyperhydratation intracellulaire<\/p><\/details>",
+"retenir": "Dehors sec, <b>dedans gonflé<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Dans ce contexte clinique, quels signes doivent être recherchés à l’ECG ? (4 bonnes réponses)<\/p>",
+"opts": [
+"Tachycardie sinusale",
+"Extrasystoles auriculaires",
+"Onde U",
+"Onde T symétriques et pointues",
+"Torsade de pointe"
+],
+"ok": [
+0,
+1,
+2,
+4
+],
+"expl": "<p>Potassium à 2,4 : tachycardie, extrasystoles, <b>onde U<\/b>, T aplaties, ST sous-décalé, QT allongé et <b>torsades de pointes<\/b>. T pointues : hyperkaliémie.<\/p>",
+"retenir": "Hypokaliémie = <b>onde U<\/b>, torsades."
+},
+{
+"type": "qroc",
+"q": "<p>Afin d’éviter la survenue d’une myélinolyse centropontine, quelle valeur la natrémie ne doit-elle pas dépasser 24 heures après l’initiation de la prise en charge ? (préciser un nombre entier composé de 3 chiffre ainsi que les unités)<\/p>",
+"kw": [
+[
+"126",
+1
+],
+[
+"128",
+1
+]
+],
+"attendu": "126 mmol/L (au plus 128)",
+"expl": "<p>Pas plus de <b>8 à 10 mmol/L en 24 h<\/b>, soit 126 à 128. Le risque de démyélinisation est majoré par la dénutrition, l'hypokaliémie et l'alcool.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Augmentation maximale de la natrémie à 24h = + 8 à 10 mmol/L<\/p><\/details>",
+"retenir": "<b>+8 à 10 par 24 h<\/b>, pas plus."
+},
+{
+"type": "qru",
+"q": "<p>Quel traitement débutez-vous pendant les 3 premières heures de votre prise en charge ?<\/p>",
+"opts": [
+"Glucosé 5 %",
+"NaCL 0.9 % IV",
+"NaCL 3 % IV",
+"Chlore de potassium 2 g/heure (perfusion IV)",
+"Gluconate de calcium IV"
+],
+"ok": [
+1
+],
+"expl": "<p><b>NaCl 0,9 %<\/b> : il remplit, corrige le chlore et coupe la sécrétion d'ADH. Le potassium s'ajoute vite, mais sans dépasser <b>1,5 g/h<\/b> environ : 2 g/h, c'est trop.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Glucosé 5% = aggrave l'hponatrémie = NON !<\/p><p>NaCl hypertonique (3 %) = en absence signe de gravité secondaire à l'hyponatrémie = pas d'indication = NON !<\/p><p>Supplémentation en KCL = oui - mais ne jamais dépassé 1.5 g/heure<\/p><\/details>",
+"retenir": "Hyponatrémie + hypovolémie = <b>NaCl 0,9 %<\/b>."
+}
+],
+"cours": "<h3>Alcalose métabolique : le chlore urinaire<\/h3><ul><li><b>Bas<\/b> : vomissements, diurétiques arrêtés. <b>Haut<\/b> : diurétiques en cours, hyperaldostéronisme.<\/li><\/ul>"
+},
+{
+"id": "mDP1",
+"titre": "Purpura, arthralgies et bandelette positive chez un homme de 65 ans",
+"items": "Items 193, 261",
+"free": false,
+"intro": "<p>Un homme de 65 ans consulte en raison de l’apparition de lésions cutanées des 2 jambes depuis 15 jours, associées à des douleurs permanentes de la cheville droite et de la main droite dans un contexte d’asthénie.<\/p><p>Il ne présente aucun antécédent médical, ne prend aucun traitement.<\/p><p>A l’examen<\/p><p>poids 78 kg, taille 1.80 m, (perte de 4 kg en 2 mois), PA 135/80 mmHg, fréquence cardiaque 80/min, saturation en O2 98 % en air ambiant. Température 36.5°. Pas de pâleur conjonctivale, pas d'ictère.<\/p><p>Pas de dyspnée, bruits du cœur réguliers, pas de souffle cardiaque.<\/p><p>Purpura pétéchial des 2 membres inférieurs.<\/p><p>Pas de lésion ORL, pas d’hémoptysie. Auscultation pulmonaire normale.<\/p><p>Examens neurologiques, digestifs normaux.<\/p><p>Bandelette urinaire : protéinurie +++, hématurie +++, leucocytes -, nitrite -, cétone -, glucose.<\/p>",
+"qs": [
+{
+"type": "qru",
+"q": "<p>Dans ce contexte clinique, quel syndrome glomérulaire est évoqué en priorité ?<\/p>",
+"opts": [
+"Syndrome néphrotique pur",
+"Syndrome néphritique",
+"Syndrome de glomérulopathie chronique",
+"Syndrome de glomérulonéphrite rapidement progressive",
+"Syndrome urémique et hémolytique"
+],
+"ok": [
+3
+],
+"expl": "<p>Protéinurie et <b>hématurie<\/b> avec atteinte de la peau et des articulations : on redoute une GNRP (glomérulonéphrite rapidement progressive). ⚠️ La créatinine n'est pas donnée ici : c'est elle, si elle monte en jours ou semaines, qui confirme le syndrome.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Une néphropathie glomérulaire est évoqué ici car : protéinurie ++++ (3 g/L) + hématurie<\/p><p>A. Un syndrome néphrotique pur est écarté car : présence d'une hématurie<\/p><p>B. Un syndrome néphritique est écartée car : pas d'HTA<\/p><p>C. Un syndrome de glomérulopathie chronique est écartée car aucun antécédent connu<\/p><p>D. Un syndrome de GNRP est évoqué car : contexte de maladie systémique (peau + articulation + rein) associée à protéinurie / hématurie évoquer une glomérulonéphrite associée<\/p><p>E. Pas de contexte clinique évocateur / à priori pas d'anémie (pas de paleur conjonctivale)<\/p><\/details>",
+"retenir": "Hématurie + signes généraux = <b>créatinine en urgence<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Vous suspectez un syndrome de glomérulonéphrite rapidement progressive s’intégrant dans le cadre d’une maladie systémique.<\/p><p>Dans ce contexte clinique, quelles sont les 2 maladies systémiques que vous évoquez en priorité ?<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"Lupus érythémateux disséminé",
+"Maladie de Goodpasture",
+"Embolie de cristaux de cholestérol",
+"Purpura rhumatoïde",
+"Polyangéite microscopique"
+],
+"ok": [
+3,
+4
+],
+"expl": "<p>Purpura, arthralgies, rein : <b>vasculite à IgA<\/b> et <b>polyangéite microscopique<\/b>. Le lupus touche plutôt la femme jeune, Goodpasture donne poumon et rein sans purpura.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>LED : contexte peu évocateur : sexe (homme) et âge (65 ans)<\/p><p>Goodpasture : pas de point d'appel pulmonaire (pas de dyspnée / pas d'hémoptysie - auscultation pulmonaire normale) et de plus des signes exta-pulmonaire (peau / articulaire) exceptionnelle au cours du syndrome de Goodpasture<\/p><p>Embolies de cristaux de cholestérol : pas de \"terrain à risque\" (pas de facteurs de risque cardiovasculaire - pas de maladie cardiovasculaire), pas de facteurs déclenchant (cathétérisme artériel - chirurgie vasculaire - anticoagulant)<\/p><p>Purpura rhumatoïde : présentation clinique compatible = peau (purpura), arthrite, néphropathie . . . même si vascularite plus rare chez l'adulte<\/p><p>Polyangéite microscopique : âge - présentation clinique hautement compatible<\/p><\/details>",
+"retenir": "Purpura + rein = <b>IgA ou ANCA<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Vous évoquez une polyangéite microscopique.<\/p><p>Quel(s) examen(s) immunologiques permettra(aient) de conforter ce diagnostic ?<\/p>",
+"opts": [
+"Présence d’anticorps anti-DNA",
+"Baisse des fractions du complément",
+"Présence d’anticorps anti-cytoplasme des polynucléaires",
+"Présence d’anticorps anti-membrane glomérulaire",
+"Présence d’anticorps anti-cardiolipine"
+],
+"ok": [
+2
+],
+"expl": "<p><b>ANCA<\/b>. Le complément est normal dans les vascularites à ANCA. Il baisse dans le lupus, la cryoglobulinémie et la glomérulonéphrite post-infectieuse.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Dans un contexte de maladie systémique / interprétation des examens immunologiques :<\/p><p>Baisse du complément = évocateur de : LED (lupus érythémateux disséminé) - vascularite post infectieuse - cryoglobulinémie<\/p><p>Anticorps anti-DNA : LED<\/p><p>ANCA : MPA (polyangéite microscopique) - GPA (granulomatose avec polyangéite)<\/p><p>Ac anti-GBM : Goodpasture<\/p><p>Ac anti-cardiolipine : LED - syndrome des anti-phospholipide<\/p><\/details>",
+"retenir": "C3/C4 bas = <b>lupus, cryo, infection<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Les ANCA (anti-cytoplasme des polynucléaires) sont fortement positifs de type anticorps anti-myélopéroxydase (Ac anti MPO).<\/p><p>Le diagnostic vascularite à ANCA / polyangéite microscopique est retenu.<\/p><p>Dans ce cas, quelles lésions histologiques monteraient la biopsie rénale ?<\/p>",
+"opts": [
+"Une prolifération cellulaire endo-capillaire au sein des glomérules",
+"Une prolifération cellulaire extra-capillaire au sein des glomérules",
+"Une nécrose de la paroi des capillaires glomérulaires",
+"Des dépôts d’IgA dans le mésangium",
+"Des dépôts linéaire d’IgG le long des membranes basales glomérulaires"
+],
+"ok": [
+1,
+2
+],
+"expl": "<p><b>Croissants<\/b> (prolifération extracapillaire) et nécrose des anses, <b>sans dépôts<\/b> : on dit « pauci-immune ». Dépôts linéaires d'IgG : Goodpasture.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Vascularite à ANCA (MPA et GPA) / histologie rénale (glomérules) =<\/p><p>prolifération cellulaire extracapillaire (\"croissants\") +++<\/p><p>nécrose de la paroi des capillaires glomérulaires (inconstant)<\/p><p>pas de prolifération endocapillaire<\/p><p>pas de dépôts d'immunoglobuline ou complément<\/p><\/details>",
+"retenir": "Croissants sans dépôts = <b>ANCA<\/b>."
+}
+],
+"cours": "<h3>GNRP : trois tableaux à l'immunofluorescence<\/h3><ul><li><b>Linéaire<\/b> : anti-membrane basale. <b>Granuleux<\/b> : lupus, IgA, infection. <b>Rien<\/b> : ANCA.<\/li><li>Urgence : biopsie, <b>corticoïdes IV<\/b> et rituximab ou cyclophosphamide.<\/li><\/ul>"
+},
+{
+"id": "mDP2",
+"titre": "Syndrome œdémateux chez une femme de 72 ans",
+"items": "Items 234, 257, 267, 348",
+"free": false,
+"intro": "<p>Une femme de 72 est hospitalisée pour un syndrome œdémateux.<\/p><p>Ses antécédents sont<\/p><p>Un diabète de type 2 depuis 15 ans<\/p><p>Une cardiopathie ischémique : SCA ST+ traitée par angioplastie de l’IVA + stent actif 3 ans plus tôt. Fraction d’éjection du ventricule gauche 45 % (6 mois plus tôt)<\/p><p>Une HTA traitée depuis 10 ans<\/p><p>Au dernier bilan biologique (2 mois plus tôt) : [créatinine]p 70 µmol/L, eDFG 65 ml/ min/1,73 m², ratio [albuminurie]/[créatininurie] 350 mg/g<\/p><p>Son traitement habituel comporte : aspirine 75 mg , statine, ramipril, bisoprolol, metformine, insuline lente<\/p><p>Elle présente depuis 4 semaines, une prise de poids progressive, une dyspnée d’intensité croissante, actuellement stade 4.<\/p>",
+"qs": [
+{
+"type": "qrm",
+"q": "<p>A l’examen clinique, vous recherchez des signes évocateurs d’hyperhydratation extracellulaire en rapport avec une insuffisance cardiaque. Quels sont-ils ?<\/p>",
+"opts": [
+"Œdèmes douloureux des 2 membres inférieurs",
+"Signe du « godet »",
+"Turgescence jugulaire",
+"Œdèmes asymétriques des 2 membres inférieurs",
+"Hépatomégalie douloureuse"
+],
+"ok": [
+1,
+2,
+4
+],
+"expl": "<p>Œdèmes blancs, mous, <b>indolores, symétriques<\/b>, avec godet. Douloureux et asymétriques : phlébite. Turgescence jugulaire et hépatalgie : cœur droit.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>œdème déclive, blanc, mou (signe du godet), indolore<\/p><p>prise de poids<\/p><p>signe de gravité =<\/p><p>œdème généralisé = épanchement des séreuse : épanchement pleural - ascite<\/p><p>hypoxie<\/p><p>turgesence jugulaire / hépatalgie = insuffisance cardiaque droite<\/p><\/details>",
+"retenir": "Godet <b>indolore et symétrique<\/b> = sel."
+},
+{
+"type": "qrm",
+"q": "<p>Les premiers examens biologiques :<\/p><p>Sang : [créatinine] 200 µmol/L, [urée] 25 mmol/L, [Na] 120 mmol/L, [K] 3.6 mmol/L, [HCO3] 30 mmol/L, [Chlore] 100 mmol/L, [protides] 60 g/L, [uricémie] 500 µmol/L, [glycémie] 15 mmol/L, sérum non lactescent.<\/p><p>Urines : résultats en attente<\/p><p>Dans ce contexte clinique, quels éléments biologiques conforteraient le diagnostic de syndrome cardio-rénal ?<\/p>",
+"opts": [
+"Ratio [albuminurie]/[créatininurie] 500 mg/mmol",
+"[Na] 40 mmol/L",
+"Rapport [Na]u/[K]u à 0.5",
+"Fraction excrétée d’urée à 15 %",
+"Fraction excrétée de Na à 0.7 %"
+],
+"ok": [
+2,
+3,
+4
+],
+"expl": "<p>Le rein mal perfusé retient tout : <b>Na/K urinaire sous 1<\/b>, fraction excrétée du sodium sous 1 %, de l'<b>urée sous 35 %<\/b>. Sous diurétique, seule la fraction d'urée reste fiable.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>IRA fonctionnelle = [Na]u &lt; 20 mmol/L, rapport [Na]u/[K]u &lt; 1, rapport [urée]u/ [urée]p &gt; 10, rapport [créatinine]u/[créatinine]p &gt; 30, rapport [urée]p/[créatinine]p &gt; 100, FE Na &lt; 1 %, Fraction excrétée d'urée &lt; 35 %<\/p><\/details>",
+"retenir": "Sous diurétique = <b>FE de l'urée<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Décrire le volume intracellulaire. (2 à 3 mots)<\/p>",
+"kw": [
+[
+"hyperhydratation intracellulaire",
+1
+],
+[
+"hyperhydratation cellulaire",
+1
+],
+[
+"hyperhydrat",
+0.5
+],
+[
+"augment",
+0.5
+]
+],
+"attendu": "hyperhydratation intracellulaire",
+"expl": "<p>Natrémie à 120, osmolalité à 255 : l'eau entre dans les cellules, <b>hyperhydratation intracellulaire<\/b>. La natrémie renseigne sur l'eau des cellules, pas sur le sel du corps.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>osmolalité plasmatique calculé = 255 mosmol/l = basse (&lt; 280 mosmol/L) = hyperhydration intracellulaire<\/p><\/details>",
+"retenir": "Natrémie = <b>intracellulaire<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>L’insuffisance rénale est confirmée de « profil » fonctionnel.<\/p><p>Dans ce contexte clinique, quelle stratégie thérapeutique doit être proposée dans les 24 premières heures pour améliorer notamment la fonction rénale ?<\/p>",
+"opts": [
+"Perfusion de NaCl 0.9 %",
+"Perfusion de glucosé 5 %",
+"Régime restreint en sel",
+"Spironolactone per os",
+"Furosemide IV"
+],
+"ok": [
+2,
+4
+],
+"expl": "<p>Trop d'eau et de sel : <b>furosémide IV<\/b> et régime sans sel, malgré la créatinine haute. Le rein repart quand la congestion diminue. Remplir aggraverait tout.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Hyperhydratation extracellulaire =<\/p><p>régime restreint en sel ++<\/p><p>furosemide IV (car syndrome oedémateux mal toléré / dyspnée stade 4)<\/p><p>Inutiles et dangereux<\/p><p>NaCl IV = aggravé l'hyperhydratation extracellulaire !!<\/p><p>Glucosé = aggravé l'hyponatrémie !!!<\/p><p>spironolactone = traitement au long court / mode d'action pas assez \"rapide\" ou puissant pour induire rapidement une diminution de l'hyperhydratation extracellulaire<\/p><\/details>",
+"retenir": "Cardio-rénal = <b>on vide<\/b>, on ne remplit pas."
+}
+],
+"cours": "<h3>Fonctionnel ou organique ?<\/h3><ul><li><b>Fonctionnel<\/b> : Na urinaire bas, U/P urée > 10, U/P créatinine > 30, Na/K sous 1.<\/li><li>« Fonctionnel » ne veut pas dire « déshydraté » : cœur, foie et néphrose aussi.<\/li><\/ul>"
+},
+{
+"id": "SQI1",
+"titre": "9 questions isolées de néphro-urologie",
+"items": "Items 127, 224, 261, 264, 266, 267",
+"free": true,
+"intro": "<p>9 questions isolées, sans lien entre elles.<\/p>",
+"qs": [
+{
+"type": "qroc",
+"q": "<p>Quel est le mode de transmission génétique le plus fréquent au cours de la polykystose rénale ? (2 mots)<\/p>",
+"kw": [
+[
+"autosomique dominant",
+1
+],
+[
+"dominant",
+0.5
+]
+],
+"attendu": "autosomique dominant",
+"expl": "<p><b>Autosomique dominant<\/b> (PKD1 surtout, PKD2). Un parent atteint transmet une fois sur deux. À chercher en plus : kystes du foie et <b>anévrismes cérébraux<\/b>.<\/p>",
+"retenir": "<span class=\"note\">Item 266<\/span> · PKRAD = <b>dominant<\/b>, un sur deux."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Chez un jeune adulte, quels chiffres de pression artérielle (PA) enregistrés sur une période de 24 heures permettent d’affirmer la présence d’une HTA permanente (3 réponses attendues) ?<\/p>",
+"opts": [
+"PA systolique diurne 140 mmHg",
+"PAS systolique diurne 130 mmHg",
+"PA systolique moyenne sur 24h à 120 mmHg",
+"PA diastolique diurne 89 mmHg",
+"PA diastolique nocturne 80 mmHg"
+],
+"ok": [
+0,
+3,
+4
+],
+"expl": "<p>MAPA : jour <b>135/85<\/b>, nuit <b>120/70<\/b>, 24 h <b>130/80<\/b>. Il suffit d'un des deux chiffres au-dessus.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>HTA (MAPA) si<\/p><p>PA diurne : PAS &gt; 135 mmHg et/ouPAD &gt; 85 mmHg<\/p><p>PA nocturne : PAS &gt; 120 mmHg et/ou PAS &gt; 70 mmHg<\/p><p>PA moyenne : PAS &gt; 130 mmHg et/ouPAD &gt; 80 mmHg<\/p><\/details>",
+"retenir": "<span class=\"note\">Item 224<\/span> · Jour 135/85, <b>nuit 120/70<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Un homme de 45 ans originaire de Cote d’Ivoire consulte pour des céphalées tenaces, un flou visuel depuis 24 heures ainsi qu’une dyspnée à 2 étages depuis 1 semaine.<\/p><p>Sa pression artérielle est à 180/120 mmHg.<\/p><p>Comment définissez-vous cette situation clinique ? (2 mots)<\/p>",
+"kw": [
+[
+"urgence hypertensive",
+1
+],
+[
+"maligne",
+1
+],
+[
+"hypertensi",
+0.5
+]
+],
+"attendu": "urgence hypertensive",
+"expl": "<p>Pression très haute <b>et organe qui souffre<\/b> (œil, cerveau, cœur, rein) : urgence hypertensive. Hospitalisation, traitement IV, baisse de 20 à 25 % dans les premières heures. Fond d'œil et recherche de microangiopathie thrombotique.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>HTA (habituellement PAD &gt; 120 ou 130 mmHg) + au moins 1 atteinte d'organe (oeil et/ou SNC et/ou coeur et/ou rein et/ou MAT biologique) = \"urgence\" hypertensive = traitement en urgence + hospitalisation<\/p><p>Oeil (signe de gravité) : œdème papillaire bilatérale ou hémorragie rétinienne et/ou exsudat cotonneux<\/p><\/details>",
+"retenir": "<span class=\"note\">Item 224<\/span> · Le chiffre ne suffit pas : il faut un <b>organe<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Un homme de 70 ans présente<\/p><p>une dysurie depuis 6 mois<\/p><p>une incontinence urinaire depuis 15 jours<\/p><p>à l’examen clinique présence d’un globe vésical<\/p><p>au toucher rectal, la prostate est augmentée de volume, régulière, indolore, symétrique<\/p><p>Biologiquement<\/p><p>Sang : [créatinine] 650 µmol/L, [urée] 40 mmol/L, [Na] 138 mmol/L, [K] 5.2 mmol/L, [chlore] 100 mmol/L, [bicarbonates] 18 mmol/L, [protides] 71 g/L<\/p><p>Échographie rénale et vésicale : 2 reins de 12 cm (photo)<\/p><p>Quel traitement proposez-vous en 1ière intention ?<\/p>",
+"opts": [
+"Hémodialyse en urgence",
+"Résection trans-urétrale de prostate",
+"Néphrostomie per-cutanée bilatérale",
+"Sonde urinaire",
+"Cathéter sus pubien"
+],
+"ok": [
+3
+],
+"expl": "<p>Globe et insuffisance rénale : on <b>draine<\/b> par sonde urinaire. Le cathéter sus-pubien vient si la sonde échoue ou est contre-indiquée. Attention au <b>syndrome de levée d'obstacle<\/b>.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>En urgence (globe) = drainage des urines par sonde urinaires (car globe)<\/p><p>KT sus pubien si échec de la sonde urinaire ou situation particulière (fracture du bassin avec doute sur \"plaie\" de l'uretère)<\/p><p>Hémodialyse en urgence / indications :<\/p><p>OAP hypoxique résistant au traitement médical<\/p><p>hyperkaliémie \"menaçante\" (signe ECG / kaliémie \"habituellement\" &gt; 6.5 mmol/L) non contrôlée médicalement<\/p><p>acidose métabolique \"sévère\" (PH &gt; 7.20 ou &gt; 7.10 selon les colléges .. )<\/p><\/details>",
+"retenir": "<span class=\"note\">Item 127<\/span> · Globe = <b>sonde<\/b>, puis compenser la diurèse."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Chez un homme de 30 ans présentant une HTA essentielle grade 2 sans complication, persistante après 6 mois de règles hygiéno-diététiques bien suivies, quels traitements pouvez-vous proposer en 1ière intention ?<\/p><p><b>3 réponses attendues.<\/b><\/p>",
+"opts": [
+"Ramipril",
+"Atenolol",
+"Amlodipine",
+"Losartan",
+"Spironolactone"
+],
+"ok": [
+0,
+2,
+3
+],
+"expl": "<p>IEC, sartan, inhibiteur calcique, thiazidique. Le bêta-bloquant n'est plus en première ligne et la spironolactone vient en quatrième.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>HTA essentielle sans complications (HAS)= 4 classes thérapeutiques possibles en 1ière intention<\/p><p>IEC<\/p><p>ARA 2 / Sartan<\/p><p>Inhibiteurs calciques<\/p><p>Thiazidique<\/p><\/details>",
+"retenir": "<span class=\"note\">Item 224<\/span> · HTA simple = <b>4 classes<\/b>, pas de bêta-bloquant."
+},
+{
+"type": "qrm",
+"q": "<p>Dans quelles circonstances est le plus souvent observée une hypernatrémie ?<\/p>",
+"opts": [
+"Sujet en coma présentant une fièvre à 39°",
+"Nourrisson présentant une diarrhée aiguë sans fièvre",
+"Traitement au long court par hydrochlorothiazide",
+"Traitement au long court par lithium",
+"Traitement au long court par inhibiteurs de la pompe à proton"
+],
+"ok": [
+0,
+3
+],
+"expl": "<p>L'hypernatrémie, c'est un manque d'<b>eau<\/b> chez quelqu'un qui ne peut pas boire (coma, fièvre), ou un diabète insipide, par exemple sous <b>lithium<\/b>. Les thiazidiques donnent une hyponatrémie.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>L'hypernatrémie s'observe<\/p><p>dans toute situation avec augmentation des pertes hydriques (cutanée le + souvent / fièvre ++++) sans possibilité d'exprimer sa soif (coma / personne âgé) ou dans l'incapacité de se faire comprendre (nourrisson)<\/p><p>dans toute situation d'augmentation des pertes urinaires d'eau \"libre\" (défaut de concentration des urines) = diabète insipide central = déficit de synthèse d'ADH = pathologie du SNC<\/p><p>néphrogénique = insensibilité à l'ADH = soit acquis (lithium) soit plus rarement congénital (mutation du récepteur de l'ADH)<\/p><\/details>",
+"retenir": "<span class=\"note\">Item 267<\/span> · Lithium = <b>diabète insipide néphrogénique<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRPL",
+"q": "<p>Chez un homme de 75 ans adressé pour une insuffisance rénale aigue KDIGO 3, quels éléments orienteraient vers une insuffisance rénale aiguë glomérulaire (syndrome de glomérulonéphrite rapidement progressive) (7 éléments)<\/p><p><b>7 réponses attendues.<\/b><\/p>",
+"opts": [
+"Ratio protéinurie/créatininurie 250 mg/mmol",
+"Ratio albuminurie/créatininurie 200 mg/g",
+"Hématurie 5 000 /mm3",
+"Hématurie macroscopique",
+"[Urée]p 40 mmol/L",
+"Purpura pétéchial des 2 jambes",
+"Arthrites des 2 chevilles",
+"Épistaxis",
+"Hémoptysie",
+"Vomissements",
+"Parotidomégalie",
+"Splénomégalie",
+"Ictère conjonctival"
+],
+"ok": [
+0,
+2,
+3,
+5,
+6,
+7,
+8
+],
+"expl": "<p>Protéinurie faite d'<b>albumine<\/b>, hématurie, et signes extra-rénaux : purpura, arthrites, épistaxis, <b>hémoptysie<\/b> (syndrome pneumo-rénal).<\/p>",
+"retenir": "<span class=\"note\">Item 261<\/span> · Rein + poumon = <b>urgence vitale<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Un homme de 55 ans présente :<\/p><p>un diabète de type 2 depuis 12 ans<\/p><p>une insuffisance rénale chronique stade 3b (eDFG 40 ml/min/1,73 m²), A2 (ratio albuminurie/créatininurie 200 mg/g)<\/p><p>une HTA grade 2<\/p><p>Parmi les traitements suivants, quels sont ceux à proposer en 1ière intention pour ralentir la progression de la maladie rénale ?<\/p><p><b>3 réponses attendues.<\/b><\/p>",
+"opts": [
+"Amlodipine",
+"Irbesartan",
+"Furosemide",
+"Gliflozine",
+"Enalapril"
+],
+"ok": [
+1,
+3,
+4
+],
+"expl": "<p>Ralentir la maladie rénale : bloquer le système rénine par <b>IEC ou sartan<\/b> et ajouter une <b>gliflozine<\/b>. ⚠️ Deux bonnes réponses sont un IEC et un sartan : on choisit <b>l'un ou l'autre<\/b>, jamais les deux ensemble.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Les traitements pharmacologiques ayant fait leur preuve pour ralentir la progression de la maladie rénale chronique (HAS) sont<\/p><p>IEC ou ARA<\/p><p>I.SGLT2 (gliflosine)<\/p><\/details>",
+"retenir": "<span class=\"note\">Item 264<\/span> · IEC <b>OU<\/b> sartan, + gliflozine."
+},
+{
+"type": "qrm",
+"q": "<p>Quel(s) traitement(s) anti-hypertenseur(s) peut/peuvent être utilisé(s) chez une femme enceinte à 33 semaines d’aménorrhée présentant une prééclampsie sans critère de gravité fœtale ou maternelle ?<\/p>",
+"opts": [
+"Furosemide",
+"Thiazidique",
+"Inhibiteur calcique",
+"Inhibiteurs de l’enzyme de conversion",
+"Antagonistes des récepteurs de l’angiotensine 2"
+],
+"ok": [
+2
+],
+"expl": "<p>Grossesse : <b>labétalol, nicardipine ou nifédipine, alphaméthyldopa<\/b>. IEC et sartans sont interdits, diurétiques déconseillés.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Les seuls autorisés (3ième trimestre) sont : inhibiteur calcique - alphamethydopa - labétolol<\/p><p>Les interdits : IEC - ARA 2 (risque d'insuffisance rénale aigue néonatale)<\/p><p>Les fortement déconseillés : diurétiques<\/p><\/details>",
+"retenir": "<span class=\"note\">Item 224<\/span> · Grossesse = <b>jamais d'IEC ni de sartan<\/b>."
+}
+],
+"cours": "<ul><li>Hyperkaliémie avec signes à l'ECG : <b>calcium IV<\/b> d'abord, puis insuline-glucose et bêta-2 mimétiques.<\/li><\/ul>"
+},
+{
+"id": "SQI2",
+"titre": "6 questions isolées de néphro-urologie",
+"items": "Items 201, 211, 247, 262, 265, 268",
+"free": true,
+"intro": "<p>6 questions isolées, sans lien entre elles.<\/p>",
+"qs": [
+{
+"type": "qru",
+"q": "<p>Un homme de 40 ans, né et ayant vécu en Haïti, est adressé pour une insuffisance rénale aiguë KDIGO 2.<\/p><p>Il ne présente aucun antécédent, ne prend aucun traitement.<\/p><p>A l’examen : Poids 70 kg, taille 1.60 m, PA 130/80 mmHg, fréquence cardiaque 80 /min, apyrétique, saturation 02 en air ambiant 96 %. Conscience normale.<\/p><p>Paralysie faciale périphérique gauche, parotidomégalie bilatérale.<\/p><p>Biologie<\/p><p>Sang<\/p><p>[créatinine]p 200 µmol/L, [urée] 15 mmol/L, [Na] 138 mmol/L, [K] 4 mmol/L, [Chlore] 110 mmol/L, [HCO3-] 22 mmol/L, [glucose] 5.6 mmol/L, [protides] 70 g/L, [calcium] 2.7 mmol/L<\/p><p>NFS : Hb 140 g/L, Hématocrite 57 %, leucocytes 8 G/L, plaquettes 250 G/L<\/p><p>Urines<\/p><p>[Na]u 60 mmol/L, [K]u 40 mmol/L, [urée] 100 mml/L, [créatinine] 5 mmol/L, [protéinurie] 0.5 g/L, leucocytes 50 000 /ml, hématie 5 000 /ml<\/p><p>Echographie<\/p><p>2 reins de taille normales. Pas de lithiase, pas de dilatation des cavités pyélocalcicielles.<\/p><p>Quelle est la cause la plus probable de l’insuffisance rénale aiguë ?<\/p>",
+"opts": [
+"Insuffisance aiguë fonctionnelle",
+"Glomérulonéphrite rapidement progressive",
+"Néphrite tubulo-interstitielle aiguë",
+"Embolie de cristaux de cholestérol",
+"Insuffisance rénale aiguë obstructive"
+],
+"ok": [
+2
+],
+"expl": "<p>Leucocyturie, peu de protéinurie, reins normaux : néphrite <b>interstitielle<\/b>. Parotides gonflées, paralysie faciale et calcium haut : c'est une <b>sarcoïdose<\/b> (syndrome de Heerfordt).<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>1/ Le ionogramme urinaire = écarte une IRA fonctionnelle (A)<\/p><p>2/ L'absence de protéinurie significative = écarte une glomérulopathie (B)<\/p><p>3/ Embolies de cholestérol = l'absence de terrain à risque (haut risque cardiovasculaire) - de de facteurs favorisants - et la présentation clinique ne plaident pas en faveur de ce diagnostic.<\/p><p>4/ L'échographie rénale écarte une IRA obstructive<\/p><p>5/ L'association : IRA organique, leucocyturie, signes extranéphrologiques (parotidomégalie / PF), absence d'uropathie, de protéinurie = oriente vers le diagnostic de néphropathie tubulo-interstielle aigue (possible sarcoidose compte tenu des signes extranéphrologues + origine ethnique)<\/p><\/details>",
+"retenir": "<span class=\"note\">Item 262<\/span> · Parotides + VII + calcium = <b>sarcoïdose<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Quelle est la 1ière cause de syndrome néphrotique chez l’adulte en France en 2026 ?<\/p>",
+"opts": [
+"Lésion glomérulaire minime idiopathique",
+"Amylose AL",
+"Néphropathie diabétique",
+"Glomérulonéphrite extramembraneuse",
+"Glomérulopathie primitive à dépôts mésangiaux igA"
+],
+"ok": [
+2
+],
+"expl": "<p>Toutes causes confondues : le <b>diabète<\/b>. Parmi les formes primitives : extramembraneuse chez l'adulte, lésions minimes chez l'enfant.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>A-Lésion glomérulaire minime = 1ière cause de syndrome néphrotique primitif chez l'enfant<\/p><p>B- Amylose AL = syndrome néphrotique secondaire (MGUS - myélome - LLC . . ) rare chez l'adulte<\/p><p>C- Néphropathie diabétique = 1ière cause de syndrome néphrotique +++ de l'adulte (en raison notamment de la prévalence du diabète en France et de la fréquence dans ce contexte de la néphropathie)<\/p><p>D- Glomérulonéphrite extramembraneuse (GEM) = 1ière cause de syndrome néphrotique primitif chez l'adulte<\/p><p>E- Glomérulopathie primitive à dépots mésangiaux d'IgA = 1ière cause de glomérulopathie chronique primitive de l'adulte (exceptionnellement cause de syndrome néphrotique &lt; 5%)<\/p><\/details>",
+"retenir": "<span class=\"note\">Item 259<\/span> · Adulte = <b>diabète<\/b>, enfant = lésions minimes."
+},
+{
+"type": "qroc",
+"q": "<p>Quelle est la 1ière cause d’hypercalcémie en France ? (2 mots)<\/p>",
+"kw": [
+[
+"hyperparathyroidie",
+1
+]
+],
+"attendu": "hyperparathyroidie primitive",
+"expl": "<p><b>Hyperparathyroïdie primaire<\/b> en ville, cancer à l'hôpital. La PTH fait le tri.<\/p>",
+"retenir": "<span class=\"note\">Item 268<\/span> · Calcium haut = <b>PTH<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Une femme de 55 ans présente<\/p><p>une insuffisance rénale chronique stade 4 (eDFG 28 ml/min/1,73 m²)<\/p><p>un diabète de type 2<\/p><p>une HTA<\/p><p>Chez cette patiente, parmi les traitements hypoglycémiants suivants, quels sont les 3 pouvant être prescrits ?<\/p><p><b>3 réponses attendues.<\/b><\/p>",
+"opts": [
+"Glinide",
+"Sulfamides hypoglycémiant",
+"Analogue du GLP1",
+"Metformine",
+"Insuline lente"
+],
+"ok": [
+0,
+2,
+4
+],
+"expl": "<p>Sous 30 mL/min : ni <b>metformine<\/b> (acidose lactique) ni <b>sulfamide<\/b> (hypoglycémie). Restent répaglinide, analogue du GLP-1, insuline.<\/p>",
+"retenir": "<span class=\"note\">Item 247<\/span> · DFG sous 30 = <b>stop metformine<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Un homme de 25 ans présente un premier épisode de colique néphrétique.<\/p><p>Dans ce contexte, quelles situations (3 bonnes réponses) imposeraient une prise en charge chirurgicale en urgence ?<\/p>",
+"opts": [
+"Douleur résistante aux antalgiques de classe 3",
+"Anurie sur rein unique congénital",
+"Fièvre",
+"Hématurie macroscopique",
+"Brulures mictionnelles"
+],
+"ok": [
+0,
+1,
+2
+],
+"expl": "<p>Colique compliquée : <b>fièvre, anurie, hyperalgie<\/b> résistante. On draine en urgence par sonde JJ ou néphrostomie. L'hématurie est banale.<\/p>",
+"retenir": "<span class=\"note\">Item 265<\/span> · Fièvre + calcul = <b>drainer cette nuit<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Un homme de 45 ans en état de mort encéphalique suite à un traumatisme crânien (Accident de la Voie Publique) est maintenu en vie grâce aux moyens de la réanimation.<\/p><p>Un prélèvement multi-organe est discuté.<\/p><p>Quelle est la bonne réponse ? (1 réponse)<\/p>",
+"opts": [
+"Vérifier l’absence d’opposition du donneur sur la liste nationale du refus",
+"En absence de refus sur la liste nationale, le prélèvement peut être systématiquement effectué",
+"En absence de refus sur la liste nationale, les médecins doivent vérifier l’absence d’opposition de la famille",
+"Il peut être proposé de rémunérer financièrement les ayants droits du défunt si le prélèvement est effectué",
+"En cas de prélèvement les proches connaitront le nom des personnes ayant bénéficié d’une greffe"
+],
+"ok": [
+0
+],
+"expl": "<p>On consulte le <b>registre national des refus<\/b>, puis on interroge les proches sur ce que le <b>défunt<\/b> souhaitait, pas sur leur propre avis. Gratuité et anonymat.<\/p>",
+"retenir": "<span class=\"note\">Item 201<\/span> · C'est l'opposition du <b>défunt<\/b> qui compte."
+}
+],
+"cours": "<ul><li>Consentement présumé, gratuité, anonymat : les trois principes du don d'organes.<\/li><\/ul>"
+}
+]
+};
+
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const L="ABCDEFGHIJKLMNOPQRST";
+const KEY="annale-nephro-juil26-v1";
+const TOTAL=60*60;
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE8.4, rattrapage de juillet 2026) ; explications et points à retenir rédigés à partir de LiSA et des Collèges de néphrologie et d'urologie";
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
+let S=null,tick=null,paused=false;
+function fresh(mode){return{pos:0,ans:{},left:TOTAL,el:0,done:false,override:{},mode:mode||"exam"}}
+const TRAIN=()=>S&&S.mode==="train";
+function img(k,alt){return IMGS[k]?`<img src="${IMGS[k]}" alt="${alt||''}" data-zoom>`:""}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fmt(t){t=Math.max(0,t|0);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+function show(id){["vStart","vExam","vRes","vCorr"].forEach(v=>$("#"+v).hidden=v!==id);window.scrollTo(0,0);if(id!=="vExam"){$("#timer").hidden=true;$("#btnPause").hidden=true;$("#modePill").hidden=true}}
+function antibio(){const r=[["Amoxicilline","S"],["Imipénème","S"],["Gentamicine","S"],["Vancomycine","S"],["Cotrimoxazole","R"],["Teicoplanine","S"],["Linézolide","S"],["Lévofloxacine","R"],["Nitrofurantoïne","R"]];
+ return `<div class="tblwrap"><table class="abg"><tr><td colspan="2"><b>ECBU</b> · urines 2e jet</td></tr><tr><td>Hématies</td><td>50/mm³</td></tr><tr><td>Cellules épithéliales</td><td>absence</td></tr><tr><td>Leucocytes</td><td>150/mm³</td></tr><tr><td>CGP en courtes chaînettes</td><td>quelques</td></tr><tr><td>Culture : <i>Enterococcus faecalis</i></td><td>10⁵/mL</td></tr><tr><td colspan="2"><b>Antibiogramme</b></td></tr>${r.map(([a,b])=>`<tr><td>${a}</td><td class="${b}">${b}</td></tr>`).join("")}</table></div>`}
+const TYPE=q=>q.label||{qrm:"QRM",qru:"QRU",qroc:"QROC",qzone:"QZONE",info:"Neutralisée",tcs:"TCS",self:"Image"}[q.type]||q.type;
+
+/* accueil */
+$("#dpList").innerHTML=EXAM.dps.map((dp,d)=>`<li data-jd="${d}" title="Commencer par ce dossier"><span class="id">${dp.id}</span><span>${dp.titre}</span><span class="n">${dp.qs.length} Q</span></li>`).join("");
+const saved=store.get();
+if(saved&&!saved.done&&Object.keys(saved.ans).length){$("#btnResume").hidden=false;$("#btnResume").textContent="Reprendre ("+(saved.mode==="train"?"entraînement":"examen")+", "+Object.keys(saved.ans).length+"/"+Q.length+")"}
+if(saved&&saved.done){$("#btnResume").hidden=false;$("#btnResume").textContent="Voir mes derniers résultats"}
+$("#btnExam").onclick=()=>{S=fresh("exam");store.set(S);startExam()};
+$("#btnTrain").onclick=()=>{S=fresh("train");store.set(S);startExam()};
+$("#btnResume").onclick=()=>{S=saved;S.mode=S.mode||"exam";if(S.el==null)S.el=0;if(S.done)results();else startExam()};
+$("#btnDirect").onclick=()=>{S=S||saved||fresh();openCorr(0)};
+
+/* épreuve */
+function steps(){const el=$("#steps");if(!S||$("#vExam").hidden){el.innerHTML="";return}
+ const cur=Q[S.pos]?Q[S.pos].d:-1;
+ el.innerHTML=EXAM.dps.map((dp,d)=>{const qs=Q.filter(x=>x.d===d);const done=qs.every(x=>S.ans[x.d+"-"+x.i]!==undefined);return `<span data-jd="${d}" style="cursor:pointer" title="Aller à ${esc(dp.titre)}" class="${d===cur?'on':done?'done':''}">${dp.id}</span>`}).join("")}
+function startExam(){show("vExam");$("#timer").hidden=false;$("#btnPause").hidden=false;$("#modePill").hidden=false;$("#modePill").textContent=TRAIN()?"Entraînement":"Examen";$("#timer").classList.toggle("sw",TRAIN());paused=false;$("#btnPause").textContent="Pause";setBlur(false);renderQ();runTimer()}
+function runTimer(){clearInterval(tick);tick=setInterval(()=>{if(paused||!S||S.done||$("#vExam").hidden)return;if(TRAIN()){S.el++}else{S.left--}drawTimer();if((S.el+S.left)%5===0)store.set(S);if(!TRAIN()&&S.left<=0)finish()},1000);drawTimer()}
+function drawTimer(){const t=$("#timer");if(TRAIN()){t.textContent="⏱ "+fmt(S.el);t.classList.remove("low");t.title="Temps passé (indicatif)"}else{t.textContent=fmt(S.left);t.classList.toggle("low",S.left<=300);t.title="Temps restant"}}
+function setBlur(b){$("#qpanel").style.filter=b?"blur(7px)":"";$("#enonce").style.filter=b?"blur(7px)":""}
+$("#btnPause").onclick=()=>{paused=!paused;$("#btnPause").textContent=paused?"Reprendre":"Pause";setBlur(paused)};
+
+function enonceHTML(d,upto){const dp=EXAM.dps[d];let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items||""}</div>${dp.intro||""}`;
+ if(dp.introImg)h+=`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`;
+ dp.qs.forEach((q,i)=>{if(i<upto&&q.ctx){h+=`<div class="add"><div class="note">Ajouté en Q${i+1}</div>${q.ctx}${q.img?`<div class="imgs">${q.img.map(k=>img(k)).join("")}</div>`:""}${q.table==="antibio"?antibio():""}</div>`}});return h}
+function isFree(dp){return dp.free||/^(QI|SQI|TCS)/.test(dp.id)}
+function opened(n){if(n>=Q.length)return false;const {d,i,dp}=Q[n];if(isFree(dp))return true;for(let k=0;k<i;k++){if(S.ans[d+"-"+k]===undefined)return false}return true}
+function gcls(g){return g===1?"g1":g===0?"g0":"gp"}
+function navHTML(){return `<div class="qnav">`+EXAM.dps.map((dp,d)=>`<div class="qnav-dp"><span class="qnav-id">${dp.id}${isFree(dp)?"":" 🔒"}</span>`+Q.map((x,n)=>({x,n})).filter(o=>o.x.d===d).map(({x,n})=>{const k=x.d+"-"+x.i;const done=S.ans[k]!==undefined;const ok=opened(n);const c=done?(TRAIN()?" "+gcls(grade(x.d,x.i)):" done"):"";return `<button class="qn${n===S.pos?" cur":""}${c}" data-n="${n}" ${ok?"":"disabled"} title="${ok?"Question "+(x.i+1):"Valide d'abord les questions précédentes du dossier"}">${x.i+1}</button>`}).join("")+`</div>`).join("")+`</div>`}
+function renderQ(){
+ if(S.pos>=Q.length)S.pos=Q.length-1;
+ const {d,i,q,dp}=Q[S.pos];steps();
+ const k=d+"-"+i,prev=S.ans[k],answered=prev!==undefined,free=isFree(dp),locked=answered&&(!free||TRAIN());
+ $("#enonce").innerHTML=enonceHTML(d,i);
+ let h=navHTML();
+ h+=`<div class="qhead"><span class="qnum">${dp.id} · Q${i+1}/${dp.qs.length}</span><span class="tag">${TYPE(q)}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}<span class="spacer"></span><span class="note">${S.pos+1} / ${Q.length}</span></div>`;
+ if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+ if(q.img&&q.type!=="qzone"&&q.type!=="self")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+ if(q.table==="antibio")h+=antibio();
+ h+=`<div class="qtext">${q.q}</div>`;
+ const pa=Array.isArray(prev)?prev:[];
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const t=q.type==="qrm"?"checkbox":"radio";
+  h+=`<ul class="opts">${q.opts.map((o,j)=>`<li class="opt"><label for="o${j}"><input type="${t}" name="opt" id="o${j}" value="${j}" ${pa.includes(j)?"checked":""} ${locked?"disabled":""}><span class="L">${L[j]}</span><span class="ot">${o}</span></label></li>`).join("")}</ul>`}
+ else if(q.type==="qroc"){h+=`<div class="qroc"><label class="note" for="qroc">Réponse courte (quelques mots)</label><input id="qroc" autocomplete="off" placeholder="Ta réponse" value="${answered&&prev?esc(prev):""}" ${locked?"disabled":""}></div>`}
+ else if(q.type==="self"){h+=`<p class="note">Question d'image : l'image est donnée en correction. Réfléchis à ta réponse, puis valide ; tu t'auto-noteras en correction.</p>`}
+ else if(q.type==="info"){h+=`<p class="note">Question neutralisée à l'épreuve : valide pour continuer (1 point pour tous).</p>`}
+ if(TRAIN()&&answered){h+=`<div class="inline-corr">${verdict(d,i)}${cqBody(d,i,true)}</div>`}
+ else if(locked)h+=`<p class="lockmsg">🔒 Réponse validée : dans un dossier progressif, elle n'est plus modifiable. Tu peux la relire.</p>`;
+ else if(answered&&free)h+=`<p class="savedmsg">✓ Réponse enregistrée. Tu peux la modifier jusqu'à la fin de l'épreuve.</p>`;
+ else if(!free&&!TRAIN())h+=`<p class="note" style="margin:16px 0 0">Dossier progressif : une fois validée, la réponse ne pourra plus être modifiée.</p>`;
+ const nAns=Object.keys(S.ans).length;
+ const nextOk=S.pos<Q.length-1&&opened(S.pos+1);
+ const valLabel=TRAIN()?"Valider et voir la correction":answered?"Enregistrer la modification":"Valider";
+ h+=`<div class="actions"><button class="btn" id="bPrev" ${S.pos===0?"disabled":""}>◀ Précédente</button>${locked?"":`<button class="btn primary" id="btnVal">${valLabel}</button>`}<button class="btn${locked&&TRAIN()?" primary":""}" id="bNext" ${nextOk?"":"disabled"}>Suivante ▶</button><span class="spacer"></span><button class="btn ghost" id="bEnd">Terminer (${nAns}/${Q.length})</button></div>`;
+ h+=`<div class="confirm" id="conf" hidden><span id="confTxt"></span><button class="btn primary small" id="ok">Confirmer</button><button class="btn small" id="no">Annuler</button></div>`;
+ $("#qpanel").innerHTML=h;
+ $("#qpanel").querySelectorAll(".qn").forEach(b=>b.onclick=()=>go(+b.dataset.n));
+ $("#bPrev").onclick=()=>go(S.pos-1);
+ $("#bNext").onclick=()=>go(S.pos+1);
+ $("#bEnd").onclick=()=>{const left=Q.length-Object.keys(S.ans).length;ask((left?left+" question(s) sans réponse. ":"")+"Rendre la copie et voir la note ?",finish)};
+ $("#qpanel").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);renderQ()});
+ if(locked)return;
+ let a=null,empty=true;
+ const read=()=>{if(q.type==="qrm")a=[...document.querySelectorAll("input[name=opt]:checked")].map(x=>+x.value);
+  else if(q.type==="qru"||q.type==="tcs"){const c=document.querySelector("input[name=opt]:checked");a=c?[+c.value]:[]}
+  else if(q.type==="qroc")a=$("#qroc").value.trim();
+  else a=true;
+  empty=(Array.isArray(a)&&!a.length)||a===""||a==null};
+ const save=()=>{S.ans[k]=empty?null:a;if(!TRAIN()&&S.pos<Q.length-1&&opened(S.pos+1))S.pos++;store.set(S);renderQ();if(!TRAIN())window.scrollTo(0,0);else{const c=document.querySelector(".inline-corr");if(c)c.scrollIntoView({behavior:"smooth",block:"start"})}};
+ $("#btnVal").onclick=()=>{read();
+  if(TRAIN()){if(empty){ask("Aucune réponse cochée : la question vaudra 0. Voir quand même la correction ?",save)}else save();return}
+  if(free){save();return}
+  ask((empty?"Aucune réponse : la question vaudra 0. ":"")+"Réponse définitive (non modifiable ensuite) ?",save)};
+ const qr=$("#qroc");if(qr)qr.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#btnVal").click()}});
+}
+function ask(txt,fn){const box=$("#conf"),v=$("#btnVal");$("#confTxt").textContent=txt;box.hidden=false;if(v)v.hidden=true;$("#ok").onclick=()=>{box.hidden=true;fn()};$("#no").onclick=()=>{box.hidden=true;if(v)v.hidden=false};$("#ok").focus()}
+function go(n){if(n<0||n>=Q.length||!opened(n))return;S.pos=n;store.set(S);renderQ();window.scrollTo(0,0)}
+function jumpDp(d){const n=Q.findIndex(x=>x.d===d);if(n<0)return;let m=n;while(m+1<Q.length&&Q[m+1].d===d&&S.ans[Q[m].d+"-"+Q[m].i]!==undefined)m++;S.pos=m;store.set(S);if($("#vExam").hidden)startExam();else{renderQ();window.scrollTo(0,0)}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-jd]");if(!t)return;if(!S||S.done){S=fresh("exam");store.set(S)}jumpDp(+t.dataset.jd)});
+
+/* notation */
+function inPoly(x,y,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function grade(d,i){const q=EXAM.dps[d].qs[i];let a=S.ans[d+"-"+i];const k=d+"-"+i;
+ if(S.override&&S.override[k]!==undefined)return S.override[k];
+ if(q.type==="info")return 1;
+ if(a==null)return 0;
+ if(q.type==="qru")return a.length===1&&a[0]===q.ok[0]?1:0;
+ if(q.type==="tcs")return a.length===1?(q.w[a[0]]||0):0;
+ if(q.type==="qrm"){if(q.neut)a=a.filter(x=>!q.neut.includes(x));if(!a.length)return 0;
+  if((q.inacc||[]).some(x=>a.includes(x)))return 0;
+  if((q.indisp||[]).some(x=>!a.includes(x)))return 0;
+  if(/QRP/i.test((q.label||'')+' '+(q.tag||''))||q.qrp||q.opts.length>5){const g=a.filter(x=>q.ok.includes(x)).length;return Math.max(0,g/q.ok.length)}
+  let n=0;for(let k2=0;k2<q.opts.length;k2++){if(a.includes(k2)!==q.ok.includes(k2))n++}
+  return n===0?1:n===1?.5:n===2?.2:0}
+ if(q.type==="self")return 0;
+ if(q.type==="qroc"){const s=norm(a);if(q.kw){let m=0;q.kw.forEach(([kk,v])=>{if(s.includes(norm(kk)))m=Math.max(m,v)});return m}return (q.keys||[]).some(kk=>s.includes(norm(kk)))?1:0}
+ if(q.type==="qzone"){return a&&inPoly(a.x*q.zoneW,a.y*q.zoneH,q.zone)?1:0}
+ return 0}
+function f1(x){return (Math.round(x*100)/100).toString().replace(".",",")}
+function verdict(d,i){const g=grade(d,i);const t=g===1?"✓ Bonne réponse":g===0?"✗ Réponse fausse":"≈ Réponse partielle";return `<div class="verdict"><span class="pts ${g===1?'s1':g===0?'s0':'sp'}" style="margin:0">${f1(g)} pt</span>${t}</div>`}
+
+function finish(){clearInterval(tick);S.done=true;store.set(S);results()}
+function results(){show("vRes");let tot=0,max=Q.filter(x=>!x.q.skip).length;const byDp=EXAM.dps.map(()=>[0,0]),byR={A:[0,0],B:[0,0]};
+ Q.forEach(({d,i,q})=>{const g=grade(d,i);tot+=g;byDp[d][0]+=g;byDp[d][1]++;if(q.rang&&byR[q.rang]){byR[q.rang][0]+=g;byR[q.rang][1]++}});
+ $("#sBig").innerHTML=`${f1(tot/max*20)}<small> / 20</small>`;
+ try{localStorage.setItem("annD2score:"+KEY,JSON.stringify({s:Math.round(tot/max*200)/10,m:S.mode,d:Date.now()}))}catch(e){}
+ const used=S.mode==="train"?S.el:TOTAL-S.left;
+ $("#sSub").textContent=`${f1(tot)} points sur ${max} · ${S.mode==="train"?"mode entraînement":"mode examen"} · temps ${fmt(used)}`;
+ $("#sBars").innerHTML=EXAM.dps.map((dp,d)=>`<div class="barrow"><span class="mono">${dp.id}</span><div class="track"><div class="fill" style="width:${byDp[d][0]/byDp[d][1]*100}%"></div></div><span class="v">${f1(byDp[d][0])}/${byDp[d][1]}</span></div>`).join("")+
+  ["A","B"].filter(r=>byR[r][1]).map(r=>`<div class="barrow"><span><span class="rk ${r.toLowerCase()}">${r}</span></span><div class="track"><div class="fill" style="width:${byR[r][0]/byR[r][1]*100}%;background:var(--rk${r})"></div></div><span class="v">${f1(byR[r][0])}/${byR[r][1]}</span></div>`).join("");
+ $("#sGrid").innerHTML=Q.map(({d,i,dp})=>{const g=grade(d,i);return `<button class="${g===1?'s1':g===0?'s0':'sp'}" data-go="${d}-${i}">${dp.id}.${i+1} · ${f1(g)}</button>`}).join("");
+ $("#sGrid").querySelectorAll("button").forEach(b=>b.onclick=()=>{const[d,i]=b.dataset.go.split("-").map(Number);openCorr(d,i)});
+}
+$("#btnCorr").onclick=()=>openCorr(0);
+$("#btnAgain").onclick=()=>{store.clear();show("vStart");$("#btnResume").hidden=true};
+$("#btnBackRes").onclick=()=>{if(S&&S.done)results();else show("vStart")};
+$("#btnHome").onclick=()=>show("vStart");$("#btnHome2").onclick=()=>show("vStart");
+
+/* correction */
+function cqBody(d,i,inline){const q=EXAM.dps[d].qs[i];const k=d+"-"+i;const a=S?S.ans[k]:undefined;const has=a!==undefined;const g=has?grade(d,i):null;let h="";
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const mine=Array.isArray(a)?a:[];
+  q.opts.forEach((o,j)=>{const ok=q.type==="tcs"?(q.w&&q.w[j]===Math.max(...q.w)):q.ok.includes(j),me=mine.includes(j);
+   const cls=has?(ok&&me?"good":ok&&!me?"miss":!ok&&me?"bad":""):(ok?"good":"");
+   const tagx=(q.indisp||[]).includes(j)?" · indispensable":(q.inacc||[]).includes(j)?" · inacceptable":q.type==="tcs"&&q.w?" · "+f1(q.w[j])+" pt":"";
+   const ex=Array.isArray(q.expl)?q.expl[j]:"";
+   h+=`<div class="copt ${cls}"><span class="mk">${ok?"✓":"✗"}</span><span class="mk">${L[j]}</span><span class="tx">${o}${has&&me?` <span class="mine">· coché${tagx}</span>`:tagx?` <span class="mine">${tagx}</span>`:""}</span>${ex?`<div class="ex">${ex}</div>`:""}</div>`});
+  if(q.expl&&!Array.isArray(q.expl))h+=`<div style="margin-top:12px">${q.expl}</div>`;
+ } else if(q.type==="qroc"){
+  h+=`<div class="free ${has?(g===1?'s1':g?'sp':'s0'):''}" style="${has?'':'background:var(--soft)'}"><b>Ta réponse :</b> ${has&&a?esc(a):"<i>aucune</i>"}<br><b>Attendu :</b> ${q.attendu||""}</div>`;
+  if(has)h+=`<div class="row" style="margin-top:10px"><span class="note">Correction automatique par mots-clés.</span><button class="btn small" data-ov="${k}" data-v="${g?0:1}">${g?"Compter faux":"Ma réponse est juste"}</button></div>`;
+  if(q.expl)h+=`<div style="margin-top:12px">${q.expl}</div>`;
+ } else if(q.type==="self"){
+  h+=`${q.cimg?`<div class="imgs">${img(q.cimg)}</div>`:(q.img?`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`:"")}<p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;if(has)h+=`<div class="row" style="margin-top:10px"><span class="note">Auto-évaluation :</span><button class="btn small" data-ov="${k}" data-v="1">J'avais juste</button><button class="btn small" data-ov="${k}" data-v="0.5">À moitié</button><button class="btn small" data-ov="${k}" data-v="0">J'avais faux</button></div>`;
+ } else if(q.type==="info"){
+  h+=`<p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;
+ } else if(q.type==="qzone"){
+  const pts=q.zone.map(p=>`${p[0]/q.zoneW*100},${p[1]/q.zoneH*100}`).join(" ");
+  h+=`<div class="zonebox" style="cursor:default"><img src="${IMGS[q.img[0]]}" alt="Image de la question"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts}" fill="rgba(46,160,90,.35)" stroke="#2ea05a" stroke-width=".6"/></svg>${has&&a?`<div class="pin" style="left:${a.x*100}%;top:${a.y*100}%"></div>`:""}</div><p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;
+ }
+ if(q.fig)h+=`<div class="imgs" style="align-items:flex-end">${img(q.fig[0],q.fig[1])}<span class="note" style="max-width:260px">${q.fig[1]}</span></div>`;
+ if(q.retenir)h+=`<div class="retenir"><b class="h">À retenir</b>${q.retenir}</div>`;
+ return h}
+let curD=0;
+function openCorr(d,i){show("vCorr");curD=d;
+ $("#tabs").innerHTML=EXAM.dps.map((dp,k)=>`<button role="tab" aria-selected="${k===d}" data-d="${k}">${dp.id}</button>`).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>openCorr(+b.dataset.d));
+ drawCorr(d);
+ if(i!==undefined){const el=document.getElementById("cq-"+d+"-"+i);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),30)}
+}
+function drawCorr(d){const dp=EXAM.dps[d];const answered=S&&Object.keys(S.ans).length>0;
+ let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items||""}</div><details class="enon"><summary>Énoncé initial</summary>${dp.intro||""}${dp.introImg?`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`:""}</details>`;
+ if(!answered)h+=`<p class="note" style="margin-top:0">Mode correction seule : les bonnes réponses sont en vert.</p>`;
+ dp.qs.forEach((q,i)=>{const k=d+"-"+i;const has=S&&S.ans[k]!==undefined;const g=has?grade(d,i):null;
+  h+=`<div class="cq" id="cq-${k}"><div class="qhead"><span class="qnum">Q${i+1}</span><span class="tag">${TYPE(q)}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}${has?`<span class="pts ${g===1?'s1':g===0?'s0':'sp'}">${f1(g)} pt</span>`:""}</div>`;
+  if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+  if(q.img&&q.type!=="qzone"&&q.type!=="self")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+  if(q.table==="antibio")h+=antibio();
+  h+=`<div class="qtext">${q.q}</div>`+cqBody(d,i)+`</div>`;
+ });
+ $("#corrMain").innerHTML=h;
+ $("#corrMain").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);drawCorr(d)});
+ const c=$("#course"),grid=$("#corrGrid");
+ if(dp.cours){grid.classList.remove("solo");c.hidden=false;
+  c.innerHTML=`<div class="row"><h3>Cours résumé · ${dp.id}</h3><span class="spacer"></span><button class="btn small coursebtn" id="cToggle">Afficher</button></div><div class="cbody">${dp.cours.replace(/data-img="(\w+)"/g,(m,k)=>`src="${IMGS[k]}" data-zoom`)}</div>${SOURCES?`<p class="small" style="margin-top:16px">Sources : ${SOURCES}</p>`:""}`;
+  if(matchMedia("(max-width:900px)").matches){c.classList.add("collapsed");const t=$("#cToggle");t.onclick=()=>{c.classList.toggle("collapsed");t.textContent=c.classList.contains("collapsed")?"Afficher":"Masquer"}}
+ }else{c.hidden=true;grid.classList.add("solo");if(SOURCES)$("#corrMain").insertAdjacentHTML("beforeend",`<p class="small" style="margin-top:26px">Sources : ${SOURCES}</p>`)}
+}
+
+/* zoom */
+document.addEventListener("click",e=>{const t=e.target;if(t.matches&&t.matches("img[data-zoom]")){$("#zoomImg").src=t.src;$("#zoom").hidden=false}});
+$("#zoom").onclick=()=>{$("#zoom").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#zoom").hidden=true});
+})();
+</script>
+<script data-goatcounter="https://annalesddeux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<div class="weng" style="position:fixed;right:10px;bottom:8px;font:600 11px/1 -apple-system,Segoe UI,sans-serif;color:#94a3b8;opacity:.75;letter-spacing:.5px;pointer-events:none;z-index:9999">L. Weng</div>
+</body></html>

@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Annale cardio JUILLET 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#eef2f7; --paper:#ffffff; --ink:#1b2430; --muted:#5b6675; --line:#d9e0ea; --soft:#f2f5f9;
+  --nav:#0d2f57; --nav-ink:#ffffff; --nav-muted:#a9bdd6;
+  --accent:#0a62c9; --accent-soft:#e7f0fc; --accent-ink:#ffffff;
+  --ok:#1d7a46; --ok-soft:#e5f5ec; --ko:#b42318; --ko-soft:#fdeceb; --mid:#a15c00; --mid-soft:#fdf2e0;
+  --rkA:#c62828; --rkB:#d9822b;
+  --f-body:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px; --sh:0 1px 2px rgba(16,32,60,.06),0 2px 8px rgba(16,32,60,.05);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e141b; --paper:#161f2a; --ink:#e6ecf3; --muted:#9aa7b6; --line:#28344296; --soft:#1c2734;
+  --nav:#0a1a2e; --nav-muted:#8ea6c4; --accent:#6aa8f0; --accent-soft:#16304f; --accent-ink:#0a1a2e;
+  --ok:#5fd08f; --ok-soft:#133022; --ko:#ff8a80; --ko-soft:#381a18; --mid:#f2b45a; --mid-soft:#382a12;
+  --rkA:#ff7a7a; --rkB:#f2a65a; --sh:none; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body);margin:0}
+h1,h2,h3,h4{text-wrap:balance;margin:0;line-height:1.25;font-weight:700}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+/* barre UNESS */
+header.bar{position:sticky;top:0;z-index:5;background:var(--nav);color:var(--nav-ink);padding-top:env(safe-area-inset-top,0px)}
+header.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.home{color:var(--nav-ink);text-decoration:none;font-weight:700;font-size:14px;border:1px solid #ffffff33;border-radius:8px;padding:6px 10px;white-space:nowrap}
+.home:hover{background:#ffffff14}
+.brand{font-weight:700;font-size:17px;line-height:1.25}
+.brand small{display:block;font-weight:400;font-size:12.5px;color:var(--nav-muted)}
+.spacer{flex:1}
+.steps{display:flex;gap:5px;flex-wrap:wrap}
+.steps span{font:700 11.5px var(--f-mono);padding:4px 8px;border-radius:6px;background:#ffffff14;color:var(--nav-muted)}
+.steps span.on{background:var(--nav-ink);color:var(--nav)}
+.steps span.done{background:#ffffff2e;color:var(--nav-ink)}
+.modepill{font:700 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:#ffffff1f;color:var(--nav-ink)}
+.timer{font:700 19px var(--f-mono);font-variant-numeric:tabular-nums;padding:5px 12px;border-radius:8px;background:#ffffff1a;color:var(--nav-ink)}
+.timer.low{background:#e5484d;color:#fff}
+.timer.sw{font-size:15px;opacity:.85}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 18px;font-weight:700;font-size:16px;transition:border-color .15s,background .15s}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:disabled{opacity:.45}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.07)}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 12px;font-size:14px}
+.btn.onnav{background:transparent;border-color:#ffffff40;color:var(--nav-ink)}
+main{padding-block:32px 80px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;min-width:0;box-shadow:var(--sh)}
+.note{font-size:14.5px;color:var(--muted)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* accueil */
+.hero{display:grid;gap:26px;max-width:900px;margin:0 auto}
+.hero h1{font-size:clamp(28px,4vw,38px)}
+.hero .lead{margin:8px 0 0;color:var(--muted);font-size:17.5px}
+.dplist{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.dplist li{display:flex;gap:14px;align-items:baseline;padding:10px 12px;border-radius:9px;cursor:pointer}
+.dplist li:hover{background:var(--soft)}
+.dplist .id{font:700 12.5px var(--f-mono);color:var(--accent);min-width:44px}
+.dplist .n{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.mode{border:2px solid var(--line);border-radius:var(--r);padding:20px 22px;background:var(--paper);text-align:left;display:grid;gap:8px;color:var(--ink)}
+.mode:hover{border-color:var(--accent)}
+.mode h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.mode h3 .ic{font-size:22px}
+.mode p{margin:0;color:var(--muted);font-size:15.5px}
+.mode ul{margin:2px 0 0;padding-left:18px;font-size:15px;color:var(--ink)}
+.mode .go{margin-top:6px;font-weight:700;color:var(--accent)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rule{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:15px}
+.rule b{display:block;font-size:15.5px;margin-bottom:3px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--accent)}
+
+/* épreuve */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px;align-items:start}
+.panel h2{font-size:21px}
+.panel .meta{font-size:14px;color:var(--muted);margin-top:4px}
+.enonce{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);max-height:calc(100vh - 110px);overflow:auto}
+.enonce p{margin:.7em 0}
+.enonce .add{border-left:3px solid var(--accent);padding-left:14px;margin-top:18px}
+.imgs{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.imgs img{max-height:340px;width:auto;max-width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#000}
+.qnav{display:flex;flex-wrap:wrap;gap:10px 18px;margin:-4px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.qnav-dp{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.qnav-id{font:700 11.5px var(--f-mono);color:var(--muted);margin-right:4px}
+.qn{min-width:30px;height:30px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:7px;font:700 12px var(--f-mono);padding:0 5px}
+.qn.done{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.qn.g1{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.qn.g0{background:var(--ko-soft);color:var(--ko);border-color:transparent}
+.qn.gp{background:var(--mid-soft);color:var(--mid);border-color:transparent}
+.qn.cur{outline:2px solid var(--accent);outline-offset:1px}
+.qn:disabled{opacity:.35}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.qnum{font:700 13.5px var(--f-mono);color:var(--accent)}
+.tag{font:700 11.5px var(--f-mono);padding:3px 8px;border-radius:6px;background:var(--soft);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rk{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid;border-radius:5px;font:700 11px var(--f-mono);vertical-align:middle}
+.rk.a{color:var(--rkA)} .rk.b{color:var(--rkB)}
+.ctx{background:var(--soft);border-radius:10px;padding:4px 16px;margin-bottom:16px}
+.ctx p{margin:.7em 0}
+.qtext{font-size:19px;font-weight:700;margin:8px 0 18px;line-height:1.45}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:11px;cursor:pointer;background:var(--paper);transition:border-color .12s,background .12s}
+.opt label:hover{border-color:var(--accent)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .L{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);font:700 13px var(--f-mono);color:var(--muted)}
+.opt input[type=checkbox] ~ .L{border-radius:7px}
+.opt label:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.opt input:checked ~ .L{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt input:focus-visible ~ .L{outline:3px solid var(--accent);outline-offset:2px}
+.opt label:has(input:disabled){cursor:default}
+.opt .ot{padding-top:2px}
+.qroc input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:inherit}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.confirm{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--mid-soft);border-radius:11px;padding:12px 14px;font-size:15px;margin-top:14px}
+.lockmsg{background:var(--soft);border-radius:9px;padding:10px 14px;font-size:15px;margin:16px 0 0}
+.savedmsg{color:var(--ok);font-size:15px;margin:16px 0 0}
+.inline-corr{margin-top:22px;border-top:2px dashed var(--line);padding-top:20px}
+.inline-corr .verdict{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700;font-size:17px}
+
+/* résultats */
+.score{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.big{font:700 68px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.big small{font-size:26px;color:var(--muted)}
+.bars{display:grid;gap:12px}
+.barrow{display:grid;grid-template-columns:52px 1fr 76px;gap:12px;align-items:center;font-size:15px}
+.barrow .track{height:11px;border-radius:6px;background:var(--soft);overflow:hidden}
+.barrow .fill{height:100%;background:var(--accent)}
+.barrow .v{font:700 13px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.grid-q{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.grid-q button{font:700 12.5px var(--f-mono);border:0;border-radius:7px;padding:7px 9px;min-width:66px}
+.s1{background:var(--ok-soft);color:var(--ok)} .s0{background:var(--ko-soft);color:var(--ko)} .sp{background:var(--mid-soft);color:var(--mid)}
+
+/* correction */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:8px 14px;font-weight:700;font-size:15px}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.corr{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:start}
+.corr.solo{grid-template-columns:minmax(0,1fr);max-width:900px}
+.course{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);max-height:calc(100vh - 110px);overflow:auto;font-size:15.5px}
+.course h3{font-size:19px;margin-bottom:6px}
+.course h4{font-size:16px;margin:18px 0 6px;display:flex;gap:8px;align-items:center}
+.course ul{padding-left:20px;margin:6px 0}
+.course li{margin:4px 0}
+.course .small,.small{font-size:14px;color:var(--muted)}
+table.mini{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.mini th{background:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:14px}
+.figs figure{margin:0}
+.figs img{width:100%;height:100px;object-fit:cover;border-radius:7px;cursor:zoom-in}
+.figs figcaption{font-size:12px;color:var(--muted)}
+.cq{border-top:1px solid var(--line);padding-top:26px;margin-top:26px}
+.cq:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.pts{margin-left:auto;font:700 13.5px var(--f-mono);padding:4px 10px;border-radius:7px}
+.copt{border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:grid;grid-template-columns:22px 24px 1fr;gap:6px 12px;align-items:start}
+.copt + .copt{margin-top:8px}
+.copt .mk{font:700 14px var(--f-mono)}
+.copt .tx{font-weight:700}
+.copt .ex{grid-column:3;font-size:15.5px;color:var(--ink)}
+.copt.good{border-color:var(--ok);background:var(--ok-soft)}
+.copt.miss{border-color:var(--mid);background:var(--mid-soft)}
+.copt.bad{border-color:var(--ko);background:var(--ko-soft)}
+.mine{font:700 11.5px var(--f-mono);color:var(--muted)}
+.retenir{margin-top:16px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:11px;padding:12px 16px;font-size:15.5px}
+.retenir b.h{display:block;color:var(--accent);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.free{border-radius:11px;padding:12px 16px;font-size:15.5px}
+.offi{background:var(--soft);border-left:3px solid var(--accent);border-radius:0;padding:10px 14px;margin:8px 0 12px}.offi p{margin:4px 0}
+.coursebtn{display:none}
+details.enon{background:var(--soft);border-radius:11px;padding:10px 16px;margin:14px 0 22px}
+details.enon summary{cursor:pointer;font-weight:700}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.86);display:grid;place-items:center;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.tblwrap{overflow-x:auto}
+table.abg{border-collapse:collapse;font:13px var(--f-mono);margin:8px 0}
+table.abg td{padding:3px 10px;border-bottom:1px dotted var(--line)}
+table.abg td:last-child{font-weight:700;text-align:center}
+table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
+.zonebox{position:relative;display:inline-block;max-width:100%;cursor:crosshair}
+.zonebox img{display:block;max-width:100%;border-radius:8px}
+.zonebox .pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;background:#e5484d;box-shadow:0 0 0 2px #e5484d;pointer-events:none}
+.zonebox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (max-width:900px){
+  body{font-size:16.5px}
+  .panel{padding:20px}
+  .exam,.corr{grid-template-columns:1fr}
+  .enonce,.course{position:static;max-height:none}
+  .corr .course{order:-1}
+  .course.collapsed .cbody{display:none}
+  .coursebtn{display:inline-block}
+  .score{grid-template-columns:1fr;gap:20px}
+  .brand small{display:none}
+  .steps{order:5;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<header class="bar"><div class="wrap">
+  <a class="home" href="../../index.html">← EDN LS</a>
+  <div class="brand">Annale cardio · UE8.2 · juillet 2026 (rattrapage)<small>DFA1 · Bobigny · corrigé officiel + explications d'après les Collèges</small></div>
+  <div class="spacer"></div>
+  <div class="steps" id="steps"></div>
+  <span class="modepill" id="modePill" hidden></span>
+  <div class="timer" id="timer" hidden>00:00</div>
+  <button class="btn small onnav" id="btnPause" hidden>Pause</button>
+</div></header>
+
+<main class="wrap">
+  <section id="vStart">
+    <div class="hero">
+      <div class="panel">
+        <h1>5 épreuves, 42 questions</h1>
+        <p class="lead">Sujet de rattrapage de l'UE8.2 Cardiologie de juillet 2026, tel quel. La note suit le corrigé officiel ; ses points discutables sont signalés par ⚠️.</p>
+        <ul class="dplist" id="dpList" style="margin-top:20px"></ul>
+        <p class="note" style="margin:10px 0 0">Clique sur un dossier pour commencer par lui. Pendant l'épreuve, la grille de numéros permet de changer de dossier à tout moment.</p>
+      </div>
+      <div class="modes">
+        <button class="mode" id="btnExam">
+          <h3><span class="ic">⏱</span>Mode examen</h3>
+          <p>Conditions réelles, comme sur LUNESS.</p>
+          <ul><li>Chrono de <b>60 minutes</b>, copie rendue à zéro</li><li>Aucune correction pendant l'épreuve</li><li>Note sur 20 et correction détaillée à la fin</li></ul>
+          <span class="go">Commencer l'examen →</span>
+        </button>
+        <button class="mode" id="btnTrain">
+          <h3><span class="ic">📖</span>Mode entraînement</h3>
+          <p>Pour apprendre en avançant.</p>
+          <ul><li>Pas de compte à rebours (simple chrono indicatif)</li><li>Correction et « À retenir » juste après chaque question</li><li>Note sur 20 à la fin quand même</li></ul>
+          <span class="go">Commencer l'entraînement →</span>
+        </button>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="btnResume" hidden>Reprendre</button>
+        <button class="btn ghost" id="btnDirect">Voir directement la correction</button>
+      </div>
+      <details class="more panel" style="padding:18px 22px"><summary>Règles de navigation et de notation</summary>
+        <div class="rules" style="margin-top:14px">
+          <div class="rule"><b>Navigation type LUNESS</b>Questions isolées et TCS : navigation libre, réponses modifiables jusqu'à la fin (en examen). DP et KFP (🔒) : on peut revenir relire, mais une réponse validée est verrouillée, et la question suivante s'ouvre une fois la précédente validée.</div>
+          <div class="rule"><b>Notation EDN</b>QCM ≤ 5 propositions : 1 / 0,5 / 0,2 / 0 selon 0, 1, 2 ou ≥ 3 discordances ; indispensable oubliée ou inacceptable cochée : 0. QRP (&gt; 5 propositions) : bonnes réponses cochées ÷ réponses attendues. QRU : 1 ou 0.</div>
+          <div class="rule"><b>Sauvegarde</b>Ta progression est gardée sur cet appareil : tu peux fermer la page et reprendre plus tard.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="vExam" hidden>
+    <div class="exam">
+      <div class="panel enonce" id="enonce"></div>
+      <div class="panel" id="qpanel"></div>
+    </div>
+  </section>
+
+  <section id="vRes" hidden>
+    <div class="panel" style="max-width:1000px;margin:0 auto">
+      <div class="score">
+        <div><div class="big" id="sBig">0</div><div class="note" id="sSub" style="margin-top:6px"></div></div>
+        <div class="bars" id="sBars"></div>
+      </div>
+      <div class="grid-q" id="sGrid"></div>
+      <div class="actions"><button class="btn primary" id="btnCorr">Voir la correction détaillée</button><button class="btn" id="btnAgain">Repasser l'épreuve</button><button class="btn ghost" id="btnHome2">Accueil</button></div>
+    </div>
+  </section>
+
+  <section id="vCorr" hidden>
+    <div class="row" style="margin-bottom:16px"><h2 style="font-size:24px">Correction</h2><div class="spacer"></div><button class="btn small" id="btnBackRes">Résultats</button><button class="btn small" id="btnHome">Accueil</button></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="corr" id="corrGrid">
+      <div class="panel" id="corrMain"></div>
+      <aside class="panel course" id="course"></aside>
+    </div>
+  </section>
+</main>
+<div class="zoom" id="zoom" hidden><img alt="Image agrandie" id="zoomImg"></div>
+
+<script>
+
+const IMGS = {};
+var img=function(k,alt){return `<img src="${IMGS[k]}" alt="${alt||""}" data-zoom>`};
+const EXAM = {
+"title": "Annale cardio · UE8.2 · juillet 2026 (rattrapage)",
+"dps": [
+{
+"id": "mDP1",
+"titre": "Dyspnée aiguë chez une femme de 72 ans",
+"items": "Items 203, 234",
+"free": false,
+"intro": "<p>Vous êtes de garde aux urgences et recevez une femme de 72 ans adressée par son médecin traitant pour dyspnée<\/p>",
+"qs": [
+{
+"type": "qru",
+"q": "<p>Devant une dyspnée aiguë avec crépitants bilatéraux, quel diagnostic est le plus probable ?<\/p>",
+"opts": [
+"œdème aigu pulmonaire cardiogénique",
+"Exacerbation de BPCO",
+"Pneumothorax bilatéral",
+"Embolie pulmonaire massive",
+"Tamponnade péricardique"
+],
+"ok": [
+0
+],
+"rang": "A",
+"expl": "<p>Crépitants <b>bilatéraux<\/b> et dyspnée aiguë chez une femme âgée : œdème aigu pulmonaire. BPCO : sibilants. Embolie et tamponnade : auscultation pulmonaire normale.<\/p>",
+"retenir": "Crépitants des deux côtés = <b>OAP<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quels éléments cliniques suggèrent une insuffisance cardiaque gauche ? 3 réponses vraies<\/p>",
+"opts": [
+"Orthopnée",
+"Crépitants aux bases",
+"Turgescence jugulaire",
+"Reflux hépato-jugulaire",
+"Dyspnée d’effort"
+],
+"ok": [
+0,
+1,
+4
+],
+"rang": "A",
+"expl": "<p>Gauche : orthopnée, dyspnée d'effort, crépitants. Turgescence jugulaire et reflux hépato-jugulaire sont des signes <b>droits<\/b>.<\/p>",
+"retenir": "Orthopnée = <b>gauche<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Vous suspectez une insuffisance cardiaque. Quels examens complémentaires sont indiqués ? 4 réponses vraies<\/p>",
+"opts": [
+"ECG",
+"Ionogramme sanguin, créatinémie",
+"BNP ou NT-proBNP",
+"Scanner thoracique",
+"Echocardiographie"
+],
+"ok": [
+0,
+1,
+2,
+4
+],
+"rang": "A",
+"expl": "<p>ECG, biologie, BNP ou NT-proBNP, échocardiographie. Un BNP <b>bas<\/b> (moins de 100 pg/mL en aigu) élimine presque le diagnostic.<\/p>",
+"retenir": "BNP bas = <b>pas<\/b> d'insuffisance cardiaque."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Le diagnostic est un OAP (œdème aigu pulmonaire cardiogénique).<\/p><p>Quels traitements initiaux proposez-vous ? 4 réponses vraies<\/p>",
+"opts": [
+"Oxygénothérapie",
+"Diurétiques de l’anse IV",
+"Trinitrine par voie IV si la TAs est &gt;100mmHg",
+"Inhibiteur de l’enzyme de conversion per os immédiat",
+"Ventilation non invasive"
+],
+"ok": [
+0,
+1,
+2,
+4
+],
+"rang": "A",
+"expl": "<p>Position assise, oxygène si hypoxémie, <b>furosémide IV<\/b>, dérivés nitrés si la pression systolique dépasse 100 à 110 mmHg, ventilation non invasive si détresse. L'IEC se met à distance.<\/p>",
+"retenir": "OAP = <b>furosémide + nitrés + VNI<\/b>."
+}
+],
+"cours": "<h3>OAP<\/h3><ul><li>Toujours chercher le <b>facteur déclenchant<\/b> : infarctus, fibrillation atriale, infection, écart de régime, poussée hypertensive.<\/li><\/ul>"
+},
+{
+"id": "mDP2",
+"titre": "Douleur thoracique constrictive chez un homme de 58 ans",
+"items": "Items 230, 339",
+"free": false,
+"intro": "<p>Vous recevez un homme de 58 ans pour une douleur thoracique constrictive qui évolue depuis 30 minutes. Il sent une forte odeur de tabac.<\/p>",
+"qs": [
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Devant une douleur thoracique de siège medio-thoracique brutale constrictive, quels diagnostics évoquez-vous en priorité ? 3 réponses vraies<\/p>",
+"opts": [
+"Syndrome coronarien aigu",
+"Dissection aortique",
+"Péricardite aiguë",
+"reflux gastro-oesophagien",
+"Pneumothorax spontané"
+],
+"ok": [
+0,
+1,
+2
+],
+"rang": "A",
+"expl": "<p>Les urgences à évoquer : <b>PIED<\/b>, péricardite (tamponnade), infarctus, embolie pulmonaire, dissection aortique. Le pneumothorax donne plutôt une douleur latérale en coup de poignard.<\/p>",
+"retenir": "Douleur thoracique = <b>PIED<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Vous suspectez une origine cardiaque chez ce patient qui a de nombreux facteurs de risque (tabagisme actif, obésité, hypertension artérielle, diabète). Quels examens sont prioritaires en urgence ? 2 réponses vraies<\/p>",
+"opts": [
+"ECG 12 dérivations",
+"Dosage de la Troponine ultrasensible (en l'absence de sus-décalage du ST)",
+"Radiographie thoracique",
+"Angioscanner pulmonaire",
+"Coronarographie immédiate"
+],
+"ok": [
+0,
+1
+],
+"rang": "A",
+"expl": "<p>ECG en moins de <b>10 minutes<\/b>, et troponine seulement s'il n'y a pas de sus-décalage. Avec un sus-décalage, on n'attend pas la biologie.<\/p>",
+"retenir": "ST+ = <b>pas de troponine<\/b>, on reperfuse."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quels signes ECG orienteraient vers un STEMI (SCA ST+) ? 2 réponses vraies<\/p>",
+"opts": [
+"Sus-décalage persistant du ST ≥ 1 mm",
+"Onde Q de nécrose",
+"Sous-décalage du ST diffus",
+"Inversion symétrique des ondes T",
+"Tachycardie sinusale isolée"
+],
+"ok": [
+0,
+1
+],
+"rang": "A",
+"expl": "<p>Sus-décalage d'au moins 1 mm dans deux dérivations contiguës (seuils plus hauts en V2-V3), miroir, puis onde Q de nécrose. T négatives et sous-décalage relèvent du ST négatif.<\/p>",
+"retenir": "ST+ = <b>artère fermée<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>L’ECG retrouve une inversion des ondes T en D2-D3-AVf, la troponine est à 70ng/L, recontrôlée à 90ng/L à la deuxième heure. Citer les réponses vraies. 4 réponses vraies<\/p>",
+"opts": [
+"le diagnostic est un SCA ST négatif",
+"on peut conclure à un infarctus du myocarde",
+"le territoire concerné est latéral",
+"le territoire concerné est inférieur",
+"l’ECG peut servir à détecter des complications"
+],
+"ok": [
+0,
+1,
+3,
+4
+],
+"rang": "A",
+"expl": "<p>D2, D3, aVF = territoire <b>inférieur<\/b>. Une troponine qui monte dans ce contexte : infarctus sans sus-décalage (<b>NSTEMI<\/b>).<\/p>",
+"retenir": "Troponine qui <b>bouge<\/b> = infarctus."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Le diagnostic final était un SCA ST négatif (NSTEMI). Citer les réponses vraies concernant sa prise en charge. 3 réponses vraies<\/p>",
+"opts": [
+"Il faut remesurer la Troponine pour rechercher des complications",
+"Le patient doit être hospitalisé en USIC",
+"Un traitement par 2 anti-agrégants plaquettaires doit être introduit",
+"Un traitement anticoagulant doit être introduit",
+"Il faut surveiller le rythme cardiaque (monitoring cardiaque)"
+],
+"ok": [
+1,
+3,
+4
+],
+"rang": "A",
+"expl": "<p>Unité de soins intensifs, monitoring, anticoagulant et <b>aspirine<\/b>. Le second antiagrégant n'est plus donné avant une coronarographie précoce, d'où la réponse C fausse.<\/p>",
+"retenir": "NSTEMI = <b>aspirine + anticoagulant<\/b>, P2Y12 à la coronarographie."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Vous avez prévu la réalisation d’une coronarographie dans les 24 heures. Quels nouveaux éléments pourraient vous décider à réaliser la coronarographie immédiatement ? 3 réponses vraies<\/p>",
+"opts": [
+"La douleur persiste",
+"Il apparait un sous-décalage du segment ST",
+"Le patient présente un bloc auriculo-ventriculaire du 1er degré",
+"Le patient présente des accès de tachycardie ventriculaire soutenus",
+"Le patient a un rendez-vous important demain"
+],
+"ok": [
+0,
+1,
+3
+],
+"rang": "A",
+"expl": "<p>Douleur persistante, trouble du rythme ventriculaire, instabilité, modification du ST : coronarographie <b>immédiate<\/b> (moins de 2 h).<\/p>",
+"retenir": "Instable = <b>moins de 2 heures<\/b>."
+}
+],
+"cours": "<h3>Délais du SCA<\/h3><ul><li><b>ST+<\/b> : angioplastie dans les 120 min, sinon fibrinolyse.<\/li><li><b>ST− à très haut risque<\/b> : moins de 2 h. <b>Haut risque<\/b> : moins de 24 h.<\/li><\/ul>"
+},
+{
+"id": "KFP1",
+"titre": "Palpitations chez un jeune de 25 ans",
+"items": "Item 237",
+"free": false,
+"intro": "<p>Devant des palpitations chez un jeune de 25 ans<\/p>",
+"qs": [
+{
+"type": "qroc",
+"q": "<p>Quel examen paraclinique est prioritaire en urgence ?<\/p>",
+"kw": [
+[
+"ecg",
+1
+],
+[
+"electrocardio",
+1
+]
+],
+"attendu": "ECG",
+"expl": "<p>L'<b>ECG 12 dérivations<\/b> pendant la crise vaut tous les autres examens.<\/p>",
+"retenir": "Palpitations = <b>ECG percritique<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRPL",
+"q": "<p>Quels diagnostics évoquer devant une tachycardie régulière à QRS fins à 180/min ? 2 réponses attendues<\/p>",
+"opts": [
+"Tachycardie ventriculaire",
+"Fibrillation auriculaire",
+"Bloc auriculo-ventriculaire du 3° degré",
+"Tachycardie jonctionnelle",
+"Tachycardie atriale",
+"Extrasystoles auriculaires",
+"Extrasystoles ventriculaires"
+],
+"ok": [
+3,
+4
+],
+"expl": "<p>Régulière à QRS fins vers 180/min : <b>tachycardie jonctionnelle<\/b> (Bouveret) ou atriale. La fibrillation est irrégulière, la tachycardie ventriculaire a des QRS larges.<\/p>",
+"retenir": "Fins + réguliers = <b>jonctionnelle<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Quels sont les critères de gravité imposant une cardioversion électrique immédiate pour cette tachycardie à 180/min ?<\/p>",
+"opts": [
+"Il s’agit d’une tachycardie ventriculaire",
+"Présence d’un état de choc",
+"Présence d’un OAP grave",
+"Syncopes récidivantes",
+"Sueurs profuses",
+"Anxiété",
+"Le patient est déjà traité par anticoagulant"
+],
+"ok": [
+1,
+2,
+3
+],
+"expl": "<p>Choc, OAP, syncopes : on choque sans attendre. Bien tolérée : <b>manœuvres vagales<\/b>, puis adénosine (contre-indiquée dans l'asthme).<\/p>",
+"retenir": "Mal toléré = <b>choc électrique<\/b>."
+}
+],
+"cours": "<ul><li>QRS <b>larges<\/b> et régulier : tachycardie ventriculaire jusqu'à preuve du contraire.<\/li><\/ul>"
+},
+{
+"id": "SQI1",
+"titre": "15 questions isolées de rang A",
+"items": "Items 222, 224, 226, 232, 234, 235, 339, 342",
+"free": true,
+"intro": "<p>15 questions isolées, sans lien entre elles.<\/p>",
+"qs": [
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quels sont les facteurs de risque cardiovasculaire : 4 réponses vraies<\/p>",
+"opts": [
+"HTA",
+"Tabac",
+"Dyslipidémie",
+"Diabète",
+"Alcool &lt; 10 g/jour"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"rang": "A",
+"expl": "<p>Modifiables : tabac, HTA (hypertension artérielle), dyslipidémie, diabète. Non modifiables : âge, sexe, antécédents familiaux précoces.<\/p>",
+"retenir": "<span class=\"note\">Item 222<\/span> · Tabac, <b>HTA, LDL, diabète<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Citer les complications précoces de l’infarctus du myocarde : 4 réponses vraies<\/p>",
+"opts": [
+"Fibrillation ventriculaire",
+"Rupture septale",
+"Péricardite de Dressler",
+"Choc cardiogénique",
+"Insuffisance mitrale aiguë"
+],
+"ok": [
+0,
+1,
+3,
+4
+],
+"rang": "A",
+"expl": "<p>Précoces : troubles du rythme (FV), choc cardiogénique, complications mécaniques (rupture septale, insuffisance mitrale par rupture de pilier). Le syndrome de <b>Dressler<\/b> est tardif, vers la 3e semaine.<\/p>",
+"retenir": "<span class=\"note\">Item 339<\/span> · Dressler = <b>tardif<\/b>, auto-immun."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Citer les causes d’insuffisance cardiaque gauche chronique<\/p><p><b>4 réponses attendues.<\/b><\/p>",
+"opts": [
+"Cardiopathie ischémique",
+"Cardiomyopathie dilatée",
+"Valvulopathie mitrale",
+"HTA chronique",
+"Asthme sévère"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"rang": "A",
+"expl": "<p>Ischémie, HTA, valvulopathies, cardiomyopathies. L'asthme n'atteint pas le cœur gauche.<\/p>",
+"retenir": "<span class=\"note\">Item 234<\/span> · Première cause = <b>ischémique<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quels sont les signes cliniques ou paracliniques de la péricardite aiguë ?<\/p><p>3 propositions vraies<\/p><p><b>3 réponses attendues.<\/b><\/p>",
+"opts": [
+"Douleur thoracique calmée en antéflexion",
+"Crépitants pulmonaires",
+"Frottement péricardique",
+"Sus-décalage diffus du segment ST",
+"Onde Q de nécrose"
+],
+"ok": [
+0,
+2,
+3
+],
+"rang": "A",
+"expl": "<p>Douleur calmée penché en avant et aggravée par l'inspiration, frottement, sus-décalage <b>diffus et concave<\/b> sans miroir. L'onde Q signe une nécrose.<\/p>",
+"retenir": "<span class=\"note\">Item 235<\/span> · Penché en avant + ST diffus = <b>péricardite<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quels examens sont utiles au diagnostic d’hypertension artérielle essentielle ?<\/p><p>3 réponses vraies<\/p>",
+"opts": [
+"Mesures répétées en consultation",
+"Mesure ambulatoire de la pression artérielle (MAPA)",
+"Automesure tensionnelle (AMT)",
+"ECG 12 dérivations",
+"Échocardiographie cardiaque"
+],
+"ok": [
+0,
+1,
+2
+],
+"rang": "A",
+"expl": "<p>Le diagnostic se fait en <b>mesurant<\/b> : consultations répétées, automesure ou MAPA. L'ECG fait partie du bilan, il ne pose pas le diagnostic.<\/p>",
+"retenir": "<span class=\"note\">Item 224<\/span> · HTA confirmée <b>hors du cabinet<\/b> : 135/85."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quels sont les signes de gravité d’une embolie pulmonaire aiguë ?<\/p><p>4 réponses vraies<\/p>",
+"opts": [
+"Etat de choc",
+"Syncope",
+"Fièvre modérée",
+"Hypotension artérielle persistante",
+"Tachycardie extrême"
+],
+"ok": [
+0,
+1,
+3,
+4
+],
+"rang": "A",
+"expl": "<p>La gravité, c'est d'abord l'<b>hémodynamique<\/b> : choc ou hypotension persistante, puis syncope et tachycardie extrême. Une fièvre modérée est banale.<\/p>",
+"retenir": "<span class=\"note\">Item 226<\/span> · EP (embolie pulmonaire) grave = <b>hypotension<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quels signes cliniques orientent vers une insuffisance cardiaque droite ?<\/p><p>4 réponses vraies<\/p>",
+"opts": [
+"Turgescence jugulaire",
+"Œdèmes des membres inférieurs",
+"Ascite",
+"Hépatomégalie douloureuse",
+"Orthopnée"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"rang": "A",
+"expl": "<p>Droite : turgescence jugulaire, œdèmes, hépatalgie, ascite. L'<b>orthopnée<\/b> est un signe gauche.<\/p>",
+"retenir": "<span class=\"note\">Item 234<\/span> · Droite = <b>veines et foie<\/b>. Gauche = poumon."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quels examens doivent être effectués en urgence devant une suspicion de tamponnade cardiaque ?<\/p><p>2 réponses vraies<\/p>",
+"opts": [
+"ECG",
+"Échocardiographie transthoracique",
+"Radiographie thoracique",
+"Coronarographie",
+"IRM cardiaque"
+],
+"ok": [
+0,
+1
+],
+"rang": "A",
+"expl": "<p>Tamponnade : ECG (microvoltage, alternance électrique) et surtout <b>échocardiographie<\/b>. Triade de Beck : hypotension, jugulaires turgescentes, bruits assourdis.<\/p>",
+"retenir": "<span class=\"note\">Item 235<\/span> · Tamponnade = <b>écho<\/b>, puis drainage."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quelles mesures font partie de la prévention secondaire après un SCA avec sus-décalage du segment ST étendu ?<\/p><p>4 réponses vraies<\/p>",
+"opts": [
+"Traitement antiagrégant plaquettaire",
+"Statine à forte dose",
+"Inhibiteur de l’Enzyme de Conversion",
+"Bêta-bloquant",
+"Vitamines antioxydantes"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"rang": "A",
+"expl": "<p>Retiens <b>BASIC<\/b> : bêta-bloquant, antiagrégants, statine, inhibiteur de l'enzyme de conversion, contrôle des facteurs de risque. Les vitamines ne servent à rien.<\/p>",
+"retenir": "<span class=\"note\">Item 339<\/span> · Post-infarctus = <b>BASIC<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quels sont les signes ECG évocateurs de péricardite aiguë ?<\/p><p>3 réponses vraies<\/p>",
+"opts": [
+"Sus-décalage du ST diffus",
+"Sous-décalage du PQ",
+"Évolution typique en 4 phases",
+"Onde Q de nécrose",
+"Microvoltage"
+],
+"ok": [
+0,
+1,
+2
+],
+"rang": "A",
+"expl": "<p>ST diffus, <b>sous-décalage du PQ<\/b> (le plus spécifique), évolution en 4 stades. Le microvoltage évoque un épanchement abondant.<\/p>",
+"retenir": "<span class=\"note\">Item 235<\/span> · PQ sous-décalé = <b>péricardite<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quelles mesures de première intention sont-elles requises devant une syncope ?<\/p><p>4 réponses vraies<\/p>",
+"opts": [
+"Interrogatoire détaillé",
+"Examen clinique complet",
+"ECG 12 dérivations",
+"Mesure de la tension artérielle couchée et debout",
+"IRM cérébrale"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"rang": "A",
+"expl": "<p>Interrogatoire, examen, <b>pression couché-debout<\/b>, ECG. L'imagerie cérébrale n'a pas sa place sans signe neurologique.<\/p>",
+"retenir": "<span class=\"note\">Item 342<\/span> · Syncope = <b>ECG + hypotension orthostatique<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quelle est la conduite devant une hypertension artérielle sévère sans retentissement aigu ?<\/p><p>3 réponses vraies<\/p>",
+"opts": [
+"Repos",
+"Prise tensionnelle répétée",
+"Ajustement du traitement oral",
+"Hospitalisation systématique",
+"Diminution rapide par traitement par voie IV (intra veineuse)"
+],
+"ok": [
+0,
+1,
+2
+],
+"rang": "A",
+"expl": "<p>Sans souffrance d'organe, ce n'est pas une urgence hypertensive : repos, nouvelle mesure, traitement <b>oral<\/b>. Une baisse brutale fait courir un risque d'ischémie.<\/p>",
+"retenir": "<span class=\"note\">Item 224<\/span> · Pas d'organe souffrant = <b>pas d'IV<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Concernant l’anticoagulation dans la fibrillation atriale (FA) , citer les réponses vraies<\/p><p>2 réponses vraies<\/p>",
+"opts": [
+"Elle est indiquée quelle que soit la valeur du CHADSVA dans le rétrécissement mitral serré",
+"L’aspirine est indiquée en cas de CHADSVA égal à 0",
+"Les nouveaux anticoagulants oraux sont indiqués dans la FA quelle que soit la cardiopathie sous-jacente à condition que le score CHADSVA soit supérieur ou égal à 1",
+"Un ATCD d’AVC ischémique est une indication d’anticoagulation s’il est secondaire à de la FA",
+"Un score HAS BLED supérieur à 3 est une contre-indication formelle à la poursuite d’une anticoagulation"
+],
+"ok": [
+0,
+3
+],
+"rang": "A",
+"expl": "<p>Rétrécissement mitral serré et valve mécanique : anticoagulation d'office, par <b>AVK<\/b> (antivitamine K), les anticoagulants directs étant contre-indiqués. L'aspirine n'a plus de place. HAS-BLED élevé : on corrige les facteurs, on n'arrête pas.<\/p>",
+"retenir": "<span class=\"note\">Item 232<\/span> · FA + mitral serré = <b>AVK<\/b>, sans calculer de score."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Le traitement de la phlébite des membres inférieurs est : citer les réponses vraies<\/p><p>2 réponses vraies<\/p>",
+"opts": [
+"repos au lit",
+"fibrinolytiques",
+"anticoagulants",
+"bas de contention",
+"colchicine pour diminuer le risque de récidive"
+],
+"ok": [
+2,
+3
+],
+"rang": "A",
+"expl": "<p>Anticoagulant et compression, avec <b>lever précoce<\/b>. Le repos au lit est inutile et délétère.<\/p>",
+"retenir": "<span class=\"note\">Item 226<\/span> · Phlébite = on <b>marche<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>En cas d'embolie pulmonaire, citer les réponses vraies<\/p><p>2 réponses vraies<\/p>",
+"opts": [
+"Le score PESI simplifié permet de prédire le risque de mortalité à J30",
+"L'élévation de la troponine n'est pas un facteur de mauvais pronostic",
+"Un bilan de thrombophilie est recommandé en cas de 1er épisode de MTEV (maladie veineuse thrombo-embolique) proximale avant 60 ans, sans facteur déclenchant identifié",
+"Un bilan de thrombophilie est recommandé en cas de 1er de MTEV (maladie veineuse thrombo-embolique)proximale provoquée avant 50 ans",
+"Les anticoagulants directs ne sont pas recommandés en première intention en cas d'embolie pulmonaire non grave"
+],
+"ok": [
+0,
+3
+],
+"rang": "A",
+"expl": "<p>PESI simplifié : mortalité à 30 jours. Troponine élevée : pronostic plus sévère. Les anticoagulants directs sont le premier choix. ⚠️ Le corrigé retient un bilan de thrombophilie si l'épisode est « <b>provoqué<\/b> avant 50 ans » ; les recommandations françaises le réservent au premier épisode proximal <b>non provoqué<\/b> avant 50 ans, aux récidives et aux sites atypiques.<\/p>",
+"retenir": "<span class=\"note\">Item 226<\/span> · Thrombophilie = proximal, <b>non provoqué, avant 50 ans<\/b>."
+}
+],
+"cours": "<h3>Trois chiffres d'HTA<\/h3><ul><li>Consultation : <b>140/90<\/b>. Automesure et MAPA de jour : <b>135/85<\/b>. MAPA de 24 h : 130/80.<\/li><\/ul>"
+},
+{
+"id": "SQI2",
+"titre": "14 questions isolées de rang B",
+"items": "Items 152, 221, 224, 231 à 234, 236, 342",
+"free": true,
+"intro": "<p>14 questions isolées, sans lien entre elles.<\/p>",
+"qs": [
+{
+"type": "qrm",
+"q": "<p>Quelle(s) est(sont) la (les) indication(s) de revascularisation coronaire chez un patient avec angor d’effort (syndrome coronarien chronique) :<\/p>",
+"opts": [
+"Angor sévère malgré traitement médical optimal",
+"Sténose coronarienne tritronculaire",
+"Sténose du tronc commun gauche &gt; 50%",
+"FEVG (fraction d’éjection ventriculaire gauche)&lt; 35% avec ischémie réversible",
+"Toute sténose &gt; 50% chez patient asymptomatique"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"rang": "B",
+"expl": "<p>Tronc commun, tritronculaire, FEVG (fraction d'éjection) basse avec ischémie, ou angor malgré le traitement. Une sténose <b>asymptomatique<\/b> isolée ne se revascularise pas.<\/p>",
+"retenir": "<span class=\"note\">Item 339<\/span> · On traite un <b>patient<\/b>, pas une sténose."
+},
+{
+"type": "qrm",
+"q": "<p>Quelle est la conduite initiale devant un flutter auriculaire bien toléré ?<\/p>",
+"opts": [
+"Demande d'un angioscanner coronaire",
+"Anticoagulation adaptée au risque thromboembolique",
+"Cardioversion électrique immédiate",
+"Traitement ralentisseur de la conduction auriculo-ventriculaire (bêta-bloquant, vérapamil), selon la fréquence cardiaque",
+"Orientation vers une consultation de rythmologie"
+],
+"ok": [
+1,
+3,
+4
+],
+"rang": "B",
+"expl": "<p>Même logique que la fibrillation : <b>anticoaguler<\/b>, ralentir, puis réduire ou ablater. La cardioversion immédiate est réservée au mal toléré ou après 3 semaines d'anticoagulation.<\/p>",
+"retenir": "<span class=\"note\">Item 232<\/span> · Flutter = anticoagulé <b>comme une FA<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Quels médicaments ne sont pas indiqués dans l’insuffisance cardiaque à FEVG altérée ?<\/p>",
+"opts": [
+"Bisoprolol",
+"Diltiazem",
+"Inhibiteur de l’Enzyme de Conversion",
+"Anti-Inflammatoire Non Stéroïdiens",
+"Corticothérapie à faible dose"
+],
+"ok": [
+1,
+3
+],
+"rang": "B",
+"expl": "<p>Diltiazem et vérapamil dépriment la contraction, les <b>AINS<\/b> font retenir le sel. ⚠️ La question porte sur ce qui n'est pas indiqué : la corticothérapie ne l'est pas non plus, mais le corrigé ne la retient pas.<\/p>",
+"retenir": "<span class=\"note\">Item 234<\/span> · FEVG basse = ni <b>AINS<\/b>, ni <b>vérapamil/diltiazem<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Quels sont les facteurs déclenchants ou favorisants de la fibrillation auriculaire ?<\/p>",
+"opts": [
+"Hypertension artérielle",
+"Consommation excessive d’alcool",
+"Hyperthyroïdie",
+"syndrome d'apnée du sommeil",
+"Asthme isolé"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"rang": "B",
+"expl": "<p>HTA, alcool, hyperthyroïdie, apnées du sommeil, obésité. Dosage de <b>TSH<\/b> devant toute fibrillation récente.<\/p>",
+"retenir": "<span class=\"note\">Item 232<\/span> · FA récente = <b>TSH<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Quels examens font partie du bilan initial d’une cardiopathie dilatée ?<\/p>",
+"opts": [
+"ECG",
+"Échocardiographie cardiaque",
+"IRM cardiaque",
+"Scintigraphie myocardique ou coronarographie",
+"Holter ECG"
+],
+"ok": [
+0,
+1,
+2,
+3,
+4
+],
+"rang": "B",
+"expl": "<p>Tout est vrai : écho pour affirmer, coronarographie ou scintigraphie pour l'ischémie, <b>IRM<\/b> pour la cause, Holter pour le rythme.<\/p>",
+"retenir": "<span class=\"note\">Item 234<\/span> · Dilatée = d'abord éliminer l'<b>ischémie<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Quels diagnostics évoquer devant un bloc de branche gauche complet ?<\/p>",
+"opts": [
+"Infarctus antérieur ancien",
+"Cardiomyopathie dilatée",
+"insuffisance cardiaque",
+"Hypertension artérielle",
+"Bronchite Chronique Obstructive"
+],
+"ok": [
+0,
+1,
+2
+],
+"rang": "B",
+"expl": "<p>Un bloc de branche gauche révèle souvent une cardiopathie. ⚠️ L'HTA est notée fausse, alors qu'elle en est aussi une cause classique, par l'hypertrophie qu'elle entraîne. Avec une douleur, on le traite comme un ST+.<\/p>",
+"retenir": "<span class=\"note\">Item 236<\/span> · BBG = chercher une <b>cardiopathie<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Quels sont les critères de gravité de l’endocardite infectieuse ?<\/p>",
+"opts": [
+"Insuffisance cardiaque aiguë",
+"Abcès périvalvulaire",
+"Embolie cérébrale",
+"Fièvre élevée",
+"Insuffisance rénale aiguë"
+],
+"ok": [
+0,
+1,
+2,
+4
+],
+"expl": "<p>Insuffisance cardiaque, abcès, embolie cérébrale, insuffisance rénale. La fièvre fait partie du tableau, pas de la gravité.<\/p>",
+"retenir": "<span class=\"note\">Item 152<\/span> · Première cause de décès = <b>insuffisance cardiaque<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Quelles sont les principales indications chirurgicales de l’endocardite infectieuse ?<\/p>",
+"opts": [
+"Insuffisance cardiaque sévère liée à la valvulopathie",
+"Abcès périvalvulaire",
+"Endocardite fongique",
+"Embolies répétées malgré antibiothérapie adaptée",
+"Endocardite compliquée de glomérulonéphrite"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"rang": "B",
+"expl": "<p>Trois indications : <b>hémodynamique, infection non contrôlée<\/b> (abcès, champignon), <b>risque embolique<\/b>. La glomérulonéphrite n'en est pas une.<\/p>",
+"retenir": "<span class=\"note\">Item 152<\/span> · Chirurgie = <b>cœur, infection, embolie<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Quelles sont les causes cardiaques possibles de syncope ?<\/p>",
+"opts": [
+"Trouble du rythme ventriculaire",
+"Bloc auriculo-ventriculaire complet",
+"Sténose aortique serrée",
+"hypertension artérielle pulmonaire",
+"hypertension artérielle"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"expl": "<p>Mécanique (sténose aortique, HTAP, embolie) ou rythmique (tachycardie ventriculaire, bloc complet).<\/p>",
+"retenir": "<span class=\"note\">Item 342<\/span> · Syncope d'<b>effort<\/b> = obstacle."
+},
+{
+"type": "qrm",
+"q": "<p>Vous suspectez un rétrécissement aortique. Quels examens peuvent être utiles ?<\/p>",
+"opts": [
+"ECG",
+"Radiographie thoracique",
+"Échocardiographie cardiaque",
+"Coronarographie",
+"IRM cérébrale"
+],
+"ok": [
+0,
+1,
+2
+],
+"rang": "B",
+"expl": "<p>ECG (hypertrophie), radiographie, <b>échocardiographie<\/b>. La coronarographie n'aide pas au diagnostic, elle vient avant l'intervention.<\/p>",
+"retenir": "<span class=\"note\">Item 233<\/span> · RAo (rétrécissement aortique) = <b>écho<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>En présence d'un rétrécissement aortique, quels signes orientent vers son caractère serré ?<\/p>",
+"opts": [
+"Syncope",
+"Angor d'effort",
+"Dyspnée d’effort",
+"Palpitations",
+"Toux sèche isolée"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"expl": "<p>Dyspnée, angor, syncope <b>d'effort<\/b>. ⚠️ Les palpitations sont notées vraies, mais ne font pas partie de la triade classique. À l'écoute : B2 aboli.<\/p>",
+"retenir": "<span class=\"note\">Item 233<\/span> · RAo serré = <b>effort + B2 aboli<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Quels traitements médicamenteux sont indiqués dans l’insuffisance cardiaque chronique à FEVG altérée ?<\/p>",
+"opts": [
+"Trinitrine",
+"Bêta-bloquant",
+"Spironolactone",
+"Inhibiteurs de SGLT2",
+"Sacubitril/valsartan (Entresto)"
+],
+"ok": [
+1,
+2,
+3,
+4
+],
+"expl": "<p>Les 4 piliers : bêta-bloquant, <b>IEC ou sacubitril/valsartan<\/b>, antagoniste des minéralocorticoïdes, <b>inhibiteur de SGLT2<\/b>.<\/p>",
+"retenir": "<span class=\"note\">Item 234<\/span> · FEVG basse = <b>4 piliers<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Dans l’insuffisance cardiaque, laquelle ou lesquelles de ces propositions est/sont correcte (s) :<\/p>",
+"opts": [
+"Le débit cardiaque dépend du volume d'éjection systolique et de la fréquence cardiaque.",
+"Un des principes du traitement est d'accélérer la fréquence cardiaque",
+"La vasoconstriction en réponse à l'activation du système sympathique est délétère pour la fonction cardiaque",
+"La rétention hydrosodée liée à la baisse de la perfusion rénale et à la diminution de l'excrétion sodée contribue à augmenter la précharge",
+"En cas de bloc de branche gauche, l’asynchronisme cardiaque peut aggraver une insuffisance cardiaque"
+],
+"ok": [
+0,
+2,
+3,
+4
+],
+"rang": "B",
+"expl": "<p>Débit = volume d'éjection × fréquence. Les compensations (sympathique, rénine) finissent par aggraver. On <b>ralentit<\/b> le cœur, on ne l'accélère pas.<\/p>",
+"retenir": "<span class=\"note\">Item 234<\/span> · Compensation = <b>cercle vicieux<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Chez un patient hypertendu, quels signes font suspecter une sténose de l’artère rénale ?<\/p>",
+"opts": [
+"Aldostéronémie augmentée",
+"Cortisolémie élevée",
+"Hypokaliémie",
+"HTA résistante",
+"Natriurèse élevée"
+],
+"ok": [
+0,
+2,
+3
+],
+"rang": "B",
+"expl": "<p>Rein mal perfusé, donc rénine et <b>aldostérone<\/b> hautes : le potassium baisse. Autres indices : HTA résistante, souffle abdominal, créatinine qui monte sous IEC.<\/p>",
+"retenir": "<span class=\"note\">Item 224<\/span> · HTA + <b>hypokaliémie<\/b> = doser rénine et aldostérone."
+}
+],
+"cours": "<h3>FEVG altérée : les 4 piliers<\/h3><ul><li>Bêta-bloquant, IEC/ARNI, spironolactone ou éplérénone, SGLT2.<\/li><li>Diurétique de l'anse : pour les <b>symptômes<\/b>, sans effet sur la survie.<\/li><\/ul>"
+}
+]
+};
+
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const L="ABCDEFGHIJKLMNOPQRST";
+const KEY="annale-cardio-juil26-v1";
+const TOTAL=60*60;
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE8.2, rattrapage de juillet 2026) ; explications et points à retenir rédigés à partir de LiSA et du Collège de cardiologie";
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
+let S=null,tick=null,paused=false;
+function fresh(mode){return{pos:0,ans:{},left:TOTAL,el:0,done:false,override:{},mode:mode||"exam"}}
+const TRAIN=()=>S&&S.mode==="train";
+function img(k,alt){return IMGS[k]?`<img src="${IMGS[k]}" alt="${alt||''}" data-zoom>`:""}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fmt(t){t=Math.max(0,t|0);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+function show(id){["vStart","vExam","vRes","vCorr"].forEach(v=>$("#"+v).hidden=v!==id);window.scrollTo(0,0);if(id!=="vExam"){$("#timer").hidden=true;$("#btnPause").hidden=true;$("#modePill").hidden=true}}
+function antibio(){const r=[["Amoxicilline","S"],["Imipénème","S"],["Gentamicine","S"],["Vancomycine","S"],["Cotrimoxazole","R"],["Teicoplanine","S"],["Linézolide","S"],["Lévofloxacine","R"],["Nitrofurantoïne","R"]];
+ return `<div class="tblwrap"><table class="abg"><tr><td colspan="2"><b>ECBU</b> · urines 2e jet</td></tr><tr><td>Hématies</td><td>50/mm³</td></tr><tr><td>Cellules épithéliales</td><td>absence</td></tr><tr><td>Leucocytes</td><td>150/mm³</td></tr><tr><td>CGP en courtes chaînettes</td><td>quelques</td></tr><tr><td>Culture : <i>Enterococcus faecalis</i></td><td>10⁵/mL</td></tr><tr><td colspan="2"><b>Antibiogramme</b></td></tr>${r.map(([a,b])=>`<tr><td>${a}</td><td class="${b}">${b}</td></tr>`).join("")}</table></div>`}
+const TYPE=q=>q.label||{qrm:"QRM",qru:"QRU",qroc:"QROC",qzone:"QZONE",info:"Neutralisée",tcs:"TCS",self:"Image"}[q.type]||q.type;
+
+/* accueil */
+$("#dpList").innerHTML=EXAM.dps.map((dp,d)=>`<li data-jd="${d}" title="Commencer par ce dossier"><span class="id">${dp.id}</span><span>${dp.titre}</span><span class="n">${dp.qs.length} Q</span></li>`).join("");
+const saved=store.get();
+if(saved&&!saved.done&&Object.keys(saved.ans).length){$("#btnResume").hidden=false;$("#btnResume").textContent="Reprendre ("+(saved.mode==="train"?"entraînement":"examen")+", "+Object.keys(saved.ans).length+"/"+Q.length+")"}
+if(saved&&saved.done){$("#btnResume").hidden=false;$("#btnResume").textContent="Voir mes derniers résultats"}
+$("#btnExam").onclick=()=>{S=fresh("exam");store.set(S);startExam()};
+$("#btnTrain").onclick=()=>{S=fresh("train");store.set(S);startExam()};
+$("#btnResume").onclick=()=>{S=saved;S.mode=S.mode||"exam";if(S.el==null)S.el=0;if(S.done)results();else startExam()};
+$("#btnDirect").onclick=()=>{S=S||saved||fresh();openCorr(0)};
+
+/* épreuve */
+function steps(){const el=$("#steps");if(!S||$("#vExam").hidden){el.innerHTML="";return}
+ const cur=Q[S.pos]?Q[S.pos].d:-1;
+ el.innerHTML=EXAM.dps.map((dp,d)=>{const qs=Q.filter(x=>x.d===d);const done=qs.every(x=>S.ans[x.d+"-"+x.i]!==undefined);return `<span data-jd="${d}" style="cursor:pointer" title="Aller à ${esc(dp.titre)}" class="${d===cur?'on':done?'done':''}">${dp.id}</span>`}).join("")}
+function startExam(){show("vExam");$("#timer").hidden=false;$("#btnPause").hidden=false;$("#modePill").hidden=false;$("#modePill").textContent=TRAIN()?"Entraînement":"Examen";$("#timer").classList.toggle("sw",TRAIN());paused=false;$("#btnPause").textContent="Pause";setBlur(false);renderQ();runTimer()}
+function runTimer(){clearInterval(tick);tick=setInterval(()=>{if(paused||!S||S.done||$("#vExam").hidden)return;if(TRAIN()){S.el++}else{S.left--}drawTimer();if((S.el+S.left)%5===0)store.set(S);if(!TRAIN()&&S.left<=0)finish()},1000);drawTimer()}
+function drawTimer(){const t=$("#timer");if(TRAIN()){t.textContent="⏱ "+fmt(S.el);t.classList.remove("low");t.title="Temps passé (indicatif)"}else{t.textContent=fmt(S.left);t.classList.toggle("low",S.left<=300);t.title="Temps restant"}}
+function setBlur(b){$("#qpanel").style.filter=b?"blur(7px)":"";$("#enonce").style.filter=b?"blur(7px)":""}
+$("#btnPause").onclick=()=>{paused=!paused;$("#btnPause").textContent=paused?"Reprendre":"Pause";setBlur(paused)};
+
+function enonceHTML(d,upto){const dp=EXAM.dps[d];let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items||""}</div>${dp.intro||""}`;
+ if(dp.introImg)h+=`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`;
+ dp.qs.forEach((q,i)=>{if(i<upto&&q.ctx){h+=`<div class="add"><div class="note">Ajouté en Q${i+1}</div>${q.ctx}${q.img?`<div class="imgs">${q.img.map(k=>img(k)).join("")}</div>`:""}${q.table==="antibio"?antibio():""}</div>`}});return h}
+function isFree(dp){return dp.free||/^(QI|SQI|TCS)/.test(dp.id)}
+function opened(n){if(n>=Q.length)return false;const {d,i,dp}=Q[n];if(isFree(dp))return true;for(let k=0;k<i;k++){if(S.ans[d+"-"+k]===undefined)return false}return true}
+function gcls(g){return g===1?"g1":g===0?"g0":"gp"}
+function navHTML(){return `<div class="qnav">`+EXAM.dps.map((dp,d)=>`<div class="qnav-dp"><span class="qnav-id">${dp.id}${isFree(dp)?"":" 🔒"}</span>`+Q.map((x,n)=>({x,n})).filter(o=>o.x.d===d).map(({x,n})=>{const k=x.d+"-"+x.i;const done=S.ans[k]!==undefined;const ok=opened(n);const c=done?(TRAIN()?" "+gcls(grade(x.d,x.i)):" done"):"";return `<button class="qn${n===S.pos?" cur":""}${c}" data-n="${n}" ${ok?"":"disabled"} title="${ok?"Question "+(x.i+1):"Valide d'abord les questions précédentes du dossier"}">${x.i+1}</button>`}).join("")+`</div>`).join("")+`</div>`}
+function renderQ(){
+ if(S.pos>=Q.length)S.pos=Q.length-1;
+ const {d,i,q,dp}=Q[S.pos];steps();
+ const k=d+"-"+i,prev=S.ans[k],answered=prev!==undefined,free=isFree(dp),locked=answered&&(!free||TRAIN());
+ $("#enonce").innerHTML=enonceHTML(d,i);
+ let h=navHTML();
+ h+=`<div class="qhead"><span class="qnum">${dp.id} · Q${i+1}/${dp.qs.length}</span><span class="tag">${TYPE(q)}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}<span class="spacer"></span><span class="note">${S.pos+1} / ${Q.length}</span></div>`;
+ if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+ if(q.img&&q.type!=="qzone"&&q.type!=="self")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+ if(q.table==="antibio")h+=antibio();
+ h+=`<div class="qtext">${q.q}</div>`;
+ const pa=Array.isArray(prev)?prev:[];
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const t=q.type==="qrm"?"checkbox":"radio";
+  h+=`<ul class="opts">${q.opts.map((o,j)=>`<li class="opt"><label for="o${j}"><input type="${t}" name="opt" id="o${j}" value="${j}" ${pa.includes(j)?"checked":""} ${locked?"disabled":""}><span class="L">${L[j]}</span><span class="ot">${o}</span></label></li>`).join("")}</ul>`}
+ else if(q.type==="qroc"){h+=`<div class="qroc"><label class="note" for="qroc">Réponse courte (quelques mots)</label><input id="qroc" autocomplete="off" placeholder="Ta réponse" value="${answered&&prev?esc(prev):""}" ${locked?"disabled":""}></div>`}
+ else if(q.type==="self"){h+=`<p class="note">Question d'image : l'image est donnée en correction. Réfléchis à ta réponse, puis valide ; tu t'auto-noteras en correction.</p>`}
+ else if(q.type==="info"){h+=`<p class="note">Question neutralisée à l'épreuve : valide pour continuer (1 point pour tous).</p>`}
+ if(TRAIN()&&answered){h+=`<div class="inline-corr">${verdict(d,i)}${cqBody(d,i,true)}</div>`}
+ else if(locked)h+=`<p class="lockmsg">🔒 Réponse validée : dans un dossier progressif, elle n'est plus modifiable. Tu peux la relire.</p>`;
+ else if(answered&&free)h+=`<p class="savedmsg">✓ Réponse enregistrée. Tu peux la modifier jusqu'à la fin de l'épreuve.</p>`;
+ else if(!free&&!TRAIN())h+=`<p class="note" style="margin:16px 0 0">Dossier progressif : une fois validée, la réponse ne pourra plus être modifiée.</p>`;
+ const nAns=Object.keys(S.ans).length;
+ const nextOk=S.pos<Q.length-1&&opened(S.pos+1);
+ const valLabel=TRAIN()?"Valider et voir la correction":answered?"Enregistrer la modification":"Valider";
+ h+=`<div class="actions"><button class="btn" id="bPrev" ${S.pos===0?"disabled":""}>◀ Précédente</button>${locked?"":`<button class="btn primary" id="btnVal">${valLabel}</button>`}<button class="btn${locked&&TRAIN()?" primary":""}" id="bNext" ${nextOk?"":"disabled"}>Suivante ▶</button><span class="spacer"></span><button class="btn ghost" id="bEnd">Terminer (${nAns}/${Q.length})</button></div>`;
+ h+=`<div class="confirm" id="conf" hidden><span id="confTxt"></span><button class="btn primary small" id="ok">Confirmer</button><button class="btn small" id="no">Annuler</button></div>`;
+ $("#qpanel").innerHTML=h;
+ $("#qpanel").querySelectorAll(".qn").forEach(b=>b.onclick=()=>go(+b.dataset.n));
+ $("#bPrev").onclick=()=>go(S.pos-1);
+ $("#bNext").onclick=()=>go(S.pos+1);
+ $("#bEnd").onclick=()=>{const left=Q.length-Object.keys(S.ans).length;ask((left?left+" question(s) sans réponse. ":"")+"Rendre la copie et voir la note ?",finish)};
+ $("#qpanel").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);renderQ()});
+ if(locked)return;
+ let a=null,empty=true;
+ const read=()=>{if(q.type==="qrm")a=[...document.querySelectorAll("input[name=opt]:checked")].map(x=>+x.value);
+  else if(q.type==="qru"||q.type==="tcs"){const c=document.querySelector("input[name=opt]:checked");a=c?[+c.value]:[]}
+  else if(q.type==="qroc")a=$("#qroc").value.trim();
+  else a=true;
+  empty=(Array.isArray(a)&&!a.length)||a===""||a==null};
+ const save=()=>{S.ans[k]=empty?null:a;if(!TRAIN()&&S.pos<Q.length-1&&opened(S.pos+1))S.pos++;store.set(S);renderQ();if(!TRAIN())window.scrollTo(0,0);else{const c=document.querySelector(".inline-corr");if(c)c.scrollIntoView({behavior:"smooth",block:"start"})}};
+ $("#btnVal").onclick=()=>{read();
+  if(TRAIN()){if(empty){ask("Aucune réponse cochée : la question vaudra 0. Voir quand même la correction ?",save)}else save();return}
+  if(free){save();return}
+  ask((empty?"Aucune réponse : la question vaudra 0. ":"")+"Réponse définitive (non modifiable ensuite) ?",save)};
+ const qr=$("#qroc");if(qr)qr.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#btnVal").click()}});
+}
+function ask(txt,fn){const box=$("#conf"),v=$("#btnVal");$("#confTxt").textContent=txt;box.hidden=false;if(v)v.hidden=true;$("#ok").onclick=()=>{box.hidden=true;fn()};$("#no").onclick=()=>{box.hidden=true;if(v)v.hidden=false};$("#ok").focus()}
+function go(n){if(n<0||n>=Q.length||!opened(n))return;S.pos=n;store.set(S);renderQ();window.scrollTo(0,0)}
+function jumpDp(d){const n=Q.findIndex(x=>x.d===d);if(n<0)return;let m=n;while(m+1<Q.length&&Q[m+1].d===d&&S.ans[Q[m].d+"-"+Q[m].i]!==undefined)m++;S.pos=m;store.set(S);if($("#vExam").hidden)startExam();else{renderQ();window.scrollTo(0,0)}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-jd]");if(!t)return;if(!S||S.done){S=fresh("exam");store.set(S)}jumpDp(+t.dataset.jd)});
+
+/* notation */
+function inPoly(x,y,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function grade(d,i){const q=EXAM.dps[d].qs[i];let a=S.ans[d+"-"+i];const k=d+"-"+i;
+ if(S.override&&S.override[k]!==undefined)return S.override[k];
+ if(q.type==="info")return 1;
+ if(a==null)return 0;
+ if(q.type==="qru")return a.length===1&&a[0]===q.ok[0]?1:0;
+ if(q.type==="tcs")return a.length===1?(q.w[a[0]]||0):0;
+ if(q.type==="qrm"){if(q.neut)a=a.filter(x=>!q.neut.includes(x));if(!a.length)return 0;
+  if((q.inacc||[]).some(x=>a.includes(x)))return 0;
+  if((q.indisp||[]).some(x=>!a.includes(x)))return 0;
+  if(/QRP/i.test((q.label||'')+' '+(q.tag||''))||q.qrp||q.opts.length>5){const g=a.filter(x=>q.ok.includes(x)).length;return Math.max(0,g/q.ok.length)}
+  let n=0;for(let k2=0;k2<q.opts.length;k2++){if(a.includes(k2)!==q.ok.includes(k2))n++}
+  return n===0?1:n===1?.5:n===2?.2:0}
+ if(q.type==="self")return 0;
+ if(q.type==="qroc"){const s=norm(a);if(q.kw){let m=0;q.kw.forEach(([kk,v])=>{if(s.includes(norm(kk)))m=Math.max(m,v)});return m}return (q.keys||[]).some(kk=>s.includes(norm(kk)))?1:0}
+ if(q.type==="qzone"){return a&&inPoly(a.x*q.zoneW,a.y*q.zoneH,q.zone)?1:0}
+ return 0}
+function f1(x){return (Math.round(x*100)/100).toString().replace(".",",")}
+function verdict(d,i){const g=grade(d,i);const t=g===1?"✓ Bonne réponse":g===0?"✗ Réponse fausse":"≈ Réponse partielle";return `<div class="verdict"><span class="pts ${g===1?'s1':g===0?'s0':'sp'}" style="margin:0">${f1(g)} pt</span>${t}</div>`}
+
+function finish(){clearInterval(tick);S.done=true;store.set(S);results()}
+function results(){show("vRes");let tot=0,max=Q.filter(x=>!x.q.skip).length;const byDp=EXAM.dps.map(()=>[0,0]),byR={A:[0,0],B:[0,0]};
+ Q.forEach(({d,i,q})=>{const g=grade(d,i);tot+=g;byDp[d][0]+=g;byDp[d][1]++;if(q.rang&&byR[q.rang]){byR[q.rang][0]+=g;byR[q.rang][1]++}});
+ $("#sBig").innerHTML=`${f1(tot/max*20)}<small> / 20</small>`;
+ try{localStorage.setItem("annD2score:"+KEY,JSON.stringify({s:Math.round(tot/max*200)/10,m:S.mode,d:Date.now()}))}catch(e){}
+ const used=S.mode==="train"?S.el:TOTAL-S.left;
+ $("#sSub").textContent=`${f1(tot)} points sur ${max} · ${S.mode==="train"?"mode entraînement":"mode examen"} · temps ${fmt(used)}`;
+ $("#sBars").innerHTML=EXAM.dps.map((dp,d)=>`<div class="barrow"><span class="mono">${dp.id}</span><div class="track"><div class="fill" style="width:${byDp[d][0]/byDp[d][1]*100}%"></div></div><span class="v">${f1(byDp[d][0])}/${byDp[d][1]}</span></div>`).join("")+
+  ["A","B"].filter(r=>byR[r][1]).map(r=>`<div class="barrow"><span><span class="rk ${r.toLowerCase()}">${r}</span></span><div class="track"><div class="fill" style="width:${byR[r][0]/byR[r][1]*100}%;background:var(--rk${r})"></div></div><span class="v">${f1(byR[r][0])}/${byR[r][1]}</span></div>`).join("");
+ $("#sGrid").innerHTML=Q.map(({d,i,dp})=>{const g=grade(d,i);return `<button class="${g===1?'s1':g===0?'s0':'sp'}" data-go="${d}-${i}">${dp.id}.${i+1} · ${f1(g)}</button>`}).join("");
+ $("#sGrid").querySelectorAll("button").forEach(b=>b.onclick=()=>{const[d,i]=b.dataset.go.split("-").map(Number);openCorr(d,i)});
+}
+$("#btnCorr").onclick=()=>openCorr(0);
+$("#btnAgain").onclick=()=>{store.clear();show("vStart");$("#btnResume").hidden=true};
+$("#btnBackRes").onclick=()=>{if(S&&S.done)results();else show("vStart")};
+$("#btnHome").onclick=()=>show("vStart");$("#btnHome2").onclick=()=>show("vStart");
+
+/* correction */
+function cqBody(d,i,inline){const q=EXAM.dps[d].qs[i];const k=d+"-"+i;const a=S?S.ans[k]:undefined;const has=a!==undefined;const g=has?grade(d,i):null;let h="";
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const mine=Array.isArray(a)?a:[];
+  q.opts.forEach((o,j)=>{const ok=q.type==="tcs"?(q.w&&q.w[j]===Math.max(...q.w)):q.ok.includes(j),me=mine.includes(j);
+   const cls=has?(ok&&me?"good":ok&&!me?"miss":!ok&&me?"bad":""):(ok?"good":"");
+   const tagx=(q.indisp||[]).includes(j)?" · indispensable":(q.inacc||[]).includes(j)?" · inacceptable":q.type==="tcs"&&q.w?" · "+f1(q.w[j])+" pt":"";
+   const ex=Array.isArray(q.expl)?q.expl[j]:"";
+   h+=`<div class="copt ${cls}"><span class="mk">${ok?"✓":"✗"}</span><span class="mk">${L[j]}</span><span class="tx">${o}${has&&me?` <span class="mine">· coché${tagx}</span>`:tagx?` <span class="mine">${tagx}</span>`:""}</span>${ex?`<div class="ex">${ex}</div>`:""}</div>`});
+  if(q.expl&&!Array.isArray(q.expl))h+=`<div style="margin-top:12px">${q.expl}</div>`;
+ } else if(q.type==="qroc"){
+  h+=`<div class="free ${has?(g===1?'s1':g?'sp':'s0'):''}" style="${has?'':'background:var(--soft)'}"><b>Ta réponse :</b> ${has&&a?esc(a):"<i>aucune</i>"}<br><b>Attendu :</b> ${q.attendu||""}</div>`;
+  if(has)h+=`<div class="row" style="margin-top:10px"><span class="note">Correction automatique par mots-clés.</span><button class="btn small" data-ov="${k}" data-v="${g?0:1}">${g?"Compter faux":"Ma réponse est juste"}</button></div>`;
+  if(q.expl)h+=`<div style="margin-top:12px">${q.expl}</div>`;
+ } else if(q.type==="self"){
+  h+=`${q.cimg?`<div class="imgs">${img(q.cimg)}</div>`:(q.img?`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`:"")}<p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;if(has)h+=`<div class="row" style="margin-top:10px"><span class="note">Auto-évaluation :</span><button class="btn small" data-ov="${k}" data-v="1">J'avais juste</button><button class="btn small" data-ov="${k}" data-v="0.5">À moitié</button><button class="btn small" data-ov="${k}" data-v="0">J'avais faux</button></div>`;
+ } else if(q.type==="info"){
+  h+=`<p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;
+ } else if(q.type==="qzone"){
+  const pts=q.zone.map(p=>`${p[0]/q.zoneW*100},${p[1]/q.zoneH*100}`).join(" ");
+  h+=`<div class="zonebox" style="cursor:default"><img src="${IMGS[q.img[0]]}" alt="Image de la question"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts}" fill="rgba(46,160,90,.35)" stroke="#2ea05a" stroke-width=".6"/></svg>${has&&a?`<div class="pin" style="left:${a.x*100}%;top:${a.y*100}%"></div>`:""}</div><p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;
+ }
+ if(q.fig)h+=`<div class="imgs" style="align-items:flex-end">${img(q.fig[0],q.fig[1])}<span class="note" style="max-width:260px">${q.fig[1]}</span></div>`;
+ if(q.retenir)h+=`<div class="retenir"><b class="h">À retenir</b>${q.retenir}</div>`;
+ return h}
+let curD=0;
+function openCorr(d,i){show("vCorr");curD=d;
+ $("#tabs").innerHTML=EXAM.dps.map((dp,k)=>`<button role="tab" aria-selected="${k===d}" data-d="${k}">${dp.id}</button>`).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>openCorr(+b.dataset.d));
+ drawCorr(d);
+ if(i!==undefined){const el=document.getElementById("cq-"+d+"-"+i);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),30)}
+}
+function drawCorr(d){const dp=EXAM.dps[d];const answered=S&&Object.keys(S.ans).length>0;
+ let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items||""}</div><details class="enon"><summary>Énoncé initial</summary>${dp.intro||""}${dp.introImg?`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`:""}</details>`;
+ if(!answered)h+=`<p class="note" style="margin-top:0">Mode correction seule : les bonnes réponses sont en vert.</p>`;
+ dp.qs.forEach((q,i)=>{const k=d+"-"+i;const has=S&&S.ans[k]!==undefined;const g=has?grade(d,i):null;
+  h+=`<div class="cq" id="cq-${k}"><div class="qhead"><span class="qnum">Q${i+1}</span><span class="tag">${TYPE(q)}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}${has?`<span class="pts ${g===1?'s1':g===0?'s0':'sp'}">${f1(g)} pt</span>`:""}</div>`;
+  if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+  if(q.img&&q.type!=="qzone"&&q.type!=="self")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+  if(q.table==="antibio")h+=antibio();
+  h+=`<div class="qtext">${q.q}</div>`+cqBody(d,i)+`</div>`;
+ });
+ $("#corrMain").innerHTML=h;
+ $("#corrMain").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);drawCorr(d)});
+ const c=$("#course"),grid=$("#corrGrid");
+ if(dp.cours){grid.classList.remove("solo");c.hidden=false;
+  c.innerHTML=`<div class="row"><h3>Cours résumé · ${dp.id}</h3><span class="spacer"></span><button class="btn small coursebtn" id="cToggle">Afficher</button></div><div class="cbody">${dp.cours.replace(/data-img="(\w+)"/g,(m,k)=>`src="${IMGS[k]}" data-zoom`)}</div>${SOURCES?`<p class="small" style="margin-top:16px">Sources : ${SOURCES}</p>`:""}`;
+  if(matchMedia("(max-width:900px)").matches){c.classList.add("collapsed");const t=$("#cToggle");t.onclick=()=>{c.classList.toggle("collapsed");t.textContent=c.classList.contains("collapsed")?"Afficher":"Masquer"}}
+ }else{c.hidden=true;grid.classList.add("solo");if(SOURCES)$("#corrMain").insertAdjacentHTML("beforeend",`<p class="small" style="margin-top:26px">Sources : ${SOURCES}</p>`)}
+}
+
+/* zoom */
+document.addEventListener("click",e=>{const t=e.target;if(t.matches&&t.matches("img[data-zoom]")){$("#zoomImg").src=t.src;$("#zoom").hidden=false}});
+$("#zoom").onclick=()=>{$("#zoom").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#zoom").hidden=true});
+})();
+</script>
+<script data-goatcounter="https://annalesddeux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<div class="weng" style="position:fixed;right:10px;bottom:8px;font:600 11px/1 -apple-system,Segoe UI,sans-serif;color:#94a3b8;opacity:.75;letter-spacing:.5px;pointer-events:none;z-index:9999">L. Weng</div>
+</body></html>

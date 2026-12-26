@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Annale HGE JUILLET 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#eef2f7; --paper:#ffffff; --ink:#1b2430; --muted:#5b6675; --line:#d9e0ea; --soft:#f2f5f9;
+  --nav:#0d2f57; --nav-ink:#ffffff; --nav-muted:#a9bdd6;
+  --accent:#0a62c9; --accent-soft:#e7f0fc; --accent-ink:#ffffff;
+  --ok:#1d7a46; --ok-soft:#e5f5ec; --ko:#b42318; --ko-soft:#fdeceb; --mid:#a15c00; --mid-soft:#fdf2e0;
+  --rkA:#c62828; --rkB:#d9822b;
+  --f-body:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px; --sh:0 1px 2px rgba(16,32,60,.06),0 2px 8px rgba(16,32,60,.05);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e141b; --paper:#161f2a; --ink:#e6ecf3; --muted:#9aa7b6; --line:#28344296; --soft:#1c2734;
+  --nav:#0a1a2e; --nav-muted:#8ea6c4; --accent:#6aa8f0; --accent-soft:#16304f; --accent-ink:#0a1a2e;
+  --ok:#5fd08f; --ok-soft:#133022; --ko:#ff8a80; --ko-soft:#381a18; --mid:#f2b45a; --mid-soft:#382a12;
+  --rkA:#ff7a7a; --rkB:#f2a65a; --sh:none; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body);margin:0}
+h1,h2,h3,h4{text-wrap:balance;margin:0;line-height:1.25;font-weight:700}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+/* barre UNESS */
+header.bar{position:sticky;top:0;z-index:5;background:var(--nav);color:var(--nav-ink);padding-top:env(safe-area-inset-top,0px)}
+header.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.home{color:var(--nav-ink);text-decoration:none;font-weight:700;font-size:14px;border:1px solid #ffffff33;border-radius:8px;padding:6px 10px;white-space:nowrap}
+.home:hover{background:#ffffff14}
+.brand{font-weight:700;font-size:17px;line-height:1.25}
+.brand small{display:block;font-weight:400;font-size:12.5px;color:var(--nav-muted)}
+.spacer{flex:1}
+.steps{display:flex;gap:5px;flex-wrap:wrap}
+.steps span{font:700 11.5px var(--f-mono);padding:4px 8px;border-radius:6px;background:#ffffff14;color:var(--nav-muted)}
+.steps span.on{background:var(--nav-ink);color:var(--nav)}
+.steps span.done{background:#ffffff2e;color:var(--nav-ink)}
+.modepill{font:700 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:#ffffff1f;color:var(--nav-ink)}
+.timer{font:700 19px var(--f-mono);font-variant-numeric:tabular-nums;padding:5px 12px;border-radius:8px;background:#ffffff1a;color:var(--nav-ink)}
+.timer.low{background:#e5484d;color:#fff}
+.timer.sw{font-size:15px;opacity:.85}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 18px;font-weight:700;font-size:16px;transition:border-color .15s,background .15s}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:disabled{opacity:.45}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.07)}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 12px;font-size:14px}
+.btn.onnav{background:transparent;border-color:#ffffff40;color:var(--nav-ink)}
+main{padding-block:32px 80px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;min-width:0;box-shadow:var(--sh)}
+.note{font-size:14.5px;color:var(--muted)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* accueil */
+.hero{display:grid;gap:26px;max-width:900px;margin:0 auto}
+.hero h1{font-size:clamp(28px,4vw,38px)}
+.hero .lead{margin:8px 0 0;color:var(--muted);font-size:17.5px}
+.dplist{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.dplist li{display:flex;gap:14px;align-items:baseline;padding:10px 12px;border-radius:9px;cursor:pointer}
+.dplist li:hover{background:var(--soft)}
+.dplist .id{font:700 12.5px var(--f-mono);color:var(--accent);min-width:44px}
+.dplist .n{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.mode{border:2px solid var(--line);border-radius:var(--r);padding:20px 22px;background:var(--paper);text-align:left;display:grid;gap:8px;color:var(--ink)}
+.mode:hover{border-color:var(--accent)}
+.mode h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.mode h3 .ic{font-size:22px}
+.mode p{margin:0;color:var(--muted);font-size:15.5px}
+.mode ul{margin:2px 0 0;padding-left:18px;font-size:15px;color:var(--ink)}
+.mode .go{margin-top:6px;font-weight:700;color:var(--accent)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rule{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:15px}
+.rule b{display:block;font-size:15.5px;margin-bottom:3px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--accent)}
+
+/* épreuve */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px;align-items:start}
+.panel h2{font-size:21px}
+.panel .meta{font-size:14px;color:var(--muted);margin-top:4px}
+.enonce{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);max-height:calc(100vh - 110px);overflow:auto}
+.enonce p{margin:.7em 0}
+.enonce .add{border-left:3px solid var(--accent);padding-left:14px;margin-top:18px}
+.imgs{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.imgs img{max-height:340px;width:auto;max-width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#000}
+.qnav{display:flex;flex-wrap:wrap;gap:10px 18px;margin:-4px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.qnav-dp{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.qnav-id{font:700 11.5px var(--f-mono);color:var(--muted);margin-right:4px}
+.qn{min-width:30px;height:30px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:7px;font:700 12px var(--f-mono);padding:0 5px}
+.qn.done{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.qn.g1{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.qn.g0{background:var(--ko-soft);color:var(--ko);border-color:transparent}
+.qn.gp{background:var(--mid-soft);color:var(--mid);border-color:transparent}
+.qn.cur{outline:2px solid var(--accent);outline-offset:1px}
+.qn:disabled{opacity:.35}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.qnum{font:700 13.5px var(--f-mono);color:var(--accent)}
+.tag{font:700 11.5px var(--f-mono);padding:3px 8px;border-radius:6px;background:var(--soft);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rk{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid;border-radius:5px;font:700 11px var(--f-mono);vertical-align:middle}
+.rk.a{color:var(--rkA)} .rk.b{color:var(--rkB)}
+.ctx{background:var(--soft);border-radius:10px;padding:4px 16px;margin-bottom:16px}
+.ctx p{margin:.7em 0}
+.qtext{font-size:19px;font-weight:700;margin:8px 0 18px;line-height:1.45}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:11px;cursor:pointer;background:var(--paper);transition:border-color .12s,background .12s}
+.opt label:hover{border-color:var(--accent)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .L{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);font:700 13px var(--f-mono);color:var(--muted)}
+.opt input[type=checkbox] ~ .L{border-radius:7px}
+.opt label:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.opt input:checked ~ .L{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt input:focus-visible ~ .L{outline:3px solid var(--accent);outline-offset:2px}
+.opt label:has(input:disabled){cursor:default}
+.opt .ot{padding-top:2px}
+.qroc input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:inherit}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.confirm{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--mid-soft);border-radius:11px;padding:12px 14px;font-size:15px;margin-top:14px}
+.lockmsg{background:var(--soft);border-radius:9px;padding:10px 14px;font-size:15px;margin:16px 0 0}
+.savedmsg{color:var(--ok);font-size:15px;margin:16px 0 0}
+.inline-corr{margin-top:22px;border-top:2px dashed var(--line);padding-top:20px}
+.inline-corr .verdict{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700;font-size:17px}
+
+/* résultats */
+.score{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.big{font:700 68px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.big small{font-size:26px;color:var(--muted)}
+.bars{display:grid;gap:12px}
+.barrow{display:grid;grid-template-columns:52px 1fr 76px;gap:12px;align-items:center;font-size:15px}
+.barrow .track{height:11px;border-radius:6px;background:var(--soft);overflow:hidden}
+.barrow .fill{height:100%;background:var(--accent)}
+.barrow .v{font:700 13px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.grid-q{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.grid-q button{font:700 12.5px var(--f-mono);border:0;border-radius:7px;padding:7px 9px;min-width:66px}
+.s1{background:var(--ok-soft);color:var(--ok)} .s0{background:var(--ko-soft);color:var(--ko)} .sp{background:var(--mid-soft);color:var(--mid)}
+
+/* correction */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:8px 14px;font-weight:700;font-size:15px}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.corr{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:start}
+.corr.solo{grid-template-columns:minmax(0,1fr);max-width:900px}
+.course{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);max-height:calc(100vh - 110px);overflow:auto;font-size:15.5px}
+.course h3{font-size:19px;margin-bottom:6px}
+.course h4{font-size:16px;margin:18px 0 6px;display:flex;gap:8px;align-items:center}
+.course ul{padding-left:20px;margin:6px 0}
+.course li{margin:4px 0}
+.course .small,.small{font-size:14px;color:var(--muted)}
+table.mini{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.mini th{background:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:14px}
+.figs figure{margin:0}
+.figs img{width:100%;height:100px;object-fit:cover;border-radius:7px;cursor:zoom-in}
+.figs figcaption{font-size:12px;color:var(--muted)}
+.cq{border-top:1px solid var(--line);padding-top:26px;margin-top:26px}
+.cq:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.pts{margin-left:auto;font:700 13.5px var(--f-mono);padding:4px 10px;border-radius:7px}
+.copt{border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:grid;grid-template-columns:22px 24px 1fr;gap:6px 12px;align-items:start}
+.copt + .copt{margin-top:8px}
+.copt .mk{font:700 14px var(--f-mono)}
+.copt .tx{font-weight:700}
+.copt .ex{grid-column:3;font-size:15.5px;color:var(--ink)}
+.copt.good{border-color:var(--ok);background:var(--ok-soft)}
+.copt.miss{border-color:var(--mid);background:var(--mid-soft)}
+.copt.bad{border-color:var(--ko);background:var(--ko-soft)}
+.mine{font:700 11.5px var(--f-mono);color:var(--muted)}
+.retenir{margin-top:16px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:11px;padding:12px 16px;font-size:15.5px}
+.retenir b.h{display:block;color:var(--accent);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.free{border-radius:11px;padding:12px 16px;font-size:15.5px}
+.offi{background:var(--soft);border-left:3px solid var(--accent);border-radius:0;padding:10px 14px;margin:8px 0 12px}.offi p{margin:4px 0}
+.coursebtn{display:none}
+details.enon{background:var(--soft);border-radius:11px;padding:10px 16px;margin:14px 0 22px}
+details.enon summary{cursor:pointer;font-weight:700}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.86);display:grid;place-items:center;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.tblwrap{overflow-x:auto}
+table.abg{border-collapse:collapse;font:13px var(--f-mono);margin:8px 0}
+table.abg td{padding:3px 10px;border-bottom:1px dotted var(--line)}
+table.abg td:last-child{font-weight:700;text-align:center}
+table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
+.zonebox{position:relative;display:inline-block;max-width:100%;cursor:crosshair}
+.zonebox img{display:block;max-width:100%;border-radius:8px}
+.zonebox .pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;background:#e5484d;box-shadow:0 0 0 2px #e5484d;pointer-events:none}
+.zonebox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (max-width:900px){
+  body{font-size:16.5px}
+  .panel{padding:20px}
+  .exam,.corr{grid-template-columns:1fr}
+  .enonce,.course{position:static;max-height:none}
+  .corr .course{order:-1}
+  .course.collapsed .cbody{display:none}
+  .coursebtn{display:inline-block}
+  .score{grid-template-columns:1fr;gap:20px}
+  .brand small{display:none}
+  .steps{order:5;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<header class="bar"><div class="wrap">
+  <a class="home" href="../../index.html">← EDN LS</a>
+  <div class="brand">Annale HGE · UE8.1 · juillet 2026 (rattrapage)<small>DFA1 · Bobigny · corrigé officiel + explications d'après les Collèges</small></div>
+  <div class="spacer"></div>
+  <div class="steps" id="steps"></div>
+  <span class="modepill" id="modePill" hidden></span>
+  <div class="timer" id="timer" hidden>00:00</div>
+  <button class="btn small onnav" id="btnPause" hidden>Pause</button>
+</div></header>
+
+<main class="wrap">
+  <section id="vStart">
+    <div class="hero">
+      <div class="panel">
+        <h1>5 épreuves, 37 questions</h1>
+        <p class="lead">Sujet de rattrapage de l'UE8.1 Hépato-gastro-entérologie et chirurgie digestive de juillet 2026, tel quel. Le barème détaillé des TCS n'est pas publié : les réponses validées comptent toutes 1 point. La note suit le corrigé officiel ; ses points discutables sont signalés par ⚠️.</p>
+        <ul class="dplist" id="dpList" style="margin-top:20px"></ul>
+        <p class="note" style="margin:10px 0 0">Clique sur un dossier pour commencer par lui. Pendant l'épreuve, la grille de numéros permet de changer de dossier à tout moment.</p>
+      </div>
+      <div class="modes">
+        <button class="mode" id="btnExam">
+          <h3><span class="ic">⏱</span>Mode examen</h3>
+          <p>Conditions réelles, comme sur LUNESS.</p>
+          <ul><li>Chrono de <b>60 minutes</b>, copie rendue à zéro</li><li>Aucune correction pendant l'épreuve</li><li>Note sur 20 et correction détaillée à la fin</li></ul>
+          <span class="go">Commencer l'examen →</span>
+        </button>
+        <button class="mode" id="btnTrain">
+          <h3><span class="ic">📖</span>Mode entraînement</h3>
+          <p>Pour apprendre en avançant.</p>
+          <ul><li>Pas de compte à rebours (simple chrono indicatif)</li><li>Correction et « À retenir » juste après chaque question</li><li>Note sur 20 à la fin quand même</li></ul>
+          <span class="go">Commencer l'entraînement →</span>
+        </button>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="btnResume" hidden>Reprendre</button>
+        <button class="btn ghost" id="btnDirect">Voir directement la correction</button>
+      </div>
+      <details class="more panel" style="padding:18px 22px"><summary>Règles de navigation et de notation</summary>
+        <div class="rules" style="margin-top:14px">
+          <div class="rule"><b>Navigation type LUNESS</b>Questions isolées et TCS : navigation libre, réponses modifiables jusqu'à la fin (en examen). DP et KFP (🔒) : on peut revenir relire, mais une réponse validée est verrouillée, et la question suivante s'ouvre une fois la précédente validée.</div>
+          <div class="rule"><b>Notation EDN</b>QCM ≤ 5 propositions : 1 / 0,5 / 0,2 / 0 selon 0, 1, 2 ou ≥ 3 discordances ; indispensable oubliée ou inacceptable cochée : 0. QRP (&gt; 5 propositions) : bonnes réponses cochées ÷ réponses attendues. QRU : 1 ou 0.</div>
+          <div class="rule"><b>Sauvegarde</b>Ta progression est gardée sur cet appareil : tu peux fermer la page et reprendre plus tard.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="vExam" hidden>
+    <div class="exam">
+      <div class="panel enonce" id="enonce"></div>
+      <div class="panel" id="qpanel"></div>
+    </div>
+  </section>
+
+  <section id="vRes" hidden>
+    <div class="panel" style="max-width:1000px;margin:0 auto">
+      <div class="score">
+        <div><div class="big" id="sBig">0</div><div class="note" id="sSub" style="margin-top:6px"></div></div>
+        <div class="bars" id="sBars"></div>
+      </div>
+      <div class="grid-q" id="sGrid"></div>
+      <div class="actions"><button class="btn primary" id="btnCorr">Voir la correction détaillée</button><button class="btn" id="btnAgain">Repasser l'épreuve</button><button class="btn ghost" id="btnHome2">Accueil</button></div>
+    </div>
+  </section>
+
+  <section id="vCorr" hidden>
+    <div class="row" style="margin-bottom:16px"><h2 style="font-size:24px">Correction</h2><div class="spacer"></div><button class="btn small" id="btnBackRes">Résultats</button><button class="btn small" id="btnHome">Accueil</button></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="corr" id="corrGrid">
+      <div class="panel" id="corrMain"></div>
+      <aside class="panel course" id="course"></aside>
+    </div>
+  </section>
+</main>
+<div class="zoom" id="zoom" hidden><img alt="Image agrandie" id="zoomImg"></div>
+
+<script>
+
+const IMGS = {};
+var img=function(k,alt){return `<img src="${IMGS[k]}" alt="${alt||""}" data-zoom>`};
+const EXAM = {
+"title": "Annale HGE · UE8.1 · juillet 2026 (rattrapage)",
+"dps": [
+{
+"id": "mDP1",
+"titre": "Diarrhée chronique et ballonnements chez une femme de 34 ans",
+"items": "Item 285",
+"free": false,
+"intro": "<p>Une femme âgée de 34 ans consulte pour une diarrhée apparue depuis 3 mois avec ballonnements importants. L’examen clinique reste normal. La patiente rapporte un amaigrissement de 4 kg.<\/p>",
+"qs": [
+{
+"type": "qru",
+"q": "<p>Vous retenez le diagnostic de diarrhée chronique lorsque la durée de la diarrhée dépasse :<\/p>",
+"opts": [
+"48 heures",
+"4 semaines",
+"8 semaines",
+"12 semaines",
+"6 mois"
+],
+"ok": [
+1
+],
+"rang": "A",
+"expl": "<p>Une diarrhée est <b>aiguë<\/b> jusqu'à 2 semaines, <b>prolongée<\/b> entre 2 et 4 semaines, <b>chronique<\/b> au-delà de 4 semaines.<\/p>",
+"retenir": "Chronique = plus de <b>4 semaines<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Quels examens proposez-vous en première intention pour l’exploration de cette diarrhée chronique ?<\/p>",
+"opts": [
+"bilan biologique",
+"PET-scanner",
+"angiographie mésentérique systématique",
+"biopsie hépatique",
+"scanner cérébral"
+],
+"ok": [
+0
+],
+"rang": "A",
+"expl": "<p>On commence simple : NFS (numération formule sanguine), ionogramme, CRP, ferritine, vitamines B9 et B12, albumine, TP, TSH et anticorps anti-transglutaminase avec dosage des IgA. L'endoscopie vient selon le contexte.<\/p>",
+"retenir": "Première étape = <b>biologie<\/b>, dont TSH et anti-transglutaminase."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quels sont les 3 mécanismes possibles de cette diarrhée chronique ?<\/p><p><b>3 réponses attendues.<\/b><\/p>",
+"opts": [
+"motrice",
+"osmotique",
+"irritative",
+"sécrétoire",
+"ischémique"
+],
+"ok": [
+0,
+1,
+3
+],
+"rang": "A",
+"expl": "<p>Les grands mécanismes sont : motrice, osmotique, sécrétoire, par malabsorption, exsudative (et volumogénique). « Irritative » et « ischémique » n'en font pas partie.<\/p>",
+"retenir": "Motrice, osmotique, sécrétoire, malabsorption, exsudative."
+},
+{
+"type": "qru",
+"q": "<p>À l’interrogatoire/examen clinique, quel est l'élément qui orienterait vers une diarrhée osmotique ?<\/p>",
+"opts": [
+"diarrhée cédant au jeûne",
+"présence de sang dans les selles",
+"diarrhée uniquement nocturne",
+"diarrhée sans lien avec les repas",
+"présence d’éléments non digérés dans les selles"
+],
+"ok": [
+0
+],
+"rang": "A",
+"expl": "<p>La diarrhée osmotique vient d'une substance non absorbée qui attire l'eau (lactose, laxatifs, magnésium). On arrête d'en manger, elle s'arrête : elle <b>cède au jeûne<\/b>. Les débris alimentaires non digérés évoquent plutôt une diarrhée motrice.<\/p>",
+"retenir": "Osmotique = <b>cède au jeûne<\/b>. Sécrétoire = persiste."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Parmi les éléments suivants, lesquels sont les 3 évocateurs de diarrhée motrice ?<\/p><p><b>3 réponses attendues.<\/b><\/p>",
+"opts": [
+"selles diurnes, souvent post-prandiales, peu abondantes",
+"cède au jeûne",
+"très mal tolérée avec déshydratation sévère",
+"cause fonctionnelle fréquente",
+"toujours associée à de la stéatorrhée"
+],
+"ok": [
+0,
+1,
+3
+],
+"rang": "A",
+"expl": "<p>Transit accéléré : selles fréquentes, peu abondantes, impérieuses, surtout le matin et <b>après les repas<\/b>, avec débris alimentaires. Bien tolérée sur le plan nutritionnel. Causes : intestin irritable, hyperthyroïdie, diabète, tumeur carcinoïde.<\/p>",
+"retenir": "Motrice = <b>postprandiale<\/b>, bien tolérée."
+},
+{
+"type": "qru",
+"q": "<p>La patiente rapporte un aspect graisseux des selles. Cette constatation orienterait vers :<\/p>",
+"opts": [
+"insuffisance pancréatique exocrine",
+"syndrome de l’intestin irritable",
+"maladie cœliaque",
+"maladie de Crohn",
+"colite collagène"
+],
+"ok": [
+0
+],
+"rang": "A",
+"expl": "<p>Des selles grasses, luisantes et collantes traduisent une <b>stéatorrhée<\/b> : le pancréas ne sécrète plus assez de lipase (maldigestion). ⚠️ Une maladie cœliaque peut aussi donner une stéatorrhée par malabsorption ; l'épreuve n'attendait que le pancréas.<\/p>",
+"retenir": "Stéatorrhée = <b>pancréas exocrine<\/b> ou intestin grêle."
+},
+{
+"type": "qru",
+"q": "<p>Vous retenez le diagnostic de maladie cœliaque. Le traitement de première intention repose sur :<\/p>",
+"opts": [
+"régime sans gluten à vie",
+"antibiotique probabiliste durant 10 jours",
+"antihistaminique",
+"immunosuppresseurs",
+"corticothérapie au long cours"
+],
+"ok": [
+0
+],
+"rang": "A",
+"expl": "<p>Régime sans gluten <b>à vie<\/b> : ni blé, ni seigle, ni orge. Il corrige les symptômes et les carences, protège l'os et diminue le risque de lymphome. Les corticoïdes sont réservés aux formes réfractaires.<\/p>",
+"retenir": "Cœliaque = <b>zéro blé, seigle, orge<\/b>, à vie."
+}
+],
+"cours": "<h3>L'essentiel<\/h3><ul><li><b>Osmotique<\/b> : cède au jeûne. <b>Sécrétoire<\/b> : abondante, persiste au jeûne, perte de potassium. <b>Motrice<\/b> : postprandiale, impérieuse.<\/li><li><b>Maladie cœliaque<\/b> : IgA anti-transglutaminase, puis biopsies duodénales (atrophie villositaire).<\/li><\/ul>"
+},
+{
+"id": "mDP2",
+"titre": "Douleur de fosse iliaque gauche fébrile chez un homme de 66 ans",
+"items": "Item 287",
+"free": false,
+"intro": "<p>Un homme de 66 ans, chercheur en biologie, vous consulte pour une douleur de la fosse iliaque gauche avec une fièvre à 38,5 °C et une constipation récente.<\/p>",
+"qs": [
+{
+"type": "qru",
+"q": "<p>Chez ce patient vous évoquez une diverticulite. Il vous demande ce qu’est un diverticule colique. Vous lui expliquez qu’il s’agit :<\/p>",
+"opts": [
+"hernie acquise de la muqueuse et sous-muqueuse du côlon à travers une zone de faiblesse de la musculeuse",
+"protrusion de toutes les couches de la paroi colique (muqueuse + sous-muqueuse + musculeuse)",
+"excroissance muqueuse intra-luminale pédiculée ou sessile",
+"inflammation chronique continue débutant au rectum avec atteinte colique en nappes",
+"collection suppurée douloureuse de la marge anale avec fièvre"
+],
+"ok": [
+0
+],
+"rang": "A",
+"expl": "<p>Le diverticule est une <b>hernie de la muqueuse et de la sous-muqueuse<\/b> à travers la musculeuse, au point de passage des vaisseaux. Une excroissance dans la lumière, c'est un polype.<\/p>",
+"retenir": "Diverticule = <b>muqueuse + sous-muqueuse<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Il vous interroge sur l’âge et la topographie de cette atteinte. Parmi les propositions suivantes, quelle proposition est vraie ?<\/p>",
+"opts": [
+"elle touche nettement plus les femmes que les hommes",
+"la diverticulose est fréquente avant 30 ans et rare après 70 ans",
+"elle est très rare avant 30 ans et sa prévalence augmente avec l’âge",
+"les diverticules siègent préférentiellement au niveau du rectum",
+"la prévalence de la diverticulose diminue avec l’âge"
+],
+"ok": [
+2
+],
+"rang": "B",
+"expl": "<p>Rare avant 30-40 ans, puis de plus en plus fréquent avec l'âge. Le siège habituel est le <b>sigmoïde<\/b>, et le rectum est toujours épargné.<\/p>",
+"retenir": "Sigmoïde oui, <b>rectum jamais<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Le diagnostic évoqué de diverticulite aiguë doit être confirmé par :<\/p>",
+"opts": [
+"scanner abdomino-pelvien injecté",
+"coloscopie gauche",
+"lavement baryté",
+"TEP-scan",
+"capsule endoscopique"
+],
+"ok": [
+0
+],
+"rang": "A",
+"expl": "<p>Le scanner injecté confirme le diagnostic, cherche un abcès ou une perforation, et élimine les autres causes. La coloscopie est <b>contre-indiquée en aigu<\/b> à cause du risque de perforation.<\/p>",
+"retenir": "Sigmoïdite = <b>scanner injecté<\/b>, coloscopie à distance."
+},
+{
+"type": "qrm",
+"q": "<p>Parmi les situations suivantes, lesquelles correspondent à des urgences compliquant la maladie diverticulaire et dont il faut reconnaître la gravité ?<\/p>",
+"opts": [
+"péritonite perforée",
+"hémorragie diverticulaire",
+"constipation",
+"diarrhée",
+"vomissements"
+],
+"ok": [
+0,
+1
+],
+"rang": "A",
+"expl": "<p>Deux urgences : la <b>péritonite<\/b> (perforation) et l'<b>hémorragie<\/b> diverticulaire, souvent abondante. Les troubles du transit accompagnent la poussée sans en faire la gravité.<\/p>",
+"retenir": "Gravité = <b>péritonite<\/b> ou <b>hémorragie<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Parmi les éléments suivants, lesquels sont des facteurs de risque de complication sévère de diverticulite :<\/p>",
+"opts": [
+"prise d’AINS",
+"tabac et obésité",
+"sport intensif quotidien",
+"sédentarité",
+"prise de corticoïdes/immunodépresseurs"
+],
+"ok": [
+0,
+4
+],
+"rang": "B",
+"expl": "<p>AINS, corticoïdes et immunosuppresseurs augmentent le risque de forme compliquée. Le tabac et l'obésité sont discutés pour la poussée, mais l'épreuve ne les retient pas pour la forme sévère.<\/p>",
+"retenir": "<b>AINS et corticoïdes<\/b> aggravent la diverticulite."
+},
+{
+"type": "qru",
+"q": "<p>La prise en charge médicale d’une diverticulite aiguë non compliquée repose sur :<\/p>",
+"opts": [
+"un traitement symptomatique en ambulatoire",
+"une colectomie subtotale",
+"une antibiothérapie urgente",
+"un régime sans résidus strict",
+"une hospitalisation systématique urgente"
+],
+"ok": [
+0
+],
+"rang": "A",
+"expl": "<p>Forme non compliquée, sans terrain à risque : antalgiques en <b>ambulatoire<\/b>, <b>sans antibiotique<\/b> d'emblée. On antibiotise en cas de terrain fragile, de grossesse, d'immunodépression, ou si l'état ne s'améliore pas.<\/p>",
+"retenir": "Non compliquée = <b>pas d'antibiotique systématique<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>La prise en charge médicale initiale d’une diverticulite aiguë compliquée repose sur :<\/p>",
+"opts": [
+"Prise en charge ambulatoire symptomatique",
+"Hospitalisation + antibiothérapie IV",
+"Antibiothérapie orale probabiliste",
+"Coloscopie précoce",
+"Corticothérapie systémique"
+],
+"ok": [
+1
+],
+"rang": "B",
+"expl": "<p>Abcès, perforation, fistule : hospitalisation, antibiotiques <b>intraveineux<\/b>, et drainage radiologique ou chirurgie selon le stade de Hinchey.<\/p>",
+"retenir": "Compliquée = <b>hôpital + antibiotiques IV<\/b>."
+}
+],
+"cours": "<h3>L'essentiel<\/h3><ul><li>Diverticulose = simple présence. <b>Diverticulite<\/b> = infection : douleur de fosse iliaque gauche et fièvre.<\/li><li>Coloscopie <b>à distance<\/b> (6 à 8 semaines) si un cancer n'a pas été écarté.<\/li><\/ul>"
+},
+{
+"id": "SQI1",
+"titre": "9 questions isolées de foie et de tube digestif",
+"items": "Items 276, 279, 280, 304, 305, 308, 355",
+"free": true,
+"intro": "<p>9 questions isolées, sans lien entre elles.<\/p>",
+"qs": [
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Parmi les propositions suivantes concernant l'infection du liquide d'ascite du cirrhotique, quelles sont les 2 qui sont exacte(s) ?<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"Le diagnostic d’infection d’ascite cirrhotique repose sur un taux de polynucléaires neutrophiles supérieur à 250/mm3 dans le liquide",
+"L’infection d’ascite cirrhotique est généralement liée à des bacilles gram positif",
+"Le taux de protides dans l’ascite est élevé (&gt; 25 g/l) dans ce contexte",
+"Le traitement antibiotique ne doit être débuté qu’après identification du germe",
+"L’infection d’ascite cirrhotique peut être révélée par de l’encéphalopathie hépatique"
+],
+"ok": [
+0,
+4
+],
+"expl": "<p>Plus de <b>250 polynucléaires neutrophiles/mm³<\/b> suffit : on traite sans attendre le germe, le plus souvent un bacille à Gram <b>négatif<\/b>. L'infection peut se révéler par une simple encéphalopathie, d'où la ponction systématique.<\/p>",
+"retenir": "<span class=\"note\">Item 280<\/span> · <b>250 PNN/mm³<\/b> = traiter tout de suite."
+},
+{
+"type": "qrm",
+"q": "<p>Vous voyez aux urgences un patient de 54 ans avec un ictère franc, apyrétique et sans douleur abdominale. Il consomme plus de 100 g/jour d'alcool depuis plusieurs années. Il présente sur son thorax plusieurs angiomes stellaires. Vous suspectez une hépatite alcoolique sur cirrhose<\/p><p>Quels signes radiologiques parmi les suivants étayeraient l’hypothèse de cirrhose ?<\/p>",
+"opts": [
+"Atrophie du foie droit",
+"Hypertrophie du foie gauche",
+"Dilatation des veines sus-hépatiques",
+"Anastomose spléno-rénale",
+"Contours bosselés de la rate"
+],
+"ok": [
+0,
+1,
+3
+],
+"expl": "<p>Dysmorphie hépatique (lobe droit atrophié, lobe gauche et segment I gros), contours bosselés du <b>foie<\/b>, et signes d'hypertension portale comme les anastomoses. La dilatation des veines sus-hépatiques évoque un foie cardiaque.<\/p>",
+"retenir": "<span class=\"note\">Item 279<\/span> · Foie droit petit, <b>foie gauche gros<\/b>, contours bosselés."
+},
+{
+"type": "qrm",
+"q": "<p>Quels vaccins parmi les suivants sont recommandés chez un patient atteint de cirrhose dont les résultats des sérologies des virus des hépatites (VH) sont les suivants : Anticorps totaux anti-VHA négatifs, Antigène HBs +, Anticorps anti-HBs négatifs, Anticorps anti-HBc positifs, Anticorps anti-VHC négatifs, Anticorps anti-VHD positifs ?<\/p>",
+"opts": [
+"Grippe saisonnière",
+"Pneumocoque",
+"Hépatite A",
+"Hépatite B",
+"Hépatite C"
+],
+"ok": [
+0,
+1,
+2
+],
+"expl": "<p>Vaccins du cirrhotique : grippe, pneumocoque, hépatite A et hépatite B. Ici l'Ag HBs est <b>positif<\/b> : il est déjà infecté, vacciner contre le B ne sert à rien. Il n'existe pas de vaccin contre l'hépatite C.<\/p>",
+"retenir": "<span class=\"note\">Item 146<\/span> · Ag HBs positif = vaccin B <b>inutile<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Concernant les complications de la cirrhose, quelles sont les 2 propositions correctes ?<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"L’hypoammoniémie est un mécanisme clé de l’encéphalopathie hépatique",
+"L’encéphalopathie hépatique se complique le plus souvent d’un coma",
+"La constipation peut favoriser la survenue d’un épisode d’encéphalopathie hépatique",
+"La création d’un TIPS permet de diminuer le risque d’encéphalopathie hépatique",
+"La prise d’un médicament sédatif peut favoriser la survenue d’un épisode d’encéphalopathie hépatique"
+],
+"ok": [
+2,
+4
+],
+"expl": "<p>Constipation et sédatifs déclenchent l'encéphalopathie. Le TIPS (shunt porto-systémique par voie transjugulaire) l'<b>aggrave<\/b>, puisqu'il fait contourner le foie au sang portal.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> C’est l’HYPER ammoniémie. En effet la détoxification hépatocytaire de l’ammonium est diminuée en cas de cirrhose (altération du cycle de l’urée et par les shunts porto-systémiques). L’ammonium va alors être détoxifié par les voies accessoires musculaires et astrocytaires et peut être responsable d’un œdème astrocytaire et d’une augmentation des neurotransmetteurs GABA-ergiques participant aux signes cliniques d’EH.<\/li><li><b>B.<\/b> C’est faux dans la majorité des cas l’EH est dite modérée sans troubles de la vigilance associée<\/li><li><b>C.<\/b> C’est tout à fait vrai, car elle favorise la pullulation microbienne responsable d’une majoration de l’hyperammoniémie. Elle doit être recherchée à chaque épisode d’EH et prévenue par l’utilisation de lactulose.<\/li><li><b>D.<\/b> Faux ! C’est l’inverse. L’EH est une des complications les plus fréquente du TIPS.<\/li><li><b>E.<\/b> C’est bien sûr vrai et ces traitements doivent être arrêtés lors d’un épisode d’EH<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 279<\/span> · TIPS = moins d'hémorragies, <b>plus d'encéphalopathie<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quelles sont parmi les suivantes, les 3 propositions vraies à propos des tumeurs primitives du foie ?<\/p><p><b>3 réponses attendues.<\/b><\/p>",
+"opts": [
+"L’incidence annuelle de cancer primitif du foie sur cirrhose est comprise entre 0.2 et 0.5%",
+"Le cancer primitif du foie peut survenir en l’absence de fibrose hépatique en cas de stéato-hépatite métabolique",
+"En cas d’infection virale B active, le traitement anti-viral B diminue le risque de développer un cancer primitif du foie",
+"En cas de cirrhose virale C, après guérison virologique de l’infection virale C par les anti-viraux directs, le dépistage du cancer primitif du foie peut être interrompu",
+"La prise d’oestroprogestatifs prédispose au développement d’adénome hépatique"
+],
+"ok": [
+1,
+2,
+4
+],
+"expl": "<p>Carcinome hépatocellulaire : <b>2 à 5 % par an<\/b> sur cirrhose, possible sans cirrhose (VHB, stéatohépatite métabolique). On poursuit l'échographie tous les 6 mois même après guérison d'une hépatite C.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> c'est dix fois plus : 2 à 5% par an<\/li><li><b>B.<\/b> effectivement, en cas de MASLD (et aussi en cas d'hépatite B sans cirrhose), un CHC peut se développer<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 304<\/span> · Cirrhose C guérie = <b>on continue le dépistage<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quelles sont les 3 propositions exactes parmi les suivantes à propos des hémorragies digestives ?<\/p><p><b>3 réponses attendues.<\/b><\/p>",
+"opts": [
+"L’hématémèse signe un saignement au-dessus de l’angle de Treitz",
+"Dans 70% des cas, un méléna est d’origine basse",
+"Dans 30% des cas, un méléna est d’origine haute",
+"L’hématochézie est l’émission par l’anus de sang rouge mélangé aux selles.",
+"La rectorragie est l’émission par l’anus de sang rouge non mélangé aux selles"
+],
+"ok": [
+0,
+3,
+4
+],
+"expl": "<p>Hématémèse = saignement d'amont. Un méléna vient du haut dans environ <b>90 %<\/b> des cas. Hématochézie : sang rouge mêlé aux selles. Rectorragie : sang rouge pur.<\/p>",
+"retenir": "<span class=\"note\">Item 355<\/span> · Méléna = <b>haut<\/b> 9 fois sur 10."
+},
+{
+"type": "qrm",
+"q": "<p>A propos de la cirrhose, cochez la (es) réponse(s) exacte(s)<\/p>",
+"opts": [
+"Elle est définie par un foie atrophique",
+"Le diagnostic impose une biopsie hépatique",
+"La prévalence en France est de 2 à 3%",
+"L’alcool est la cause la plus fréquente en France",
+"Elle peut se compliquer d’un cancer primitif du foie avec une incidence annuelle de 2 à 3%"
+],
+"ok": [
+3,
+4
+],
+"expl": "<p>La définition est <b>histologique<\/b> (fibrose mutilante et nodules), mais la biopsie n'est plus obligatoire quand l'élastométrie et le contexte suffisent. ⚠️ Cette question retient 2 à 3 % de cancers par an, la précédente 2 à 5 % : l'idée est la même.<\/p>",
+"retenir": "<span class=\"note\">Item 279<\/span> · Alcool = première cause en France. Biopsie <b>non obligatoire<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Quelle est la proposition vraie concernant le dosage du CA 19-9 proposé en cas de cancer du pancréas :<\/p>",
+"opts": [
+"Ce dosage n’est pas un outil diagnostique",
+"Ce dosage permet à lui seul de poser le diagnostic de cancer du pancréas dans certains cas",
+"Le taux est toujours normal en cas d’adénocarcinome localisé du pancréas",
+"Il remplace l’imagerie lorsque le taux est très élevé",
+"Un taux élevé est spécifique des tumeurs neuroendocrines"
+],
+"ok": [
+0
+],
+"rang": "A",
+"expl": "<p>Le CA 19-9 n'est ni assez sensible ni assez spécifique : il monte dans toute cholestase. Il sert au <b>suivi<\/b>, pas au diagnostic.<\/p>",
+"retenir": "<span class=\"note\">Item 308<\/span> · CA 19-9 = <b>suivi<\/b>, jamais diagnostic."
+},
+{
+"type": "qrm",
+"q": "<p>Les deux principaux types histologiques de cancer de l’œsophage sont :<\/p>",
+"opts": [
+"carcinome épidermoïde",
+"xanthome",
+"adénocarcinome",
+"tumeur neuroendocrine",
+"mélanome"
+],
+"ok": [
+0,
+2
+],
+"rang": "B",
+"expl": "<p>Épidermoïde : alcool et tabac, tiers supérieur et moyen. Adénocarcinome : reflux, endobrachyœsophage, obésité, <b>tiers inférieur<\/b>.<\/p>",
+"retenir": "<span class=\"note\">Item 305<\/span> · Alcool-tabac = épidermoïde, <b>reflux = adénocarcinome<\/b>."
+}
+],
+"cours": "<ul><li>Toute ascite de cirrhotique hospitalisé se <b>ponctionne<\/b>.<\/li><li>Dépistage du cancer du foie sur cirrhose : échographie tous les <b>6 mois<\/b>.<\/li><\/ul>"
+},
+{
+"id": "SQI2",
+"titre": "13 questions isolées d'hépato-gastro",
+"items": "Items 167, 219, 276, 279, 282, 288",
+"free": true,
+"intro": "<p>13 questions isolées, sans lien entre elles.<\/p>",
+"qs": [
+{
+"type": "qru",
+"q": "<p>A propos du virus de l’hépatite A, quelle est la réponse fausse ?<\/p>",
+"opts": [
+"Le virus de l’hépatite A n’est pas directement cytopathogène",
+"Le virus de l’hépatite A a un délai d’incubation de 10 à 45 jours",
+"Le virus de l’hépatite A n’est jamais à l’origine d’hépatite chronique",
+"Le virus de l’hépatite A est un virus à ADN",
+"L’hépatite aiguë A doit obligatoirement être déclarée"
+],
+"ok": [
+3
+],
+"expl": "<p>Le VHA (virus de l'hépatite A) est un virus à <b>ARN<\/b>. Un seul virus des hépatites est à ADN : le <b>VHB<\/b>. L'hépatite A est à déclaration obligatoire et ne devient jamais chronique.<\/p>",
+"retenir": "<span class=\"note\">Item 167<\/span> · Seul le <b>VHB<\/b> est à ADN."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>A propos du virus de l’hépatite D, quelles sont les 2 réponses exactes ?<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"Le virus de l’hépatite D est un virus à ADN",
+"Le virus de l’hépatite D se transmet par voie oro-fécale",
+"Le virus de l’hépatite D est le virus des hépatites qui expose le plus à une cirrhose",
+"L’hépatite aiguë D doit obligatoirement être déclarée",
+"L’hépatite aiguë D peut être prévenue par le vaccin contre l’hépatite B"
+],
+"ok": [
+2,
+4
+],
+"expl": "<p>Le VHD est un virus à ARN <b>défectif<\/b> : il a besoin de l'enveloppe du VHB. Sa transmission est la même que celle du VHB, et la vaccination contre le VHB protège donc des deux. C'est l'hépatite chronique la plus agressive.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>E.<\/b> en empêchant une infection virale B, le vaccin contre l'hépatite B confère une immunité absolue contre l'hépatite D (VHD = virus défectif qui ne se développe qu'en présence des protéines d'enveloppe du VHB)<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 167<\/span> · Vacciner contre le <b>B<\/b> protège du <b>D<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Concernant l’hépatite virale B, quelles sont les 2 propositions exactes ?<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"Elle se complique de cirrhose dans tous les cas en l’absence de traitement",
+"En cas de cirrhose, il est recommandé de dépister régulièrement un sarcome hépatique",
+"En cas de vaccination efficace contre l’hépatite B, les anticorps anti HBc sont isolément positifs (Ag HBs-, AC anti-HBs-, AC anti-HBc+)",
+"Il s’agit d’une infection sexuellement transmissible",
+"En France, son dépistage est obligatoire pendant la grossesse"
+],
+"ok": [
+3,
+4
+],
+"expl": "<p>Après vaccination, seuls les anti-HBs sont positifs. Les anti-HBc signent un <b>contact<\/b> avec le virus. Le piège : sur cirrhose, on dépiste un <b>carcinome<\/b> hépatocellulaire, pas un sarcome.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>C.<\/b> après vaccination efficace : AC anti-HBs isolément positifs<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 167<\/span> · Vacciné = <b>anti-HBs seuls<\/b>. Anti-HBc = contact."
+},
+{
+"type": "qru",
+"q": "<p>A propos de la stéato-hépatite métabolique, quelle est la proposition fausse parmi les suivantes ?<\/p>",
+"opts": [
+"C’est la deuxième cause la plus fréquente de maladie chronique du foie en France",
+"Elle est à l’origine d’une cytolyse généralement modérée (ALAT &lt; 5 fois la limite supérieure de la normale)",
+"Elle complique souvent un diabète de type 2",
+"En cas d’hyperferritinémie associée, le coefficient de saturation de la transferrine est généralement normal",
+"En cas d’hyperferritinémie associée à 1200 ng/ml (N &lt; 300), la surcharge hépatique en fer est généralement modérée à sévère"
+],
+"ok": [
+4
+],
+"expl": "<p>L'hyperferritinémie métabolique (hépatosidérose dysmétabolique) s'accompagne d'une surcharge en fer <b>nulle ou minime<\/b>, avec un coefficient de saturation normal. Ce n'est pas une hémochromatose.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>E.<\/b> même si la ferritine est très élevée (&gt; 1000 ng/ml) dans ce contexte, la surcharge hépatique est nulle ou très faible (&lt; 100 µmol / g de foie, N &lt; 36 à l'IRM)<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 219<\/span> · Ferritine haute + saturation normale = <b>métabolique<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Quelle est la définition d’une insuffisance hépatique sévère ? (7 mots max)<\/p>",
+"kw": [
+[
+"facteur v",
+1
+],
+[
+"tp",
+0.5
+],
+[
+"taux de prothrombine",
+0.5
+]
+],
+"attendu": "Diminution TP et facteur V inférieur à 50%",
+"expl": "<p>L'insuffisance hépatique est sévère quand le <b>TP est inférieur à 50 %<\/b> avec un <b>facteur V inférieur à 50 %<\/b>. Le facteur V élimine une simple carence en vitamine K. Avec une encéphalopathie, on parle d'insuffisance hépatique <b>grave<\/b>.<\/p>",
+"retenir": "<span class=\"note\">Item 276<\/span> · TP et <b>facteur V<\/b> sous 50 % = sévère. Plus encéphalopathie = grave."
+},
+{
+"type": "qru",
+"q": "<p>A propos de l’insuffisance hépatique grave, quelle est la proposition inexacte ?<\/p>",
+"opts": [
+"Elle peut compliquer une hépatite aiguë",
+"Elle peut compliquer une cirrhose",
+"Elle peut se manifester par une encéphalopathie hypercapnique",
+"La physiopathologie implique l’hyperamoniémie",
+"Des shunts porto-systémiques spontanés ou acquis (TIPS) peuvent être impliqués"
+],
+"ok": [
+2
+],
+"expl": "<p>L'encéphalopathie hépatique est due à l'<b>ammoniac<\/b>, que le foie n'épure plus ou qui le contourne par des shunts. L'hypercapnie donne l'encéphalopathie de l'insuffisance respiratoire.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>C.<\/b> l'encéphalopathie hépatique est métabolique (hyperammoniémie) et non gazeuse<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 279<\/span> · Encéphalopathie hépatique = <b>ammoniac<\/b>, pas CO2."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quels sont parmi les suivants les 4 facteurs déclenchants possibles d’encéphalopathie hépatique ?<\/p><p><b>4 réponses attendues.<\/b><\/p>",
+"opts": [
+"Pneumopathie à pneumocoque",
+"Infection urinaire à Streptocoque D",
+"Ulcère duodénal hémorragique",
+"Diarrhée motrice",
+"Shunt porto-systémique spontané"
+],
+"ok": [
+0,
+1,
+2,
+4
+],
+"expl": "<p>Facteurs déclenchants : infection, hémorragie digestive, constipation, médicaments sédatifs, troubles ioniques, shunt. La diarrhée évacue l'ammoniac, d'où le traitement par <b>lactulose<\/b>.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>D.<\/b> au contraire, c'est la constipation qui peut engendrer de l'encéphalopathie (par pullulation microbienne intestinale).  A ce titre, le traitement de 1ère intention de l'encéphalopathie est un laxatif (Lactulose)<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 279<\/span> · Déclenche : <b>infection, hémorragie, constipation, sédatifs<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quelles sont les 4 propositions correctes parmi les suivantes à propos des complications de la cirrhose ?<\/p><p><b>4 réponses attendues.<\/b><\/p>",
+"opts": [
+"Une hémorragie digestive par rupture de varices œsophagiennes peut se manifester par du méléna",
+"Une hémorragie digestive par rupture de varices œsophagiennes peut se manifester par des hématochézies en cas d’hémorragie abondante",
+"La gravité d’une hémorragie par rupture de varices œsophagiennes peut-être appréciée par l’examen clinique (hypotension, tachycardie, signes de choc)",
+"La gravité d’une hémorragie par rupture de varices œsophagiennes peut-être appréciée par l’hématocrite mesurée précocement",
+"En cas d’hémorragie digestive chez un patient cirrhotique, l’endoscopie doit être réalisée en urgence (dans les 12 heures)"
+],
+"ok": [
+0,
+1,
+2,
+4
+],
+"expl": "<p>L'hématocrite est faussement rassurant au début : on perd autant de globules que de plasma. La gravité se juge sur la <b>clinique<\/b>. Endoscopie dans les 12 heures, avec vasoactif et antibioprophylaxie déjà commencés.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> On considère que le méléna indique le plus souvent une hémorragie survenant en amont de l’angle de Treitz.<\/li><li><b>B.<\/b> C'est important à savoir. Si l’hémorragie est abondante, le sang n’a pas le temps d’être « digéré » et peut s’extérioriser sous la forme de sang rouge. En ce cas, du fait de l’abondance de l’hémorragie, le patient est souvent en choc hémorragique.<\/li><li><b>C.<\/b> L’examen clinique est primordial pour rechercher des signes de sévérité. Il faut noter que les marbrures arrivent et l’augmentation du temps de recoloration cutanée sont très tardifs chez les patients cirrhotiques du fait de l’hyperdébit et de la chute de résistances vasculaires périphériques caractéristiques de la cirrhose. Donc si ces signes sont présents, cela souligne d’autant plus la présence d’une hypovolémie majeure.<\/li><li><b>D.<\/b> Non elle est régulièrement prise en défaut dans les premières heures suivant l’épisode. En effet, autant d’éléments nuclées et de plasma/sérum sont « perdus » au cours de l’hémorragie et l’hématocrite reste donc relativement stable. C’est seulement secondairement que l’hémodilution se fait et que l’hématocrite baisse.<\/li><li><b>E.<\/b> Le plus tôt possible et de toute manière dans les 12 heures suivant l’épisode afin d’associer le geste diagnostic et thérapeutique endoscopique aux vasoconstricteurs et aux antibiotiques qui ont permis d’améliorer le pronostic des patients avec rupture de varices oesophagiennes.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 355<\/span> · Hémorragie aiguë : ne pas se fier à l'<b>hématocrite<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Parmi les propositions suivantes, laquelle n’est classiquement pas responsable d'ascite riche en protéines ?<\/p>",
+"opts": [
+"Insuffisance hépatique",
+"Carcinose péritonéale",
+"Tuberculose péritonéale",
+"Péricardite constrictive",
+"Syndrome de Budd-Chiari"
+],
+"ok": [
+0
+],
+"expl": "<p>L'ascite de la cirrhose est un transsudat <b>pauvre en protides<\/b> (moins de 25 g/L). Riches en protides : carcinose, tuberculose, pancréatite, et les obstacles d'aval comme le Budd-Chiari et la péricardite constrictive.<\/p>",
+"retenir": "<span class=\"note\">Item 280<\/span> · Cirrhose = ascite <b>pauvre<\/b> en protides."
+},
+{
+"type": "qru",
+"q": "<p>A propos du bilan biologique d’un patient atteint de cirrhose virale virale B, Child-Pugh B9 sans ascite, quelle est la proposition fausse ?<\/p>",
+"opts": [
+"L’hypoalbuminémie est généralement en rapport avec l’insuffisance hépatocellulaire",
+"La baisse de l’INR est observée, en rapport avec l’insuffisance hépatocellulaire",
+"L’hyperbilirubinémie est généralement en rapport avec l’insuffisance hépatocellulaire",
+"Un hypersplénisme en lien avec l’hypertension portale peut être retrouvé",
+"L’hypotransferrinémie peut rendre compte d’une élévation du coefficient de saturation de la transferrine."
+],
+"ok": [
+1
+],
+"expl": "<p>Le foie fabrique les facteurs de coagulation : quand il défaille, le TP baisse donc l'<b>INR monte<\/b>. Albumine basse, bilirubine haute, plaquettes basses (hypersplénisme).<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> C’est vrai puisque l’albumine est synthétisée par le foie !<\/li><li><b>B.<\/b> c’est l’inverse : augmentation de l’INR.<\/li><li><b>D.<\/b> l’hypersplénisme est l’expression biologique de la splénomégalie secondaire à l’hypertension portale. Il entraine une thrombopénie (cytopénie la plus fréquente et bien corrélée à l’HTP) et parfois une leucopénie et/ou une anémie.<\/li><li><b>E.<\/b> Une augmentation de la ferritinémie et une élévation du coefficient de saturation de la transferrine peuvent être retrouvés. L’élévation du coefficient de saturation de la transferrine est en rapport avec une diminution de la synthèse hépatique de transferrine..<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 279<\/span> · Insuffisance hépatique = <b>INR haut<\/b>, TP bas."
+},
+{
+"type": "qru",
+"q": "<p>Les deux maladies inflammatoires chroniques intestinales (MICI) principales sont<\/p>",
+"opts": [
+"maladie de Crohn et rectocolite hémorragique",
+"diverticulose et diverticulite",
+"colite collagène et colite lymphocytaire",
+"colite ischémique et colite de diversion",
+"hémorroïdes et fissure"
+],
+"ok": [
+0
+],
+"rang": "A",
+"expl": "<p>MICI = maladie de Crohn et rectocolite hémorragique. Crohn : de la bouche à l'anus, segmentaire, transmural. RCH : part du rectum, continue, muqueuse.<\/p>",
+"retenir": "<span class=\"note\">Item 282<\/span> · MICI = <b>Crohn + RCH<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quelles sont les complications possibles de la maladie de Crohn ?<\/p><p><b>5 réponses attendues.<\/b><\/p>",
+"opts": [
+"cancer colorectal",
+"complications thromboemboliques",
+"fistule entéro-cutanée",
+"hémorragie digestive basse",
+"colectasie aiguë grave"
+],
+"ok": [
+0,
+1,
+2,
+3,
+4
+],
+"rang": "A",
+"expl": "<p>Toutes sont possibles : fistule, abcès, sténose, cancer, thrombose veineuse, hémorragie et colectasie, cette dernière étant plus typique de la RCH. La poussée de MICI est une situation à risque <b>thromboembolique<\/b>.<\/p>",
+"retenir": "<span class=\"note\">Item 282<\/span> · MICI en poussée = penser <b>thrombose<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Le diagnostic positif d’une thrombose hémorroïdaire externe est évoqué devant :<\/p>",
+"opts": [
+"douleur anale brutale avec tuméfaction péri-anale",
+"douleur déclenchée par la défécation avec sensation de déchirure",
+"douleur anale progressive, pulsatile, avec fièvre",
+"rectorragies avec caillots, indolores",
+"prurit anal isolé avec suintement"
+],
+"ok": [
+0
+],
+"rang": "A",
+"expl": "<p>Douleur anale <b>brutale<\/b> et tuméfaction bleutée visible : thrombose externe. Déchirure à la selle : fissure. Douleur pulsatile et fièvre : abcès.<\/p>",
+"retenir": "<span class=\"note\">Item 288<\/span> · Brutale = thrombose, à la selle = fissure, <b>pulsatile + fièvre = abcès<\/b>."
+}
+],
+"cours": "<h3>Les réflexes hépato<\/h3><ul><li>Hépatite B : <b>Ag HBs<\/b> = infection en cours, <b>anti-HBc<\/b> = contact, <b>anti-HBs seuls<\/b> = vaccin.<\/li><li>TP bas avec facteur V normal = carence en vitamine K.<\/li><\/ul>"
+},
+{
+"id": "TCS1",
+"titre": "Rectorragies chez un homme de 45 ans",
+"items": "Item 288",
+"free": true,
+"intro": "<p>1 question isolée, sans lien entre elles.<\/p>",
+"qs": [
+{
+"type": "tcs",
+"label": "TCS",
+"q": "<p>homme de 45 ans se présentant pour rectorragies de sang rouge sur le papier.<\/p><div class=\"tcs\"><p><b>Hypothèse :<\/b> saignement hémorroïdaire interne<\/p><p><b>Nouvelle information :<\/b> il est fumeur actif de cannabis<\/p><\/div><p>Cette hypothèse devient :<\/p>",
+"w": [
+0,
+0,
+1,
+0,
+0
+],
+"opts": [
+"-2",
+"-1",
+"0",
+"+1",
+"+2"
+],
+"ok": [
+2
+],
+"rang": "B",
+"expl": "<p>Le cannabis n'a pas de lien avec les hémorroïdes : l'information ne change <b>rien<\/b> à l'hypothèse. En pratique, chez cet homme de 45 ans, on ne s'arrête pas aux hémorroïdes sans avoir écarté un cancer colorectal.<\/p>",
+"retenir": "<span class=\"note\">Item 288<\/span> · Information sans rapport = <b>0<\/b>."
+}
+],
+"cours": "<ul><li>Dans un TCS (test de concordance de script), on juge l'effet de la <b>nouvelle information<\/b> sur l'hypothèse, pas l'hypothèse elle-même.<\/li><\/ul>"
+}
+]
+};
+
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const L="ABCDEFGHIJKLMNOPQRST";
+const KEY="annale-hge-juil26-v1";
+const TOTAL=60*60;
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE8.1, rattrapage de juillet 2026) ; explications et points à retenir rédigés à partir de LiSA et des Collèges d'hépato-gastro-entérologie et de chirurgie digestive";
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
+let S=null,tick=null,paused=false;
+function fresh(mode){return{pos:0,ans:{},left:TOTAL,el:0,done:false,override:{},mode:mode||"exam"}}
+const TRAIN=()=>S&&S.mode==="train";
+function img(k,alt){return IMGS[k]?`<img src="${IMGS[k]}" alt="${alt||''}" data-zoom>`:""}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fmt(t){t=Math.max(0,t|0);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+function show(id){["vStart","vExam","vRes","vCorr"].forEach(v=>$("#"+v).hidden=v!==id);window.scrollTo(0,0);if(id!=="vExam"){$("#timer").hidden=true;$("#btnPause").hidden=true;$("#modePill").hidden=true}}
+function antibio(){const r=[["Amoxicilline","S"],["Imipénème","S"],["Gentamicine","S"],["Vancomycine","S"],["Cotrimoxazole","R"],["Teicoplanine","S"],["Linézolide","S"],["Lévofloxacine","R"],["Nitrofurantoïne","R"]];
+ return `<div class="tblwrap"><table class="abg"><tr><td colspan="2"><b>ECBU</b> · urines 2e jet</td></tr><tr><td>Hématies</td><td>50/mm³</td></tr><tr><td>Cellules épithéliales</td><td>absence</td></tr><tr><td>Leucocytes</td><td>150/mm³</td></tr><tr><td>CGP en courtes chaînettes</td><td>quelques</td></tr><tr><td>Culture : <i>Enterococcus faecalis</i></td><td>10⁵/mL</td></tr><tr><td colspan="2"><b>Antibiogramme</b></td></tr>${r.map(([a,b])=>`<tr><td>${a}</td><td class="${b}">${b}</td></tr>`).join("")}</table></div>`}
+const TYPE=q=>q.label||{qrm:"QRM",qru:"QRU",qroc:"QROC",qzone:"QZONE",info:"Neutralisée",tcs:"TCS",self:"Image"}[q.type]||q.type;
+
+/* accueil */
+$("#dpList").innerHTML=EXAM.dps.map((dp,d)=>`<li data-jd="${d}" title="Commencer par ce dossier"><span class="id">${dp.id}</span><span>${dp.titre}</span><span class="n">${dp.qs.length} Q</span></li>`).join("");
+const saved=store.get();
+if(saved&&!saved.done&&Object.keys(saved.ans).length){$("#btnResume").hidden=false;$("#btnResume").textContent="Reprendre ("+(saved.mode==="train"?"entraînement":"examen")+", "+Object.keys(saved.ans).length+"/"+Q.length+")"}
+if(saved&&saved.done){$("#btnResume").hidden=false;$("#btnResume").textContent="Voir mes derniers résultats"}
+$("#btnExam").onclick=()=>{S=fresh("exam");store.set(S);startExam()};
+$("#btnTrain").onclick=()=>{S=fresh("train");store.set(S);startExam()};
+$("#btnResume").onclick=()=>{S=saved;S.mode=S.mode||"exam";if(S.el==null)S.el=0;if(S.done)results();else startExam()};
+$("#btnDirect").onclick=()=>{S=S||saved||fresh();openCorr(0)};
+
+/* épreuve */
+function steps(){const el=$("#steps");if(!S||$("#vExam").hidden){el.innerHTML="";return}
+ const cur=Q[S.pos]?Q[S.pos].d:-1;
+ el.innerHTML=EXAM.dps.map((dp,d)=>{const qs=Q.filter(x=>x.d===d);const done=qs.every(x=>S.ans[x.d+"-"+x.i]!==undefined);return `<span data-jd="${d}" style="cursor:pointer" title="Aller à ${esc(dp.titre)}" class="${d===cur?'on':done?'done':''}">${dp.id}</span>`}).join("")}
+function startExam(){show("vExam");$("#timer").hidden=false;$("#btnPause").hidden=false;$("#modePill").hidden=false;$("#modePill").textContent=TRAIN()?"Entraînement":"Examen";$("#timer").classList.toggle("sw",TRAIN());paused=false;$("#btnPause").textContent="Pause";setBlur(false);renderQ();runTimer()}
+function runTimer(){clearInterval(tick);tick=setInterval(()=>{if(paused||!S||S.done||$("#vExam").hidden)return;if(TRAIN()){S.el++}else{S.left--}drawTimer();if((S.el+S.left)%5===0)store.set(S);if(!TRAIN()&&S.left<=0)finish()},1000);drawTimer()}
+function drawTimer(){const t=$("#timer");if(TRAIN()){t.textContent="⏱ "+fmt(S.el);t.classList.remove("low");t.title="Temps passé (indicatif)"}else{t.textContent=fmt(S.left);t.classList.toggle("low",S.left<=300);t.title="Temps restant"}}
+function setBlur(b){$("#qpanel").style.filter=b?"blur(7px)":"";$("#enonce").style.filter=b?"blur(7px)":""}
+$("#btnPause").onclick=()=>{paused=!paused;$("#btnPause").textContent=paused?"Reprendre":"Pause";setBlur(paused)};
+
+function enonceHTML(d,upto){const dp=EXAM.dps[d];let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items||""}</div>${dp.intro||""}`;
+ if(dp.introImg)h+=`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`;
+ dp.qs.forEach((q,i)=>{if(i<upto&&q.ctx){h+=`<div class="add"><div class="note">Ajouté en Q${i+1}</div>${q.ctx}${q.img?`<div class="imgs">${q.img.map(k=>img(k)).join("")}</div>`:""}${q.table==="antibio"?antibio():""}</div>`}});return h}
+function isFree(dp){return dp.free||/^(QI|SQI|TCS)/.test(dp.id)}
+function opened(n){if(n>=Q.length)return false;const {d,i,dp}=Q[n];if(isFree(dp))return true;for(let k=0;k<i;k++){if(S.ans[d+"-"+k]===undefined)return false}return true}
+function gcls(g){return g===1?"g1":g===0?"g0":"gp"}
+function navHTML(){return `<div class="qnav">`+EXAM.dps.map((dp,d)=>`<div class="qnav-dp"><span class="qnav-id">${dp.id}${isFree(dp)?"":" 🔒"}</span>`+Q.map((x,n)=>({x,n})).filter(o=>o.x.d===d).map(({x,n})=>{const k=x.d+"-"+x.i;const done=S.ans[k]!==undefined;const ok=opened(n);const c=done?(TRAIN()?" "+gcls(grade(x.d,x.i)):" done"):"";return `<button class="qn${n===S.pos?" cur":""}${c}" data-n="${n}" ${ok?"":"disabled"} title="${ok?"Question "+(x.i+1):"Valide d'abord les questions précédentes du dossier"}">${x.i+1}</button>`}).join("")+`</div>`).join("")+`</div>`}
+function renderQ(){
+ if(S.pos>=Q.length)S.pos=Q.length-1;
+ const {d,i,q,dp}=Q[S.pos];steps();
+ const k=d+"-"+i,prev=S.ans[k],answered=prev!==undefined,free=isFree(dp),locked=answered&&(!free||TRAIN());
+ $("#enonce").innerHTML=enonceHTML(d,i);
+ let h=navHTML();
+ h+=`<div class="qhead"><span class="qnum">${dp.id} · Q${i+1}/${dp.qs.length}</span><span class="tag">${TYPE(q)}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}<span class="spacer"></span><span class="note">${S.pos+1} / ${Q.length}</span></div>`;
+ if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+ if(q.img&&q.type!=="qzone"&&q.type!=="self")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+ if(q.table==="antibio")h+=antibio();
+ h+=`<div class="qtext">${q.q}</div>`;
+ const pa=Array.isArray(prev)?prev:[];
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const t=q.type==="qrm"?"checkbox":"radio";
+  h+=`<ul class="opts">${q.opts.map((o,j)=>`<li class="opt"><label for="o${j}"><input type="${t}" name="opt" id="o${j}" value="${j}" ${pa.includes(j)?"checked":""} ${locked?"disabled":""}><span class="L">${L[j]}</span><span class="ot">${o}</span></label></li>`).join("")}</ul>`}
+ else if(q.type==="qroc"){h+=`<div class="qroc"><label class="note" for="qroc">Réponse courte (quelques mots)</label><input id="qroc" autocomplete="off" placeholder="Ta réponse" value="${answered&&prev?esc(prev):""}" ${locked?"disabled":""}></div>`}
+ else if(q.type==="self"){h+=`<p class="note">Question d'image : l'image est donnée en correction. Réfléchis à ta réponse, puis valide ; tu t'auto-noteras en correction.</p>`}
+ else if(q.type==="info"){h+=`<p class="note">Question neutralisée à l'épreuve : valide pour continuer (1 point pour tous).</p>`}
+ if(TRAIN()&&answered){h+=`<div class="inline-corr">${verdict(d,i)}${cqBody(d,i,true)}</div>`}
+ else if(locked)h+=`<p class="lockmsg">🔒 Réponse validée : dans un dossier progressif, elle n'est plus modifiable. Tu peux la relire.</p>`;
+ else if(answered&&free)h+=`<p class="savedmsg">✓ Réponse enregistrée. Tu peux la modifier jusqu'à la fin de l'épreuve.</p>`;
+ else if(!free&&!TRAIN())h+=`<p class="note" style="margin:16px 0 0">Dossier progressif : une fois validée, la réponse ne pourra plus être modifiée.</p>`;
+ const nAns=Object.keys(S.ans).length;
+ const nextOk=S.pos<Q.length-1&&opened(S.pos+1);
+ const valLabel=TRAIN()?"Valider et voir la correction":answered?"Enregistrer la modification":"Valider";
+ h+=`<div class="actions"><button class="btn" id="bPrev" ${S.pos===0?"disabled":""}>◀ Précédente</button>${locked?"":`<button class="btn primary" id="btnVal">${valLabel}</button>`}<button class="btn${locked&&TRAIN()?" primary":""}" id="bNext" ${nextOk?"":"disabled"}>Suivante ▶</button><span class="spacer"></span><button class="btn ghost" id="bEnd">Terminer (${nAns}/${Q.length})</button></div>`;
+ h+=`<div class="confirm" id="conf" hidden><span id="confTxt"></span><button class="btn primary small" id="ok">Confirmer</button><button class="btn small" id="no">Annuler</button></div>`;
+ $("#qpanel").innerHTML=h;
+ $("#qpanel").querySelectorAll(".qn").forEach(b=>b.onclick=()=>go(+b.dataset.n));
+ $("#bPrev").onclick=()=>go(S.pos-1);
+ $("#bNext").onclick=()=>go(S.pos+1);
+ $("#bEnd").onclick=()=>{const left=Q.length-Object.keys(S.ans).length;ask((left?left+" question(s) sans réponse. ":"")+"Rendre la copie et voir la note ?",finish)};
+ $("#qpanel").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);renderQ()});
+ if(locked)return;
+ let a=null,empty=true;
+ const read=()=>{if(q.type==="qrm")a=[...document.querySelectorAll("input[name=opt]:checked")].map(x=>+x.value);
+  else if(q.type==="qru"||q.type==="tcs"){const c=document.querySelector("input[name=opt]:checked");a=c?[+c.value]:[]}
+  else if(q.type==="qroc")a=$("#qroc").value.trim();
+  else a=true;
+  empty=(Array.isArray(a)&&!a.length)||a===""||a==null};
+ const save=()=>{S.ans[k]=empty?null:a;if(!TRAIN()&&S.pos<Q.length-1&&opened(S.pos+1))S.pos++;store.set(S);renderQ();if(!TRAIN())window.scrollTo(0,0);else{const c=document.querySelector(".inline-corr");if(c)c.scrollIntoView({behavior:"smooth",block:"start"})}};
+ $("#btnVal").onclick=()=>{read();
+  if(TRAIN()){if(empty){ask("Aucune réponse cochée : la question vaudra 0. Voir quand même la correction ?",save)}else save();return}
+  if(free){save();return}
+  ask((empty?"Aucune réponse : la question vaudra 0. ":"")+"Réponse définitive (non modifiable ensuite) ?",save)};
+ const qr=$("#qroc");if(qr)qr.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#btnVal").click()}});
+}
+function ask(txt,fn){const box=$("#conf"),v=$("#btnVal");$("#confTxt").textContent=txt;box.hidden=false;if(v)v.hidden=true;$("#ok").onclick=()=>{box.hidden=true;fn()};$("#no").onclick=()=>{box.hidden=true;if(v)v.hidden=false};$("#ok").focus()}
+function go(n){if(n<0||n>=Q.length||!opened(n))return;S.pos=n;store.set(S);renderQ();window.scrollTo(0,0)}
+function jumpDp(d){const n=Q.findIndex(x=>x.d===d);if(n<0)return;let m=n;while(m+1<Q.length&&Q[m+1].d===d&&S.ans[Q[m].d+"-"+Q[m].i]!==undefined)m++;S.pos=m;store.set(S);if($("#vExam").hidden)startExam();else{renderQ();window.scrollTo(0,0)}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-jd]");if(!t)return;if(!S||S.done){S=fresh("exam");store.set(S)}jumpDp(+t.dataset.jd)});
+
+/* notation */
+function inPoly(x,y,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function grade(d,i){const q=EXAM.dps[d].qs[i];let a=S.ans[d+"-"+i];const k=d+"-"+i;
+ if(S.override&&S.override[k]!==undefined)return S.override[k];
+ if(q.type==="info")return 1;
+ if(a==null)return 0;
+ if(q.type==="qru")return a.length===1&&a[0]===q.ok[0]?1:0;
+ if(q.type==="tcs")return a.length===1?(q.w[a[0]]||0):0;
+ if(q.type==="qrm"){if(q.neut)a=a.filter(x=>!q.neut.includes(x));if(!a.length)return 0;
+  if((q.inacc||[]).some(x=>a.includes(x)))return 0;
+  if((q.indisp||[]).some(x=>!a.includes(x)))return 0;
+  if(/QRP/i.test((q.label||'')+' '+(q.tag||''))||q.qrp||q.opts.length>5){const g=a.filter(x=>q.ok.includes(x)).length;return Math.max(0,g/q.ok.length)}
+  let n=0;for(let k2=0;k2<q.opts.length;k2++){if(a.includes(k2)!==q.ok.includes(k2))n++}
+  return n===0?1:n===1?.5:n===2?.2:0}
+ if(q.type==="self")return 0;
+ if(q.type==="qroc"){const s=norm(a);if(q.kw){let m=0;q.kw.forEach(([kk,v])=>{if(s.includes(norm(kk)))m=Math.max(m,v)});return m}return (q.keys||[]).some(kk=>s.includes(norm(kk)))?1:0}
+ if(q.type==="qzone"){return a&&inPoly(a.x*q.zoneW,a.y*q.zoneH,q.zone)?1:0}
+ return 0}
+function f1(x){return (Math.round(x*100)/100).toString().replace(".",",")}
+function verdict(d,i){const g=grade(d,i);const t=g===1?"✓ Bonne réponse":g===0?"✗ Réponse fausse":"≈ Réponse partielle";return `<div class="verdict"><span class="pts ${g===1?'s1':g===0?'s0':'sp'}" style="margin:0">${f1(g)} pt</span>${t}</div>`}
+
+function finish(){clearInterval(tick);S.done=true;store.set(S);results()}
+function results(){show("vRes");let tot=0,max=Q.filter(x=>!x.q.skip).length;const byDp=EXAM.dps.map(()=>[0,0]),byR={A:[0,0],B:[0,0]};
+ Q.forEach(({d,i,q})=>{const g=grade(d,i);tot+=g;byDp[d][0]+=g;byDp[d][1]++;if(q.rang&&byR[q.rang]){byR[q.rang][0]+=g;byR[q.rang][1]++}});
+ $("#sBig").innerHTML=`${f1(tot/max*20)}<small> / 20</small>`;
+ try{localStorage.setItem("annD2score:"+KEY,JSON.stringify({s:Math.round(tot/max*200)/10,m:S.mode,d:Date.now()}))}catch(e){}
+ const used=S.mode==="train"?S.el:TOTAL-S.left;
+ $("#sSub").textContent=`${f1(tot)} points sur ${max} · ${S.mode==="train"?"mode entraînement":"mode examen"} · temps ${fmt(used)}`;
+ $("#sBars").innerHTML=EXAM.dps.map((dp,d)=>`<div class="barrow"><span class="mono">${dp.id}</span><div class="track"><div class="fill" style="width:${byDp[d][0]/byDp[d][1]*100}%"></div></div><span class="v">${f1(byDp[d][0])}/${byDp[d][1]}</span></div>`).join("")+
+  ["A","B"].filter(r=>byR[r][1]).map(r=>`<div class="barrow"><span><span class="rk ${r.toLowerCase()}">${r}</span></span><div class="track"><div class="fill" style="width:${byR[r][0]/byR[r][1]*100}%;background:var(--rk${r})"></div></div><span class="v">${f1(byR[r][0])}/${byR[r][1]}</span></div>`).join("");
+ $("#sGrid").innerHTML=Q.map(({d,i,dp})=>{const g=grade(d,i);return `<button class="${g===1?'s1':g===0?'s0':'sp'}" data-go="${d}-${i}">${dp.id}.${i+1} · ${f1(g)}</button>`}).join("");
+ $("#sGrid").querySelectorAll("button").forEach(b=>b.onclick=()=>{const[d,i]=b.dataset.go.split("-").map(Number);openCorr(d,i)});
+}
+$("#btnCorr").onclick=()=>openCorr(0);
+$("#btnAgain").onclick=()=>{store.clear();show("vStart");$("#btnResume").hidden=true};
+$("#btnBackRes").onclick=()=>{if(S&&S.done)results();else show("vStart")};
+$("#btnHome").onclick=()=>show("vStart");$("#btnHome2").onclick=()=>show("vStart");
+
+/* correction */
+function cqBody(d,i,inline){const q=EXAM.dps[d].qs[i];const k=d+"-"+i;const a=S?S.ans[k]:undefined;const has=a!==undefined;const g=has?grade(d,i):null;let h="";
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const mine=Array.isArray(a)?a:[];
+  q.opts.forEach((o,j)=>{const ok=q.type==="tcs"?(q.w&&q.w[j]===Math.max(...q.w)):q.ok.includes(j),me=mine.includes(j);
+   const cls=has?(ok&&me?"good":ok&&!me?"miss":!ok&&me?"bad":""):(ok?"good":"");
+   const tagx=(q.indisp||[]).includes(j)?" · indispensable":(q.inacc||[]).includes(j)?" · inacceptable":q.type==="tcs"&&q.w?" · "+f1(q.w[j])+" pt":"";
+   const ex=Array.isArray(q.expl)?q.expl[j]:"";
+   h+=`<div class="copt ${cls}"><span class="mk">${ok?"✓":"✗"}</span><span class="mk">${L[j]}</span><span class="tx">${o}${has&&me?` <span class="mine">· coché${tagx}</span>`:tagx?` <span class="mine">${tagx}</span>`:""}</span>${ex?`<div class="ex">${ex}</div>`:""}</div>`});
+  if(q.expl&&!Array.isArray(q.expl))h+=`<div style="margin-top:12px">${q.expl}</div>`;
+ } else if(q.type==="qroc"){
+  h+=`<div class="free ${has?(g===1?'s1':g?'sp':'s0'):''}" style="${has?'':'background:var(--soft)'}"><b>Ta réponse :</b> ${has&&a?esc(a):"<i>aucune</i>"}<br><b>Attendu :</b> ${q.attendu||""}</div>`;
+  if(has)h+=`<div class="row" style="margin-top:10px"><span class="note">Correction automatique par mots-clés.</span><button class="btn small" data-ov="${k}" data-v="${g?0:1}">${g?"Compter faux":"Ma réponse est juste"}</button></div>`;
+  if(q.expl)h+=`<div style="margin-top:12px">${q.expl}</div>`;
+ } else if(q.type==="self"){
+  h+=`${q.cimg?`<div class="imgs">${img(q.cimg)}</div>`:(q.img?`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`:"")}<p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;if(has)h+=`<div class="row" style="margin-top:10px"><span class="note">Auto-évaluation :</span><button class="btn small" data-ov="${k}" data-v="1">J'avais juste</button><button class="btn small" data-ov="${k}" data-v="0.5">À moitié</button><button class="btn small" data-ov="${k}" data-v="0">J'avais faux</button></div>`;
+ } else if(q.type==="info"){
+  h+=`<p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;
+ } else if(q.type==="qzone"){
+  const pts=q.zone.map(p=>`${p[0]/q.zoneW*100},${p[1]/q.zoneH*100}`).join(" ");
+  h+=`<div class="zonebox" style="cursor:default"><img src="${IMGS[q.img[0]]}" alt="Image de la question"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts}" fill="rgba(46,160,90,.35)" stroke="#2ea05a" stroke-width=".6"/></svg>${has&&a?`<div class="pin" style="left:${a.x*100}%;top:${a.y*100}%"></div>`:""}</div><p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;
+ }
+ if(q.fig)h+=`<div class="imgs" style="align-items:flex-end">${img(q.fig[0],q.fig[1])}<span class="note" style="max-width:260px">${q.fig[1]}</span></div>`;
+ if(q.retenir)h+=`<div class="retenir"><b class="h">À retenir</b>${q.retenir}</div>`;
+ return h}
+let curD=0;
+function openCorr(d,i){show("vCorr");curD=d;
+ $("#tabs").innerHTML=EXAM.dps.map((dp,k)=>`<button role="tab" aria-selected="${k===d}" data-d="${k}">${dp.id}</button>`).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>openCorr(+b.dataset.d));
+ drawCorr(d);
+ if(i!==undefined){const el=document.getElementById("cq-"+d+"-"+i);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),30)}
+}
+function drawCorr(d){const dp=EXAM.dps[d];const answered=S&&Object.keys(S.ans).length>0;
+ let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items||""}</div><details class="enon"><summary>Énoncé initial</summary>${dp.intro||""}${dp.introImg?`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`:""}</details>`;
+ if(!answered)h+=`<p class="note" style="margin-top:0">Mode correction seule : les bonnes réponses sont en vert.</p>`;
+ dp.qs.forEach((q,i)=>{const k=d+"-"+i;const has=S&&S.ans[k]!==undefined;const g=has?grade(d,i):null;
+  h+=`<div class="cq" id="cq-${k}"><div class="qhead"><span class="qnum">Q${i+1}</span><span class="tag">${TYPE(q)}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}${has?`<span class="pts ${g===1?'s1':g===0?'s0':'sp'}">${f1(g)} pt</span>`:""}</div>`;
+  if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+  if(q.img&&q.type!=="qzone"&&q.type!=="self")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+  if(q.table==="antibio")h+=antibio();
+  h+=`<div class="qtext">${q.q}</div>`+cqBody(d,i)+`</div>`;
+ });
+ $("#corrMain").innerHTML=h;
+ $("#corrMain").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);drawCorr(d)});
+ const c=$("#course"),grid=$("#corrGrid");
+ if(dp.cours){grid.classList.remove("solo");c.hidden=false;
+  c.innerHTML=`<div class="row"><h3>Cours résumé · ${dp.id}</h3><span class="spacer"></span><button class="btn small coursebtn" id="cToggle">Afficher</button></div><div class="cbody">${dp.cours.replace(/data-img="(\w+)"/g,(m,k)=>`src="${IMGS[k]}" data-zoom`)}</div>${SOURCES?`<p class="small" style="margin-top:16px">Sources : ${SOURCES}</p>`:""}`;
+  if(matchMedia("(max-width:900px)").matches){c.classList.add("collapsed");const t=$("#cToggle");t.onclick=()=>{c.classList.toggle("collapsed");t.textContent=c.classList.contains("collapsed")?"Afficher":"Masquer"}}
+ }else{c.hidden=true;grid.classList.add("solo");if(SOURCES)$("#corrMain").insertAdjacentHTML("beforeend",`<p class="small" style="margin-top:26px">Sources : ${SOURCES}</p>`)}
+}
+
+/* zoom */
+document.addEventListener("click",e=>{const t=e.target;if(t.matches&&t.matches("img[data-zoom]")){$("#zoomImg").src=t.src;$("#zoom").hidden=false}});
+$("#zoom").onclick=()=>{$("#zoom").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#zoom").hidden=true});
+})();
+</script>
+<script data-goatcounter="https://annalesddeux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<div class="weng" style="position:fixed;right:10px;bottom:8px;font:600 11px/1 -apple-system,Segoe UI,sans-serif;color:#94a3b8;opacity:.75;letter-spacing:.5px;pointer-events:none;z-index:9999">L. Weng</div>
+</body></html>

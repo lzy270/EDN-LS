@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Annale psy FÉVRIER 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#eef2f7; --paper:#ffffff; --ink:#1b2430; --muted:#5b6675; --line:#d9e0ea; --soft:#f2f5f9;
+  --nav:#0d2f57; --nav-ink:#ffffff; --nav-muted:#a9bdd6;
+  --accent:#0a62c9; --accent-soft:#e7f0fc; --accent-ink:#ffffff;
+  --ok:#1d7a46; --ok-soft:#e5f5ec; --ko:#b42318; --ko-soft:#fdeceb; --mid:#a15c00; --mid-soft:#fdf2e0;
+  --rkA:#c62828; --rkB:#d9822b;
+  --f-body:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px; --sh:0 1px 2px rgba(16,32,60,.06),0 2px 8px rgba(16,32,60,.05);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e141b; --paper:#161f2a; --ink:#e6ecf3; --muted:#9aa7b6; --line:#28344296; --soft:#1c2734;
+  --nav:#0a1a2e; --nav-muted:#8ea6c4; --accent:#6aa8f0; --accent-soft:#16304f; --accent-ink:#0a1a2e;
+  --ok:#5fd08f; --ok-soft:#133022; --ko:#ff8a80; --ko-soft:#381a18; --mid:#f2b45a; --mid-soft:#382a12;
+  --rkA:#ff7a7a; --rkB:#f2a65a; --sh:none; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body);margin:0}
+h1,h2,h3,h4{text-wrap:balance;margin:0;line-height:1.25;font-weight:700}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+/* barre UNESS */
+header.bar{position:sticky;top:0;z-index:5;background:var(--nav);color:var(--nav-ink);padding-top:env(safe-area-inset-top,0px)}
+header.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.home{color:var(--nav-ink);text-decoration:none;font-weight:700;font-size:14px;border:1px solid #ffffff33;border-radius:8px;padding:6px 10px;white-space:nowrap}
+.home:hover{background:#ffffff14}
+.brand{font-weight:700;font-size:17px;line-height:1.25}
+.brand small{display:block;font-weight:400;font-size:12.5px;color:var(--nav-muted)}
+.spacer{flex:1}
+.steps{display:flex;gap:5px;flex-wrap:wrap}
+.steps span{font:700 11.5px var(--f-mono);padding:4px 8px;border-radius:6px;background:#ffffff14;color:var(--nav-muted)}
+.steps span.on{background:var(--nav-ink);color:var(--nav)}
+.steps span.done{background:#ffffff2e;color:var(--nav-ink)}
+.modepill{font:700 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:#ffffff1f;color:var(--nav-ink)}
+.timer{font:700 19px var(--f-mono);font-variant-numeric:tabular-nums;padding:5px 12px;border-radius:8px;background:#ffffff1a;color:var(--nav-ink)}
+.timer.low{background:#e5484d;color:#fff}
+.timer.sw{font-size:15px;opacity:.85}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 18px;font-weight:700;font-size:16px;transition:border-color .15s,background .15s}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:disabled{opacity:.45}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.07)}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 12px;font-size:14px}
+.btn.onnav{background:transparent;border-color:#ffffff40;color:var(--nav-ink)}
+main{padding-block:32px 80px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;min-width:0;box-shadow:var(--sh)}
+.note{font-size:14.5px;color:var(--muted)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* accueil */
+.hero{display:grid;gap:26px;max-width:900px;margin:0 auto}
+.hero h1{font-size:clamp(28px,4vw,38px)}
+.hero .lead{margin:8px 0 0;color:var(--muted);font-size:17.5px}
+.dplist{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.dplist li{display:flex;gap:14px;align-items:baseline;padding:10px 12px;border-radius:9px;cursor:pointer}
+.dplist li:hover{background:var(--soft)}
+.dplist .id{font:700 12.5px var(--f-mono);color:var(--accent);min-width:44px}
+.dplist .n{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.mode{border:2px solid var(--line);border-radius:var(--r);padding:20px 22px;background:var(--paper);text-align:left;display:grid;gap:8px;color:var(--ink)}
+.mode:hover{border-color:var(--accent)}
+.mode h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.mode h3 .ic{font-size:22px}
+.mode p{margin:0;color:var(--muted);font-size:15.5px}
+.mode ul{margin:2px 0 0;padding-left:18px;font-size:15px;color:var(--ink)}
+.mode .go{margin-top:6px;font-weight:700;color:var(--accent)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rule{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:15px}
+.rule b{display:block;font-size:15.5px;margin-bottom:3px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--accent)}
+
+/* épreuve */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px;align-items:start}
+.panel h2{font-size:21px}
+.panel .meta{font-size:14px;color:var(--muted);margin-top:4px}
+.enonce{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);max-height:calc(100vh - 110px);overflow:auto}
+.enonce p{margin:.7em 0}
+.enonce .add{border-left:3px solid var(--accent);padding-left:14px;margin-top:18px}
+.imgs{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.imgs img{max-height:340px;width:auto;max-width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#000}
+.qnav{display:flex;flex-wrap:wrap;gap:10px 18px;margin:-4px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.qnav-dp{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.qnav-id{font:700 11.5px var(--f-mono);color:var(--muted);margin-right:4px}
+.qn{min-width:30px;height:30px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:7px;font:700 12px var(--f-mono);padding:0 5px}
+.qn.done{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.qn.g1{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.qn.g0{background:var(--ko-soft);color:var(--ko);border-color:transparent}
+.qn.gp{background:var(--mid-soft);color:var(--mid);border-color:transparent}
+.qn.cur{outline:2px solid var(--accent);outline-offset:1px}
+.qn:disabled{opacity:.35}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.qnum{font:700 13.5px var(--f-mono);color:var(--accent)}
+.tag{font:700 11.5px var(--f-mono);padding:3px 8px;border-radius:6px;background:var(--soft);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rk{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid;border-radius:5px;font:700 11px var(--f-mono);vertical-align:middle}
+.rk.a{color:var(--rkA)} .rk.b{color:var(--rkB)}
+.ctx{background:var(--soft);border-radius:10px;padding:4px 16px;margin-bottom:16px}
+.ctx p{margin:.7em 0}
+.qtext{font-size:19px;font-weight:700;margin:8px 0 18px;line-height:1.45}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:11px;cursor:pointer;background:var(--paper);transition:border-color .12s,background .12s}
+.opt label:hover{border-color:var(--accent)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .L{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);font:700 13px var(--f-mono);color:var(--muted)}
+.opt input[type=checkbox] ~ .L{border-radius:7px}
+.opt label:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.opt input:checked ~ .L{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt input:focus-visible ~ .L{outline:3px solid var(--accent);outline-offset:2px}
+.opt label:has(input:disabled){cursor:default}
+.opt .ot{padding-top:2px}
+.qroc input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:inherit}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.confirm{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--mid-soft);border-radius:11px;padding:12px 14px;font-size:15px;margin-top:14px}
+.lockmsg{background:var(--soft);border-radius:9px;padding:10px 14px;font-size:15px;margin:16px 0 0}
+.savedmsg{color:var(--ok);font-size:15px;margin:16px 0 0}
+.inline-corr{margin-top:22px;border-top:2px dashed var(--line);padding-top:20px}
+.inline-corr .verdict{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700;font-size:17px}
+
+/* résultats */
+.score{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.big{font:700 68px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.big small{font-size:26px;color:var(--muted)}
+.bars{display:grid;gap:12px}
+.barrow{display:grid;grid-template-columns:52px 1fr 76px;gap:12px;align-items:center;font-size:15px}
+.barrow .track{height:11px;border-radius:6px;background:var(--soft);overflow:hidden}
+.barrow .fill{height:100%;background:var(--accent)}
+.barrow .v{font:700 13px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.grid-q{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.grid-q button{font:700 12.5px var(--f-mono);border:0;border-radius:7px;padding:7px 9px;min-width:66px}
+.s1{background:var(--ok-soft);color:var(--ok)} .s0{background:var(--ko-soft);color:var(--ko)} .sp{background:var(--mid-soft);color:var(--mid)}
+
+/* correction */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:8px 14px;font-weight:700;font-size:15px}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.corr{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:start}
+.corr.solo{grid-template-columns:minmax(0,1fr);max-width:900px}
+.course{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);max-height:calc(100vh - 110px);overflow:auto;font-size:15.5px}
+.course h3{font-size:19px;margin-bottom:6px}
+.course h4{font-size:16px;margin:18px 0 6px;display:flex;gap:8px;align-items:center}
+.course ul{padding-left:20px;margin:6px 0}
+.course li{margin:4px 0}
+.course .small,.small{font-size:14px;color:var(--muted)}
+table.mini{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.mini th{background:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:14px}
+.figs figure{margin:0}
+.figs img{width:100%;height:100px;object-fit:cover;border-radius:7px;cursor:zoom-in}
+.figs figcaption{font-size:12px;color:var(--muted)}
+.cq{border-top:1px solid var(--line);padding-top:26px;margin-top:26px}
+.cq:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.pts{margin-left:auto;font:700 13.5px var(--f-mono);padding:4px 10px;border-radius:7px}
+.copt{border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:grid;grid-template-columns:22px 24px 1fr;gap:6px 12px;align-items:start}
+.copt + .copt{margin-top:8px}
+.copt .mk{font:700 14px var(--f-mono)}
+.copt .tx{font-weight:700}
+.copt .ex{grid-column:3;font-size:15.5px;color:var(--ink)}
+.copt.good{border-color:var(--ok);background:var(--ok-soft)}
+.copt.miss{border-color:var(--mid);background:var(--mid-soft)}
+.copt.bad{border-color:var(--ko);background:var(--ko-soft)}
+.mine{font:700 11.5px var(--f-mono);color:var(--muted)}
+.retenir{margin-top:16px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:11px;padding:12px 16px;font-size:15.5px}
+.retenir b.h{display:block;color:var(--accent);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.free{border-radius:11px;padding:12px 16px;font-size:15.5px}
+.offi{background:var(--soft);border-left:3px solid var(--accent);border-radius:0;padding:10px 14px;margin:8px 0 12px}.offi p{margin:4px 0}
+.coursebtn{display:none}
+details.enon{background:var(--soft);border-radius:11px;padding:10px 16px;margin:14px 0 22px}
+details.enon summary{cursor:pointer;font-weight:700}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.86);display:grid;place-items:center;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.tblwrap{overflow-x:auto}
+table.abg{border-collapse:collapse;font:13px var(--f-mono);margin:8px 0}
+table.abg td{padding:3px 10px;border-bottom:1px dotted var(--line)}
+table.abg td:last-child{font-weight:700;text-align:center}
+table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
+.zonebox{position:relative;display:inline-block;max-width:100%;cursor:crosshair}
+.zonebox img{display:block;max-width:100%;border-radius:8px}
+.zonebox .pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;background:#e5484d;box-shadow:0 0 0 2px #e5484d;pointer-events:none}
+.zonebox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (max-width:900px){
+  body{font-size:16.5px}
+  .panel{padding:20px}
+  .exam,.corr{grid-template-columns:1fr}
+  .enonce,.course{position:static;max-height:none}
+  .corr .course{order:-1}
+  .course.collapsed .cbody{display:none}
+  .coursebtn{display:inline-block}
+  .score{grid-template-columns:1fr;gap:20px}
+  .brand small{display:none}
+  .steps{order:5;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<header class="bar"><div class="wrap">
+  <a class="home" href="../../index.html">← EDN LS</a>
+  <div class="brand">Annale psy · UE3 · février 2026<small>DFA1 · Bobigny · corrigé officiel + explications d'après les Collèges</small></div>
+  <div class="spacer"></div>
+  <div class="steps" id="steps"></div>
+  <span class="modepill" id="modePill" hidden></span>
+  <div class="timer" id="timer" hidden>00:00</div>
+  <button class="btn small onnav" id="btnPause" hidden>Pause</button>
+</div></header>
+
+<main class="wrap">
+  <section id="vStart">
+    <div class="hero">
+      <div class="panel">
+        <h1>6 épreuves, 60 questions</h1>
+        <p class="lead">Sujet de l'UE3 Psychiatrie et addictologie de février 2026, tel quel. La note suit le corrigé officiel ; ses points discutables sont signalés par ⚠️.</p>
+        <ul class="dplist" id="dpList" style="margin-top:20px"></ul>
+        <p class="note" style="margin:10px 0 0">Clique sur un dossier pour commencer par lui. Pendant l'épreuve, la grille de numéros permet de changer de dossier à tout moment.</p>
+      </div>
+      <div class="modes">
+        <button class="mode" id="btnExam">
+          <h3><span class="ic">⏱</span>Mode examen</h3>
+          <p>Conditions réelles, comme sur LUNESS.</p>
+          <ul><li>Chrono de <b>60 minutes</b>, copie rendue à zéro</li><li>Aucune correction pendant l'épreuve</li><li>Note sur 20 et correction détaillée à la fin</li></ul>
+          <span class="go">Commencer l'examen →</span>
+        </button>
+        <button class="mode" id="btnTrain">
+          <h3><span class="ic">📖</span>Mode entraînement</h3>
+          <p>Pour apprendre en avançant.</p>
+          <ul><li>Pas de compte à rebours (simple chrono indicatif)</li><li>Correction et « À retenir » juste après chaque question</li><li>Note sur 20 à la fin quand même</li></ul>
+          <span class="go">Commencer l'entraînement →</span>
+        </button>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="btnResume" hidden>Reprendre</button>
+        <button class="btn ghost" id="btnDirect">Voir directement la correction</button>
+      </div>
+      <details class="more panel" style="padding:18px 22px"><summary>Règles de navigation et de notation</summary>
+        <div class="rules" style="margin-top:14px">
+          <div class="rule"><b>Navigation type LUNESS</b>Questions isolées et TCS : navigation libre, réponses modifiables jusqu'à la fin (en examen). DP et KFP (🔒) : on peut revenir relire, mais une réponse validée est verrouillée, et la question suivante s'ouvre une fois la précédente validée.</div>
+          <div class="rule"><b>Notation EDN</b>QCM ≤ 5 propositions : 1 / 0,5 / 0,2 / 0 selon 0, 1, 2 ou ≥ 3 discordances ; indispensable oubliée ou inacceptable cochée : 0. QRP (&gt; 5 propositions) : bonnes réponses cochées ÷ réponses attendues. QRU : 1 ou 0.</div>
+          <div class="rule"><b>Sauvegarde</b>Ta progression est gardée sur cet appareil : tu peux fermer la page et reprendre plus tard.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="vExam" hidden>
+    <div class="exam">
+      <div class="panel enonce" id="enonce"></div>
+      <div class="panel" id="qpanel"></div>
+    </div>
+  </section>
+
+  <section id="vRes" hidden>
+    <div class="panel" style="max-width:1000px;margin:0 auto">
+      <div class="score">
+        <div><div class="big" id="sBig">0</div><div class="note" id="sSub" style="margin-top:6px"></div></div>
+        <div class="bars" id="sBars"></div>
+      </div>
+      <div class="grid-q" id="sGrid"></div>
+      <div class="actions"><button class="btn primary" id="btnCorr">Voir la correction détaillée</button><button class="btn" id="btnAgain">Repasser l'épreuve</button><button class="btn ghost" id="btnHome2">Accueil</button></div>
+    </div>
+  </section>
+
+  <section id="vCorr" hidden>
+    <div class="row" style="margin-bottom:16px"><h2 style="font-size:24px">Correction</h2><div class="spacer"></div><button class="btn small" id="btnBackRes">Résultats</button><button class="btn small" id="btnHome">Accueil</button></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="corr" id="corrGrid">
+      <div class="panel" id="corrMain"></div>
+      <aside class="panel course" id="course"></aside>
+    </div>
+  </section>
+</main>
+<div class="zoom" id="zoom" hidden><img alt="Image agrandie" id="zoomImg"></div>
+
+<script>
+
+const IMGS = {};
+var img=function(k,alt){return `<img src="${IMGS[k]}" alt="${alt||""}" data-zoom>`};
+const EXAM = {
+"title": "Annale psy · UE3 · février 2026",
+"dps": [
+{
+"id": "SQI1",
+"titre": "20 questions isolées de psy",
+"items": "Items 57, 66, 67, 68, 70, 71, 72, 118, 121, 134",
+"free": true,
+"intro": "<p>20 questions isolées, sans lien entre elles.<\/p>",
+"qs": [
+{
+"type": "qrm",
+"q": "<p>Concernant les dispositifs de couverture médicale en France, quelles propositions sont exactes ?<\/p>",
+"opts": [
+"La protection universelle maladie assure la prise en charge des frais de santé uniquement aux personnes exerçant une activité professionnelle en France.",
+"La complémentaire santé solidaire permet la prise en charge de la part complémentaire des dépenses de santé, y compris les frais d’hospitalisation.",
+"La complémentaire santé solidaire est réservée aux personnes de nationalité française",
+"L’aide médicale d’état est destinée aux personnes étrangères en situation irrégulière résidant en France de manière ininterrompue depuis au moins 3 mois.",
+"L’accès à l’aide médicale d’état est indépendant des conditions de ressources."
+],
+"ok": [
+1,
+3
+],
+"expl": "<p>La PUMa (protection universelle maladie) couvre aussi ceux qui <b>résident<\/b> en France sans travailler. La complémentaire santé solidaire dépend des ressources, pas de la nationalité. L'AME (aide médicale d'État) demande <b>plus de 3 mois<\/b> de présence irrégulière <b>et<\/b> des ressources sous un plafond.<\/p>",
+"retenir": "AME = situation irrégulière + 3 mois + <b>plafond de ressources<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Concernant les principales prestations sociales en France, quelles propositions sont exactes ?<\/p>",
+"opts": [
+"Le Revenu de Solidarité Active (RSA) peut être versé à toute personne âgée d’au moins 25 ans résidant en France, sous condition de ressources.",
+"Les jeunes de moins de 25 ans peuvent bénéficier du RSA sans condition d’activité professionnelle antérieure.",
+"L’Allocation aux Adultes Handicapés (AAH) est accessible dès l’âge de 18 ans pour toute personne présentant un handicap reconnu.",
+"L’Allocation Personnalisée d'Autonomie (APA) est destinée aux personnes âgées d’au moins 60 ans présentant une perte d’autonomie évaluée entre les groupes 1 et 4 de la grille Aggir.",
+"L’Allocation d'Education de l'Enfant Handicapé (AEEH) est versée directement à l’enfant ou à l’adolescent en situation de handicap."
+],
+"ok": [
+0,
+3
+],
+"expl": "<p>RSA (revenu de solidarité active) à partir de <b>25 ans<\/b>, plus tôt seulement avec un enfant à charge ou assez d'activité passée. AAH (allocation aux adultes handicapés) à partir de <b>20 ans<\/b>, ou 16 ans si le jeune n'est plus à charge de ses parents. APA (allocation personnalisée d'autonomie) dès 60 ans, <b>GIR 1 à 4<\/b>. L'AEEH est versée aux <b>parents<\/b>.<\/p>",
+"retenir": "RSA 25 ans, <b>AAH 20 ans<\/b>, APA 60 ans et GIR 1-4."
+},
+{
+"type": "qrm",
+"q": "<p>Quelles sont les propositions exactes concernant les liens entre douleur et troubles de l’humeur ?<\/p>",
+"opts": [
+"L’association entre douleur chronique et épisode dépressif caractérisé repose en partie sur des mécanismes neurobiologiques communs, notamment au niveau des systèmes de neurotransmission.",
+"Chez les patients présentant un épisode dépressif caractérisé, les plaintes douloureuses sont rares et doivent faire rechercher en priorité une pathologie organique associée.",
+"La présence de plaintes douloureuses multiples, intenses et prolongées peut constituer un mode d’expression de la souffrance psychologique chez un patient dépressif.",
+"Les patients présentant un trouble bipolaire ont un risque accru de douleurs somatiques, en particulier céphalées, dorsalgies et arthralgies.",
+"La plainte douloureuse chez un patient présentant un épisode maniaque est le plus souvent d’origine exclusivement psychiatrique et ne nécessite pas d’évaluation somatique."
+],
+"ok": [
+0,
+2,
+3
+],
+"expl": "<p>Douleur et dépression partagent des voies communes (sérotonine, noradrénaline) et se renforcent. Les plaintes douloureuses sont <b>fréquentes<\/b> dans la dépression, parfois au premier plan. Même en phase maniaque, une douleur mérite un <b>examen somatique<\/b>.<\/p>",
+"retenir": "Douleur chez un patient psy = <b>on l'examine<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Concernant la douleur aiguë et la douleur chronique, quelles propositions sont vraies ?<\/p>",
+"opts": [
+"La douleur aiguë a un rôle de signal d’alarme et s’accompagne fréquemment de manifestations neurovégétatives.",
+"La douleur aiguë est le plus souvent associée à des symptômes dépressifs marqués et durables.",
+"La douleur chronique est définie par une durée d’évolution supérieure à 3 mois.",
+"La douleur chronique est en général d’intensité très élevée et constante.",
+"La douleur chronique s’accompagne fréquemment d’un retentissement psychique à type anxieux et dépressif."
+],
+"ok": [
+0,
+2,
+4
+],
+"expl": "<p>Aiguë : signal d'alarme, avec tachycardie et sueurs. Chronique : <b>plus de 3 mois<\/b>, intensité variable, retentissement anxieux et dépressif.<\/p>",
+"retenir": "Chronique = <b>3 mois<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Concernant les situations de handicap d’origine intellectuelle et psychique, quelles affirmations sont exactes ?<\/p>",
+"opts": [
+"Le handicap intellectuel apparaît le plus souvent dès la naissance ou la petite enfance.",
+"Le handicap intellectuel a une évolution habituellement fluctuante au cours de la vie.",
+"Le handicap psychique apparaît le plus souvent à l’adolescence ou à l’âge adulte.",
+"Le handicap psychique nécessite des soins médicaux indispensables, d’intensité variable, permettant de stabiliser le trouble et de réduire le handicap.",
+"Les soins médicaux sont rarement nécessaires dans le handicap psychique."
+],
+"ok": [
+0,
+2,
+3
+],
+"expl": "<p>Handicap <b>intellectuel<\/b> : précoce et stable. Handicap <b>psychique<\/b> : débute à l'adolescence ou à l'âge adulte, fluctue, et nécessite des soins. Les facultés intellectuelles y sont en général conservées.<\/p>",
+"retenir": "Intellectuel = <b>stable<\/b>. Psychique = <b>fluctuant, soins<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Chez une personne en situation de handicap psychique pour laquelle une vie autonome en milieu ordinaire est impossible, quels sont les principaux types d’établissements d’hébergement collectif existants ?<\/p>",
+"opts": [
+"Foyer de vie",
+"Hôpital de jour",
+"Foyer d'accueil médicalisé (FAM)",
+"Maison d’accueil spécialisée (MAS)",
+"Unité d'hospitalisation psychiatrique à temps complet"
+],
+"ok": [
+0,
+2,
+3
+],
+"expl": "<p>Hébergements durables : foyer de vie, FAM (foyer d'accueil médicalisé), MAS (maison d'accueil spécialisée, pour les plus dépendants). L'hôpital de jour et l'hospitalisation complète sont des lieux de <b>soins<\/b>, pas de vie.<\/p>",
+"retenir": "Du moins au plus dépendant : <b>foyer de vie, FAM, MAS<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Concernant la remédiation cognitive chez les patients souffrant de troubles psychiatriques, quelles propositions sont exactes ?<\/p>",
+"opts": [
+"L’objectif principal est d’augmenter les performances cognitives sans tenir compte des conséquences fonctionnelles dans la vie quotidienne.",
+"Une évaluation individuelle préalable, incluant un bilan neuropsychologique et de cognition sociale, est nécessaire avant de commencer la remédiation.",
+"La remédiation peut se faire uniquement en entraînant les processus altérés, sans utiliser les processus préservés.",
+"L’éducation thérapeutique permet au patient de mieux comprendre son fonctionnement cognitif et d’optimiser l’efficacité de la remédiation.",
+"La remédiation cognitive est plus efficace si elle est associée à des actions de réhabilitation dans un environnement stimulant."
+],
+"ok": [
+1,
+3,
+4
+],
+"expl": "<p>Le but est le <b>quotidien<\/b> du patient, pas le score au test. On commence par un bilan neuropsychologique, on s'appuie aussi sur les fonctions <b>préservées<\/b>, et on l'associe à la réhabilitation.<\/p>",
+"retenir": "Remédiation = bilan d'abord, <b>vie quotidienne<\/b> comme objectif."
+},
+{
+"type": "qrm",
+"q": "<p>Concernant les facteurs de risque de précarité, quelles propositions sont exactes ?<\/p>",
+"opts": [
+"Le faible niveau de ressources est un facteur de risque important de précarité.",
+"Le chômage n’a pas d’impact significatif sur la précarité.",
+"Des conditions de travail à risque augmentent la probabilité de précarité.",
+"La nationalité étrangère peut constituer un facteur de risque de précarité.",
+"Le faible niveau d’éducation est un facteur de risque de précarité."
+],
+"ok": [
+0,
+2,
+3,
+4
+],
+"expl": "<p>Ressources faibles, chômage, travail pénible, nationalité étrangère, bas niveau d'études et isolement sont des facteurs de risque.<\/p>",
+"retenir": "Le <b>chômage<\/b> compte, évidemment."
+},
+{
+"type": "qrm",
+"q": "<p>Concernant la prise en charge des personnes en situation de précarité, quelles propositions sont exactes ?<\/p>",
+"opts": [
+"La précarité peut entraîner des retards de prise en charge et des discontinuités de soins.",
+"La précarité n’a pas d’impact sur l’observance des traitements ni sur le recours aux soins.",
+"La prise en charge des personnes précaires se limite uniquement aux aspects médicaux.",
+"La prise en charge des personnes précaires est pluridisciplinaire, impliquant professionnels de santé et travailleurs sociaux.",
+"La précarité peut conduire à l’abandon de soins curatifs et préventifs."
+],
+"ok": [
+0,
+3,
+4
+],
+"expl": "<p>Retards de soins, ruptures, renoncement : la réponse est médicale <b>et<\/b> sociale, avec l'assistante sociale et les PASS (permanences d'accès aux soins de santé).<\/p>",
+"retenir": "Précarité = penser <b>PASS et assistante sociale<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Chez les patients présentant des difficultés de communication, quels éléments peuvent constituer des signes indirects de douleur ?<\/p>",
+"opts": [
+"Agitation ou nervosité inhabituelle",
+"Refus de soins ou de se nourrir",
+"Repli sur soi ou isolement",
+"Augmentation de la température corporelle sans cause médicale",
+"Changement soudain de couleur des yeux"
+],
+"ok": [
+0,
+1,
+2
+],
+"expl": "<p>Quand le patient ne peut pas dire qu'il a mal, on regarde le <b>changement de comportement<\/b> : agitation, refus de manger, repli. La douleur ne donne ni fièvre isolée ni changement de couleur des yeux.<\/p>",
+"retenir": "Changement brutal de comportement = <b>chercher une douleur<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Vous recevez en consultation Léa, âgée de 15 ans, accompagnée de sa mère. Celle-ci est inquiète devant le comportement de sa fille depuis un mois. Léa ne sort plus voir ses amis, elle est irritable et s’enferme dans sa chambre. Devant ce tableau, quelle est votre démarche?<\/p>",
+"opts": [
+"Vous vous renseignez sur l’alimentation et le sommeil",
+"Vous cherchez l’existence d’idées suicidaires",
+"Au vue du tableau, vous demandez une imagerie cérébral en urgence",
+"Vous recherchez des répercussions au niveau de la scolarité",
+"Vous demandez un dosage de TSH"
+],
+"ok": [
+0,
+1,
+3,
+4
+],
+"expl": "<p>Repli et irritabilité depuis un mois à 15 ans : on cherche une <b>dépression<\/b>. Sommeil, appétit, idées suicidaires, école, et TSH pour écarter une dysthyroïdie. Pas d'imagerie en urgence sans signe neurologique.<\/p>",
+"retenir": "Ado irritable et replié = <b>dépression<\/b>, et on demande les idées suicidaires."
+},
+{
+"type": "qrm",
+"q": "<p>Vous êtes médecin généraliste et vous recevez en consultation Marwa, 16 ans. Elle vous dit qu’elle se trouve nulle et qu’elle ne sert à rien. En consultation, elle présente un facies triste, parle avec une voix baisse et monocorde. Concernant la dépression à l’adolescence ?<\/p>",
+"opts": [
+"Un diagnostic d’épisode dépressif caractérisé peut être posé en dessous de 18 ans",
+"Plus le premier épisode est précoce, moins le risque suicidaire est élevé",
+"L’irritabilité est fréquente",
+"On ne peut pas prescrire de traitement antidépresseur en dessous de 18 ans",
+"La présence d’une tristesse de l’humeur marquée est indispensable pour poser le diagnostic."
+],
+"ok": [
+0,
+2
+],
+"expl": "<p>Chez l'adolescent, l'<b>irritabilité<\/b> peut remplacer la tristesse. Plus le début est précoce, plus le risque suicidaire est <b>élevé<\/b>. L'antidépresseur (fluoxétine) est possible dans les formes modérées à sévères, avec une surveillance rapprochée.<\/p>",
+"retenir": "Ado : irritabilité, début précoce = <b>plus grave<\/b>, fluoxétine possible."
+},
+{
+"type": "qrm",
+"q": "<p>Vous recevez en consultation Carlo, 14 ans, qui vous explique qu’il a pris 5kg sur le dernier mois et qu’il dort beaucoup plus que d’habitude (11-12 heures par nuit). Même quand il ne dort pas, il reste allongé au lit sans rien faire de particulier. Il ne trouve plus de plaisir dans ce qu’il aimait auparavant (sortir avec ses amis, écouter de la musique). Il ne présente pas d’idées suicidaires. Quels signes et symptômes vous retrouvez dans ce tableau ?<\/p>",
+"opts": [
+"Il présente des caractéristiques atypiques d’une dépression",
+"Il présente une anhédonie",
+"Il présente une clinophilie",
+"Il présente une incurie",
+"Il présente des ruminations anxieuses"
+],
+"ok": [
+0,
+1,
+2
+],
+"expl": "<p>Appétit et sommeil <b>augmentés<\/b> = caractéristiques atypiques. Anhédonie = perte de plaisir. <b>Clinophilie<\/b> = rester au lit sans dormir. Incurie = négligence de l'hygiène, non décrite ici.<\/p>",
+"retenir": "Clinophilie = <b>au lit sans dormir<\/b>. Incurie = ne se lave plus."
+},
+{
+"type": "qrm",
+"q": "<p>Vous êtes médecin généraliste et vous recevez en consultation Anna, 17 ans, pour des brulures d’estomac. A l’entretien, vous découvrez qu’elle présente depuis plusieurs mois des épisodes d’hyperphagie incontrôlée suivis par des vomissement provoqués, à une fréquence de 2-3 fois par semaine. Elle a une faible estime d’elle-même et aimerait perdre du poids. Son IMC est de 19,5 kg/m2. Concernant la démarche diagnostique et la conduite à tenir devant cette patiente, quelles propositions sont vraies ?<\/p>",
+"opts": [
+"Vous évaluez le risque suicidaire",
+"La présence d’une ou plusieurs addictions permet d’écarter le diagnostic de boulimie",
+"Vous envisagez une hospitalisation en urgence",
+"La présence d’un IMC normal permet d’écarter l’hypothèse d’une boulimie",
+"Un épisode dépressif caractérisé est une comorbidité fréquente"
+],
+"ok": [
+0,
+4
+],
+"expl": "<p>Hyperphagie puis vomissements avec un IMC normal : boulimie. Le poids normal ne l'élimine pas, les addictions non plus. On évalue le <b>risque suicidaire<\/b> et la dépression. L'hospitalisation en urgence n'est justifiée que par une complication (trouble ionique, risque suicidaire).<\/p>",
+"retenir": "Boulimie = <b>poids normal<\/b>, chercher dépression et kaliémie."
+},
+{
+"type": "qrm",
+"q": "<p>Vous recevez en consultation Anis, 15 ans, et sa mère. Il présente une obésité modérée (IMC à 32 kg/m2) et se plaint de harcèlement depuis l’école primaire. Sa mère vous dit qu’elle doit cacher la nourriture à la maison dans des placards fermés à clé, car Anis peut avoir des « crises » où il mange tout ce qu’il trouve dans la cuisine. Anis confirme ces crises et vous dit qu’il se sent mal et dégouté par soi-même après les crises, mais qu’il n’arrive pas à se contrôler. Vous suspectez une hyperphagie boulimique. Quelles propositions sont vraies à propos de ce trouble?<\/p>",
+"opts": [
+"Le début dans l’enfance est rare",
+"Un traumatisme sexuel se retrouve souvent dans les antécédents",
+"Le risque suicidaire est plus élevé que dans les autres troubles du comportement alimentaire (TCA)",
+"Un bilan biologique doit être réalisé, entre autres pour vérifier l’état nutritionnel",
+"On retrouve souvent une forte impulsivité"
+],
+"ok": [
+1,
+3,
+4
+],
+"expl": "<p>Crises sans comportement compensatoire = <b>hyperphagie boulimique<\/b>, d'où l'obésité fréquente. Traumatismes et impulsivité sont fréquents. Son risque suicidaire n'est pas supérieur à celui des autres troubles alimentaires.<\/p>",
+"retenir": "Pas de vomissements = <b>hyperphagie boulimique<\/b>, pas boulimie."
+},
+{
+"type": "qrm",
+"q": "<p>Vous êtes pédopsychiatre en CMPP et vous recevez en consultation Aminata, 7 ans, accompagnée par ses parents. Les parents vous disent que Aminata fait des crises de colère quasiment tous les jours depuis environ 9 mois. Sa mère vous dit qu’elle est « toujours dans la provocation » et s’oppose au cadre posé par les parents. En outre, elle se montre vindicative à l’égard de sa petite-sœur et de ses camarades de classe. Quelle est votre démarche devant cette situation ?<\/p>",
+"opts": [
+"Vous dépistez un trouble déficit de l'attention avec ou sans hyperactivité (TDAH)",
+"Vous rassurez les parents sur le fait que c’est un comportement normal pour son âge",
+"S’agissant d’une fille, vous écartez le diagnostic de trouble oppositionnel avec provocation (TOP)",
+"Vous recherchez des trouble des apprentissages",
+"S’agissant d’un enfant de 7 ans, vous écartez le diagnostic de trouble oppositionnel avec provocation (TOP)"
+],
+"ok": [
+0,
+3
+],
+"expl": "<p>Colères, provocation, esprit vindicatif depuis <b>plus de 6 mois<\/b> : trouble oppositionnel avec provocation. On cherche un TDAH et un trouble des apprentissages. Ni le sexe ni l'âge n'écartent le diagnostic.<\/p>",
+"retenir": "TOP = <b>6 mois<\/b>, chercher un <b>TDAH<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Vous recevez aux urgences Liam, 15 ans, accompagné par ses éducateurs. À la suite d’une dispute avec une éducatrice, Liam a mis le feu à sa chambre. Heureusement, les pompiers sont intervenus rapidement et il n’y a pas eu de conséquences graves. Les éducateurs vous disent que Liam vole régulièrement dans les magasins, il a menacé un jeune avec un couteau et commence tout le temps des bagarres. Il est déscolarisé depuis 3 ans et il fugue souvent du foyer. Concernant le trouble des conduites, quelles propositions sont vraies ?<\/p>",
+"opts": [
+"Parmi les comorbidités, vous recherchez un trouble déficit de l'attention avec ou sans hyperactivité (TDAH) mais pas un trouble dépressif",
+"La persistance de transgressions sociales sévères à l’âge adulte doit faire évoquer un trouble de la personnalité antisociale",
+"La fréquence est la même chez les filles et les garçons",
+"Une sensibilité accrue aux risques est fréquente dans ce type de trouble",
+"Ce trouble peut entrainer un mésusage de substances"
+],
+"ok": [
+1,
+4
+],
+"expl": "<p>Vols, feu, armes, fugues : <b>trouble des conduites<\/b>. Plus fréquent chez les garçons, avec une sensibilité <b>réduite<\/b> au risque et à la punition (D faux). On cherche TDAH, dépression et consommation de substances. Personnalité antisociale : jamais avant <b>18 ans<\/b>.<\/p>",
+"retenir": "Conduites = viole les droits d'autrui ; <b>antisociale après 18 ans<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Vous recevez en consultation Léa âgée de 4 ans accompagnée par sa mère. Celle-ci s’inquiète concernant le développement de sa fille : Léa ne prononce que quelques mots et ne sociabilise pas avec les autres enfants depuis son entrée en maternelle. Lorsqu’elle joue seule elle s’amuse principalement à aligner ses petites figurines d’animaux. L’audition a été contrôlée et elle est normale. Quel est l’hypothèse diagnostique la plus probable ?<\/p>",
+"opts": [
+"Trouble du spectre de l’autisme",
+"Surdité",
+"Trouble déficit de l’attention avec ou sans hyperactivité",
+"Trouble de l’attachement",
+"Trouble spécifique des apprentissages"
+],
+"ok": [
+0
+],
+"expl": "<p>Retard de langage, pas d'interactions, jeux répétitifs, <b>audition normale<\/b> : trouble du spectre de l'autisme.<\/p>",
+"retenir": "Retard de langage = <b>audition d'abord<\/b>, puis penser autisme."
+},
+{
+"type": "qrm",
+"q": "<p>Vous recevez en consultation Dimitri âgé de 5 ans, accompagné par son père, pour lequel un trouble du spectre de l’autisme est suspecté. Vous cherchez des anomalies de la communication et des interactions sociales en faveur de ce diagnostic. Quels éléments devez-vous rechercher ?<\/p>",
+"opts": [
+"La présence de stéréotypies motrices",
+"L’existence d’une adhésion inflexible à des routines",
+"L’existence de peurs inhabituelles",
+"Un contact oculaire absent, fluctuant ou rare lorsqu’on s’adresse à lui",
+"L’absence ou la pauvreté de gestes instrumentaux"
+],
+"ok": [
+3,
+4
+],
+"expl": "<p>Deux domaines à ne pas mélanger. <b>Communication sociale<\/b> : regard, gestes, attention conjointe (D et E). <b>Comportements restreints et répétitifs<\/b> : stéréotypies, routines, peurs inhabituelles (A, B, C). La question ne demandait que le premier.<\/p>",
+"retenir": "Autisme : <b>dyade<\/b> communication sociale / comportements répétitifs."
+},
+{
+"type": "qrm",
+"q": "<p>Vous recevez en consultation Yakhouba âgé de 5 ans pour lequel un pédopsychiatre vient de poser un diagnostic de trouble du spectre de l’autisme. Ses parents s’interrogent concernant ce diagnostic. Quels éléments sont vrais concernant le trouble du spectre de l’autisme ?<\/p>",
+"opts": [
+"Les symptômes apparaissent dans l’enfance, en général avant 3 ans",
+"Certains symptômes peuvent être observés au cours de la première année de vie",
+"Environ 2/3 des enfants présentent une stagnation ou une régression du développement socio- communicatif entre 24 et 36 mois",
+"Certains symptômes peuvent se manifester à un certain moment du développement sans persister par la suite",
+"Le trouble du spectre de l’autisme ne fait pas partie des troubles du neurodéveloppement"
+],
+"ok": [
+0,
+1,
+3
+],
+"expl": "<p>Signes avant 3 ans, parfois dès la première année. La régression touche environ <b>un tiers<\/b> des enfants, plutôt entre 18 et 24 mois (C faux). C'est un trouble du <b>neurodéveloppement<\/b>.<\/p>",
+"retenir": "Régression = <b>1/3<\/b>, pas 2/3."
+}
+],
+"cours": "<h3>Les pièges de cette série<\/h3><ul><li>AAH : 20 ans, pas 18.<\/li><li>Autisme : lire quel <b>domaine<\/b> est demandé.<\/li><li>Trouble des conduites : sensibilité au risque réduite.<\/li><\/ul>"
+},
+{
+"id": "SQI2",
+"titre": "10 questions courtes : psychiatrie périnatale",
+"items": "Item 69",
+"free": true,
+"intro": "<p>10 questions isolées, sans lien entre elles.<\/p>",
+"qs": [
+{
+"type": "qroc",
+"q": "<p>Quelle est la période concernée par les troubles psychiatriques périnataux ?<\/p>",
+"kw": [
+[
+"première année",
+1
+],
+[
+"1 an",
+1
+],
+[
+"un an",
+1
+],
+[
+"1ere annee",
+1
+]
+],
+"attendu": "De la conception à la première année de l’enfant",
+"expl": "<p>Période périnatale = de la <b>conception à la fin de la première année<\/b> de l'enfant.<\/p>",
+"retenir": "Périnatal = <b>conception → 1 an<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Citer un facteur de risque psychiatrique de troubles psychiques périnataux.<\/p>",
+"kw": [
+[
+"antécédent",
+1
+],
+[
+"substance",
+1
+],
+[
+"alcool",
+1
+],
+[
+"addiction",
+1
+],
+[
+"trouble anxieux",
+1
+]
+],
+"attendu": "Antécédent psychiatrique personnel ; antécédent psychiatrique familial ; Trouble lié à l’usage de substances ; trouble lié à l’usage de l’alcool",
+"expl": "<p>Antécédent psychiatrique personnel ou familial, usage d'alcool ou de substances. S'y ajoutent des facteurs sociaux et obstétricaux (isolement, violences, grossesse compliquée).<\/p>",
+"retenir": "Premier facteur = <b>antécédent psychiatrique<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Quel est le trouble psychiatrique le plus fréquent du post-partum ?<\/p>",
+"kw": [
+[
+"dépressi",
+1
+],
+[
+"edc",
+1
+]
+],
+"attendu": "Épisode dépressif caractérisé",
+"expl": "<p>L'épisode dépressif caractérisé touche environ 10 à 15 % des mères.<\/p>",
+"retenir": "N°1 du post-partum = <b>dépression<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Devant une symptomatologie psychiatrique aiguë du post-partum, quels diagnostics non psychiatriques doivent être éliminés en priorité (2 réponses attendues) ?<\/p>",
+"kw": [
+[
+"thromb",
+1
+],
+[
+"tvc",
+1
+],
+[
+"infecti",
+1
+],
+[
+"endométrite",
+1
+]
+],
+"attendu": "Thrombophlébite cérébrale ; Infections ; endométrite",
+"expl": "<p>Avant de dire « psychiatrique », on élimine une <b>thrombophlébite cérébrale<\/b> et une <b>infection<\/b> (endométrite), surtout devant une confusion, des céphalées ou une fièvre.<\/p>",
+"retenir": "Confusion du post-partum = <b>thrombophlébite cérébrale<\/b> d'abord."
+},
+{
+"type": "qroc",
+"q": "<p>Quel diagnostic différentiel non pathologique de l’épisode dépressif caractérisé du post-partum doit être évoqué devant une labilité émotionnelle survenant dans les jours suivant l’accouchement ?<\/p>",
+"kw": [
+[
+"blues",
+1
+],
+[
+"blue",
+1
+]
+],
+"attendu": "Post-partum blues ; Baby blues",
+"expl": "<p>Vers J3-J5, labilité et pleurs, régresse seul en <b>quelques jours<\/b>. Au-delà de 15 jours, on pense dépression.<\/p>",
+"retenir": "Blues = J3, moins de <b>15 jours<\/b>, pas de traitement."
+},
+{
+"type": "qroc",
+"q": "<p>Vers quel trouble psychiatrique risque d’évoluer un épisode dépressif caractérisé du post-partum ?<\/p>",
+"kw": [
+[
+"bipolaire",
+1
+],
+[
+"bipolarité",
+1
+]
+],
+"attendu": "Trouble bipolaire",
+"expl": "<p>Une dépression du post-partum peut révéler un <b>trouble bipolaire<\/b> : prudence avec un antidépresseur seul.<\/p>",
+"retenir": "Dépression du post-partum = chercher la <b>bipolarité<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Quels sont les risques majeurs associés aux épisodes psychotiques du post-partum ? (2 réponses attendues)<\/p>",
+"kw": [
+[
+"infanticide",
+0.5
+],
+[
+"enfanticide",
+0.5
+],
+[
+"suicid",
+0.5
+],
+[
+"auto agressi",
+0.5
+]
+],
+"attendu": "Risque suicidaire et risque d’infanticide",
+"kwsum": true,
+"expl": "<p>Deux risques vitaux : <b>suicide<\/b> et <b>infanticide<\/b>. C'est une urgence, en hospitalisation.<\/p>",
+"retenir": "Psychose du post-partum = <b>suicide + infanticide<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Quel trouble psychiatrique peut compliquer les suites d’un accouchement vécu comme traumatique (urgence, complications obstétricales) ?<\/p>",
+"kw": [
+[
+"stress post",
+1
+],
+[
+"tspt",
+1
+],
+[
+"espt",
+1
+]
+],
+"attendu": "Trouble de stress post-traumatique",
+"expl": "<p>Accouchement vécu comme une menace de mort : <b>trouble de stress post-traumatique<\/b>, avec reviviscences, évitement et peur d'une nouvelle grossesse.<\/p>",
+"retenir": "Accouchement traumatique = <b>TSPT<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Quel psychotrope est formellement contre-indiqué pendant la grossesse ?<\/p>",
+"kw": [
+[
+"valpro",
+1
+],
+[
+"depak",
+1
+],
+[
+"dépam",
+1
+]
+],
+"attendu": "Acide valproïque ; Dépakote ; Dépakine",
+"expl": "<p>Valproate : malformations et troubles du neurodéveloppement. Contre-indiqué pendant la grossesse, et chez toute femme en âge de procréer sans contraception efficace.<\/p>",
+"retenir": "Jamais de <b>valproate<\/b> chez une femme enceinte."
+},
+{
+"type": "qroc",
+"q": "<p>Dans quelle structure spécialisée peut être prise en charge une pathologie psychiatrique sévère du post-partum afin d’assurer le soin de la mère et le travail du lien mère-enfant ?<\/p>",
+"kw": [
+[
+"mère enfant",
+1
+],
+[
+"mère bébé",
+1
+],
+[
+"ume",
+1
+],
+[
+"umb",
+1
+]
+],
+"attendu": "Unité mère-enfant ; Unité mère-bébé",
+"expl": "<p>L'<b>unité mère-enfant<\/b> soigne la mère sans la séparer du bébé et travaille le lien.<\/p>",
+"retenir": "Soigner sans séparer = <b>unité mère-bébé<\/b>."
+}
+],
+"cours": "<h3>Chronologie du post-partum<\/h3><ul><li>J3-J5 : blues.<\/li><li>2 premières semaines : épisode psychotique (urgence).<\/li><li>Premières semaines à 1 an : dépression.<\/li><\/ul>"
+},
+{
+"id": "mDP1",
+"titre": "Perte de poids à 14 ans",
+"items": "Item 71",
+"free": false,
+"intro": "<p>Clara, 14 ans, est amenée en consultation par sa mère pour une perte de poids importante d’environ 10kg évoluant depuis 6 mois. Elle mesure 1,68 m et pèse 43 kg (IMC = 15,2). Sa mère rapporte que :- Clara refuse de manger avec le reste de la famille. Elle préfère préparer elle-même ses repas, qui se composent le plus souvent d’une salade ou de légumes bouillis. Elle ne mange plus d’aliments gras et sucrés.- Elle va à la salle de sport tous les jours depuis plusieurs mois. - Se pesait plusieurs fois par jour, au point qu’elle a dû lui retirer la balance. Malgré sa maigreur évidente et les inquiétudes de sa mère, Clara ne semble pas préoccupée par son état. Elle affirme au contraire aller très bien et se sentir en pleine forme. Elle admet contrôler son alimentation et compter les calories de ses repas car elle craint de prendre du poids.<\/p>",
+"qs": [
+{
+"type": "qrm",
+"q": "<p>Concernant le diagnostic d’anorexie mentale chez cette patiente, quelles réponses sont vraies ?<\/p>",
+"opts": [
+"L’IMC de Clara n’est pas assez bas pour poser un diagnostic d’anorexie mentale",
+"Clara présente des restrictions alimentaires quantitatives et qualitatives",
+"La peur intense de prendre du poids fait partie des critères diagnostiques de l’anorexie",
+"La sensation de bien-être rapportée par Clara permet d’écarter un diagnostic d’anorexie mentale",
+"La présence de stratégies de contrôle du poids (laxatifs, coupe-faim etc.) doit être recherché"
+],
+"ok": [
+1,
+2,
+4
+],
+"expl": "<p>Restriction, peur intense de grossir et déni de la maigreur : les critères sont réunis. Se sentir « en pleine forme » fait <b>partie<\/b> du trouble.<\/p>",
+"retenir": "Le déni ne rassure pas, il fait <b>partie du tableau<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Quels diagnostics différentiels doivent être éliminés devant le tableau clinique de Clara ? (4 réponses)<\/p>",
+"opts": [
+"Maladie de Crohn",
+"Diabète insulinodépendant",
+"Hypothyroïdie",
+"Tumeur cérébrale",
+"Trouble de restriction/évitement de l’ingestion des aliments (ARFID)"
+],
+"ok": [
+0,
+1,
+3,
+4
+],
+"expl": "<p>Causes d'amaigrissement à écarter : maladie de Crohn, diabète de type 1, tumeur cérébrale, trouble de restriction ou évitement (sans peur de grossir). C'est l'<b>hyper<\/b>thyroïdie qui fait maigrir, pas l'hypothyroïdie.<\/p>",
+"retenir": "Maigrir = <b>hyper<\/b>thyroïdie."
+},
+{
+"type": "qrm",
+"q": "<p>Concernant les éléments cliniques associés et les critères diagnostiques de l’anorexie mentale, quelles propositions sont vraies ? (2 réponses)<\/p>",
+"opts": [
+"Des caractéristiques neuropsychologiques telles qu’une grande flexibilité cognitive sont fréquentes",
+"La présence d’une aménorrhée est un facteur de gravité",
+"La présence d’une aménorrhée associée à un IMC en dessous de 17 est suffisante pour poser le diagnostic d’anorexie mentale",
+"L’entrée dans l’anorexie mentale se fait souvent par un régime restrictif",
+"Les traits obsessionnels sont peu typiques"
+],
+"ok": [
+1,
+3
+],
+"expl": "<p>L'aménorrhée n'est <b>plus un critère<\/b> diagnostique, mais un signe de gravité. Sur le plan cognitif : rigidité (pas de flexibilité) et traits obsessionnels fréquents.<\/p>",
+"retenir": "Aménorrhée = <b>gravité<\/b>, pas critère."
+},
+{
+"type": "qrm",
+"q": "<p>Clara reconnaît se faire vomir après certains repas quand elle a l’impression d’avoir trop mangé. Elle dit en outre avoir fait plusieurs malaises à l’école mais elle n’en a pas parlé à sa mère. Quelles complications somatiques sont particulièrement à surveiller chez Clara ? (4 réponses)<\/p>",
+"opts": [
+"Erosions dentaires",
+"Ostéoporose à moyen terme",
+"Insuffisance rénale fonctionnelle",
+"Hypertrophie des glandes salivaires",
+"Hyperglycémie réactionnelle"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"expl": "<p>Vomissements : érosions dentaires, parotides gonflées, hypokaliémie. Dénutrition : ostéoporose, rein fonctionnel, <b>hypo<\/b>glycémie.<\/p>",
+"retenir": "Dents, parotides, <b>potassium<\/b>, os, rein."
+},
+{
+"type": "qrm",
+"q": "<p>Concernant la prise en charge et le pronostic de l’anorexie mentale chez l’adolescente, quelles propositions sont exactes ? (4 réponses)<\/p>",
+"opts": [
+"la prise en charge initiale s’effectue en ambulatoire, sauf en cas d’urgence médicale",
+"Le début prépubère ou à l’âge adulte est un facteur de mauvais pronostic",
+"La mortalité de l’anorexie mentale est la plus élevée des troubles psychiatriques",
+"Sans traitement, la majorité des patientes évoluent vers une rémission complète",
+"L’un des risques principaux de l’anorexie mentale est l’évolution vers la chronicité"
+],
+"ok": [
+0,
+1,
+2,
+4
+],
+"expl": "<p>Prise en charge ambulatoire et pluridisciplinaire, sauf urgence médicale ou psychiatrique. Mortalité la plus élevée des troubles psychiatriques, avec un risque de chronicité.<\/p>",
+"retenir": "Anorexie = <b>mortalité la plus élevée<\/b> en psychiatrie."
+}
+],
+"cours": "<ul><li>Deux causes de décès : complications somatiques (troubles du rythme) et suicide.<\/li><li>Risque à la reprise de l'alimentation : syndrome de <b>renutrition<\/b> (phosphore bas).<\/li><\/ul>"
+},
+{
+"id": "mDP2",
+"titre": "Changement de comportement à 82 ans",
+"items": "Items 70, 108",
+"free": false,
+"intro": "<p>M. D., 82 ans, est amené par son épouse pour des changements de comportement progressifs depuis plusieurs mois. Il présente : un retrait des activités habituelles, une diminution des initiatives, des troubles du sommeil avec endormissement difficile, une anxiété fluctuante, sans plainte thymique clairement exprimée. Il n’existe pas d’antécédent psychiatrique connu. Le patient est traité pour HTA et arthrose.<\/p>",
+"qs": [
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Concernant les troubles psychiatriques du sujet âgé, quelles sont les 3 propositions exactes ?<\/p>",
+"opts": [
+"Ils concernent uniquement les troubles psychiatriques débutant après 65 ans.",
+"Ils incluent les troubles psychiatriques apparus plus tôt et évoluant avec le vieillissement.",
+"Leur présentation clinique peut être atypique par rapport au sujet adulte jeune.",
+"Les symptômes psycho-comportementaux font partie intégrante des démences.",
+"Ils sont mieux diagnostiqués que chez l’adulte jeune."
+],
+"ok": [
+1,
+2,
+3
+],
+"expl": "<p>La psychiatrie du sujet âgé couvre les troubles <b>anciens qui vieillissent<\/b> et ceux qui débutent tard. Présentation souvent atypique, donc troubles <b>sous<\/b>-diagnostiqués.<\/p>",
+"retenir": "Sujet âgé = atypique et <b>sous-diagnostiqué<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Chez le sujet âgé, quelles sont les 3 spécificités sémiologiques des troubles psychiatriques illustrées par la situation clinique de M. D. ?<\/p>",
+"opts": [
+"Les troubles psychiatriques peuvent se manifester par des symptômes non spécifiques.",
+"L’absence de tristesse exprimée permet d’éliminer un épisode dépressif caractérisé.",
+"Les plaintes somatiques peuvent être au premier plan du tableau clinique.",
+"Les plaintes anxieuses peuvent être au premier plan du tableau clinique.",
+"La présentation clinique est toujours comparable à celle de l’adulte jeune."
+],
+"ok": [
+0,
+2,
+3
+],
+"expl": "<p>Chez le sujet âgé, la tristesse peut manquer : plaintes somatiques, anxiété, irritabilité ou repli sont au premier plan. Son absence <b>n'élimine pas<\/b> une dépression.<\/p>",
+"retenir": "Dépression sans tristesse = <b>fréquent<\/b> après 65 ans."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>L’évolution clinique fait évoquer un trouble neurocognitif sous-jacent. Parmi les manifestations suivantes, quels sont les 4 symptômes observés chez M. D. qui relèvent des symptômes psycho-comportementaux des démences (SPCD) ?<\/p>",
+"opts": [
+"Apathie",
+"Retrait social",
+"Diminution des initiatives",
+"Douleurs articulaires chroniques",
+"Anxiété fluctuante"
+],
+"ok": [
+0,
+1,
+2,
+4
+],
+"expl": "<p>Apathie, retrait, perte d'initiative et anxiété sont des SPCD (symptômes psycho-comportementaux des démences). La douleur d'arthrose est somatique, mais peut aggraver les autres.<\/p>",
+"retenir": "SPCD = toujours chercher une <b>douleur<\/b> ou une cause aiguë."
+},
+{
+"type": "qru",
+"q": "<p>Concernant les SPCD possiblement présents chez M. D., quelle proposition est exacte ?<\/p>",
+"opts": [
+"L’apathie correspond à une perte de plaisir.",
+"L’apathie se définit par une réduction comportements dirigées vers un but.",
+"L’absence d’hallucinations et d’idées délirantes n’est pas en faveur de SPCD.",
+"L’absence de troubles mnésiques élimine une maladie d’Alzheimer.",
+"Les SPCD sont toujours secondaires à un trouble psychiatrique primitif"
+],
+"ok": [
+1
+],
+"expl": "<p>Apathie = moins de comportements dirigés vers un <b>but<\/b>. Perte de plaisir = <b>anhédonie<\/b>. Il existe des formes d'Alzheimer <b>non mnésiques<\/b>, donc D est faux.<\/p>",
+"retenir": "Apathie = <b>but<\/b>. Anhédonie = <b>plaisir<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Devant les troubles du sommeil et l’anxiété de M. D., quelles règles doivent être respecter en cas de prescription d’anxiolytique et d’hypnotique ?<\/p>",
+"opts": [
+"Débuter à posologie standard adulte",
+"Privilégier une molécule à demi-vie courte",
+"Limiter la durée de prescription des hypnotiques à 4 semaines.",
+"Les benzodiazépines augmentent le risque de chute.",
+"L’hydroxyzine (Atarax) est recommandée."
+],
+"ok": [
+1,
+2,
+3
+],
+"expl": "<p>Demi-dose (« start low, go slow »), demi-vie <b>courte<\/b>, 4 semaines maximum pour un hypnotique. L'hydroxyzine est à éviter : effet <b>anticholinergique<\/b> et allongement du QT.<\/p>",
+"retenir": "Benzodiazépine du sujet âgé : <b>courte, demi-dose, brève<\/b>."
+}
+],
+"cours": "<ul><li>Apathie ou dépression ? Le patient apathique ne souffre pas de son état, le déprimé si.<\/li><\/ul>"
+},
+{
+"id": "DP1",
+"titre": "Agitation et délire de persécution à 25 ans",
+"items": "Items 11, 15, 63, 64",
+"free": false,
+"intro": "<p>Monsieur L., 25 ans, sans antécédent psychiatrique connu, est amené aux urgences par les sapeurs-pompiers à la demande de sa famille.L’entourage décrit depuis quelques heures une instabilité psychomotrice marquée, associée à des bizarreries du comportement et à des propos incohérents.À votre arrivée dans le service d’accueil des urgences, le patient apparaît sthénique, agité, avec une attitude de vigilance exacerbée. Il scrute l’environnement de façon répétée, regarde autour de lui et vers le plafond, le visage fermé, le regard dur. Vous tentez d’instaurer un climat rassurant et de rétablir le dialogue. Le patient vous répond de manière hostile : « Arrêtez cette mascarade, je sais que vous êtes tous de mèche ! ». Malgré les tentatives de désescalade verbale, l’agitation s’aggrave. Le patient refuse toute prise médicamenteuse et tente de quitter le service en se montrant menaçant.<\/p>",
+"qs": [
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Face à ce tableau d’agitation psychomotrice quelles actions devez-vous entreprendre dans votre démarche ?<\/p>",
+"opts": [
+"Évoquer le diagnostic psychiatrique le plus probable",
+"Évaluer cliniquement la gravité de l’agitation et le risque immédiat de passage à l’acte",
+"Mettre en place une mesure de contention en mesure de dernier recours",
+"Éliminer systématiquement une cause somatique ou toxique à l’état actuel",
+"Administrer un traitement sédatif injectable"
+],
+"ok": [
+1,
+2,
+3,
+4
+],
+"expl": "<p>On <b>sécurise<\/b>, on évalue la gravité, on élimine une cause <b>organique ou toxique<\/b>, puis on sédate si la parole échoue. La contention est le <b>dernier recours<\/b>. Le diagnostic psychiatrique précis vient après.<\/p>",
+"retenir": "Agitation = organique jusqu'à preuve du contraire."
+},
+{
+"type": "qru",
+"q": "<p>Quel examen complémentaire est indispensable à réaliser, dans la mesure du possible, avant toute administration d’un traitement neuroleptique chez Monsieur L. ?<\/p>",
+"opts": [
+"Scanner cérébral",
+"Électroencéphalogramme",
+"Électrocardiogramme",
+"Ponction lombaire",
+"IRM cérébrale"
+],
+"ok": [
+2
+],
+"expl": "<p>Les antipsychotiques allongent le <b>QT<\/b> : risque de torsades de pointes.<\/p>",
+"retenir": "Neuroleptique = <b>ECG<\/b> avant."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Le patient a été mis en sécurité dans un espace calme. Un traitement sédatif injectable a permis une diminution nette de l’agitation psychomotrice. Monsieur L. est plus posé sur le plan moteur, mais reste tendu, méfiant, avec une attitude de vigilance persistante. Il évite le contact visuel prolongé, observe attentivement les allées et venues du personnel et répond de manière brève et défensive. Lors de l’entretien, il déclare : « Je sais que vous dites que vous voulez m’aider, mais je ne suis pas dupe, vous me surveillez !». L’examen clinique et les examens complémentaires sont revenus normaux, Il n’existe pas d’argument en faveur d’une étiologie somatique, neurologique ni toxique. Au vu des données cliniques disponibles, quelles caractéristiques s’appliquant au syndrome délirant chez Monsieur L :<\/p>",
+"opts": [
+"Présence d’idées délirantes à thématique persécutive",
+"Adhésion totale aux idées délirantes",
+"Installation aiguë",
+"Attitude suggérant un possible mécanisme hallucinatoire",
+"Évolution chronique"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"expl": "<p>Thème de persécution, adhésion totale, début aigu, attitude d'écoute (regarde le plafond) évoquant des <b>hallucinations<\/b>. Quelques heures d'évolution ne font pas un délire chronique.<\/p>",
+"retenir": "Décrire un délire : <b>thème, mécanisme, adhésion, systématisation, durée<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Vous informez Monsieur L. de l’indication d’une hospitalisation en psychiatrie. Celui-ci s’y oppose catégoriquement, affirmant ne présenter aucun trouble, contestant la nécessité de tout soin et exprimant la conviction que la situation relève d’un complot à son encontre. Quelle est votre conduite à tenir ?<\/p>",
+"opts": [
+"Proposer d’autres examens complémentaires",
+"Proposer un suivi ambulatoire",
+"Considérer que l’apaisement obtenu par la sédation permet de différer la décision d’hospitalisation",
+"Envisager une hospitalisation en psychiatrie sans consentement",
+"Recevoir la famille"
+],
+"ok": [
+3,
+4
+],
+"expl": "<p>Il refuse, n'a pas conscience de son trouble et est menaçant : soins <b>sans consentement<\/b>, et on reçoit la famille (information, tiers éventuel). La sédation ne règle pas la question.<\/p>",
+"retenir": "Refus + trouble + danger = <b>sans consentement<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Vous recevez la mère du patient, qui rapporte une rupture avec l’état antérieur de Monsieur L. débutant environ deux semaines auparavant. Habituellement décrit comme quelqu’un de plutôt gentil et réservé, il se serait progressivement replié sur lui-même, devenant de plus en plus méfiant à l’égard des membres de sa famille. Il a ensuite commencé à exprimer des inquiétudes inhabituelles, mettant en garde ses proches contre un danger imminent. Elle décrit par ailleurs une altération marquée du sommeil : le patient restait éveillé tard dans la nuit afin de surveiller les portes et les fenêtres, par crainte d’intrusions, et dormait très peu dans ce contexte. Vous informez la mère de la nécessité d’une hospitalisation en psychiatrie et décidez de recourir à une mesure de soins psychiatriques à la demande d’un tiers en urgence, conformément aux dispositions de l’article L3212-3 du Code de la santé publique. Quelles en sont les modalités ?<\/p>",
+"opts": [
+"Existence de troubles mentaux nécessitant des soins immédiats",
+"Impossibilité pour le patient de consentir aux soins du fait de ses troubles",
+"Présence d’un tiers pouvant formuler la demande de soins",
+"Possibilité d’admettre le patient sur la base d’un seul certificat médical établi par un médecin extérieur à l’établissement d’accueil",
+"Possibilité d’admettre le patient sur la base d’un seul certificat médical établi par un médecin de l’établissement d’accueil"
+],
+"ok": [
+0,
+1,
+3,
+4
+],
+"expl": "<p>⚠️ <b>Corrigé très discutable<\/b> : il compte fausse la présence d'un tiers, alors que la procédure « à la demande d'un <b>tiers<\/b> en urgence » l'exige, comme son nom l'indique. Ton cours sur l'item 15 dit la même chose : <b>demande du tiers + 1 seul certificat<\/b>, d'un médecin de l'établissement ou non. L'admission <b>sans<\/b> tiers, c'est le <b>péril imminent<\/b>, avec un certificat d'un médecin extérieur. La note suit le corrigé officiel.<\/p>",
+"retenir": "Tiers en urgence = <b>tiers + 1 certificat<\/b>. Péril imminent = <b>pas de tiers + 1 certificat extérieur<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quels diagnostics doivent être évoqués à ce stade devant le tableau clinique présenté par Monsieur L. ?<\/p>",
+"opts": [
+"Bouffée délirante aigue",
+"Trouble schizophrénique débutant",
+"Trouble de la personnalité borderline",
+"Épisode maniaque avec caractéristiques psychotiques",
+"Trouble délirant persistant"
+],
+"ok": [
+0,
+1,
+3
+],
+"expl": "<p>Début récent à 25 ans : épisode psychotique bref, schizophrénie débutante, ou <b>épisode maniaque<\/b> avec caractéristiques psychotiques. Le trouble délirant persistant demande au moins <b>1 mois<\/b> d'évolution, chez un sujet plus âgé en général.<\/p>",
+"retenir": "Premier délire aigu = toujours chercher une <b>manie<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Monsieur L. est hospitalisé en psychiatrie. Un traitement antipsychotique est instauré, avec une évolution favorable permettant une sortie après quatre semaines. Un an plus tard, le patient est à nouveau adressé aux urgences. L’entourage rapporte un arrêt du traitement antipsychotique quelques semaines après la sortie. Depuis, on note une rechute avec aggravation clinique : isolement marqué, négligence de l’hygiène, appauvrissement du discours et réapparition d’idées délirantes de persécution associées à des soliloquies. À l’entretien, le discours est par moments désorganisé, avec des réponses tangentielles et un relâchement des associations idéiques. Quels éléments de l’évolution clinique et de l’examen actuel orientent vers un trouble schizophrénique ?<\/p>",
+"opts": [
+"Présence de symptômes positifs (idées délirantes, hallucinations)",
+"Évolution des troubles sur une durée supérieure à six mois",
+"Présence de symptômes négatifs (isolement social, incurie, appauvrissement du discours)",
+"Désorganisation psychique",
+"Rémission complète et durable des symptômes entre les épisodes"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"expl": "<p>Symptômes positifs, négatifs, désorganisation, et évolution de <b>plus de 6 mois<\/b> : schizophrénie. Une rémission complète irait plutôt contre.<\/p>",
+"retenir": "Schizophrénie = <b>6 mois<\/b> + positifs, négatifs, désorganisation."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Concernant le mode d’apparition des troubles schizophréniques, quelles propositions sont exactes ?<\/p>",
+"opts": [
+"Le début des troubles survient le plus souvent chez l’adulte jeune",
+"L’installation peut être progressive ou aiguë selon les patients",
+"Une phase prodromique peut précéder l’apparition des symptômes psychotiques francs",
+"Le début est toujours marqué par des symptômes psychotiques d’emblée constitués",
+"L’apparition des troubles est provoquée par un facteur déclenchant identifiable"
+],
+"ok": [
+0,
+1,
+2
+],
+"expl": "<p>Adulte jeune (15-25 ans), début brutal ou insidieux, souvent précédé d'une phase <b>prodromique<\/b>. Aucun facteur déclenchant n'est nécessaire.<\/p>",
+"retenir": "Prodromes : repli et chute des <b>résultats scolaires<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quels principes doivent guider la prise en charge thérapeutique au long cours de Monsieur L. ?<\/p>",
+"opts": [
+"Maintien d’un traitement antipsychotique au long cours",
+"Adaptation du traitement en fonction de la tolérance et de l’observance",
+"Instaurer une psychothérapie analytique exclusive",
+"Prise en compte du fonctionnement psychosocial",
+"Arrêt du traitement dès la disparition des symptômes positifs"
+],
+"ok": [
+0,
+1,
+3
+],
+"expl": "<p>Antipsychotique au long cours, adapté à la tolérance, avec réhabilitation psychosociale et psychoéducation. L'arrêt dès l'amélioration entraîne la <b>rechute<\/b>.<\/p>",
+"retenir": "Arrêt du traitement = première cause de <b>rechute<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Monsieur L. est hospitalisé une seconde fois sans consentement. Le traitement antipsychotique est réinstauré avec une bonne évolution clinique. Il persiste toutefois une anosognosie et une mauvaise adhésion aux soins, exposant à un risque élevé de rechute et de rupture thérapeutique. Quelle mesure permet de poursuivre les soins sous contrainte tout en organisant une prise en charge ambulatoire ?<\/p>",
+"opts": [
+"Levée des soins sans consentement à la sortie",
+"Hospitalisations séquentielles",
+"Mise en place d’un programme de soins ambulatoire",
+"Suivi ambulatoire rapproché",
+"Traitement antipsychotique à action retard"
+],
+"ok": [
+2
+],
+"expl": "<p>Le <b>programme de soins<\/b> poursuit les soins sans consentement en dehors de l'hospitalisation complète. L'antipsychotique retard aide l'observance, mais n'est pas un cadre légal.<\/p>",
+"retenir": "Contrainte en ambulatoire = <b>programme de soins<\/b>."
+}
+],
+"cours": "<h3>Les soins sans consentement<\/h3><ul><li><b>À la demande d'un tiers<\/b> : tiers + 2 certificats, dont 1 extérieur.<\/li><li><b>Tiers en urgence<\/b> : tiers + 1 certificat + risque grave.<\/li><li><b>Péril imminent<\/b> : pas de tiers + 1 certificat extérieur.<\/li><li><b>Représentant de l'État<\/b> : trouble de l'ordre public ou sûreté des personnes.<\/li><\/ul>"
+},
+{
+"id": "DP2",
+"titre": "Alcool et tabac chez un homme de 52 ans",
+"items": "Items 75, 76",
+"free": false,
+"intro": "<p>M. L., 52 ans, conducteur d'engins, consomme 3 verres de vin par repas (midi et soir) et 10 bières le week-end. Il fume 1 paquet/jour depuis ses 18 ans. Poids : 95 kg, Taille : 1,75 m. TA : 155/95 mmHg.<\/p>",
+"qs": [
+{
+"type": "qru",
+"q": "<p>Quel est le repère de consommation hebdomadaire à ne pas dépasser pour un usage à \"faible risque\" chez cet homme ?<\/p>",
+"opts": [
+"7 verres standards",
+"10 verres standards",
+"14 verres standards",
+"21 verres standards",
+"Il n'y a pas de seuil hebdomadaire, seul le seuil quotidien compte."
+],
+"ok": [
+1
+],
+"expl": "<p>Repères : <b>10 verres par semaine<\/b>, 2 par jour, avec des jours sans. Lui en boit environ 52 par semaine.<\/p>",
+"retenir": "<b>10 par semaine, 2 par jour<\/b>, pas tous les jours."
+},
+{
+"type": "qrm",
+"q": "<p>Quelle est la définition d'un \"verre standard\" en France en quantité d'alcool pur ?<\/p>",
+"opts": [
+"5 g",
+"10 g",
+"12 g",
+"15 g",
+"20 g"
+],
+"ok": [
+1
+],
+"expl": "<p>Un verre standard = <b>10 g<\/b> d'alcool pur : 25 cL de bière à 5°, 10 cL de vin à 12°, 3 cL d'alcool fort.<\/p>",
+"retenir": "1 verre = <b>10 g<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Quel questionnaire simplifié, explorant la fréquence et la quantité de consommation, permet un repérage rapide du mésusage d'alcool ?<\/p>",
+"kw": [
+[
+"audit",
+1
+]
+],
+"attendu": "AUDIT-C",
+"expl": "<p>AUDIT-C : <b>3 questions<\/b> sur la fréquence et la quantité. Le questionnaire AUDIT complet en a 10.<\/p>",
+"retenir": "AUDIT-C = <b>3 questions<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Concernant le tabac, par combien est multiplié le risque de cancer si l'on double la durée de l'exposition ?<\/p>",
+"opts": [
+"Par 2 à 4",
+"Par 10 à 13",
+"Par 16 à 23",
+"Par 30 à 50",
+"Par 100"
+],
+"ok": [
+3
+],
+"expl": "<p>⚠️ <b>Corrigé discutable<\/b> : la réponse officielle est « 30 à 50 ». La valeur classique, celle de ton cours sur l'item 75, est <b>× 20 à 23<\/b> (la durée agit à la puissance 4,5), ce qui correspondrait à la réponse C. Doubler la dose multiplie le risque par 2 seulement. La note suit le corrigé officiel.<\/p>",
+"retenir": "La <b>durée<\/b> compte bien plus que la dose : × 23 contre × 2."
+},
+{
+"type": "qroc",
+"q": "<p>Quel test en 6 questions évalue la dépendance physique à la nicotine ?<\/p>",
+"kw": [
+[
+"fagerst",
+1
+],
+[
+"fagestr",
+1
+],
+[
+"fargerst",
+1
+]
+],
+"attendu": "FAGERSTROM, FAGERSTRÖM, FAGERSTROME, FAGERSTRÖME",
+"expl": "<p>Test de <b>Fagerström<\/b> : 6 questions, sur 10 points. Les plus utiles : délai avant la première cigarette et nombre par jour.<\/p>",
+"retenir": "Première cigarette dans les 5 minutes = <b>forte dépendance<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Le patient a un score de Fagerström à 9. Quelle est la conduite thérapeutique la plus adaptée pour l'aide à l'arrêt ?<\/p>",
+"opts": [
+"Psychothérapie seule sans traitement pharmacologique.",
+"Prescription de substituts nicotiniques (TSN) à dose adaptée.",
+"Prescription de Varénicline en première intention systématique.",
+"Diminution progressive sans aide car le patient est \"gros fumeur\".",
+"Hospitalisation systématique en unité de sevrage tabagique."
+],
+"ok": [
+1
+],
+"expl": "<p>Score de 9 = dépendance <b>forte<\/b> : substituts nicotiniques à dose suffisante, en associant patch et forme orale. L'accompagnement est indispensable, mais ne suffit pas seul.<\/p>",
+"retenir": "Forte dépendance = <b>patch + forme orale<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Quelle supplémentation vitaminique est impérative en prévention de l'encéphalopathie de Gayet-Wernicke lors d'un sevrage alcoolique ?<\/p>",
+"opts": [
+"Vitamine B6",
+"Vitamine B1",
+"Vitamine B12",
+"Vitamine PP",
+"Vitamine c"
+],
+"ok": [
+1
+],
+"expl": "<p>Thiamine (<b>vitamine B1<\/b>), <b>avant<\/b> tout apport de glucose, qui consomme la B1 et peut déclencher l'encéphalopathie.<\/p>",
+"retenir": "<b>B1 avant le glucose<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>À J3 du sevrage, il présente : tremblements, sueurs, tachycardie et anxiété. Quel est le diagnostic ?<\/p>",
+"opts": [
+"Delirium Tremens constitué",
+"Syndrome de sevrage non compliqué",
+"Encéphalopathie hépatique",
+"Intoxication alcoolique aiguë",
+"Syndrome de Korsakoff"
+],
+"ok": [
+1
+],
+"expl": "<p>Tremblements, sueurs, tachycardie, anxiété : syndrome de sevrage <b>simple<\/b>. Le delirium tremens ajoute confusion, hallucinations et fièvre.<\/p>",
+"retenir": "Pas de confusion = <b>pas de delirium tremens<\/b>."
+},
+{
+"type": "qroc",
+"q": "<p>Quel terme définit la nécessité d'augmenter les doses d'une substance psychoactive pour obtenir un effet identique, ou la diminution de l'effet pour une dose constante ?<\/p>",
+"kw": [
+[
+"tolérance",
+1
+],
+[
+"accoutumance",
+1
+]
+],
+"attendu": "TOLÉRANCE, TOLERANCE",
+"expl": "<p>Il en faut <b>plus pour le même effet<\/b> : tolérance. À ne pas confondre avec le sevrage (signes à l'arrêt) et le craving (envie irrésistible).<\/p>",
+"retenir": "Plus de dose pour le même effet = <b>tolérance<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Quelle structure pluridisciplinaire de proximité accueille les personnes en difficulté avec leurs consommations dans l’objectif d’une réduction ou d’un sevrage, ainsi que leurs proches ?<\/p>",
+"opts": [
+"Centre d’accueil et d’accompagnement à la réduction des risques pour usagers de drogues (CAARUD)",
+"Équipe de liaison et de soin en addictologie (ELSA )",
+"Centre de soins, d’accompagnement et de prévention en addictologie (CSAPA)",
+"Soins médicaux de réadaptation en addictologie (SMRA)",
+"Centre médico-psychologie (CMP)"
+],
+"ok": [
+2
+],
+"expl": "<p>CSAPA : soins, sevrage et suivi, ouvert aux proches. Le CAARUD fait de la <b>réduction des risques<\/b>. L'ELSA intervient <b>à l'hôpital<\/b>.<\/p>",
+"retenir": "CSAPA = <b>soigne<\/b>. CAARUD = <b>réduit les risques<\/b>. ELSA = <b>hôpital<\/b>."
+}
+],
+"cours": "<ul><li>Sevrage : benzodiazépine, hydratation, vitamine B1.<\/li><li>Complications du sevrage : convulsions (24-48 h), delirium tremens (48-72 h).<\/li><\/ul>"
+}
+]
+};
+
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const L="ABCDEFGHIJKLMNOPQRST";
+const KEY="annale-psy-fev26-v1";
+const TOTAL=60*60;
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE3, février 2026) ; explications et points à retenir rédigés à partir de LiSA et du Collège de psychiatrie";
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
+let S=null,tick=null,paused=false;
+function fresh(mode){return{pos:0,ans:{},left:TOTAL,el:0,done:false,override:{},mode:mode||"exam"}}
+const TRAIN=()=>S&&S.mode==="train";
+function img(k,alt){return IMGS[k]?`<img src="${IMGS[k]}" alt="${alt||''}" data-zoom>`:""}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fmt(t){t=Math.max(0,t|0);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+function show(id){["vStart","vExam","vRes","vCorr"].forEach(v=>$("#"+v).hidden=v!==id);window.scrollTo(0,0);if(id!=="vExam"){$("#timer").hidden=true;$("#btnPause").hidden=true;$("#modePill").hidden=true}}
+function antibio(){const r=[["Amoxicilline","S"],["Imipénème","S"],["Gentamicine","S"],["Vancomycine","S"],["Cotrimoxazole","R"],["Teicoplanine","S"],["Linézolide","S"],["Lévofloxacine","R"],["Nitrofurantoïne","R"]];
+ return `<div class="tblwrap"><table class="abg"><tr><td colspan="2"><b>ECBU</b> · urines 2e jet</td></tr><tr><td>Hématies</td><td>50/mm³</td></tr><tr><td>Cellules épithéliales</td><td>absence</td></tr><tr><td>Leucocytes</td><td>150/mm³</td></tr><tr><td>CGP en courtes chaînettes</td><td>quelques</td></tr><tr><td>Culture : <i>Enterococcus faecalis</i></td><td>10⁵/mL</td></tr><tr><td colspan="2"><b>Antibiogramme</b></td></tr>${r.map(([a,b])=>`<tr><td>${a}</td><td class="${b}">${b}</td></tr>`).join("")}</table></div>`}
+const TYPE=q=>q.label||{qrm:"QRM",qru:"QRU",qroc:"QROC",qzone:"QZONE",info:"Neutralisée",tcs:"TCS",self:"Image"}[q.type]||q.type;
+
+/* accueil */
+$("#dpList").innerHTML=EXAM.dps.map((dp,d)=>`<li data-jd="${d}" title="Commencer par ce dossier"><span class="id">${dp.id}</span><span>${dp.titre}</span><span class="n">${dp.qs.length} Q</span></li>`).join("");
+const saved=store.get();
+if(saved&&!saved.done&&Object.keys(saved.ans).length){$("#btnResume").hidden=false;$("#btnResume").textContent="Reprendre ("+(saved.mode==="train"?"entraînement":"examen")+", "+Object.keys(saved.ans).length+"/"+Q.length+")"}
+if(saved&&saved.done){$("#btnResume").hidden=false;$("#btnResume").textContent="Voir mes derniers résultats"}
+$("#btnExam").onclick=()=>{S=fresh("exam");store.set(S);startExam()};
+$("#btnTrain").onclick=()=>{S=fresh("train");store.set(S);startExam()};
+$("#btnResume").onclick=()=>{S=saved;S.mode=S.mode||"exam";if(S.el==null)S.el=0;if(S.done)results();else startExam()};
+$("#btnDirect").onclick=()=>{S=S||saved||fresh();openCorr(0)};
+
+/* épreuve */
+function steps(){const el=$("#steps");if(!S||$("#vExam").hidden){el.innerHTML="";return}
+ const cur=Q[S.pos]?Q[S.pos].d:-1;
+ el.innerHTML=EXAM.dps.map((dp,d)=>{const qs=Q.filter(x=>x.d===d);const done=qs.every(x=>S.ans[x.d+"-"+x.i]!==undefined);return `<span data-jd="${d}" style="cursor:pointer" title="Aller à ${esc(dp.titre)}" class="${d===cur?'on':done?'done':''}">${dp.id}</span>`}).join("")}
+function startExam(){show("vExam");$("#timer").hidden=false;$("#btnPause").hidden=false;$("#modePill").hidden=false;$("#modePill").textContent=TRAIN()?"Entraînement":"Examen";$("#timer").classList.toggle("sw",TRAIN());paused=false;$("#btnPause").textContent="Pause";setBlur(false);renderQ();runTimer()}
+function runTimer(){clearInterval(tick);tick=setInterval(()=>{if(paused||!S||S.done||$("#vExam").hidden)return;if(TRAIN()){S.el++}else{S.left--}drawTimer();if((S.el+S.left)%5===0)store.set(S);if(!TRAIN()&&S.left<=0)finish()},1000);drawTimer()}
+function drawTimer(){const t=$("#timer");if(TRAIN()){t.textContent="⏱ "+fmt(S.el);t.classList.remove("low");t.title="Temps passé (indicatif)"}else{t.textContent=fmt(S.left);t.classList.toggle("low",S.left<=300);t.title="Temps restant"}}
+function setBlur(b){$("#qpanel").style.filter=b?"blur(7px)":"";$("#enonce").style.filter=b?"blur(7px)":""}
+$("#btnPause").onclick=()=>{paused=!paused;$("#btnPause").textContent=paused?"Reprendre":"Pause";setBlur(paused)};
+
+function enonceHTML(d,upto){const dp=EXAM.dps[d];let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items||""}</div>${dp.intro||""}`;
+ if(dp.introImg)h+=`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`;
+ dp.qs.forEach((q,i)=>{if(i<upto&&q.ctx){h+=`<div class="add"><div class="note">Ajouté en Q${i+1}</div>${q.ctx}${q.img?`<div class="imgs">${q.img.map(k=>img(k)).join("")}</div>`:""}${q.table==="antibio"?antibio():""}</div>`}});return h}
+function isFree(dp){return dp.free||/^(QI|SQI|TCS)/.test(dp.id)}
+function opened(n){if(n>=Q.length)return false;const {d,i,dp}=Q[n];if(isFree(dp))return true;for(let k=0;k<i;k++){if(S.ans[d+"-"+k]===undefined)return false}return true}
+function gcls(g){return g===1?"g1":g===0?"g0":"gp"}
+function navHTML(){return `<div class="qnav">`+EXAM.dps.map((dp,d)=>`<div class="qnav-dp"><span class="qnav-id">${dp.id}${isFree(dp)?"":" 🔒"}</span>`+Q.map((x,n)=>({x,n})).filter(o=>o.x.d===d).map(({x,n})=>{const k=x.d+"-"+x.i;const done=S.ans[k]!==undefined;const ok=opened(n);const c=done?(TRAIN()?" "+gcls(grade(x.d,x.i)):" done"):"";return `<button class="qn${n===S.pos?" cur":""}${c}" data-n="${n}" ${ok?"":"disabled"} title="${ok?"Question "+(x.i+1):"Valide d'abord les questions précédentes du dossier"}">${x.i+1}</button>`}).join("")+`</div>`).join("")+`</div>`}
+function renderQ(){
+ if(S.pos>=Q.length)S.pos=Q.length-1;
+ const {d,i,q,dp}=Q[S.pos];steps();
+ const k=d+"-"+i,prev=S.ans[k],answered=prev!==undefined,free=isFree(dp),locked=answered&&(!free||TRAIN());
+ $("#enonce").innerHTML=enonceHTML(d,i);
+ let h=navHTML();
+ h+=`<div class="qhead"><span class="qnum">${dp.id} · Q${i+1}/${dp.qs.length}</span><span class="tag">${TYPE(q)}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}<span class="spacer"></span><span class="note">${S.pos+1} / ${Q.length}</span></div>`;
+ if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+ if(q.img&&q.type!=="qzone"&&q.type!=="self")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+ if(q.table==="antibio")h+=antibio();
+ h+=`<div class="qtext">${q.q}</div>`;
+ const pa=Array.isArray(prev)?prev:[];
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const t=q.type==="qrm"?"checkbox":"radio";
+  h+=`<ul class="opts">${q.opts.map((o,j)=>`<li class="opt"><label for="o${j}"><input type="${t}" name="opt" id="o${j}" value="${j}" ${pa.includes(j)?"checked":""} ${locked?"disabled":""}><span class="L">${L[j]}</span><span class="ot">${o}</span></label></li>`).join("")}</ul>`}
+ else if(q.type==="qroc"){h+=`<div class="qroc"><label class="note" for="qroc">Réponse courte (quelques mots)</label><input id="qroc" autocomplete="off" placeholder="Ta réponse" value="${answered&&prev?esc(prev):""}" ${locked?"disabled":""}></div>`}
+ else if(q.type==="self"){h+=`<p class="note">Question d'image : l'image est donnée en correction. Réfléchis à ta réponse, puis valide ; tu t'auto-noteras en correction.</p>`}
+ else if(q.type==="info"){h+=`<p class="note">Question neutralisée à l'épreuve : valide pour continuer (1 point pour tous).</p>`}
+ if(TRAIN()&&answered){h+=`<div class="inline-corr">${verdict(d,i)}${cqBody(d,i,true)}</div>`}
+ else if(locked)h+=`<p class="lockmsg">🔒 Réponse validée : dans un dossier progressif, elle n'est plus modifiable. Tu peux la relire.</p>`;
+ else if(answered&&free)h+=`<p class="savedmsg">✓ Réponse enregistrée. Tu peux la modifier jusqu'à la fin de l'épreuve.</p>`;
+ else if(!free&&!TRAIN())h+=`<p class="note" style="margin:16px 0 0">Dossier progressif : une fois validée, la réponse ne pourra plus être modifiée.</p>`;
+ const nAns=Object.keys(S.ans).length;
+ const nextOk=S.pos<Q.length-1&&opened(S.pos+1);
+ const valLabel=TRAIN()?"Valider et voir la correction":answered?"Enregistrer la modification":"Valider";
+ h+=`<div class="actions"><button class="btn" id="bPrev" ${S.pos===0?"disabled":""}>◀ Précédente</button>${locked?"":`<button class="btn primary" id="btnVal">${valLabel}</button>`}<button class="btn${locked&&TRAIN()?" primary":""}" id="bNext" ${nextOk?"":"disabled"}>Suivante ▶</button><span class="spacer"></span><button class="btn ghost" id="bEnd">Terminer (${nAns}/${Q.length})</button></div>`;
+ h+=`<div class="confirm" id="conf" hidden><span id="confTxt"></span><button class="btn primary small" id="ok">Confirmer</button><button class="btn small" id="no">Annuler</button></div>`;
+ $("#qpanel").innerHTML=h;
+ $("#qpanel").querySelectorAll(".qn").forEach(b=>b.onclick=()=>go(+b.dataset.n));
+ $("#bPrev").onclick=()=>go(S.pos-1);
+ $("#bNext").onclick=()=>go(S.pos+1);
+ $("#bEnd").onclick=()=>{const left=Q.length-Object.keys(S.ans).length;ask((left?left+" question(s) sans réponse. ":"")+"Rendre la copie et voir la note ?",finish)};
+ $("#qpanel").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);renderQ()});
+ if(locked)return;
+ let a=null,empty=true;
+ const read=()=>{if(q.type==="qrm")a=[...document.querySelectorAll("input[name=opt]:checked")].map(x=>+x.value);
+  else if(q.type==="qru"||q.type==="tcs"){const c=document.querySelector("input[name=opt]:checked");a=c?[+c.value]:[]}
+  else if(q.type==="qroc")a=$("#qroc").value.trim();
+  else a=true;
+  empty=(Array.isArray(a)&&!a.length)||a===""||a==null};
+ const save=()=>{S.ans[k]=empty?null:a;if(!TRAIN()&&S.pos<Q.length-1&&opened(S.pos+1))S.pos++;store.set(S);renderQ();if(!TRAIN())window.scrollTo(0,0);else{const c=document.querySelector(".inline-corr");if(c)c.scrollIntoView({behavior:"smooth",block:"start"})}};
+ $("#btnVal").onclick=()=>{read();
+  if(TRAIN()){if(empty){ask("Aucune réponse cochée : la question vaudra 0. Voir quand même la correction ?",save)}else save();return}
+  if(free){save();return}
+  ask((empty?"Aucune réponse : la question vaudra 0. ":"")+"Réponse définitive (non modifiable ensuite) ?",save)};
+ const qr=$("#qroc");if(qr)qr.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#btnVal").click()}});
+}
+function ask(txt,fn){const box=$("#conf"),v=$("#btnVal");$("#confTxt").textContent=txt;box.hidden=false;if(v)v.hidden=true;$("#ok").onclick=()=>{box.hidden=true;fn()};$("#no").onclick=()=>{box.hidden=true;if(v)v.hidden=false};$("#ok").focus()}
+function go(n){if(n<0||n>=Q.length||!opened(n))return;S.pos=n;store.set(S);renderQ();window.scrollTo(0,0)}
+function jumpDp(d){const n=Q.findIndex(x=>x.d===d);if(n<0)return;let m=n;while(m+1<Q.length&&Q[m+1].d===d&&S.ans[Q[m].d+"-"+Q[m].i]!==undefined)m++;S.pos=m;store.set(S);if($("#vExam").hidden)startExam();else{renderQ();window.scrollTo(0,0)}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-jd]");if(!t)return;if(!S||S.done){S=fresh("exam");store.set(S)}jumpDp(+t.dataset.jd)});
+
+/* notation */
+function inPoly(x,y,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function grade(d,i){const q=EXAM.dps[d].qs[i];let a=S.ans[d+"-"+i];const k=d+"-"+i;
+ if(S.override&&S.override[k]!==undefined)return S.override[k];
+ if(q.type==="info")return 1;
+ if(a==null)return 0;
+ if(q.type==="qru")return a.length===1&&a[0]===q.ok[0]?1:0;
+ if(q.type==="tcs")return a.length===1?(q.w[a[0]]||0):0;
+ if(q.type==="qrm"){if(q.neut)a=a.filter(x=>!q.neut.includes(x));if(!a.length)return 0;
+  if((q.inacc||[]).some(x=>a.includes(x)))return 0;
+  if((q.indisp||[]).some(x=>!a.includes(x)))return 0;
+  if(/QRP/i.test((q.label||'')+' '+(q.tag||''))||q.qrp||q.opts.length>5){const g=a.filter(x=>q.ok.includes(x)).length;return Math.max(0,g/q.ok.length)}
+  let n=0;for(let k2=0;k2<q.opts.length;k2++){if(a.includes(k2)!==q.ok.includes(k2))n++}
+  return n===0?1:n===1?.5:n===2?.2:0}
+ if(q.type==="self")return 0;
+ if(q.type==="qroc"){const s=norm(a);if(q.kwsum){const a1=/infanticid|enfanticid/.test(s),b1=/suicid/.test(s);return (a1?.5:0)+(b1?.5:0)}if(q.kw){let m=0;q.kw.forEach(([kk,v])=>{if(s.includes(norm(kk)))m=Math.max(m,v)});return m}return (q.keys||[]).some(kk=>s.includes(norm(kk)))?1:0}
+ if(q.type==="qzone"){return a&&inPoly(a.x*q.zoneW,a.y*q.zoneH,q.zone)?1:0}
+ return 0}
+function f1(x){return (Math.round(x*100)/100).toString().replace(".",",")}
+function verdict(d,i){const g=grade(d,i);const t=g===1?"✓ Bonne réponse":g===0?"✗ Réponse fausse":"≈ Réponse partielle";return `<div class="verdict"><span class="pts ${g===1?'s1':g===0?'s0':'sp'}" style="margin:0">${f1(g)} pt</span>${t}</div>`}
+
+function finish(){clearInterval(tick);S.done=true;store.set(S);results()}
+function results(){show("vRes");let tot=0,max=Q.filter(x=>!x.q.skip).length;const byDp=EXAM.dps.map(()=>[0,0]),byR={A:[0,0],B:[0,0]};
+ Q.forEach(({d,i,q})=>{if(q.skip)return;const g=grade(d,i);tot+=g;byDp[d][0]+=g;byDp[d][1]++;if(q.rang&&byR[q.rang]){byR[q.rang][0]+=g;byR[q.rang][1]++}});
+ $("#sBig").innerHTML=`${f1(tot/max*20)}<small> / 20</small>`;
+ try{localStorage.setItem("annD2score:"+KEY,JSON.stringify({s:Math.round(tot/max*200)/10,m:S.mode,d:Date.now()}))}catch(e){}
+ const used=S.mode==="train"?S.el:TOTAL-S.left;
+ $("#sSub").textContent=`${f1(tot)} points sur ${max} · ${S.mode==="train"?"mode entraînement":"mode examen"} · temps ${fmt(used)}`;
+ $("#sBars").innerHTML=EXAM.dps.map((dp,d)=>`<div class="barrow"><span class="mono">${dp.id}</span><div class="track"><div class="fill" style="width:${byDp[d][0]/byDp[d][1]*100}%"></div></div><span class="v">${f1(byDp[d][0])}/${byDp[d][1]}</span></div>`).join("")+
+  ["A","B"].filter(r=>byR[r][1]).map(r=>`<div class="barrow"><span><span class="rk ${r.toLowerCase()}">${r}</span></span><div class="track"><div class="fill" style="width:${byR[r][0]/byR[r][1]*100}%;background:var(--rk${r})"></div></div><span class="v">${f1(byR[r][0])}/${byR[r][1]}</span></div>`).join("");
+ $("#sGrid").innerHTML=Q.map(({d,i,dp})=>{const g=grade(d,i);return `<button class="${g===1?'s1':g===0?'s0':'sp'}" data-go="${d}-${i}">${dp.id}.${i+1} · ${f1(g)}</button>`}).join("");
+ $("#sGrid").querySelectorAll("button").forEach(b=>b.onclick=()=>{const[d,i]=b.dataset.go.split("-").map(Number);openCorr(d,i)});
+}
+$("#btnCorr").onclick=()=>openCorr(0);
+$("#btnAgain").onclick=()=>{store.clear();show("vStart");$("#btnResume").hidden=true};
+$("#btnBackRes").onclick=()=>{if(S&&S.done)results();else show("vStart")};
+$("#btnHome").onclick=()=>show("vStart");$("#btnHome2").onclick=()=>show("vStart");
+
+/* correction */
+function cqBody(d,i,inline){const q=EXAM.dps[d].qs[i];const k=d+"-"+i;const a=S?S.ans[k]:undefined;const has=a!==undefined;const g=has?grade(d,i):null;let h="";
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const mine=Array.isArray(a)?a:[];
+  q.opts.forEach((o,j)=>{const ok=q.type==="tcs"?(q.w&&q.w[j]===Math.max(...q.w)):q.ok.includes(j),me=mine.includes(j);
+   const cls=has?(ok&&me?"good":ok&&!me?"miss":!ok&&me?"bad":""):(ok?"good":"");
+   const tagx=(q.indisp||[]).includes(j)?" · indispensable":(q.inacc||[]).includes(j)?" · inacceptable":q.type==="tcs"&&q.w?" · "+f1(q.w[j])+" pt":"";
+   const ex=Array.isArray(q.expl)?q.expl[j]:"";
+   h+=`<div class="copt ${cls}"><span class="mk">${ok?"✓":"✗"}</span><span class="mk">${L[j]}</span><span class="tx">${o}${has&&me?` <span class="mine">· coché${tagx}</span>`:tagx?` <span class="mine">${tagx}</span>`:""}</span>${ex?`<div class="ex">${ex}</div>`:""}</div>`});
+  if(q.expl&&!Array.isArray(q.expl))h+=`<div style="margin-top:12px">${q.expl}</div>`;
+ } else if(q.type==="qroc"){
+  h+=`<div class="free ${has?(g===1?'s1':g?'sp':'s0'):''}" style="${has?'':'background:var(--soft)'}"><b>Ta réponse :</b> ${has&&a?esc(a):"<i>aucune</i>"}<br><b>Attendu :</b> ${q.attendu||""}</div>`;
+  if(has)h+=`<div class="row" style="margin-top:10px"><span class="note">Correction automatique par mots-clés.</span><button class="btn small" data-ov="${k}" data-v="${g?0:1}">${g?"Compter faux":"Ma réponse est juste"}</button></div>`;
+  if(q.expl)h+=`<div style="margin-top:12px">${q.expl}</div>`;
+ } else if(q.type==="self"){
+  h+=`${q.cimg?`<div class="imgs">${img(q.cimg)}</div>`:(q.img?`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`:"")}<p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;if(has)h+=`<div class="row" style="margin-top:10px"><span class="note">Auto-évaluation :</span><button class="btn small" data-ov="${k}" data-v="1">J'avais juste</button><button class="btn small" data-ov="${k}" data-v="0.5">À moitié</button><button class="btn small" data-ov="${k}" data-v="0">J'avais faux</button></div>`;
+ } else if(q.type==="info"){
+  h+=`<p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;
+ } else if(q.type==="qzone"){
+  const pts=q.zone.map(p=>`${p[0]/q.zoneW*100},${p[1]/q.zoneH*100}`).join(" ");
+  h+=`<div class="zonebox" style="cursor:default"><img src="${IMGS[q.img[0]]}" alt="Image de la question"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts}" fill="rgba(46,160,90,.35)" stroke="#2ea05a" stroke-width=".6"/></svg>${has&&a?`<div class="pin" style="left:${a.x*100}%;top:${a.y*100}%"></div>`:""}</div><p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;
+ }
+ if(q.fig)h+=`<div class="imgs" style="align-items:flex-end">${img(q.fig[0],q.fig[1])}<span class="note" style="max-width:260px">${q.fig[1]}</span></div>`;
+ if(q.retenir)h+=`<div class="retenir"><b class="h">À retenir</b>${q.retenir}</div>`;
+ return h}
+let curD=0;
+function openCorr(d,i){show("vCorr");curD=d;
+ $("#tabs").innerHTML=EXAM.dps.map((dp,k)=>`<button role="tab" aria-selected="${k===d}" data-d="${k}">${dp.id}</button>`).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>openCorr(+b.dataset.d));
+ drawCorr(d);
+ if(i!==undefined){const el=document.getElementById("cq-"+d+"-"+i);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),30)}
+}
+function drawCorr(d){const dp=EXAM.dps[d];const answered=S&&Object.keys(S.ans).length>0;
+ let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items||""}</div><details class="enon"><summary>Énoncé initial</summary>${dp.intro||""}${dp.introImg?`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`:""}</details>`;
+ if(!answered)h+=`<p class="note" style="margin-top:0">Mode correction seule : les bonnes réponses sont en vert.</p>`;
+ dp.qs.forEach((q,i)=>{const k=d+"-"+i;const has=S&&S.ans[k]!==undefined;const g=has?grade(d,i):null;
+  h+=`<div class="cq" id="cq-${k}"><div class="qhead"><span class="qnum">Q${i+1}</span><span class="tag">${TYPE(q)}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}${has?`<span class="pts ${g===1?'s1':g===0?'s0':'sp'}">${f1(g)} pt</span>`:""}</div>`;
+  if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+  if(q.img&&q.type!=="qzone"&&q.type!=="self")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+  if(q.table==="antibio")h+=antibio();
+  h+=`<div class="qtext">${q.q}</div>`+cqBody(d,i)+`</div>`;
+ });
+ $("#corrMain").innerHTML=h;
+ $("#corrMain").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);drawCorr(d)});
+ const c=$("#course"),grid=$("#corrGrid");
+ if(dp.cours){grid.classList.remove("solo");c.hidden=false;
+  c.innerHTML=`<div class="row"><h3>Cours résumé · ${dp.id}</h3><span class="spacer"></span><button class="btn small coursebtn" id="cToggle">Afficher</button></div><div class="cbody">${dp.cours.replace(/data-img="(\w+)"/g,(m,k)=>`src="${IMGS[k]}" data-zoom`)}</div>${SOURCES?`<p class="small" style="margin-top:16px">Sources : ${SOURCES}</p>`:""}`;
+  if(matchMedia("(max-width:900px)").matches){c.classList.add("collapsed");const t=$("#cToggle");t.onclick=()=>{c.classList.toggle("collapsed");t.textContent=c.classList.contains("collapsed")?"Afficher":"Masquer"}}
+ }else{c.hidden=true;grid.classList.add("solo");if(SOURCES)$("#corrMain").insertAdjacentHTML("beforeend",`<p class="small" style="margin-top:26px">Sources : ${SOURCES}</p>`)}
+}
+
+/* zoom */
+document.addEventListener("click",e=>{const t=e.target;if(t.matches&&t.matches("img[data-zoom]")){$("#zoomImg").src=t.src;$("#zoom").hidden=false}});
+$("#zoom").onclick=()=>{$("#zoom").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#zoom").hidden=true});
+})();
+</script>
+<script data-goatcounter="https://annalesddeux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<div class="weng" style="position:fixed;right:10px;bottom:8px;font:600 11px/1 -apple-system,Segoe UI,sans-serif;color:#94a3b8;opacity:.75;letter-spacing:.5px;pointer-events:none;z-index:9999">L. Weng</div>
+</body></html>

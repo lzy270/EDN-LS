@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Annale psy JUILLET 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#eef2f7; --paper:#ffffff; --ink:#1b2430; --muted:#5b6675; --line:#d9e0ea; --soft:#f2f5f9;
+  --nav:#0d2f57; --nav-ink:#ffffff; --nav-muted:#a9bdd6;
+  --accent:#0a62c9; --accent-soft:#e7f0fc; --accent-ink:#ffffff;
+  --ok:#1d7a46; --ok-soft:#e5f5ec; --ko:#b42318; --ko-soft:#fdeceb; --mid:#a15c00; --mid-soft:#fdf2e0;
+  --rkA:#c62828; --rkB:#d9822b;
+  --f-body:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px; --sh:0 1px 2px rgba(16,32,60,.06),0 2px 8px rgba(16,32,60,.05);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e141b; --paper:#161f2a; --ink:#e6ecf3; --muted:#9aa7b6; --line:#28344296; --soft:#1c2734;
+  --nav:#0a1a2e; --nav-muted:#8ea6c4; --accent:#6aa8f0; --accent-soft:#16304f; --accent-ink:#0a1a2e;
+  --ok:#5fd08f; --ok-soft:#133022; --ko:#ff8a80; --ko-soft:#381a18; --mid:#f2b45a; --mid-soft:#382a12;
+  --rkA:#ff7a7a; --rkB:#f2a65a; --sh:none; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body);margin:0}
+h1,h2,h3,h4{text-wrap:balance;margin:0;line-height:1.25;font-weight:700}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+/* barre UNESS */
+header.bar{position:sticky;top:0;z-index:5;background:var(--nav);color:var(--nav-ink);padding-top:env(safe-area-inset-top,0px)}
+header.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.home{color:var(--nav-ink);text-decoration:none;font-weight:700;font-size:14px;border:1px solid #ffffff33;border-radius:8px;padding:6px 10px;white-space:nowrap}
+.home:hover{background:#ffffff14}
+.brand{font-weight:700;font-size:17px;line-height:1.25}
+.brand small{display:block;font-weight:400;font-size:12.5px;color:var(--nav-muted)}
+.spacer{flex:1}
+.steps{display:flex;gap:5px;flex-wrap:wrap}
+.steps span{font:700 11.5px var(--f-mono);padding:4px 8px;border-radius:6px;background:#ffffff14;color:var(--nav-muted)}
+.steps span.on{background:var(--nav-ink);color:var(--nav)}
+.steps span.done{background:#ffffff2e;color:var(--nav-ink)}
+.modepill{font:700 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:#ffffff1f;color:var(--nav-ink)}
+.timer{font:700 19px var(--f-mono);font-variant-numeric:tabular-nums;padding:5px 12px;border-radius:8px;background:#ffffff1a;color:var(--nav-ink)}
+.timer.low{background:#e5484d;color:#fff}
+.timer.sw{font-size:15px;opacity:.85}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 18px;font-weight:700;font-size:16px;transition:border-color .15s,background .15s}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:disabled{opacity:.45}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.07)}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 12px;font-size:14px}
+.btn.onnav{background:transparent;border-color:#ffffff40;color:var(--nav-ink)}
+main{padding-block:32px 80px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;min-width:0;box-shadow:var(--sh)}
+.note{font-size:14.5px;color:var(--muted)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* accueil */
+.hero{display:grid;gap:26px;max-width:900px;margin:0 auto}
+.hero h1{font-size:clamp(28px,4vw,38px)}
+.hero .lead{margin:8px 0 0;color:var(--muted);font-size:17.5px}
+.dplist{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.dplist li{display:flex;gap:14px;align-items:baseline;padding:10px 12px;border-radius:9px;cursor:pointer}
+.dplist li:hover{background:var(--soft)}
+.dplist .id{font:700 12.5px var(--f-mono);color:var(--accent);min-width:44px}
+.dplist .n{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.mode{border:2px solid var(--line);border-radius:var(--r);padding:20px 22px;background:var(--paper);text-align:left;display:grid;gap:8px;color:var(--ink)}
+.mode:hover{border-color:var(--accent)}
+.mode h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.mode h3 .ic{font-size:22px}
+.mode p{margin:0;color:var(--muted);font-size:15.5px}
+.mode ul{margin:2px 0 0;padding-left:18px;font-size:15px;color:var(--ink)}
+.mode .go{margin-top:6px;font-weight:700;color:var(--accent)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rule{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:15px}
+.rule b{display:block;font-size:15.5px;margin-bottom:3px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--accent)}
+
+/* épreuve */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px;align-items:start}
+.panel h2{font-size:21px}
+.panel .meta{font-size:14px;color:var(--muted);margin-top:4px}
+.enonce{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);max-height:calc(100vh - 110px);overflow:auto}
+.enonce p{margin:.7em 0}
+.enonce .add{border-left:3px solid var(--accent);padding-left:14px;margin-top:18px}
+.imgs{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.imgs img{max-height:340px;width:auto;max-width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#000}
+.qnav{display:flex;flex-wrap:wrap;gap:10px 18px;margin:-4px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.qnav-dp{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.qnav-id{font:700 11.5px var(--f-mono);color:var(--muted);margin-right:4px}
+.qn{min-width:30px;height:30px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:7px;font:700 12px var(--f-mono);padding:0 5px}
+.qn.done{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.qn.g1{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.qn.g0{background:var(--ko-soft);color:var(--ko);border-color:transparent}
+.qn.gp{background:var(--mid-soft);color:var(--mid);border-color:transparent}
+.qn.cur{outline:2px solid var(--accent);outline-offset:1px}
+.qn:disabled{opacity:.35}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.qnum{font:700 13.5px var(--f-mono);color:var(--accent)}
+.tag{font:700 11.5px var(--f-mono);padding:3px 8px;border-radius:6px;background:var(--soft);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rk{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid;border-radius:5px;font:700 11px var(--f-mono);vertical-align:middle}
+.rk.a{color:var(--rkA)} .rk.b{color:var(--rkB)}
+.ctx{background:var(--soft);border-radius:10px;padding:4px 16px;margin-bottom:16px}
+.ctx p{margin:.7em 0}
+.qtext{font-size:19px;font-weight:700;margin:8px 0 18px;line-height:1.45}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:11px;cursor:pointer;background:var(--paper);transition:border-color .12s,background .12s}
+.opt label:hover{border-color:var(--accent)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .L{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);font:700 13px var(--f-mono);color:var(--muted)}
+.opt input[type=checkbox] ~ .L{border-radius:7px}
+.opt label:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.opt input:checked ~ .L{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt input:focus-visible ~ .L{outline:3px solid var(--accent);outline-offset:2px}
+.opt label:has(input:disabled){cursor:default}
+.opt .ot{padding-top:2px}
+.qroc input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:inherit}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.confirm{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--mid-soft);border-radius:11px;padding:12px 14px;font-size:15px;margin-top:14px}
+.lockmsg{background:var(--soft);border-radius:9px;padding:10px 14px;font-size:15px;margin:16px 0 0}
+.savedmsg{color:var(--ok);font-size:15px;margin:16px 0 0}
+.inline-corr{margin-top:22px;border-top:2px dashed var(--line);padding-top:20px}
+.inline-corr .verdict{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700;font-size:17px}
+
+/* résultats */
+.score{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.big{font:700 68px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.big small{font-size:26px;color:var(--muted)}
+.bars{display:grid;gap:12px}
+.barrow{display:grid;grid-template-columns:52px 1fr 76px;gap:12px;align-items:center;font-size:15px}
+.barrow .track{height:11px;border-radius:6px;background:var(--soft);overflow:hidden}
+.barrow .fill{height:100%;background:var(--accent)}
+.barrow .v{font:700 13px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.grid-q{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.grid-q button{font:700 12.5px var(--f-mono);border:0;border-radius:7px;padding:7px 9px;min-width:66px}
+.s1{background:var(--ok-soft);color:var(--ok)} .s0{background:var(--ko-soft);color:var(--ko)} .sp{background:var(--mid-soft);color:var(--mid)}
+
+/* correction */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:8px 14px;font-weight:700;font-size:15px}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.corr{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:start}
+.corr.solo{grid-template-columns:minmax(0,1fr);max-width:900px}
+.course{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);max-height:calc(100vh - 110px);overflow:auto;font-size:15.5px}
+.course h3{font-size:19px;margin-bottom:6px}
+.course h4{font-size:16px;margin:18px 0 6px;display:flex;gap:8px;align-items:center}
+.course ul{padding-left:20px;margin:6px 0}
+.course li{margin:4px 0}
+.course .small,.small{font-size:14px;color:var(--muted)}
+table.mini{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.mini th{background:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:14px}
+.figs figure{margin:0}
+.figs img{width:100%;height:100px;object-fit:cover;border-radius:7px;cursor:zoom-in}
+.figs figcaption{font-size:12px;color:var(--muted)}
+.cq{border-top:1px solid var(--line);padding-top:26px;margin-top:26px}
+.cq:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.pts{margin-left:auto;font:700 13.5px var(--f-mono);padding:4px 10px;border-radius:7px}
+.copt{border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:grid;grid-template-columns:22px 24px 1fr;gap:6px 12px;align-items:start}
+.copt + .copt{margin-top:8px}
+.copt .mk{font:700 14px var(--f-mono)}
+.copt .tx{font-weight:700}
+.copt .ex{grid-column:3;font-size:15.5px;color:var(--ink)}
+.copt.good{border-color:var(--ok);background:var(--ok-soft)}
+.copt.miss{border-color:var(--mid);background:var(--mid-soft)}
+.copt.bad{border-color:var(--ko);background:var(--ko-soft)}
+.mine{font:700 11.5px var(--f-mono);color:var(--muted)}
+.retenir{margin-top:16px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:11px;padding:12px 16px;font-size:15.5px}
+.retenir b.h{display:block;color:var(--accent);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.free{border-radius:11px;padding:12px 16px;font-size:15.5px}
+.offi{background:var(--soft);border-left:3px solid var(--accent);border-radius:0;padding:10px 14px;margin:8px 0 12px}.offi p{margin:4px 0}
+.coursebtn{display:none}
+details.enon{background:var(--soft);border-radius:11px;padding:10px 16px;margin:14px 0 22px}
+details.enon summary{cursor:pointer;font-weight:700}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.86);display:grid;place-items:center;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.tblwrap{overflow-x:auto}
+table.abg{border-collapse:collapse;font:13px var(--f-mono);margin:8px 0}
+table.abg td{padding:3px 10px;border-bottom:1px dotted var(--line)}
+table.abg td:last-child{font-weight:700;text-align:center}
+table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
+.zonebox{position:relative;display:inline-block;max-width:100%;cursor:crosshair}
+.zonebox img{display:block;max-width:100%;border-radius:8px}
+.zonebox .pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;background:#e5484d;box-shadow:0 0 0 2px #e5484d;pointer-events:none}
+.zonebox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (max-width:900px){
+  body{font-size:16.5px}
+  .panel{padding:20px}
+  .exam,.corr{grid-template-columns:1fr}
+  .enonce,.course{position:static;max-height:none}
+  .corr .course{order:-1}
+  .course.collapsed .cbody{display:none}
+  .coursebtn{display:inline-block}
+  .score{grid-template-columns:1fr;gap:20px}
+  .brand small{display:none}
+  .steps{order:5;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<header class="bar"><div class="wrap">
+  <a class="home" href="../../index.html">← EDN LS</a>
+  <div class="brand">Annale psy · UE3 · juillet 2026 (rattrapage)<small>DFA1 · Bobigny · corrigé officiel + explications d'après les Collèges</small></div>
+  <div class="spacer"></div>
+  <div class="steps" id="steps"></div>
+  <span class="modepill" id="modePill" hidden></span>
+  <div class="timer" id="timer" hidden>00:00</div>
+  <button class="btn small onnav" id="btnPause" hidden>Pause</button>
+</div></header>
+
+<main class="wrap">
+  <section id="vStart">
+    <div class="hero">
+      <div class="panel">
+        <h1>4 épreuves, 60 questions</h1>
+        <p class="lead">Sujet de rattrapage de l'UE3 Psychiatrie et addictologie de juillet 2026, tel quel. Le barème détaillé des TCS n'est pas publié : les réponses validées comptent toutes 1 point. La note suit le corrigé officiel ; ses points discutables sont signalés par ⚠️.</p>
+        <ul class="dplist" id="dpList" style="margin-top:20px"></ul>
+        <p class="note" style="margin:10px 0 0">Clique sur un dossier pour commencer par lui. Pendant l'épreuve, la grille de numéros permet de changer de dossier à tout moment.</p>
+      </div>
+      <div class="modes">
+        <button class="mode" id="btnExam">
+          <h3><span class="ic">⏱</span>Mode examen</h3>
+          <p>Conditions réelles, comme sur LUNESS.</p>
+          <ul><li>Chrono de <b>60 minutes</b>, copie rendue à zéro</li><li>Aucune correction pendant l'épreuve</li><li>Note sur 20 et correction détaillée à la fin</li></ul>
+          <span class="go">Commencer l'examen →</span>
+        </button>
+        <button class="mode" id="btnTrain">
+          <h3><span class="ic">📖</span>Mode entraînement</h3>
+          <p>Pour apprendre en avançant.</p>
+          <ul><li>Pas de compte à rebours (simple chrono indicatif)</li><li>Correction et « À retenir » juste après chaque question</li><li>Note sur 20 à la fin quand même</li></ul>
+          <span class="go">Commencer l'entraînement →</span>
+        </button>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="btnResume" hidden>Reprendre</button>
+        <button class="btn ghost" id="btnDirect">Voir directement la correction</button>
+      </div>
+      <details class="more panel" style="padding:18px 22px"><summary>Règles de navigation et de notation</summary>
+        <div class="rules" style="margin-top:14px">
+          <div class="rule"><b>Navigation type LUNESS</b>Questions isolées et TCS : navigation libre, réponses modifiables jusqu'à la fin (en examen). DP et KFP (🔒) : on peut revenir relire, mais une réponse validée est verrouillée, et la question suivante s'ouvre une fois la précédente validée.</div>
+          <div class="rule"><b>Notation EDN</b>QCM ≤ 5 propositions : 1 / 0,5 / 0,2 / 0 selon 0, 1, 2 ou ≥ 3 discordances ; indispensable oubliée ou inacceptable cochée : 0. QRP (&gt; 5 propositions) : bonnes réponses cochées ÷ réponses attendues. QRU : 1 ou 0.</div>
+          <div class="rule"><b>Sauvegarde</b>Ta progression est gardée sur cet appareil : tu peux fermer la page et reprendre plus tard.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="vExam" hidden>
+    <div class="exam">
+      <div class="panel enonce" id="enonce"></div>
+      <div class="panel" id="qpanel"></div>
+    </div>
+  </section>
+
+  <section id="vRes" hidden>
+    <div class="panel" style="max-width:1000px;margin:0 auto">
+      <div class="score">
+        <div><div class="big" id="sBig">0</div><div class="note" id="sSub" style="margin-top:6px"></div></div>
+        <div class="bars" id="sBars"></div>
+      </div>
+      <div class="grid-q" id="sGrid"></div>
+      <div class="actions"><button class="btn primary" id="btnCorr">Voir la correction détaillée</button><button class="btn" id="btnAgain">Repasser l'épreuve</button><button class="btn ghost" id="btnHome2">Accueil</button></div>
+    </div>
+  </section>
+
+  <section id="vCorr" hidden>
+    <div class="row" style="margin-bottom:16px"><h2 style="font-size:24px">Correction</h2><div class="spacer"></div><button class="btn small" id="btnBackRes">Résultats</button><button class="btn small" id="btnHome">Accueil</button></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="corr" id="corrGrid">
+      <div class="panel" id="corrMain"></div>
+      <aside class="panel course" id="course"></aside>
+    </div>
+  </section>
+</main>
+<div class="zoom" id="zoom" hidden><img alt="Image agrandie" id="zoomImg"></div>
+
+<script>
+
+const IMGS = {};
+var img=function(k,alt){return `<img src="${IMGS[k]}" alt="${alt||""}" data-zoom>`};
+const EXAM = {
+"title": "Annale psy · UE3 · juillet 2026 (rattrapage)",
+"dps": [
+{
+"id": "DP1",
+"titre": "Tristesse et ralentissement chez une femme de 34 ans",
+"items": "Items 64, 66",
+"free": false,
+"intro": "<p>Une femme de 34 ans consulte pour une tristesse persistante évoluant depuis environ sept semaines. Elle décrit une perte d’intérêt marquée pour ses activités habituelles qu’elle réalisait auparavant avec plaisir. Elle se plaint d’une fatigue quasi quotidienne, d’un ralentissement général et de difficultés de concentration.<\/p><p>Elle rapporte des troubles du sommeil à type de réveils précoces, non améliorés par le repos. L’appétit est diminué avec une perte de poids modérée. Elle exprime un sentiment de dévalorisation et une culpabilité excessive, notamment concernant sa capacité à s’occuper correctement de ses enfants. Elle évoque par moments des pensées de mort passive, sans scénario suicidaire précis.<\/p><p>La patiente précise qu’elle a présenté trois épisodes similaires au cours des dix dernières années, chacun survenu au cours de l’hiver. À l’interrogatoire approfondi, elle indique que ces épisodes sont apparus dans les mois suivant un accouchement. Les symptômes se sont installés progressivement et ont nécessité à chaque fois une prise en charge médicale.<\/p><p>Il n’existe aucun antécédent d’épisode maniaque ou hypomaniaque, ni de symptômes psychotiques. Le fonctionnement intercritique est satisfaisant. Il n’y a pas de consommation de substances psychoactives ni de pathologie somatique connue pouvant expliquer le tableau.<\/p>",
+"qs": [
+{
+"type": "qru",
+"q": "<p>Devant ce tableau, quel élément est le plus évocateur d’un épisode dépressif caractérisé ?<\/p>",
+"opts": [
+"Fatigue isolée depuis plus de 15 jours",
+"Insomnie de début isolée",
+"Perte d’intérêt et de plaisir",
+"Irritabilité fluctuante",
+"Anxiété anticipatoire"
+],
+"ok": [
+2
+],
+"expl": "<p>Humeur dépressive et <b>perte d'intérêt ou de plaisir<\/b> (anhédonie) sont les deux symptômes cardinaux : il en faut au moins un. Une fatigue ou une insomnie isolées ne suffisent pas.<\/p>",
+"retenir": "Au moins un sur deux : <b>tristesse ou anhédonie<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>La durée minimale requise pour poser le diagnostic d’épisode dépressif caractérisé est :<\/p>",
+"opts": [
+"7 jours",
+"10 jours",
+"15 jours",
+"1 mois",
+"3 mois"
+],
+"ok": [
+2
+],
+"expl": "<p>5 symptômes sur 9, presque tous les jours, pendant au moins <b>15 jours<\/b>, avec un retentissement.<\/p>",
+"retenir": "EDC (épisode dépressif caractérisé) = <b>5 sur 9, 15 jours<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Parmi les symptômes suivants, lequel appartient au noyau dur de la dépression ?<\/p>",
+"opts": [
+"Troubles de la concentration",
+"Ralentissement psychomoteur",
+"Idées de culpabilité",
+"Humeur dépressive",
+"Anxiété généralisée"
+],
+"ok": [
+3
+],
+"expl": "<p>L'<b>humeur dépressive<\/b> est au cœur du tableau avec l'anhédonie. Concentration, ralentissement et culpabilité complètent le compte.<\/p>",
+"retenir": "Noyau dur = <b>humeur + anhédonie<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>La patiente rapporte un réveil précoce avec aggravation matinale de l’humeur. Ce symptôme est :<\/p>",
+"opts": [
+"Non spécifique",
+"En faveur d’un trouble anxieux",
+"En faveur d’un trouble bipolaire",
+"Un signe de gravité mélancolique",
+"Un critère d’exclusion du diagnostic"
+],
+"ok": [
+3
+],
+"expl": "<p>Réveil précoce et <b>aggravation matinale<\/b> signent la mélancolie, avec anhédonie totale, ralentissement, amaigrissement et culpabilité. Le risque suicidaire y est élevé.<\/p>",
+"retenir": "Pire le matin = <b>mélancolie<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Quel élément clinique doit faire rechercher systématiquement un trouble bipolaire devant un épisode dépressif ?<\/p>",
+"opts": [
+"Début progressif",
+"Terrain anxieux",
+"Antécédents familiaux de bipolarité",
+"Sexe masculin",
+"Réponse partielle aux antidépresseurs"
+],
+"ok": [
+2
+],
+"expl": "<p>Devant tout EDC on cherche la bipolarité : <b>antécédents familiaux<\/b>, début précoce, récurrences, caractéristiques psychotiques, début en post-partum, virage sous antidépresseur.<\/p>",
+"retenir": "EDC = toujours chercher une <b>hypomanie passée<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>À l’interrogatoire, le patient décrit dans le passé une période de 5 jours avec diminution du besoin de sommeil, augmentation de l’énergie et hyperproductivité professionnelle. Ce tableau évoque :<\/p>",
+"opts": [
+"Un trouble cyclothymique",
+"Une hypomanie",
+"Une manie",
+"Une agitation anxieuse",
+"Un épisode mixte"
+],
+"ok": [
+1
+],
+"expl": "<p>5 jours, sommeil réduit sans fatigue, énergie augmentée, sans rupture majeure du fonctionnement ni hospitalisation : <b>hypomanie<\/b>.<\/p>",
+"retenir": "Hypomanie = pas d'hospitalisation, <b>pas de délire<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>La durée minimale d’un épisode hypomaniaque est :<\/p>",
+"opts": [
+"24 heures",
+"3 jours",
+"4 jours",
+"7 jours",
+"15 jours"
+],
+"ok": [
+2
+],
+"expl": "<p>Hypomanie : au moins <b>4 jours<\/b>. Manie : au moins <b>7 jours<\/b>, ou toute durée si une hospitalisation est nécessaire.<\/p>",
+"retenir": "<b>4 jours<\/b> hypomanie, <b>7 jours<\/b> manie."
+},
+{
+"type": "qru",
+"q": "<p>Quel diagnostic est le plus probable chez cette patiente ?<\/p>",
+"opts": [
+"Trouble dépressif récurrent",
+"Trouble bipolaire de type I",
+"Trouble bipolaire de type II",
+"Trouble cyclothymique",
+"Trouble de l’adaptation"
+],
+"ok": [
+2
+],
+"expl": "<p>Un épisode hypomaniaque + des épisodes dépressifs = <b>trouble bipolaire de type II<\/b>. Un seul épisode maniaque suffit au type I. L'énoncé niait toute hypomanie : c'est l'interrogatoire repris à la question 6 qui change tout.<\/p>",
+"retenir": "Type II = <b>hypomanie + dépression<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Le principal risque de la prescription d’un antidépresseur seul chez un patient bipolaire est :<\/p>",
+"opts": [
+"Inefficacité thérapeutique",
+"Dépendance",
+"Syndrome sérotoninergique",
+"Virage maniaque ou hypomaniaque",
+"Aggravation anxieuse isolée"
+],
+"ok": [
+3
+],
+"expl": "<p>L'antidépresseur seul expose au <b>virage maniaque<\/b> et à l'accélération des cycles. On installe d'abord un thymorégulateur.<\/p>",
+"retenir": "Bipolaire = <b>jamais d'antidépresseur seul<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>L’épisode dépressif caractérisé dont souffert la patiente est :<\/p>",
+"opts": [
+"Caractéristiques saisonnières",
+"Caractéristiques mélancoliques",
+"Caractéristiques catatoniques",
+"Caractéristiques du péripartum",
+"Caractéristiques psychotiques"
+],
+"ok": [
+1
+],
+"expl": "<p>Réveils précoces, aggravation matinale, culpabilité, amaigrissement : <b>mélancolie<\/b>. Le spécificateur « péripartum » demande un début pendant la grossesse ou dans les 4 semaines après l'accouchement, et rien ne le dit ici.<\/p>",
+"retenir": "Péripartum au sens DSM-5 = début dans les <b>4 semaines<\/b>."
+}
+],
+"cours": "<h3>L'essentiel<\/h3><ul><li>Chez une femme jeune, dépressions répétées et post-partum : pense <b>bipolarité<\/b>.<\/li><li>Toujours évaluer le <b>risque suicidaire<\/b> (urgence, dangerosité, facteurs de risque).<\/li><\/ul>"
+},
+{
+"id": "SQI1",
+"titre": "20 questions isolées : périnatalité, sujet âgé, cannabis",
+"items": "Items 69, 70, 78",
+"free": true,
+"intro": "<p>20 questions isolées, sans lien entre elles.<\/p>",
+"qs": [
+{
+"type": "qru",
+"q": "<p>Concernant les troubles psychiques périnataux, quelle proposition est exacte ?<\/p>",
+"opts": [
+"Ils correspondent uniquement aux troubles apparaissant après l’accouchement",
+"Ils concernent uniquement des patientes ayant des antécédents psychiatriques",
+"Ils regroupent l’ensemble des troubles psychiatriques survenant de la conception à la première année de l’enfant",
+"Ils excluent les troubles anxieux",
+"Ils correspondent exclusivement à des troubles thymiques"
+],
+"ok": [
+2
+],
+"expl": "<p>La période périnatale va de la <b>conception à la première année<\/b> de l'enfant. Elle concerne toutes les femmes, avec ou sans antécédent.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · De la conception à <b>1 an<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quels troubles font partie des principaux troubles psychiques pouvant survenir au cours de la grossesse ou du post-partum ? (4 réponses attendues)<\/p>",
+"opts": [
+"Épisode dépressif caractérisé du post-partum",
+"Episode psychotique bref",
+"Déni de grossesse",
+"Trouble de stress post-traumatique en lien avec la grossesse ou l’accouchement",
+"Schizophrénie débutant en dehors de la période périnatale"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"expl": "<p>EDC, épisode psychotique bref, déni de grossesse et stress post-traumatique en font partie. Une schizophrénie ancienne n'est pas un trouble périnatal, même si elle peut décompenser.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Périnatal = thymique, <b>anxieux, psychotique, déni<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Le post-partum blues est défini comme :<\/p>",
+"opts": [
+"Un épisode dépressif caractérisé de courte durée",
+"Un trouble psychiatrique nécessitant un traitement médicamenteux",
+"Un état transitoire non pathologique survenant dans les jours suivant l’accouchement",
+"Une forme atténuée de psychose puerpérale",
+"Un trouble anxieux spécifique du post-partum"
+],
+"ok": [
+2
+],
+"expl": "<p>Le blues est <b>physiologique et transitoire<\/b> : il débute vers J3 et dure moins de 15 jours. Pas de médicament, on rassure et on surveille.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Blues = <b>normal<\/b>, moins de 15 jours."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Concernant le post-partum blues, quelles sont les 3 propositions exactes ?<\/p><p><b>3 réponses attendues.<\/b><\/p>",
+"opts": [
+"Il s’agit d’un état pathologique",
+"Il survient précocement après l’accouchement",
+"Il peut constituer un facteur de risque de trouble psychiatrique du post-partum",
+"Il évolue systématiquement vers un épisode dépressif caractérisé",
+"Il correspond à un diagnostic différentiel de l’épisode dépressif caractérisé du post-partum"
+],
+"ok": [
+1,
+2,
+4
+],
+"expl": "<p>Précoce, non pathologique, mais <b>facteur de risque<\/b> s'il est intense ou prolongé. Au-delà de 15 jours, on pense à un EDC.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Blues qui dure plus de <b>15 jours<\/b> = EDC."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Concernant l’épisode maniaque survenant au cours du post-partum, quelles sont les 4 propositions exactes ?<\/p><p><b>4 réponses attendues.<\/b><\/p>",
+"opts": [
+"Il peut débuter dans les semaines suivant l’accouchement",
+"Il débute le plus souvent brutalement",
+"Il peut s’accompagner de caractéristiques psychotiques",
+"Il permet de poser le diagnostic de trouble bipolaire",
+"Il correspond à un trouble anxieux spécifique du post-partum"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"expl": "<p>Début brutal dans les premières semaines, souvent avec caractéristiques psychotiques et confusion. Un seul épisode <b>maniaque<\/b> suffit pour poser le diagnostic de trouble bipolaire.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Manie du post-partum = <b>bipolaire type I<\/b>, urgence."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Le trouble de stress post-traumatique périnatal se définit par (2 réponses attendues) :<\/p>",
+"opts": [
+"Un trouble anxieux réactionnel à un événement obstétrical traumatique",
+"Une réponse adaptative normale à l’accouchement",
+"Une pathologie psychiatrique pouvant survenir après un accouchement compliqué ou en urgence",
+"Un trouble survenant exclusivement pendant la grossesse",
+"Des phobies d’impulsions"
+],
+"ok": [
+0,
+2
+],
+"expl": "<p>Il suit un accouchement traumatique : urgence, hémorragie, réanimation du bébé. ⚠️ Le DSM-5 ne range plus le TSPT (trouble de stress post-traumatique) dans les troubles anxieux mais dans les troubles <b>liés au stress<\/b> ; l'épreuve garde l'ancienne formule.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Accouchement traumatique = dépister un <b>TSPT<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Parmi les propositions suivantes, laquelle correspond à un trouble psychique périnatal non pathologique ?<\/p>",
+"opts": [
+"Épisode dépressif caractérisé anténatal",
+"Épisode maniaque du post-partum",
+"Épisode psychotique bref du post-partum",
+"Post-partum blues",
+"Trouble de stress post-traumatique"
+],
+"ok": [
+3
+],
+"expl": "<p>Seul le <b>blues<\/b> est non pathologique. Tous les autres demandent des soins.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Non pathologique = <b>blues<\/b>, rien d'autre."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Concernant les troubles psychiques survenant au cours de la grossesse et du post-partum, quelles sont les 3 propositions exactes ?<\/p><p><b>3 réponses attendues.<\/b><\/p>",
+"opts": [
+"Ils peuvent correspondre à une décompensation d’un trouble psychiatrique préexistant",
+"Ils peuvent correspondre à un épisode psychiatrique inaugural",
+"Ils sont limités aux premiers jours suivant l’accouchement",
+"Ils peuvent survenir jusqu’à un an après la naissance",
+"Ils excluent les épisodes psychotiques"
+],
+"ok": [
+0,
+1,
+3
+],
+"expl": "<p>Décompensation ou épisode inaugural, jusqu'à un an après la naissance, épisodes psychotiques compris.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Rechute <b>ou<\/b> premier épisode."
+},
+{
+"type": "qru",
+"q": "<p>Lequel des troubles suivants peut être directement en lien avec un événement obstétrical traumatique ?<\/p>",
+"opts": [
+"Trouble panique",
+"Trouble obsessionnel compulsif",
+"Trouble de stress post-traumatique",
+"Trouble anxieux généralisé",
+"Trouble somatique"
+],
+"ok": [
+2
+],
+"expl": "<p>L'événement traumatique est la condition même du <b>TSPT<\/b>. Les autres troubles anxieux n'exigent pas d'événement déclenchant.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · TSPT = il faut un <b>événement<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Quelles sont les 3 affirmations exactes concernant les troubles psychiques de la grossesse et du post-partum ?<\/p><p><b>3 réponses attendues.<\/b><\/p>",
+"opts": [
+"Le post-partum blues est un état adaptatif physiologique",
+"Le post-partum blues correspond à un trouble psychiatrique caractérisé",
+"Un trouble de stress post-traumatique peut survenir après un accouchement vécu comme traumatique",
+"Les troubles psychiques périnataux se limitent aux troubles de l’humeur",
+"La période périnatale s’étend de la conception à la première année de l’enfant"
+],
+"ok": [
+0,
+2,
+4
+],
+"expl": "<p>Mêmes idées : blues physiologique, TSPT possible, période jusqu'à un an, et pas seulement des troubles de l'humeur.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Un an, et <b>pas que l'humeur<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Cocher la bonne réponse : chez la personne âgée, la dépression se manifeste fréquemment par :<\/p>",
+"opts": [
+"Une tristesse bruyante et verbalisée",
+"Des idées mégalomaniaques",
+"Des plaintes somatiques au premier plan",
+"Une euphorie fluctuante",
+"Une désinhibition"
+],
+"ok": [
+2
+],
+"expl": "<p>Chez le sujet âgé, la dépression se cache derrière des <b>plaintes somatiques<\/b>, un ralentissement, des troubles de mémoire ou une irritabilité. La tristesse est peu exprimée.<\/p>",
+"retenir": "<span class=\"note\">Item 70<\/span> · Sujet âgé qui se plaint du <b>corps<\/b> = penser dépression."
+},
+{
+"type": "qru",
+"q": "<p>Cocher la bonne réponse : devant un tableau associant ralentissement psychomoteur et troubles cognitifs chez une personne âgée, il faut éliminer en priorité (cocher la bonne réponse) :<\/p>",
+"opts": [
+"Une schizophrénie",
+"Une démence",
+"Un trouble bipolaire",
+"Une personnalité histrionique",
+"Un trouble anxieux isolé"
+],
+"ok": [
+1
+],
+"expl": "<p>Ralentissement et troubles cognitifs : il faut écarter une <b>maladie neurodégénérative<\/b>. En cas de doute, traitement antidépresseur d'épreuve et réévaluation cognitive.<\/p>",
+"retenir": "<span class=\"note\">Item 70<\/span> · Dépression ou <b>démence<\/b> ? Parfois les deux."
+},
+{
+"type": "qru",
+"q": "<p>Cocher la bonne réponse : Concernant le risque suicidaire chez la personne âgée dépressive :<\/p>",
+"opts": [
+"Il est rare après 75 ans",
+"Il est inférieur à celui de l’adulte jeune",
+"Il est augmenté, avec des passages à l’acte plus létaux",
+"Il concerne uniquement les femmes",
+"Il disparaît sous antidépresseur"
+],
+"ok": [
+2
+],
+"expl": "<p>Le taux de suicide augmente avec l'âge, avec des moyens plus létaux et peu de signes d'appel. Les hommes de plus de 75 ans sont les plus touchés.<\/p>",
+"retenir": "<span class=\"note\">Item 70<\/span> · Suicide : risque <b>maximal<\/b> chez l'homme âgé."
+},
+{
+"type": "qru",
+"q": "<p>Cocher la bonne réponse : un facteur de risque majeur de dépression chez la personne âgée est :<\/p>",
+"opts": [
+"La réussite professionnelle",
+"L’isolement social",
+"Le mariage",
+"L’activité physique",
+"Le niveau d’études élevé"
+],
+"ok": [
+1
+],
+"expl": "<p>L'<b>isolement<\/b> est majeur, avec le deuil, la perte d'autonomie, les maladies chroniques et la douleur.<\/p>",
+"retenir": "<span class=\"note\">Item 70<\/span> · <b>Isolement, deuil, dépendance<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Cocher la bonne réponse : En première intention chez la personne âgée, on privilégie généralement :<\/p>",
+"opts": [
+"Les antidépresseurs tricycliques",
+"Les IMAO non sélectifs",
+"Les ISRS",
+"Les benzodiazépines seules",
+"Les neuroleptiques"
+],
+"ok": [
+2
+],
+"expl": "<p>Les ISRS (inhibiteurs sélectifs de recapture de la sérotonine) d'abord. Les tricycliques sont anticholinergiques (confusion, chutes, rétention) et cardiotoxiques.<\/p>",
+"retenir": "<span class=\"note\">Item 70<\/span> · Sujet âgé = <b>ISRS<\/b>, petite dose, montée lente."
+},
+{
+"type": "qru",
+"q": "<p>Cocher la bonne réponse : Sous antidépresseur chez le sujet âgé, une complication biologique à surveiller particulièrement est :<\/p>",
+"opts": [
+"L’hypercalcémie",
+"L’hyponatrémie",
+"L’hyperkaliémie",
+"L’hyperuricémie",
+"L’hyperglycémie"
+],
+"ok": [
+1
+],
+"expl": "<p><b>Hyponatrémie<\/b> par sécrétion inappropriée d'ADH, surtout sous ISRS, chez la femme âgée ou sous diurétique. Contrôle du ionogramme dans les premières semaines.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>B.<\/b> Effet indésirable classique des ISRS chez le sujet âgé (SIADH), à surveiller surtout dans les premières semaines.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 70<\/span> · ISRS + sujet âgé = <b>natrémie<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Cocher la bonne réponse : La dépression du sujet âgé est souvent sous-diagnostiquée car :<\/p>",
+"opts": [
+"Elle est toujours masquée par une agitation",
+"Elle ne s’accompagne jamais de tristesse",
+"Les symptômes sont parfois attribués au vieillissement normal",
+"Elle disparaît spontanément",
+"Elle est exceptionnelle après 80 ans"
+],
+"ok": [
+2
+],
+"expl": "<p>On met tout sur le compte de l'âge. Or la tristesse et le ralentissement ne sont <b>jamais normaux<\/b>.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>C.<\/b> Erreur fréquente : considérer tristesse, ralentissement ou fatigue comme “normaux” avec l’âge.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 70<\/span> · « C'est l'âge » = <b>piège<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Cocher la bonne réponse : la dépression chez la personne âgée est associée à :<\/p>",
+"opts": [
+"Une diminution de la mortalité",
+"Une augmentation du risque de démence",
+"Une protection cardiovasculaire",
+"Une amélioration fonctionnelle",
+"Une absence d’impact sur la qualité de vie"
+],
+"ok": [
+1
+],
+"expl": "<p>La dépression augmente la mortalité, la perte d'autonomie et le <b>risque de démence<\/b>. Elle peut aussi en être le premier signe.<\/p>",
+"retenir": "<span class=\"note\">Item 70<\/span> · Dépression tardive = parfois <b>prodrome<\/b> de démence."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Concernant le cannabis, quelles sont les réponses vraies :<\/p>",
+"opts": [
+"Le principal composé psychoactif est le cannabidiol (CBD)",
+"Le THC agit principalement sur les récepteurs CB1 cérébraux",
+"La consommation régulière augmente le risque de trouble psychotique",
+"Le cannabis entraîne une dépendance possible",
+"Il n’existe aucun syndrome de sevrage"
+],
+"ok": [
+1,
+2,
+3
+],
+"expl": "<p>Le <b>THC<\/b> est psychoactif et agit sur les récepteurs <b>CB1<\/b>. Le CBD ne l'est pas. Dépendance et syndrome de sevrage existent : irritabilité, insomnie, baisse d'appétit.<\/p>",
+"retenir": "<span class=\"note\">Item 78<\/span> · THC = CB1, <b>psychose et dépendance<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Concernant les effets aigus possibles du cannabis, lequel est faux :<\/p>",
+"opts": [
+"Attaque de panique",
+"Idées délirantes transitoires",
+"Bradypsychie",
+"Amélioration des capacités attentionnelles",
+"Troubles de la perception du temps"
+],
+"ok": [
+3
+],
+"expl": "<p>Le cannabis <b>altère<\/b> l'attention et la mémoire de travail. Attaque de panique, idées délirantes et distorsion du temps sont possibles.<\/p>",
+"retenir": "<span class=\"note\">Item 78<\/span> · Cannabis = attention <b>diminuée<\/b>."
+}
+],
+"cours": "<h3>Blues, dépression, psychose<\/h3><ul><li><b>Blues<\/b> : J3 à J15, normal.<\/li><li><b>EDC<\/b> : pic à 3 à 6 semaines, durée de plus de 15 jours.<\/li><li><b>Psychose puerpérale<\/b> : brutale, premières semaines, confusion. Risque de <b>suicide et d'infanticide<\/b> : hospitalisation en urgence.<\/li><\/ul>"
+},
+{
+"id": "SQI2",
+"titre": "27 questions isolées : périnatalité et psychoses",
+"items": "Items 63, 64, 65, 69",
+"free": true,
+"intro": "<p>27 questions isolées, sans lien entre elles.<\/p>",
+"qs": [
+{
+"type": "qrm",
+"q": "<p>Parmi les items concernant la grossesse pathologique lesquelles sont vraies ?<\/p>",
+"opts": [
+"Les troubles psychiatriques périnataux sont principalement les épisodes dépressifs caractérisés avec ou sans caractéristiques mixtes du post-partum",
+"Les troubles psychiatriques périnataux sont plus rarement des épisodes maniaques avec caractéristiques psychotiques, et des épisodes psychotiques brefs.",
+"Rechercher et prévenir un risque de suicide et/ou d’infanticide",
+"Le post-partum blues est pathologique.",
+"Les traitements psychotropes doivent être prescrits avec prudence, en prenant toujours en compte la balance bénéfice/risque, uniquement pendant la grossesse"
+],
+"ok": [
+0,
+1,
+2
+],
+"expl": "<p>Surtout des dépressions, plus rarement des manies ou des psychoses. Le blues n'est pas pathologique, et la balance bénéfice/risque vaut aussi pendant l'<b>allaitement<\/b>.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Bénéfice/risque : grossesse <b>et allaitement<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Parmi les items concernant la grossesse pathologique, lesquels sont vraies ?<\/p>",
+"opts": [
+"Les troubles psychiques de la grossesse et du post-partum correspondent à tous les troubles psychiatriques liés à la période périnatale qui s’étend de la conception au 6ème mois de l’enfant",
+"Il peut s’agir d’une décompensation d’un trouble psychiatrique à la grossesse ou d’un épisode inaugural qui pourra ou non signer l’entrée dans un trouble psychiatrique chronique.",
+"La grossesse et l’arrivée d’un enfant entraînent de profonds changements physiologiques",
+"La grossesse entraîne des changements psychologiques et sociaux qui sont à considérer comme stress mineurs",
+"La période périnatale est une période de vulnérabilité particulière pour les troubles psychiatriques"
+],
+"ok": [
+2,
+4
+],
+"expl": "<p>La période va jusqu'à <b>1 an<\/b>, pas 6 mois. Les changements sont un stress <b>majeur<\/b>. ⚠️ La proposition B (décompensation ou épisode inaugural) est notée fausse, alors qu'elle est juste sur le fond : la formulation du sujet est bancale.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · <b>1 an<\/b>, et un stress majeur."
+},
+{
+"type": "qrm",
+"q": "<p>Concernant les facteurs gynécologiques et obstétricaux associés au risque de troubles psychiques de la grossesse et du post-partum, quelles propositions sont exactes ?<\/p>",
+"opts": [
+"La primiparité",
+"Une grossesse survenant avant 20 ans ou après 35 ans",
+"Un accouchement compliqué, notamment une césarienne en urgence",
+"Une grossesse non désirée",
+"Une césarienne programmée sans complication materno-fœtale"
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"expl": "<p>Primiparité, âges extrêmes, accouchement compliqué, grossesse non désirée. Une césarienne <b>programmée<\/b> sans complication n'est pas un facteur de risque.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Césarienne <b>en urgence<\/b> oui, programmée non."
+},
+{
+"type": "qrm",
+"q": "<p>Parmi les facteurs environnementaux aggravants lesquelles sont vrais ?<\/p>",
+"opts": [
+"Mère célibataire/diﬃcultés conjugales.",
+"Précarité socio-économique.",
+"Faible niveau d’éducation/isolement social.",
+"Antécédents d’abus ou de maltraitance dans l’enfance B.",
+"Facteurs culturels concernant principalement les femmes migrantes."
+],
+"ok": [
+0,
+1,
+2,
+3,
+4
+],
+"expl": "<p>Tout est vrai : isolement, précarité, difficultés conjugales, maltraitance dans l'enfance, migration.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · <b>Isolement et précarité<\/b> d'abord."
+},
+{
+"type": "qrm",
+"q": "<p>Les troubles psychiques pendant la grossesse chez une femme sans antécédent psychiatrique, quelles propositions sont fausses parmi les suivantes ?<\/p>",
+"opts": [
+"Troubles anxieux touchant entre 15 à 25 % des femmes dans la période prénatale.",
+"Ils sont plus fréquents au premier trimestre de grossesse.",
+"L’anxiété spécifique de la grossesse se définit par des inquiétudes et des préoccupations se rapportant directement à la grossesse.",
+"Le thème d’anxiété portent sur les modifications corporelles, le risque de malformation du fœtus, l’angoisse de l’accouchement, et la capacité à s’occuper du bébé.",
+"Épisode dépressif caractérisé anténatal touche environ 10 % des femmes enceintes."
+],
+"ok": [
+0,
+1
+],
+"expl": "<p>La question demande les <b>fausses<\/b>. Le corrigé classe donc comme inexacts le chiffre de 15 à 25 % et la fréquence maximale au premier trimestre. L'anxiété de grossesse porte surtout sur le bébé, l'accouchement et la capacité à être mère.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · EDC anténatal = environ <b>10 %<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Grossesse et troubles psychiatriques : parmi ces propositions, lesquelles sont vraies ?<\/p>",
+"opts": [
+"Une patiente souﬀrant d’un trouble psychiatrique chronique peut avoir un risque de rechute de son trouble lors de la période périnatale.",
+"La grossesse doit s’inscrire chez une patiente présentant une maladie stabilisée depuis au moins deux ans.",
+"Une possible adaptation thérapeutique doit être réalisée en amont de la grossesse (ex : en cas de prescriptions à risque tératogène).",
+"La prise en charge est multidisciplinaire (psychiatre, gynécologue-obstétricien, services de la protection maternelle et infantile [PMI]) après une évaluation médico-sociale.",
+"Le suivi psychiatrique sera alors renforcé et un suivi spécialisé en psychiatrie périnatale pourra être proposé."
+],
+"ok": [
+0,
+1,
+2,
+3,
+4
+],
+"expl": "<p>Tout est vrai : maladie stable depuis 2 ans, traitement adapté <b>avant<\/b> la conception, prise en charge multidisciplinaire.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · On prépare la grossesse <b>avant<\/b>. Valproate interdit."
+},
+{
+"type": "qru",
+"q": "<p>Quelle est la réponse fausse parmi ces propositions ?<\/p>",
+"opts": [
+"La grossesse et le post-partum peuvent être l’occasion de décompensation uniquement d’un trouble de l’humeur.",
+"Une décompensation des épisodes thymiques avec caractéristiques psychotiques est possible en post-partum.",
+"La psychose puerpérale comprend de symptômes confusionnels avec un risque suicidaire et infanticide.",
+"Ces troubles peuvent altérer les liens précoces avec l’enfant.",
+"Une prise en charge en unité mère-bébé peut être proposée à la naissance."
+],
+"ok": [
+0
+],
+"expl": "<p>La fausse contient « uniquement » : tous les troubles peuvent décompenser, pas seulement l'humeur. L'unité mère-bébé préserve le lien.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Méfie-toi des <b>« uniquement »<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Troubles addictifs et grossesse : parmi ces propositions, lesquelles sont vraies ?<\/p>",
+"opts": [
+"Toute femme enceinte doit être informée sur les risques de la prise de substances pendant la grossesse.",
+"Le traitement du trouble addictif maternel implique l’évaluation des avantages du sevrage versus le traitement psychotrope.",
+"À la naissance, une surveillance pédiatrique du bébé est optionnelle.",
+"Une hospitalisation en unité mère-bébé est recommandée pour une prise en charge de la mère et de l’enfant.",
+"Il est recommandé un accompagnement des interactions précoces et la mise en place du suivi par les services de PMI et sociaux."
+],
+"ok": [
+0,
+1,
+3,
+4
+],
+"expl": "<p>La surveillance pédiatrique est <b>obligatoire<\/b> (syndrome de sevrage néonatal), pas optionnelle.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>C.<\/b> À la naissance, une surveillance pédiatrique du nouveau-né est nécessaire, notamment en raison du risque de syndrome de sevrage néonatal ou d’effets liés aux substances.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Bébé exposé = <b>surveillance<\/b> du sevrage."
+},
+{
+"type": "qrm",
+"q": "<p>Troubles anxieux et grossesse : parmi ces propositions lesquelles sont vraies ?<\/p>",
+"opts": [
+"Les symptômes anxieux peuvent être isolés.",
+"Les symptômes peuvent être associés à d’autres entités cliniques du post-partum.",
+"Les troubles anxieux sont souvent l’expression de troubles anxieux préexistants.",
+"Le post-partum est une période propice à leur amélioration.",
+"Les troubles obsessionnels compulsifs (TOC) ont également tendance à s’aggraver en post-partum."
+],
+"ok": [
+0,
+1,
+2,
+4
+],
+"expl": "<p>Le post-partum <b>aggrave<\/b> les troubles anxieux et les TOC (troubles obsessionnels compulsifs), notamment les phobies d'impulsion.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Post-partum = anxiété et TOC <b>aggravés<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Parmi ces propositions, lesquelles sont vraies ?<\/p>",
+"opts": [
+"La symptomatologie de la dépression n’est pas spécifique de la grossesse.",
+"L’intensité de l’épisode dépressif caractérisé est le plus souvent moyenne à sévère.",
+"Le déni de grossesse concerne environ 10 femmes enceintes sur 1 000.",
+"Pas de profil privilégié de femmes à risque.",
+"Le déni de grossesse n’est pas lié à un antécédent de trouble psychiatrique maternel."
+],
+"ok": [
+0,
+3,
+4
+],
+"expl": "<p>L'EDC de la grossesse est le plus souvent <b>léger à modéré<\/b>. Le déni touche environ <b>1 à 3 grossesses pour 1 000<\/b>, sans profil type.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Déni = <b>1 à 3 pour 1 000<\/b>, toute femme."
+},
+{
+"type": "qrm",
+"q": "<p>A propos du déni de grossesse, quelles sont les réponses fausses ?<\/p>",
+"opts": [
+"Il est défini comme la non-prise de conscience de l’état de grossesse à partir de 22 SA (déni partiel).",
+"Il ne se prolonge jamais jusqu’à l’accouchement (déni total).",
+"La grande majorité de ces dénis de grossesse sont associés à aucune modification corporelle.",
+"Il peut exister des facteurs de risques obstétricaux par manque de suivi médical de la grossesse (retard de croissance intra-utérin, malformations du fœtus, etc.).",
+"Il peut évoluer vers un trouble psychiatrique pour la femme."
+],
+"ok": [
+1,
+4
+],
+"expl": "<p>La question demande les fausses. Un déni <b>total<\/b> peut aller jusqu'à l'accouchement. ⚠️ « Il peut évoluer vers un trouble psychiatrique » est aussi noté faux, ce qui se discute.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Déni total = jusqu'à l'<b>accouchement<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>A propos des troubles psychiques du post-partum chez une femme sans antécédent psychiatrique, quelles sont les propositions vraies ?<\/p>",
+"opts": [
+"Les complications psychiatriques sont plus nombreuses dans le post-partum que pendant la grossesse.",
+"On retrouve des troubles de l’humeur, des troubles anxieux et des épisodes psychotiques brefs.",
+"Ils concernent environ 15 % des femmes.",
+"Ils consistent en majorité en des épisodes dépressifs caractérisés d’intensité légère à modérée sans caractéristique psychotique.",
+"Ils sont sous-diagnostiqués dans 50 % des cas et exposent à des risques graves encourus par la mère et le bébé."
+],
+"ok": [
+0,
+1,
+2,
+3,
+4
+],
+"expl": "<p>Tout est vrai : environ 15 % des femmes, surtout des EDC légers à modérés, <b>sous-diagnostiqués<\/b> une fois sur deux.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · <b>15 %<\/b> des femmes, la moitié non repérées."
+},
+{
+"type": "qrm",
+"q": "<p>A propos des troubles psychiques du post-partum chez une femme sans antécédent psychiatrique, quelles sont les réponses vraies ?<\/p>",
+"opts": [
+"Le diagnostic d’épisode dépressif caractérisé du post-partum peut être envisagé dans l’année suivant l’accouchement.",
+"Un pic est observé entre 3 à 6 semaines post-partum.",
+"Ils peuvent prolonger des symptômes du post-partum blues au-delà de 15 jours.",
+"Ils peuvent prolonger un épisode dépressif caractérisé au cours de la grossesse.",
+"Le post-partum blues (ou baby blues) est un diagnostic diﬀérentiel classique."
+],
+"ok": [
+0,
+1,
+2,
+3,
+4
+],
+"expl": "<p>Tout est vrai. Pic à <b>3 à 6 semaines<\/b>. L'échelle EPDS (Édimbourg) sert au dépistage, avec l'entretien postnatal précoce.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Dépister avec l'<b>EPDS<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>A propos du baby blues : lesquels de ces items sont vrais ?<\/p>",
+"opts": [
+"Il associe anxiété, irritabilité, labilité émotionnelle, altération du sommeil, fatigue et plaintes physiques.",
+"Il associe également: crises de larmes, la susceptibilité, la crainte d’être délaissée ou de ne pas pouvoir s’occuper du bébé.",
+"Il surprend et déroute l’entourage, surtout lorsque l’accouchement s’est bien déroulé.",
+"Il s’agit d’un état pathologique.",
+"Il constitue un facteur de risque de trouble psychiatrique du post-partum si trop long ou trop sévère."
+],
+"ok": [
+0,
+1,
+2,
+4
+],
+"expl": "<p>Labilité, larmes, irritabilité, crainte de mal faire. Ce n'est <b>pas<\/b> un état pathologique.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Blues = <b>labilité<\/b>, pas maladie."
+},
+{
+"type": "qru",
+"q": "<p>A propos du syndrome dépressif du post-partum sans antécédents psychiatriques, quelle est la proposition fausse ?<\/p>",
+"opts": [
+"Il faut rechercher des signes d’hypomanie tachypsychie, insomnie sans fatigue, hyperréactivité émotionnelle, etc.",
+"L'hypomanie est rare lors de la période périnatale.",
+"Il est important d’évaluer l’impact du trouble maternel sur les interactions précoces mère-enfant.",
+"Il est important d’évaluer l’impact sur le comportement et développement de l’enfant.",
+"Une possible souffrance du bébé peut se manifester par des troubles du comportement, tels qu’une agitation ou une apathie."
+],
+"ok": [
+1
+],
+"expl": "<p>La fausse : l'hypomanie n'est <b>pas rare<\/b> en périnatalité. On la cherche devant toute dépression du post-partum.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Dépression du post-partum = chercher la <b>bipolarité<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>A propos des conséquences sur l’enfant du syndrome dépressif du post-partum sans antécédents psychiatriques, quelles sont les propositions vraies ?<\/p>",
+"opts": [
+"Un retard du développement psychomoteur, des altérations psychophysiologiques (sommeil, alimentation).",
+"Des pathologies médicales non psychiatriques (coliques, eczéma).",
+"L’épisode dépressif caractérisé peut être associé à des caractéristiques psychotiques dont le thème des idées délirantes est classiquement centré sur le bébé (négation de filiation, persécution).",
+"La clinique peut alors également être complétée de symptômes confusionnels.",
+"En cas de caractéristiques psychotiques, il existe alors un risque suicidaire et d’infanticide."
+],
+"ok": [
+0,
+1,
+2,
+3,
+4
+],
+"expl": "<p>Tout est vrai. Quand il y a un délire centré sur le bébé, le risque de suicide et d'<b>infanticide<\/b> impose l'hospitalisation.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Délire sur le bébé = <b>urgence<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>A propos du pronostic et de l’évolution d’un épisode dépressif du post partum, quelles sont les propositions vraies ?<\/p>",
+"opts": [
+"Un épisode dépressif caractérisé du post-partum est un facteur de risque de récidive dépressive au décours d’une nouvelle grossesse ainsi qu’en dehors de la périnatalité.",
+"Un épisode dépressif caractérisé du post-partum est à risque d’évolution vers un trouble bipolaire.",
+"Un épisode dépressif caractérisé du post-partum devra être surveillé.",
+"L’impact des épisodes dépressifs caractérisés du post-partum sur le neurodéveloppement de l’enfant n’est pas négligeable lorsque le trouble n’est pas identifié et soigné.",
+"La mère doit être prise en charge."
+],
+"ok": [
+0,
+1,
+2,
+3,
+4
+],
+"expl": "<p>Tout est vrai : récidive, évolution possible vers la <b>bipolarité<\/b>, retentissement sur l'enfant.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Surveiller <b>la mère et l'enfant<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>A propos d’un épisode maniaque au cours du post-partum, quelle est la proposition fausse ?<\/p>",
+"opts": [
+"Un épisode maniaque dans le post-partum est plus rare qu’un épisode dépressif caractérisé, concernant 1 naissance sur 1 000.",
+"L’épisode débute le plus souvent de façon progressive, dans les semaines après l’accouchement, mais il peut également s’installer au cours du troisième trimestre.",
+"La symptomatologie est celle de l’épisode maniaque tel que décrit en dehors de la période périnatale avec certaines particularités.",
+"Un post-partum blues sévère avec des éléments de confusion ou de bizarrerie est souvent prodromique.",
+"Ces éléments confusionnels peuvent persister lors de l’épisode."
+],
+"ok": [
+1
+],
+"expl": "<p>La fausse : le début est <b>brutal<\/b>, pas progressif. Environ 1 naissance sur 1 000.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Manie du post-partum = <b>brutale<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>A propos d’un épisode psychotique bref en post-partum, quelles sont les propositions vraies ?<\/p>",
+"opts": [
+"Il concerne 1 à 2 naissances sur 1 000.",
+"Il débute le plus souvent de façon brutale, dans les 4 premières semaines après l’accouchement, avec un pic de fréquence au 10e jour.",
+"La symptomatologie est celle de l’épisode psychotique tel que décrit en dehors de la période périnatale mais avec présence de symptômes confusionnels.",
+"Les idées délirantes de mécanismes polymorphes ont souvent une thématique centrée sur la maternité, l’accouchement, le bébé ou le conjoint.",
+"La participation aﬀective est souvent marquée par une labilité émotionnelle."
+],
+"ok": [
+0,
+1,
+2,
+3,
+4
+],
+"expl": "<p>Tout est vrai : 1 à 2 pour 1 000, début brutal dans les 4 premières semaines, pic vers <b>J10<\/b>, avec confusion.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Psychose puerpérale = <b>J10<\/b>, confusion, labilité."
+},
+{
+"type": "qrm",
+"q": "<p>A propos d’un épisode psychotique bref dans la cadre du post-partum, quelles sont les propositions fausses ?<\/p>",
+"opts": [
+"Le risque majeur est un risque suicidaire ou d’infanticide.",
+"Devant le tableau pseudo-confusionnel, il faut penser aux diagnostics diﬀérentiels : la thrombophlébite cérébrale, la rétention placentaire, les infections, l’intoxication par une substance psychoactive (incluant les médicaments).",
+"L’évolution se fait dans la majorité des cas vers un trouble psychiatrique chronique (trouble bipolaire).",
+"L’évolution ne se fait jamais vers la schizophrénie.",
+"Dans 50 % des cas, il y a une récidive au décours d’une grossesse ultérieure."
+],
+"ok": [
+3,
+4
+],
+"expl": "<p>La question demande les fausses : « jamais » vers la schizophrénie est faux. Le chiffre de 50 % de récidive est aussi noté faux. Devant le tableau confusionnel, on cherche une <b>thrombophlébite cérébrale<\/b>, une infection, un toxique.<\/p>",
+"retenir": "<span class=\"note\">Item 69<\/span> · Confusion du post-partum = <b>éliminer l'organique<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Devant la récurrence d’épisodes bien délimités dans le temps, marqués par une humeur élevée, une augmentation de la confiance en soi et de l’énergie, avec une diminution du besoin de sommeil, associés à des idées délirantes de prophétie à mécanismes hallucinatoires et imaginatifs, quel diagnostic évoquez-vous ?<\/p>",
+"opts": [
+"Une schizophrénie",
+"Un trouble délirant persistant de type grandeur",
+"Un trouble bipolaire de type II",
+"Un trouble bipolaire de type I",
+"Un trouble de la personnalité narcissique"
+],
+"ok": [
+3
+],
+"expl": "<p>Humeur haute, énergie, sommeil réduit et <b>délire<\/b> : c'est une manie, donc un type I. Une hypomanie n'est jamais délirante.<\/p>",
+"retenir": "<span class=\"note\">Item 64<\/span> · Délire = <b>manie<\/b>, donc type I."
+},
+{
+"type": "qrm",
+"q": "<p>Chez un patient présentant un syndrome dépressif, l’association d’idées délirantes et d’hallucinations auditives intenses, quel(s) cadre(s) diagnostique(s) est(sont) possible(s) ?<\/p>",
+"opts": [
+"Un épisode maniaque",
+"Un épisode dépressif caractérisé avec des caractéristiques mélancoliques",
+"Une schizophrénie",
+"Un épisode d’un trouble bipolaire",
+"Une récidive d’un trouble dépressif récurrent"
+],
+"ok": [
+2,
+3,
+4
+],
+"expl": "<p>Dépression et hallucinations : schizophrénie, trouble bipolaire ou trouble dépressif récurrent avec caractéristiques psychotiques. La mélancolie seule n'implique pas d'hallucinations.<\/p>",
+"retenir": "<span class=\"note\">Item 63<\/span> · Hallucinations + dépression = <b>3 pistes<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Concernant le syndrome négatif, quelle(s) proposition(s) est(sont) correcte(s) ?<\/p>",
+"opts": [
+"Il traduit un appauvrissement de la vie psychique",
+"Il comporte une anesthésie affective",
+"Il inclut l’anhédonie",
+"Il correspond à une culpabilité excessive",
+"Comporte un projet suicidaire"
+],
+"ok": [
+0,
+2
+],
+"expl": "<p>Négatif = <b>appauvrissement<\/b> : émoussement des affects, alogie, avolition, anhédonie, retrait. ⚠️ « Anesthésie affective » est noté faux : le terme renvoie plutôt à la mélancolie.<\/p>",
+"retenir": "<span class=\"note\">Item 63<\/span> · Négatif = <b>ce qui manque<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Quels signes peuvent évoquer des hallucinations auditives ?<\/p>",
+"opts": [
+"Attitudes d’écoute",
+"Rires immotivés",
+"Rires",
+"Distractibilité",
+"Soliloquie"
+],
+"ok": [
+0,
+1,
+2,
+3,
+4
+],
+"expl": "<p>Tout est vrai : le patient écoute, se retourne, rit ou parle seul, se bouche les oreilles.<\/p>",
+"retenir": "<span class=\"note\">Item 63<\/span> · <b>Soliloquie, attitude d'écoute<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Quels signes parmi les suivants ne font pas partie des critères nécessaires pour le diagnostic positif de la schizophrénie ?<\/p>",
+"opts": [
+"Hallucinations visuelles",
+"Dépersonnalisation",
+"Hallucinations cénesthésiques",
+"Délire d’ensorcellement",
+"Théâtralisme"
+],
+"ok": [
+1,
+4
+],
+"expl": "<p>On cherche ce qui <b>ne fait pas<\/b> partie des critères : dépersonnalisation et théâtralisme. Les critères sont : idées délirantes, hallucinations, désorganisation du discours, du comportement, symptômes négatifs.<\/p>",
+"retenir": "<span class=\"note\">Item 63<\/span> · 2 critères sur 5, <b>6 mois<\/b> d'évolution."
+},
+{
+"type": "qrm",
+"q": "<p>Le trouble délirant se différencie de la schizophrénie par la présence (une ou plusieurs réponse(s) possible(s) ):<\/p>",
+"opts": [
+"D’une altération du fonctionnement plus marquée",
+"Des idées délirantes plausibles",
+"D’une anhédonie plus marquée",
+"D’hallucination auditives marquée",
+"D’un mécanisme principal interprétatif"
+],
+"ok": [
+1,
+4
+],
+"expl": "<p>Trouble délirant : idées <b>plausibles<\/b>, systématisées, mécanisme <b>interprétatif<\/b>, fonctionnement plutôt conservé, sans hallucination marquée.<\/p>",
+"retenir": "<span class=\"note\">Item 65<\/span> · Délirant = <b>cohérent et interprétatif<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Concernant le syndrome de désorganisation, quelle(s) proposition(s) est(sont) correcte(s) ?<\/p>",
+"opts": [
+"Il correspond à une perte de l’unité psychique",
+"Il touche uniquement la pensée",
+"Il est synonyme du syndrome catatonique",
+"Il peut comporter des troubles du langage",
+"Il est rare dans la schizophrénie"
+],
+"ok": [
+0,
+3
+],
+"expl": "<p>Désorganisation = perte de l'<b>unité psychique<\/b> : pensée (diffluence, barrages, néologismes), affects (ambivalence, sourires immotivés), comportement.<\/p>",
+"retenir": "<span class=\"note\">Item 63<\/span> · Désorganisation = pensée, <b>émotions, comportement<\/b>."
+}
+],
+"cours": "<h3>Schizophrénie en trois blocs<\/h3><ul><li><b>Positif<\/b> : délire, hallucinations.<\/li><li><b>Négatif<\/b> : émoussement, avolition, anhédonie.<\/li><li><b>Désorganisation<\/b>.<\/li><li>Évolution de plus de <b>6 mois<\/b>, sinon épisode bref (moins d'un mois) ou trouble schizophréniforme.<\/li><\/ul>"
+},
+{
+"id": "TCS1",
+"titre": "Agitation aiguë chez un homme de 29 ans",
+"items": "Items 64, 351",
+"free": true,
+"intro": "<p>3 questions isolées, sans lien entre elles.<\/p>",
+"qs": [
+{
+"type": "tcs",
+"label": "TCS",
+"q": "<p>Un homme de 29 ans est admis aux urgences pour agitation aiguë avec agressivité verbale.<\/p><div class=\"tcs\"><p><b>Hypothèse :<\/b> Le patient souffre d’un trouble de l’humeur.<\/p><p><b>Nouvelle information :<\/b> vous apprenez que le patient présente une fièvre à 39 °C associée à une désorientation temporo-spatiale<\/p><\/div><p>Cette hypothèse devient :<\/p>",
+"w": [
+1,
+0,
+0,
+0,
+0
+],
+"opts": [
+"-2",
+"-1",
+"0",
+"+1",
+"+2"
+],
+"ok": [
+0
+],
+"expl": "<p>Fièvre et <b>désorientation<\/b> : c'est organique jusqu'à preuve du contraire (méningo-encéphalite, sevrage, toxique). L'hypothèse psychiatrique s'effondre.<\/p>",
+"retenir": "Agité + fébrile ou désorienté = <b>organique<\/b>."
+},
+{
+"type": "tcs",
+"label": "TCS",
+"q": "<p>Un homme de 29 ans est admis aux urgences pour agitation aiguë avec agressivité verbale.<\/p><div class=\"tcs\"><p><b>Hypothèse :<\/b> Le patient souffre d’un trouble de l’humeur.<\/p><p><b>Nouvelle information :<\/b> un examen plus minutieux montre que la conscience est parfaitement intacte, sans fluctuation, et que la désorientation apparente est liée au fait que le patient utilise son propre calendrier et son propre atlas géographique qu’il a inventés<\/p><\/div><p>Cette hypothèse devient :<\/p>",
+"w": [
+0,
+0,
+1,
+0,
+0
+],
+"opts": [
+"-2",
+"-1",
+"0",
+"+1",
+"+2"
+],
+"ok": [
+2
+],
+"expl": "<p>Conscience intacte et système de temps et de lieu inventé : c'est un <b>délire<\/b>, pas une confusion. Cela ne dit rien pour ou contre un trouble de l'humeur, d'où 0.<\/p>",
+"retenir": "Fausse désorientation = <b>délire<\/b>."
+},
+{
+"type": "tcs",
+"label": "TCS",
+"q": "<p>Un homme de 29 ans est admis aux urgences pour agitation aiguë avec agressivité verbale.<\/p><div class=\"tcs\"><p><b>Hypothèse :<\/b> Le patient souffre d’un trouble de l’humeur.<\/p><p><b>Nouvelle information :<\/b> la famille rapporte des antécédents d’épisodes similaires quasi annuels, survenant souvent au printemps, avec insomnie, augmentation marquée de l’énergie et multiplication de projets avec un rétablissement complet entre les épisodes et que lors de l’épisode actuel le patient se dit messager du peuple des Lumières investi d’une mission politique.<\/p><\/div><p>Cette hypothèse devient :<\/p>",
+"w": [
+0,
+0,
+0,
+0,
+1
+],
+"opts": [
+"-2",
+"-1",
+"0",
+"+1",
+"+2"
+],
+"ok": [
+4
+],
+"expl": "<p>Épisodes saisonniers, insomnie sans fatigue, projets multiples, retour à la normale entre les épisodes, mégalomanie : <b>trouble bipolaire de type I<\/b>.<\/p>",
+"retenir": "Intervalles libres + <b>printemps<\/b> = bipolaire."
+}
+],
+"cours": "<ul><li>Devant une agitation : glycémie, température, saturation, et chercher une confusion <b>avant<\/b> de conclure à la psychiatrie.<\/li><\/ul>"
+}
+]
+};
+
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const L="ABCDEFGHIJKLMNOPQRST";
+const KEY="annale-psy-juil26-v1";
+const TOTAL=60*60;
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE3, rattrapage de juillet 2026) ; explications et points à retenir rédigés à partir de LiSA et du Collège de psychiatrie";
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
+let S=null,tick=null,paused=false;
+function fresh(mode){return{pos:0,ans:{},left:TOTAL,el:0,done:false,override:{},mode:mode||"exam"}}
+const TRAIN=()=>S&&S.mode==="train";
+function img(k,alt){return IMGS[k]?`<img src="${IMGS[k]}" alt="${alt||''}" data-zoom>`:""}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fmt(t){t=Math.max(0,t|0);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+function show(id){["vStart","vExam","vRes","vCorr"].forEach(v=>$("#"+v).hidden=v!==id);window.scrollTo(0,0);if(id!=="vExam"){$("#timer").hidden=true;$("#btnPause").hidden=true;$("#modePill").hidden=true}}
+function antibio(){const r=[["Amoxicilline","S"],["Imipénème","S"],["Gentamicine","S"],["Vancomycine","S"],["Cotrimoxazole","R"],["Teicoplanine","S"],["Linézolide","S"],["Lévofloxacine","R"],["Nitrofurantoïne","R"]];
+ return `<div class="tblwrap"><table class="abg"><tr><td colspan="2"><b>ECBU</b> · urines 2e jet</td></tr><tr><td>Hématies</td><td>50/mm³</td></tr><tr><td>Cellules épithéliales</td><td>absence</td></tr><tr><td>Leucocytes</td><td>150/mm³</td></tr><tr><td>CGP en courtes chaînettes</td><td>quelques</td></tr><tr><td>Culture : <i>Enterococcus faecalis</i></td><td>10⁵/mL</td></tr><tr><td colspan="2"><b>Antibiogramme</b></td></tr>${r.map(([a,b])=>`<tr><td>${a}</td><td class="${b}">${b}</td></tr>`).join("")}</table></div>`}
+const TYPE=q=>q.label||{qrm:"QRM",qru:"QRU",qroc:"QROC",qzone:"QZONE",info:"Neutralisée",tcs:"TCS",self:"Image"}[q.type]||q.type;
+
+/* accueil */
+$("#dpList").innerHTML=EXAM.dps.map((dp,d)=>`<li data-jd="${d}" title="Commencer par ce dossier"><span class="id">${dp.id}</span><span>${dp.titre}</span><span class="n">${dp.qs.length} Q</span></li>`).join("");
+const saved=store.get();
+if(saved&&!saved.done&&Object.keys(saved.ans).length){$("#btnResume").hidden=false;$("#btnResume").textContent="Reprendre ("+(saved.mode==="train"?"entraînement":"examen")+", "+Object.keys(saved.ans).length+"/"+Q.length+")"}
+if(saved&&saved.done){$("#btnResume").hidden=false;$("#btnResume").textContent="Voir mes derniers résultats"}
+$("#btnExam").onclick=()=>{S=fresh("exam");store.set(S);startExam()};
+$("#btnTrain").onclick=()=>{S=fresh("train");store.set(S);startExam()};
+$("#btnResume").onclick=()=>{S=saved;S.mode=S.mode||"exam";if(S.el==null)S.el=0;if(S.done)results();else startExam()};
+$("#btnDirect").onclick=()=>{S=S||saved||fresh();openCorr(0)};
+
+/* épreuve */
+function steps(){const el=$("#steps");if(!S||$("#vExam").hidden){el.innerHTML="";return}
+ const cur=Q[S.pos]?Q[S.pos].d:-1;
+ el.innerHTML=EXAM.dps.map((dp,d)=>{const qs=Q.filter(x=>x.d===d);const done=qs.every(x=>S.ans[x.d+"-"+x.i]!==undefined);return `<span data-jd="${d}" style="cursor:pointer" title="Aller à ${esc(dp.titre)}" class="${d===cur?'on':done?'done':''}">${dp.id}</span>`}).join("")}
+function startExam(){show("vExam");$("#timer").hidden=false;$("#btnPause").hidden=false;$("#modePill").hidden=false;$("#modePill").textContent=TRAIN()?"Entraînement":"Examen";$("#timer").classList.toggle("sw",TRAIN());paused=false;$("#btnPause").textContent="Pause";setBlur(false);renderQ();runTimer()}
+function runTimer(){clearInterval(tick);tick=setInterval(()=>{if(paused||!S||S.done||$("#vExam").hidden)return;if(TRAIN()){S.el++}else{S.left--}drawTimer();if((S.el+S.left)%5===0)store.set(S);if(!TRAIN()&&S.left<=0)finish()},1000);drawTimer()}
+function drawTimer(){const t=$("#timer");if(TRAIN()){t.textContent="⏱ "+fmt(S.el);t.classList.remove("low");t.title="Temps passé (indicatif)"}else{t.textContent=fmt(S.left);t.classList.toggle("low",S.left<=300);t.title="Temps restant"}}
+function setBlur(b){$("#qpanel").style.filter=b?"blur(7px)":"";$("#enonce").style.filter=b?"blur(7px)":""}
+$("#btnPause").onclick=()=>{paused=!paused;$("#btnPause").textContent=paused?"Reprendre":"Pause";setBlur(paused)};
+
+function enonceHTML(d,upto){const dp=EXAM.dps[d];let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items||""}</div>${dp.intro||""}`;
+ if(dp.introImg)h+=`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`;
+ dp.qs.forEach((q,i)=>{if(i<upto&&q.ctx){h+=`<div class="add"><div class="note">Ajouté en Q${i+1}</div>${q.ctx}${q.img?`<div class="imgs">${q.img.map(k=>img(k)).join("")}</div>`:""}${q.table==="antibio"?antibio():""}</div>`}});return h}
+function isFree(dp){return dp.free||/^(QI|SQI|TCS)/.test(dp.id)}
+function opened(n){if(n>=Q.length)return false;const {d,i,dp}=Q[n];if(isFree(dp))return true;for(let k=0;k<i;k++){if(S.ans[d+"-"+k]===undefined)return false}return true}
+function gcls(g){return g===1?"g1":g===0?"g0":"gp"}
+function navHTML(){return `<div class="qnav">`+EXAM.dps.map((dp,d)=>`<div class="qnav-dp"><span class="qnav-id">${dp.id}${isFree(dp)?"":" 🔒"}</span>`+Q.map((x,n)=>({x,n})).filter(o=>o.x.d===d).map(({x,n})=>{const k=x.d+"-"+x.i;const done=S.ans[k]!==undefined;const ok=opened(n);const c=done?(TRAIN()?" "+gcls(grade(x.d,x.i)):" done"):"";return `<button class="qn${n===S.pos?" cur":""}${c}" data-n="${n}" ${ok?"":"disabled"} title="${ok?"Question "+(x.i+1):"Valide d'abord les questions précédentes du dossier"}">${x.i+1}</button>`}).join("")+`</div>`).join("")+`</div>`}
+function renderQ(){
+ if(S.pos>=Q.length)S.pos=Q.length-1;
+ const {d,i,q,dp}=Q[S.pos];steps();
+ const k=d+"-"+i,prev=S.ans[k],answered=prev!==undefined,free=isFree(dp),locked=answered&&(!free||TRAIN());
+ $("#enonce").innerHTML=enonceHTML(d,i);
+ let h=navHTML();
+ h+=`<div class="qhead"><span class="qnum">${dp.id} · Q${i+1}/${dp.qs.length}</span><span class="tag">${TYPE(q)}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}<span class="spacer"></span><span class="note">${S.pos+1} / ${Q.length}</span></div>`;
+ if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+ if(q.img&&q.type!=="qzone"&&q.type!=="self")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+ if(q.table==="antibio")h+=antibio();
+ h+=`<div class="qtext">${q.q}</div>`;
+ const pa=Array.isArray(prev)?prev:[];
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const t=q.type==="qrm"?"checkbox":"radio";
+  h+=`<ul class="opts">${q.opts.map((o,j)=>`<li class="opt"><label for="o${j}"><input type="${t}" name="opt" id="o${j}" value="${j}" ${pa.includes(j)?"checked":""} ${locked?"disabled":""}><span class="L">${L[j]}</span><span class="ot">${o}</span></label></li>`).join("")}</ul>`}
+ else if(q.type==="qroc"){h+=`<div class="qroc"><label class="note" for="qroc">Réponse courte (quelques mots)</label><input id="qroc" autocomplete="off" placeholder="Ta réponse" value="${answered&&prev?esc(prev):""}" ${locked?"disabled":""}></div>`}
+ else if(q.type==="self"){h+=`<p class="note">Question d'image : l'image est donnée en correction. Réfléchis à ta réponse, puis valide ; tu t'auto-noteras en correction.</p>`}
+ else if(q.type==="info"){h+=`<p class="note">Question neutralisée à l'épreuve : valide pour continuer (1 point pour tous).</p>`}
+ if(TRAIN()&&answered){h+=`<div class="inline-corr">${verdict(d,i)}${cqBody(d,i,true)}</div>`}
+ else if(locked)h+=`<p class="lockmsg">🔒 Réponse validée : dans un dossier progressif, elle n'est plus modifiable. Tu peux la relire.</p>`;
+ else if(answered&&free)h+=`<p class="savedmsg">✓ Réponse enregistrée. Tu peux la modifier jusqu'à la fin de l'épreuve.</p>`;
+ else if(!free&&!TRAIN())h+=`<p class="note" style="margin:16px 0 0">Dossier progressif : une fois validée, la réponse ne pourra plus être modifiée.</p>`;
+ const nAns=Object.keys(S.ans).length;
+ const nextOk=S.pos<Q.length-1&&opened(S.pos+1);
+ const valLabel=TRAIN()?"Valider et voir la correction":answered?"Enregistrer la modification":"Valider";
+ h+=`<div class="actions"><button class="btn" id="bPrev" ${S.pos===0?"disabled":""}>◀ Précédente</button>${locked?"":`<button class="btn primary" id="btnVal">${valLabel}</button>`}<button class="btn${locked&&TRAIN()?" primary":""}" id="bNext" ${nextOk?"":"disabled"}>Suivante ▶</button><span class="spacer"></span><button class="btn ghost" id="bEnd">Terminer (${nAns}/${Q.length})</button></div>`;
+ h+=`<div class="confirm" id="conf" hidden><span id="confTxt"></span><button class="btn primary small" id="ok">Confirmer</button><button class="btn small" id="no">Annuler</button></div>`;
+ $("#qpanel").innerHTML=h;
+ $("#qpanel").querySelectorAll(".qn").forEach(b=>b.onclick=()=>go(+b.dataset.n));
+ $("#bPrev").onclick=()=>go(S.pos-1);
+ $("#bNext").onclick=()=>go(S.pos+1);
+ $("#bEnd").onclick=()=>{const left=Q.length-Object.keys(S.ans).length;ask((left?left+" question(s) sans réponse. ":"")+"Rendre la copie et voir la note ?",finish)};
+ $("#qpanel").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);renderQ()});
+ if(locked)return;
+ let a=null,empty=true;
+ const read=()=>{if(q.type==="qrm")a=[...document.querySelectorAll("input[name=opt]:checked")].map(x=>+x.value);
+  else if(q.type==="qru"||q.type==="tcs"){const c=document.querySelector("input[name=opt]:checked");a=c?[+c.value]:[]}
+  else if(q.type==="qroc")a=$("#qroc").value.trim();
+  else a=true;
+  empty=(Array.isArray(a)&&!a.length)||a===""||a==null};
+ const save=()=>{S.ans[k]=empty?null:a;if(!TRAIN()&&S.pos<Q.length-1&&opened(S.pos+1))S.pos++;store.set(S);renderQ();if(!TRAIN())window.scrollTo(0,0);else{const c=document.querySelector(".inline-corr");if(c)c.scrollIntoView({behavior:"smooth",block:"start"})}};
+ $("#btnVal").onclick=()=>{read();
+  if(TRAIN()){if(empty){ask("Aucune réponse cochée : la question vaudra 0. Voir quand même la correction ?",save)}else save();return}
+  if(free){save();return}
+  ask((empty?"Aucune réponse : la question vaudra 0. ":"")+"Réponse définitive (non modifiable ensuite) ?",save)};
+ const qr=$("#qroc");if(qr)qr.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#btnVal").click()}});
+}
+function ask(txt,fn){const box=$("#conf"),v=$("#btnVal");$("#confTxt").textContent=txt;box.hidden=false;if(v)v.hidden=true;$("#ok").onclick=()=>{box.hidden=true;fn()};$("#no").onclick=()=>{box.hidden=true;if(v)v.hidden=false};$("#ok").focus()}
+function go(n){if(n<0||n>=Q.length||!opened(n))return;S.pos=n;store.set(S);renderQ();window.scrollTo(0,0)}
+function jumpDp(d){const n=Q.findIndex(x=>x.d===d);if(n<0)return;let m=n;while(m+1<Q.length&&Q[m+1].d===d&&S.ans[Q[m].d+"-"+Q[m].i]!==undefined)m++;S.pos=m;store.set(S);if($("#vExam").hidden)startExam();else{renderQ();window.scrollTo(0,0)}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-jd]");if(!t)return;if(!S||S.done){S=fresh("exam");store.set(S)}jumpDp(+t.dataset.jd)});
+
+/* notation */
+function inPoly(x,y,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function grade(d,i){const q=EXAM.dps[d].qs[i];let a=S.ans[d+"-"+i];const k=d+"-"+i;
+ if(S.override&&S.override[k]!==undefined)return S.override[k];
+ if(q.type==="info")return 1;
+ if(a==null)return 0;
+ if(q.type==="qru")return a.length===1&&a[0]===q.ok[0]?1:0;
+ if(q.type==="tcs")return a.length===1?(q.w[a[0]]||0):0;
+ if(q.type==="qrm"){if(q.neut)a=a.filter(x=>!q.neut.includes(x));if(!a.length)return 0;
+  if((q.inacc||[]).some(x=>a.includes(x)))return 0;
+  if((q.indisp||[]).some(x=>!a.includes(x)))return 0;
+  if(/QRP/i.test((q.label||'')+' '+(q.tag||''))||q.qrp||q.opts.length>5){const g=a.filter(x=>q.ok.includes(x)).length;return Math.max(0,g/q.ok.length)}
+  let n=0;for(let k2=0;k2<q.opts.length;k2++){if(a.includes(k2)!==q.ok.includes(k2))n++}
+  return n===0?1:n===1?.5:n===2?.2:0}
+ if(q.type==="self")return 0;
+ if(q.type==="qroc"){const s=norm(a);if(q.kw){let m=0;q.kw.forEach(([kk,v])=>{if(s.includes(norm(kk)))m=Math.max(m,v)});return m}return (q.keys||[]).some(kk=>s.includes(norm(kk)))?1:0}
+ if(q.type==="qzone"){return a&&inPoly(a.x*q.zoneW,a.y*q.zoneH,q.zone)?1:0}
+ return 0}
+function f1(x){return (Math.round(x*100)/100).toString().replace(".",",")}
+function verdict(d,i){const g=grade(d,i);const t=g===1?"✓ Bonne réponse":g===0?"✗ Réponse fausse":"≈ Réponse partielle";return `<div class="verdict"><span class="pts ${g===1?'s1':g===0?'s0':'sp'}" style="margin:0">${f1(g)} pt</span>${t}</div>`}
+
+function finish(){clearInterval(tick);S.done=true;store.set(S);results()}
+function results(){show("vRes");let tot=0,max=Q.filter(x=>!x.q.skip).length;const byDp=EXAM.dps.map(()=>[0,0]),byR={A:[0,0],B:[0,0]};
+ Q.forEach(({d,i,q})=>{const g=grade(d,i);tot+=g;byDp[d][0]+=g;byDp[d][1]++;if(q.rang&&byR[q.rang]){byR[q.rang][0]+=g;byR[q.rang][1]++}});
+ $("#sBig").innerHTML=`${f1(tot/max*20)}<small> / 20</small>`;
+ try{localStorage.setItem("annD2score:"+KEY,JSON.stringify({s:Math.round(tot/max*200)/10,m:S.mode,d:Date.now()}))}catch(e){}
+ const used=S.mode==="train"?S.el:TOTAL-S.left;
+ $("#sSub").textContent=`${f1(tot)} points sur ${max} · ${S.mode==="train"?"mode entraînement":"mode examen"} · temps ${fmt(used)}`;
+ $("#sBars").innerHTML=EXAM.dps.map((dp,d)=>`<div class="barrow"><span class="mono">${dp.id}</span><div class="track"><div class="fill" style="width:${byDp[d][0]/byDp[d][1]*100}%"></div></div><span class="v">${f1(byDp[d][0])}/${byDp[d][1]}</span></div>`).join("")+
+  ["A","B"].filter(r=>byR[r][1]).map(r=>`<div class="barrow"><span><span class="rk ${r.toLowerCase()}">${r}</span></span><div class="track"><div class="fill" style="width:${byR[r][0]/byR[r][1]*100}%;background:var(--rk${r})"></div></div><span class="v">${f1(byR[r][0])}/${byR[r][1]}</span></div>`).join("");
+ $("#sGrid").innerHTML=Q.map(({d,i,dp})=>{const g=grade(d,i);return `<button class="${g===1?'s1':g===0?'s0':'sp'}" data-go="${d}-${i}">${dp.id}.${i+1} · ${f1(g)}</button>`}).join("");
+ $("#sGrid").querySelectorAll("button").forEach(b=>b.onclick=()=>{const[d,i]=b.dataset.go.split("-").map(Number);openCorr(d,i)});
+}
+$("#btnCorr").onclick=()=>openCorr(0);
+$("#btnAgain").onclick=()=>{store.clear();show("vStart");$("#btnResume").hidden=true};
+$("#btnBackRes").onclick=()=>{if(S&&S.done)results();else show("vStart")};
+$("#btnHome").onclick=()=>show("vStart");$("#btnHome2").onclick=()=>show("vStart");
+
+/* correction */
+function cqBody(d,i,inline){const q=EXAM.dps[d].qs[i];const k=d+"-"+i;const a=S?S.ans[k]:undefined;const has=a!==undefined;const g=has?grade(d,i):null;let h="";
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const mine=Array.isArray(a)?a:[];
+  q.opts.forEach((o,j)=>{const ok=q.type==="tcs"?(q.w&&q.w[j]===Math.max(...q.w)):q.ok.includes(j),me=mine.includes(j);
+   const cls=has?(ok&&me?"good":ok&&!me?"miss":!ok&&me?"bad":""):(ok?"good":"");
+   const tagx=(q.indisp||[]).includes(j)?" · indispensable":(q.inacc||[]).includes(j)?" · inacceptable":q.type==="tcs"&&q.w?" · "+f1(q.w[j])+" pt":"";
+   const ex=Array.isArray(q.expl)?q.expl[j]:"";
+   h+=`<div class="copt ${cls}"><span class="mk">${ok?"✓":"✗"}</span><span class="mk">${L[j]}</span><span class="tx">${o}${has&&me?` <span class="mine">· coché${tagx}</span>`:tagx?` <span class="mine">${tagx}</span>`:""}</span>${ex?`<div class="ex">${ex}</div>`:""}</div>`});
+  if(q.expl&&!Array.isArray(q.expl))h+=`<div style="margin-top:12px">${q.expl}</div>`;
+ } else if(q.type==="qroc"){
+  h+=`<div class="free ${has?(g===1?'s1':g?'sp':'s0'):''}" style="${has?'':'background:var(--soft)'}"><b>Ta réponse :</b> ${has&&a?esc(a):"<i>aucune</i>"}<br><b>Attendu :</b> ${q.attendu||""}</div>`;
+  if(has)h+=`<div class="row" style="margin-top:10px"><span class="note">Correction automatique par mots-clés.</span><button class="btn small" data-ov="${k}" data-v="${g?0:1}">${g?"Compter faux":"Ma réponse est juste"}</button></div>`;
+  if(q.expl)h+=`<div style="margin-top:12px">${q.expl}</div>`;
+ } else if(q.type==="self"){
+  h+=`${q.cimg?`<div class="imgs">${img(q.cimg)}</div>`:(q.img?`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`:"")}<p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;if(has)h+=`<div class="row" style="margin-top:10px"><span class="note">Auto-évaluation :</span><button class="btn small" data-ov="${k}" data-v="1">J'avais juste</button><button class="btn small" data-ov="${k}" data-v="0.5">À moitié</button><button class="btn small" data-ov="${k}" data-v="0">J'avais faux</button></div>`;
+ } else if(q.type==="info"){
+  h+=`<p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;
+ } else if(q.type==="qzone"){
+  const pts=q.zone.map(p=>`${p[0]/q.zoneW*100},${p[1]/q.zoneH*100}`).join(" ");
+  h+=`<div class="zonebox" style="cursor:default"><img src="${IMGS[q.img[0]]}" alt="Image de la question"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts}" fill="rgba(46,160,90,.35)" stroke="#2ea05a" stroke-width=".6"/></svg>${has&&a?`<div class="pin" style="left:${a.x*100}%;top:${a.y*100}%"></div>`:""}</div><p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;
+ }
+ if(q.fig)h+=`<div class="imgs" style="align-items:flex-end">${img(q.fig[0],q.fig[1])}<span class="note" style="max-width:260px">${q.fig[1]}</span></div>`;
+ if(q.retenir)h+=`<div class="retenir"><b class="h">À retenir</b>${q.retenir}</div>`;
+ return h}
+let curD=0;
+function openCorr(d,i){show("vCorr");curD=d;
+ $("#tabs").innerHTML=EXAM.dps.map((dp,k)=>`<button role="tab" aria-selected="${k===d}" data-d="${k}">${dp.id}</button>`).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>openCorr(+b.dataset.d));
+ drawCorr(d);
+ if(i!==undefined){const el=document.getElementById("cq-"+d+"-"+i);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),30)}
+}
+function drawCorr(d){const dp=EXAM.dps[d];const answered=S&&Object.keys(S.ans).length>0;
+ let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items||""}</div><details class="enon"><summary>Énoncé initial</summary>${dp.intro||""}${dp.introImg?`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`:""}</details>`;
+ if(!answered)h+=`<p class="note" style="margin-top:0">Mode correction seule : les bonnes réponses sont en vert.</p>`;
+ dp.qs.forEach((q,i)=>{const k=d+"-"+i;const has=S&&S.ans[k]!==undefined;const g=has?grade(d,i):null;
+  h+=`<div class="cq" id="cq-${k}"><div class="qhead"><span class="qnum">Q${i+1}</span><span class="tag">${TYPE(q)}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}${has?`<span class="pts ${g===1?'s1':g===0?'s0':'sp'}">${f1(g)} pt</span>`:""}</div>`;
+  if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+  if(q.img&&q.type!=="qzone"&&q.type!=="self")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+  if(q.table==="antibio")h+=antibio();
+  h+=`<div class="qtext">${q.q}</div>`+cqBody(d,i)+`</div>`;
+ });
+ $("#corrMain").innerHTML=h;
+ $("#corrMain").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);drawCorr(d)});
+ const c=$("#course"),grid=$("#corrGrid");
+ if(dp.cours){grid.classList.remove("solo");c.hidden=false;
+  c.innerHTML=`<div class="row"><h3>Cours résumé · ${dp.id}</h3><span class="spacer"></span><button class="btn small coursebtn" id="cToggle">Afficher</button></div><div class="cbody">${dp.cours.replace(/data-img="(\w+)"/g,(m,k)=>`src="${IMGS[k]}" data-zoom`)}</div>${SOURCES?`<p class="small" style="margin-top:16px">Sources : ${SOURCES}</p>`:""}`;
+  if(matchMedia("(max-width:900px)").matches){c.classList.add("collapsed");const t=$("#cToggle");t.onclick=()=>{c.classList.toggle("collapsed");t.textContent=c.classList.contains("collapsed")?"Afficher":"Masquer"}}
+ }else{c.hidden=true;grid.classList.add("solo");if(SOURCES)$("#corrMain").insertAdjacentHTML("beforeend",`<p class="small" style="margin-top:26px">Sources : ${SOURCES}</p>`)}
+}
+
+/* zoom */
+document.addEventListener("click",e=>{const t=e.target;if(t.matches&&t.matches("img[data-zoom]")){$("#zoomImg").src=t.src;$("#zoom").hidden=false}});
+$("#zoom").onclick=()=>{$("#zoom").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#zoom").hidden=true});
+})();
+</script>
+<script data-goatcounter="https://annalesddeux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<div class="weng" style="position:fixed;right:10px;bottom:8px;font:600 11px/1 -apple-system,Segoe UI,sans-serif;color:#94a3b8;opacity:.75;letter-spacing:.5px;pointer-events:none;z-index:9999">L. Weng</div>
+</body></html>

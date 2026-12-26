@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Annale neuro JUILLET 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#eef2f7; --paper:#ffffff; --ink:#1b2430; --muted:#5b6675; --line:#d9e0ea; --soft:#f2f5f9;
+  --nav:#0d2f57; --nav-ink:#ffffff; --nav-muted:#a9bdd6;
+  --accent:#0a62c9; --accent-soft:#e7f0fc; --accent-ink:#ffffff;
+  --ok:#1d7a46; --ok-soft:#e5f5ec; --ko:#b42318; --ko-soft:#fdeceb; --mid:#a15c00; --mid-soft:#fdf2e0;
+  --rkA:#c62828; --rkB:#d9822b;
+  --f-body:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:12px; --sh:0 1px 2px rgba(16,32,60,.06),0 2px 8px rgba(16,32,60,.05);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e141b; --paper:#161f2a; --ink:#e6ecf3; --muted:#9aa7b6; --line:#28344296; --soft:#1c2734;
+  --nav:#0a1a2e; --nav-muted:#8ea6c4; --accent:#6aa8f0; --accent-soft:#16304f; --accent-ink:#0a1a2e;
+  --ok:#5fd08f; --ok-soft:#133022; --ko:#ff8a80; --ko-soft:#381a18; --mid:#f2b45a; --mid-soft:#382a12;
+  --rkA:#ff7a7a; --rkB:#f2a65a; --sh:none; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body);margin:0}
+h1,h2,h3,h4{text-wrap:balance;margin:0;line-height:1.25;font-weight:700}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+/* barre UNESS */
+header.bar{position:sticky;top:0;z-index:5;background:var(--nav);color:var(--nav-ink);padding-top:env(safe-area-inset-top,0px)}
+header.bar .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.home{color:var(--nav-ink);text-decoration:none;font-weight:700;font-size:14px;border:1px solid #ffffff33;border-radius:8px;padding:6px 10px;white-space:nowrap}
+.home:hover{background:#ffffff14}
+.brand{font-weight:700;font-size:17px;line-height:1.25}
+.brand small{display:block;font-weight:400;font-size:12.5px;color:var(--nav-muted)}
+.spacer{flex:1}
+.steps{display:flex;gap:5px;flex-wrap:wrap}
+.steps span{font:700 11.5px var(--f-mono);padding:4px 8px;border-radius:6px;background:#ffffff14;color:var(--nav-muted)}
+.steps span.on{background:var(--nav-ink);color:var(--nav)}
+.steps span.done{background:#ffffff2e;color:var(--nav-ink)}
+.modepill{font:700 11px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:#ffffff1f;color:var(--nav-ink)}
+.timer{font:700 19px var(--f-mono);font-variant-numeric:tabular-nums;padding:5px 12px;border-radius:8px;background:#ffffff1a;color:var(--nav-ink)}
+.timer.low{background:#e5484d;color:#fff}
+.timer.sw{font-size:15px;opacity:.85}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 18px;font-weight:700;font-size:16px;transition:border-color .15s,background .15s}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:disabled{opacity:.45}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover:not(:disabled){filter:brightness(1.07)}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 12px;font-size:14px}
+.btn.onnav{background:transparent;border-color:#ffffff40;color:var(--nav-ink)}
+main{padding-block:32px 80px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;min-width:0;box-shadow:var(--sh)}
+.note{font-size:14.5px;color:var(--muted)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* accueil */
+.hero{display:grid;gap:26px;max-width:900px;margin:0 auto}
+.hero h1{font-size:clamp(28px,4vw,38px)}
+.hero .lead{margin:8px 0 0;color:var(--muted);font-size:17.5px}
+.dplist{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.dplist li{display:flex;gap:14px;align-items:baseline;padding:10px 12px;border-radius:9px;cursor:pointer}
+.dplist li:hover{background:var(--soft)}
+.dplist .id{font:700 12.5px var(--f-mono);color:var(--accent);min-width:44px}
+.dplist .n{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.mode{border:2px solid var(--line);border-radius:var(--r);padding:20px 22px;background:var(--paper);text-align:left;display:grid;gap:8px;color:var(--ink)}
+.mode:hover{border-color:var(--accent)}
+.mode h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.mode h3 .ic{font-size:22px}
+.mode p{margin:0;color:var(--muted);font-size:15.5px}
+.mode ul{margin:2px 0 0;padding-left:18px;font-size:15px;color:var(--ink)}
+.mode .go{margin-top:6px;font-weight:700;color:var(--accent)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rule{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:15px}
+.rule b{display:block;font-size:15.5px;margin-bottom:3px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--accent)}
+
+/* épreuve */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px;align-items:start}
+.panel h2{font-size:21px}
+.panel .meta{font-size:14px;color:var(--muted);margin-top:4px}
+.enonce{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);max-height:calc(100vh - 110px);overflow:auto}
+.enonce p{margin:.7em 0}
+.enonce .add{border-left:3px solid var(--accent);padding-left:14px;margin-top:18px}
+.imgs{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.imgs img{max-height:340px;width:auto;max-width:100%;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#000}
+.qnav{display:flex;flex-wrap:wrap;gap:10px 18px;margin:-4px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.qnav-dp{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.qnav-id{font:700 11.5px var(--f-mono);color:var(--muted);margin-right:4px}
+.qn{min-width:30px;height:30px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:7px;font:700 12px var(--f-mono);padding:0 5px}
+.qn.done{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.qn.g1{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.qn.g0{background:var(--ko-soft);color:var(--ko);border-color:transparent}
+.qn.gp{background:var(--mid-soft);color:var(--mid);border-color:transparent}
+.qn.cur{outline:2px solid var(--accent);outline-offset:1px}
+.qn:disabled{opacity:.35}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.qnum{font:700 13.5px var(--f-mono);color:var(--accent)}
+.tag{font:700 11.5px var(--f-mono);padding:3px 8px;border-radius:6px;background:var(--soft);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rk{display:inline-grid;place-items:center;width:22px;height:22px;border:2px solid;border-radius:5px;font:700 11px var(--f-mono);vertical-align:middle}
+.rk.a{color:var(--rkA)} .rk.b{color:var(--rkB)}
+.ctx{background:var(--soft);border-radius:10px;padding:4px 16px;margin-bottom:16px}
+.ctx p{margin:.7em 0}
+.qtext{font-size:19px;font-weight:700;margin:8px 0 18px;line-height:1.45}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:11px;cursor:pointer;background:var(--paper);transition:border-color .12s,background .12s}
+.opt label:hover{border-color:var(--accent)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .L{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);font:700 13px var(--f-mono);color:var(--muted)}
+.opt input[type=checkbox] ~ .L{border-radius:7px}
+.opt label:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
+.opt input:checked ~ .L{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt input:focus-visible ~ .L{outline:3px solid var(--accent);outline-offset:2px}
+.opt label:has(input:disabled){cursor:default}
+.opt .ot{padding-top:2px}
+.qroc input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:inherit}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.confirm{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--mid-soft);border-radius:11px;padding:12px 14px;font-size:15px;margin-top:14px}
+.lockmsg{background:var(--soft);border-radius:9px;padding:10px 14px;font-size:15px;margin:16px 0 0}
+.savedmsg{color:var(--ok);font-size:15px;margin:16px 0 0}
+.inline-corr{margin-top:22px;border-top:2px dashed var(--line);padding-top:20px}
+.inline-corr .verdict{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700;font-size:17px}
+
+/* résultats */
+.score{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.big{font:700 68px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.big small{font-size:26px;color:var(--muted)}
+.bars{display:grid;gap:12px}
+.barrow{display:grid;grid-template-columns:52px 1fr 76px;gap:12px;align-items:center;font-size:15px}
+.barrow .track{height:11px;border-radius:6px;background:var(--soft);overflow:hidden}
+.barrow .fill{height:100%;background:var(--accent)}
+.barrow .v{font:700 13px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.grid-q{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.grid-q button{font:700 12.5px var(--f-mono);border:0;border-radius:7px;padding:7px 9px;min-width:66px}
+.s1{background:var(--ok-soft);color:var(--ok)} .s0{background:var(--ko-soft);color:var(--ko)} .sp{background:var(--mid-soft);color:var(--mid)}
+
+/* correction */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:9px;padding:8px 14px;font-weight:700;font-size:15px}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.corr{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:start}
+.corr.solo{grid-template-columns:minmax(0,1fr);max-width:900px}
+.course{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);max-height:calc(100vh - 110px);overflow:auto;font-size:15.5px}
+.course h3{font-size:19px;margin-bottom:6px}
+.course h4{font-size:16px;margin:18px 0 6px;display:flex;gap:8px;align-items:center}
+.course ul{padding-left:20px;margin:6px 0}
+.course li{margin:4px 0}
+.course .small,.small{font-size:14px;color:var(--muted)}
+table.mini{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+table.mini th,table.mini td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.mini th{background:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:14px}
+.figs figure{margin:0}
+.figs img{width:100%;height:100px;object-fit:cover;border-radius:7px;cursor:zoom-in}
+.figs figcaption{font-size:12px;color:var(--muted)}
+.cq{border-top:1px solid var(--line);padding-top:26px;margin-top:26px}
+.cq:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.pts{margin-left:auto;font:700 13.5px var(--f-mono);padding:4px 10px;border-radius:7px}
+.copt{border:1px solid var(--line);border-radius:11px;padding:12px 14px;display:grid;grid-template-columns:22px 24px 1fr;gap:6px 12px;align-items:start}
+.copt + .copt{margin-top:8px}
+.copt .mk{font:700 14px var(--f-mono)}
+.copt .tx{font-weight:700}
+.copt .ex{grid-column:3;font-size:15.5px;color:var(--ink)}
+.copt.good{border-color:var(--ok);background:var(--ok-soft)}
+.copt.miss{border-color:var(--mid);background:var(--mid-soft)}
+.copt.bad{border-color:var(--ko);background:var(--ko-soft)}
+.mine{font:700 11.5px var(--f-mono);color:var(--muted)}
+.retenir{margin-top:16px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:11px;padding:12px 16px;font-size:15.5px}
+.retenir b.h{display:block;color:var(--accent);font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.free{border-radius:11px;padding:12px 16px;font-size:15.5px}
+.offi{background:var(--soft);border-left:3px solid var(--accent);border-radius:0;padding:10px 14px;margin:8px 0 12px}.offi p{margin:4px 0}
+.coursebtn{display:none}
+details.enon{background:var(--soft);border-radius:11px;padding:10px 16px;margin:14px 0 22px}
+details.enon summary{cursor:pointer;font-weight:700}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.86);display:grid;place-items:center;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.tblwrap{overflow-x:auto}
+table.abg{border-collapse:collapse;font:13px var(--f-mono);margin:8px 0}
+table.abg td{padding:3px 10px;border-bottom:1px dotted var(--line)}
+table.abg td:last-child{font-weight:700;text-align:center}
+table.abg .R{color:var(--ko)} table.abg .S{color:var(--ok)}
+.zonebox{position:relative;display:inline-block;max-width:100%;cursor:crosshair}
+.zonebox img{display:block;max-width:100%;border-radius:8px}
+.zonebox .pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;background:#e5484d;box-shadow:0 0 0 2px #e5484d;pointer-events:none}
+.zonebox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (max-width:900px){
+  body{font-size:16.5px}
+  .panel{padding:20px}
+  .exam,.corr{grid-template-columns:1fr}
+  .enonce,.course{position:static;max-height:none}
+  .corr .course{order:-1}
+  .course.collapsed .cbody{display:none}
+  .coursebtn{display:inline-block}
+  .score{grid-template-columns:1fr;gap:20px}
+  .brand small{display:none}
+  .steps{order:5;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<header class="bar"><div class="wrap">
+  <a class="home" href="../../index.html">← EDN LS</a>
+  <div class="brand">Annale neuro · UE4.1 · juillet 2026 (rattrapage)<small>DFA1 · Bobigny · corrigé officiel + explications d'après les Collèges</small></div>
+  <div class="spacer"></div>
+  <div class="steps" id="steps"></div>
+  <span class="modepill" id="modePill" hidden></span>
+  <div class="timer" id="timer" hidden>00:00</div>
+  <button class="btn small onnav" id="btnPause" hidden>Pause</button>
+</div></header>
+
+<main class="wrap">
+  <section id="vStart">
+    <div class="hero">
+      <div class="panel">
+        <h1>4 épreuves, 38 questions</h1>
+        <p class="lead">Sujet de rattrapage de l'UE4.1 Neurologie de juillet 2026, tel quel. Le barème détaillé des TCS n'est pas publié : les réponses validées comptent toutes 1 point. La note suit le corrigé officiel ; ses points discutables sont signalés par ⚠️.</p>
+        <ul class="dplist" id="dpList" style="margin-top:20px"></ul>
+        <p class="note" style="margin:10px 0 0">Clique sur un dossier pour commencer par lui. Pendant l'épreuve, la grille de numéros permet de changer de dossier à tout moment.</p>
+      </div>
+      <div class="modes">
+        <button class="mode" id="btnExam">
+          <h3><span class="ic">⏱</span>Mode examen</h3>
+          <p>Conditions réelles, comme sur LUNESS.</p>
+          <ul><li>Chrono de <b>60 minutes</b>, copie rendue à zéro</li><li>Aucune correction pendant l'épreuve</li><li>Note sur 20 et correction détaillée à la fin</li></ul>
+          <span class="go">Commencer l'examen →</span>
+        </button>
+        <button class="mode" id="btnTrain">
+          <h3><span class="ic">📖</span>Mode entraînement</h3>
+          <p>Pour apprendre en avançant.</p>
+          <ul><li>Pas de compte à rebours (simple chrono indicatif)</li><li>Correction et « À retenir » juste après chaque question</li><li>Note sur 20 à la fin quand même</li></ul>
+          <span class="go">Commencer l'entraînement →</span>
+        </button>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="btnResume" hidden>Reprendre</button>
+        <button class="btn ghost" id="btnDirect">Voir directement la correction</button>
+      </div>
+      <details class="more panel" style="padding:18px 22px"><summary>Règles de navigation et de notation</summary>
+        <div class="rules" style="margin-top:14px">
+          <div class="rule"><b>Navigation type LUNESS</b>Questions isolées et TCS : navigation libre, réponses modifiables jusqu'à la fin (en examen). DP et KFP (🔒) : on peut revenir relire, mais une réponse validée est verrouillée, et la question suivante s'ouvre une fois la précédente validée.</div>
+          <div class="rule"><b>Notation EDN</b>QCM ≤ 5 propositions : 1 / 0,5 / 0,2 / 0 selon 0, 1, 2 ou ≥ 3 discordances ; indispensable oubliée ou inacceptable cochée : 0. QRP (&gt; 5 propositions) : bonnes réponses cochées ÷ réponses attendues. QRU : 1 ou 0.</div>
+          <div class="rule"><b>Sauvegarde</b>Ta progression est gardée sur cet appareil : tu peux fermer la page et reprendre plus tard.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="vExam" hidden>
+    <div class="exam">
+      <div class="panel enonce" id="enonce"></div>
+      <div class="panel" id="qpanel"></div>
+    </div>
+  </section>
+
+  <section id="vRes" hidden>
+    <div class="panel" style="max-width:1000px;margin:0 auto">
+      <div class="score">
+        <div><div class="big" id="sBig">0</div><div class="note" id="sSub" style="margin-top:6px"></div></div>
+        <div class="bars" id="sBars"></div>
+      </div>
+      <div class="grid-q" id="sGrid"></div>
+      <div class="actions"><button class="btn primary" id="btnCorr">Voir la correction détaillée</button><button class="btn" id="btnAgain">Repasser l'épreuve</button><button class="btn ghost" id="btnHome2">Accueil</button></div>
+    </div>
+  </section>
+
+  <section id="vCorr" hidden>
+    <div class="row" style="margin-bottom:16px"><h2 style="font-size:24px">Correction</h2><div class="spacer"></div><button class="btn small" id="btnBackRes">Résultats</button><button class="btn small" id="btnHome">Accueil</button></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="corr" id="corrGrid">
+      <div class="panel" id="corrMain"></div>
+      <aside class="panel course" id="course"></aside>
+    </div>
+  </section>
+</main>
+<div class="zoom" id="zoom" hidden><img alt="Image agrandie" id="zoomImg"></div>
+
+<script>
+
+const IMGS = {"j0": "data:image/jpeg;base64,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"};
+var img=function(k,alt){return `<img src="${IMGS[k]}" alt="${alt||""}" data-zoom>`};
+const EXAM = {
+"title": "Annale neuro · UE4.1 · juillet 2026 (rattrapage)",
+"dps": [
+{
+"id": "DP1",
+"titre": "Hémiparésie droite et aphasie brutales chez un homme de 72 ans",
+"items": "Items 91, 232, 340",
+"free": false,
+"intro": "<p>Monsieur L, 72 ans, est admis au service d’accueil des urgences pour l’apparition brutale d’un déficit neurologique.<\/p><p>Selon son épouse, les symptômes ont débuté il y a environ 1 heure, alors qu’il était assis dans sa chambre. Elle décrit une difficulté soudaine à parler et une faiblesse du membre supérieur droit. Le déficit est apparu brutalement et a été maximal d’emblée.<\/p><p>Dans ses antécédents, on retrouve une hypertension artérielle, un diabète de type 2 et un tabagisme actif. Il n’y a pas d’antécédent d’accident vasculaire cérébral connu. Aucun traumatisme récent n’est rapporté. Il n’y a pas eu de perte de connaissance ni de crise convulsive.<\/p><p>Il prend comme traitement : Ramipril 5 mg : 1 cp matin, Metformine 500 mg : 1 cp matin et soir<\/p><p>À l’examen clinique, le patient est conscient, apyrétique.<\/p><p>On note une hémiparésie droite à prédominance brachio-faciale, associée à une aphasie non fluente.<\/p><p>La pression artérielle est à 180/95 mmHg, la fréquence cardiaque à 88/min, irrégulière.<\/p><p>La glycémie capillaire est à 1,30 g/L.<\/p>",
+"qs": [
+{
+"type": "qrm",
+"q": "<p>Quel(s) élément(s) de l’interrogatoire et de l’examen clinique est (sont) en faveur d’un accident vasculaire cérébral (AVC) ?<\/p>",
+"opts": [
+"Le caractère brutal et maximal d’emblée du déficit",
+"La présence d’un déficit neurologique focal",
+"L’existence de facteurs de risque vasculaire",
+"L’absence de céphalée associée",
+"L’absence de trouble de la conscience"
+],
+"ok": [
+0,
+1,
+2
+],
+"expl": "<p>Déficit <b>focal, brutal, maximal d'emblée<\/b> : c'est vasculaire jusqu'à preuve du contraire. L'absence de céphalée ou de trouble de conscience n'aide pas.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> . Un déficit neurologique d’installation brutale et maximal d’emblée est caractéristique d’un accident vasculaire cérébral, qu’il soit ischémique ou hémorragique.<\/li><li><b>B.<\/b> La présence d’un déficit neurologique focal (hémiparésie, aphasie) sous-tend une systématisation artérielle.<\/li><li><b>C.<\/b> Les facteurs de risque vasculaire (HTA, diabète, tabagisme) sont un argument en faveur d’une cause vasculaire.<\/li><li><b>D.<\/b> L’absence de céphalée n’élimine pas un AVC, mais sa présence ou son absence ne permet pas, à elle seule, d’affirmer ou d’exclure le diagnostic d’AVC.<\/li><li><b>E.<\/b> L’absence de trouble de la conscience n’élimine pas un AVC, mais sa présence ou son absence ne permet pas, à elle seule, d’affirmer ou d’exclure le diagnostic d’AVC.<\/li><\/ul><\/details>",
+"retenir": "Brutal + focal = <b>AVC<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Devant ce tableau clinique, quel(s) diagnostic(s) doit (doivent) être évoqué(s) en priorité aux urgences ?<\/p>",
+"opts": [
+"Un accident vasculaire cérébral ischémique",
+"Un accident vasculaire cérébral hémorragique",
+"Une crise d’épilepsie avec déficit post-critique",
+"Une encéphalite aiguë",
+"Une tumeur cérébrale primitive"
+],
+"ok": [
+0,
+1,
+2
+],
+"expl": "<p>AVC ischémique, AVC hémorragique et déficit post-critique sont les trois à évoquer. L'hypoglycémie aussi, mais la glycémie est ici normale.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> L’AVC ischémique est le diagnostic le plus fréquent devant un déficit neurologique focal brutal et doit être évoqué en premier.<\/li><li><b>B.<\/b> Un AVC hémorragique peut donner un tableau clinique identique à la phase initiale.<\/li><li><b>C.<\/b> Une crise d’épilepsie focale suivie d’un déficit post-critique peut mimer un AVC et constitue un diagnostic différentiel.<\/li><li><b>D.<\/b> Une encéphalite aiguë s’accompagne habituellement de troubles de la conscience ou de fièvre, absents ici, et n’a classiquement pas un début brutal focal isolé.<\/li><li><b>E.<\/b> Une tumeur cérébrale primitive se manifeste le plus souvent par des symptômes d’installation progressive et n’est pas un diagnostic à évoquer en priorité devant un déficit brutal maximal d’emblée.<\/li><\/ul><\/details>",
+"retenir": "Toujours vérifier la <b>glycémie<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Concernant la distinction entre AVC ischémique et AVC hémorragique, quelle(s) affirmation(s) est (sont) exacte(s) ?<\/p>",
+"opts": [
+"La clinique permet à elle seule de différencier avec certitude un AVC ischémique d’un AVC hémorragique",
+"L’imagerie cérébrale est indispensable pour distinguer un AVC ischémique d’un AVC hémorragique",
+"Un scanner cérébral sans injection peut permettre d’identifier une hémorragie intracrânienne.",
+"Une IRM cérébrale peut permettre une distinction entre AVC ischémique et hémorragique.",
+"L’absence de céphalée permet d’éliminer un AVC hémorragique."
+],
+"ok": [
+1,
+2,
+3
+],
+"expl": "<p>La clinique ne sépare pas ischémie et hémorragie. Il faut une imagerie avant tout traitement : IRM de préférence, scanner sinon.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> Les manifestations cliniques d’un AVC ischémique et d’un AVC hémorragique peuvent être similaires, et la clinique seule ne permet pas de les distinguer avec certitude.<\/li><li><b>B.<\/b> Seule l’imagerie cérébrale permet de différencier de façon fiable un AVC ischémique d’un AVC hémorragique.<\/li><li><b>C.<\/b> Le scanner cérébral sans injection est l’examen de première intention pour détecter une hémorragie intracrânienne en phase aiguë.<\/li><li><b>D.<\/b> L’IRM cérébrale permet également de différencier AVC ischémique et hémorragique grâce à ses différentes séquences.<\/li><\/ul><\/details>",
+"retenir": "Pas de thrombolyse <b>sans imagerie<\/b>."
+},
+{
+"type": "qru",
+"q": "<p>Si le patient est droitier, et qu’il s’agit d’un AVC ischémique, quel territoire vasculaire suspecteriez-vous en priorité ?<\/p>",
+"opts": [
+"Le territoire de l’artère cérébrale moyenne gauche",
+"Le territoire de l’artère cérébrale antérieure gauche",
+"Le territoire de l’artère cérébrale moyenne droite",
+"Le territoire de l’artère cérébrale postérieure gauche",
+"Le territoire vertébro-basilaire"
+],
+"ok": [
+0
+],
+"expl": "<p>Aphasie et déficit brachio-facial droit chez un droitier : artère <b>cérébrale moyenne gauche<\/b> superficielle. L'antérieure donne un déficit crural.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> Chez un patient droitier, l’hémisphère gauche est dominant et contient la zone du langage ; l’association aphasie et hémiparésie droite est typique d’un infarctus du territoire de l’artère cérébrale moyenne gauche.<\/li><li><b>B.<\/b> L’atteinte de l’artère cérébrale antérieure donne préférentiellement un déficit à prédominance crural et un syndrome frontal.<\/li><li><b>C.<\/b> Un infarctus sylvien droit entraîne un déficit moteur gauche et des troubles visuospatiaux, sans aphasie chez le droitier.<\/li><li><b>D.<\/b> Les AVC du territoire de l’artère cérébrale postérieure donnent principalement des troubles visuels, sans déficit moteur brachio-facial ni aphasie.<\/li><li><b>E.<\/b> Les AVC du territoire vertébro-basilaire ne donnent pas de troubles du langage.<\/li><\/ul><\/details>",
+"retenir": "Sylvien = bras et face, <b>antérieure = jambe<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Quel(s) examen(s) paraclinique(s) doit (doivent) être réalisé(s) en première intention devant ce tableau ?<\/p>",
+"opts": [
+"Un scanner cérébral si absence d’IRM disponible",
+"Une IRM cérébrale idéalement",
+"Une artériographie cérébrale",
+"Une ponction lombaire",
+"Un électroencéphalogramme"
+],
+"ok": [
+0,
+1
+],
+"expl": "<p>IRM en urgence (diffusion, FLAIR, T2*, angio-IRM), ou scanner et angioscanner si elle n'est pas disponible.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> Le scanner cérébral est à réaliser en urgence devant un déficit neurologique brutal, en absence d’IRM disponible.<\/li><li><b>B.<\/b> L’IRM cérébrale est le meilleur examen d’imagerie à réaliser en cas déficit neurologique brutal.<\/li><li><b>C.<\/b> L’artériographie cérébrale n’est pas un examen de première intention ; elle est réalisée dans un second temps, notamment en vue d’une thrombectomie.<\/li><li><b>D.<\/b> La ponction lombaire n’a pas d’indication devant un déficit focal aigu sans suspicion d’infection méningée ou d’hémorragie sous-arachnoïdienne avec scanner normal.<\/li><li><b>E.<\/b> L’EEG n’est pas indiqué en première intention devant un tableau évocateur d’AVC.<\/li><\/ul><\/details>",
+"retenir": "IRM d'abord, <b>scanner à défaut<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Voici l’imagerie réalisée en urgence chez Monsieur L :<\/p><p>Concernant ces modalités d’imagerie, quelle(s) affirmation(s) est (sont) exacte(s) ?<\/p>",
+"opts": [
+"L’image A correspond à un scanner cérébral",
+"L’image B correspond à une séquence T1",
+"L’image C correspond à une séquence FLAIR",
+"L’image D correspond à une séquence de diffusion.",
+"La séquence de diffusion est la plus sensible pour détecter un AVC ischémique aigu"
+],
+"ok": [
+2,
+4
+],
+"img": [
+"j0"
+],
+"expl": "<p>A = diffusion, B = ADC, <b>C = FLAIR<\/b> (LCS noir), D = T2* (saignement en noir). La diffusion est positive dès les premières minutes.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> L’image A correspond à une séquence de diffusion.<\/li><li><b>B.<\/b> L’image B ne correspond pas à une séquence T1 ; il s’agit d’une séquence ADC, utilisée pour confirmer une restriction de diffusion.<\/li><li><b>C.<\/b> L’image C correspond à une séquence FLAIR : substance grise en blanc, substance blanche en gris (comme un T2), mais annulation du LCS qui apparait donc en noir.<\/li><li><b>D.<\/b> L’image D correspond à une séquence de T2* afin de visualiser des éventuels saignements qui apparaitraient en hyposignal.<\/li><li><b>E.<\/b> La séquence de diffusion est la plus sensible et la plus précoce pour détecter un AVC ischémique aigu.<\/li><\/ul><\/details>",
+"retenir": "FLAIR = <b>LCS noir<\/b>. Diffusion = la plus précoce."
+},
+{
+"type": "qrm",
+"q": "<p>À partir de cette IRM cérébrale, quelle(s) affirmation(s) est (sont) exacte(s) ?<\/p>",
+"opts": [
+"Il existe une lésion en hypersignal en diffusion (image A).",
+"Cette lésion est associée à un hyposignal sur la séquence ADC (coefficient de diffusion apparent) (image B).",
+"Il existe un franc hypersignal en séquence FLAIR, témoignant d’un AVC ancien (image C).",
+"L’aspect est en faveur d’un AVC ischémique très récent.",
+"Il s’agit d’un AVC hémorragique"
+],
+"ok": [
+0,
+1,
+3
+],
+"expl": "<p>Hypersignal en diffusion avec ADC bas et FLAIR encore presque normale : infarctus de <b>moins de 4 h 30<\/b> environ. C'est la règle utile dans l'AVC du réveil.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> L’image montre une zone en hypersignal en séquence de diffusion (image A).<\/li><li><b>B.<\/b> La présence d’un hyposignal correspondant sur la séquence ADC confirme la restriction de diffusion (image B).<\/li><li><b>C.<\/b> L’absence ou la discrétion des anomalies en FLAIR est compatible avec un AVC très récent, dans les premières heures (image C).<\/li><li><b>D.<\/b> L’association hypersignal diffusion / hyposignal ADC et l’absence d’hypersignal en séquence FLAIR est caractéristique d’un infarctus cérébral ischémique très récent.<\/li><li><b>E.<\/b> Un AVC hémorragique ne donne pas de restriction de diffusion de ce type et montrerait un hyposignal en T2* (image D).<\/li><\/ul><\/details>",
+"retenir": "Diffusion positive, FLAIR négative = <b>récent<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Concernant l’organisation de la prise en charge préhospitalière et hospitalière d’un accident vasculaire cérébral au sens large, quelle(s) affirmation(s) est (sont) exacte(s) ?<\/p>",
+"opts": [
+"Le pronostic vital et fonctionnel dépend de la rapidité et de la qualité de la prise en charge.",
+"Tout patient présentant des symptômes évocateurs d’AVC doit contacter le SAMU (15) sans délai.",
+"Le transport médicalisé est systématiquement indiqué chez les patients suspects d’AVC.",
+"L’admission doit se faire dans un centre capable de réaliser une imagerie cérébrale adaptée.",
+"L’hospitalisation en unité neurovasculaire permet la prise en charge thérapeutique et le bilan étiologique."
+],
+"ok": [
+0,
+1,
+3,
+4
+],
+"expl": "<p>Appel immédiat au <b>15<\/b>. Le transport n'est médicalisé qu'en cas de trouble de la vigilance ou de détresse. L'UNV (unité neurovasculaire) traite et cherche la cause.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> Le pronostic immédiat (vital) et le pronostic ultérieur (fonctionnel) dépendent directement de la rapidité et de la qualité de la prise en charge de l’AVC.<\/li><li><b>B.<\/b> Le contact du 15 sans délai est indispensable pour tout patient présentant des symptômes évocateurs d’un AVC afin d’activer la filière de soins.<\/li><li><b>C.<\/b> Le transport médicalisé doit être réservé aux patients présentant un trouble de la vigilance ou une défaillance cardio-respiratoire associée.<\/li><li><b>D.<\/b> L’admission doit se faire dans un centre de proximité disposant d’une imagerie cérébrale adaptée et d’un neurologue ou d’un système de télémédecine.<\/li><li><b>E.<\/b> L’hospitalisation en unité neurovasculaire permet d’optimiser la prise en charge thérapeutique et la réalisation du bilan étiologique.<\/li><\/ul><\/details>",
+"retenir": "Time is brain : <b>le 15<\/b>, puis l'UNV."
+},
+{
+"type": "qrm",
+"q": "<p>À propos de l’hospitalisation en unité neurovasculaire, quelle(s) affirmation(s) est (sont) exacte(s) ?<\/p>",
+"opts": [
+"Elle prend en charge les infarctus cérébraux et les hémorragies intraparenchymateuses.",
+"L’unité neurovasculaire est réservée aux AVC ischémiques.",
+"Son bénéfice est démontré uniquement chez les patients jeunes.",
+"Elle permet de réduire la morbi-mortalité post-AVC.",
+"Elle n’est indiquée qu’en cas d’AVC cliniquement sévère."
+],
+"ok": [
+0,
+3
+],
+"expl": "<p>L'UNV profite à tous : AVC ischémiques et hémorragiques, à tout âge, quelle que soit la gravité. AIT compris.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> L’hospitalisation en unité neurovasculaire est justifiée pour les infarctus cérébraux et les hémorragies intraparenchymateuses.<\/li><li><b>B.<\/b> L’unité neurovasculaire n’est pas réservée aux AVC ischémiques ; elle est également indiquée pour les hémorragies intraparenchymateuses.<\/li><li><b>C.<\/b> Le bénéfice de l’unité neurovasculaire est démontré quels que soient l’âge et le sexe des patients.<\/li><li><b>D.<\/b> L’hospitalisation en unité neurovasculaire réduit la morbi-mortalité post-AVC, avec 1 décès ou handicap évité pour 20 patients traités.<\/li><li><b>E.<\/b> L’hospitalisation en unité neurovasculaire est justifiée quelle que soit la sévérité clinique, de l’AIT à l’AVC grave.<\/li><\/ul><\/details>",
+"retenir": "UNV pour <b>tous les AVC<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>L’IRM cérébrale de Monsieur L. montre un accident vasculaire cérébral ischémique du territoire sylvien gauche, sans signe de transformation hémorragique.<\/p><p>Chez ce patient, concernant la prise en charge thérapeutique en phase aiguë, quelle(s) affirmation(s) est (sont) exacte(s) ?<\/p>",
+"opts": [
+"La prise en charge doit être réalisée en urgence.",
+"Une thrombolyse intraveineuse peut être envisagée chez ce patient.",
+"Il aurait été possible de se passer de l’imagerie cérébrale pour la prise en charge.",
+"Un traitement antiagrégant plaquettaire doit être débuté immédiatement après la thrombolyse intraveineuse.",
+"Une hospitalisation en unité neurovasculaire est indiquée."
+],
+"ok": [
+0,
+4
+],
+"expl": "<p>Urgence et UNV sont vraies. ⚠️ La thrombolyse est notée fausse, alors que le commentaire officiel dit qu'elle <b>peut être envisagée<\/b> : début il y a 1 heure, pas d'hémorragie, pression à 180/95 (sous le seuil de 185/110). Retiens qu'elle est indiquée ici. L'aspirine attend 24 h après la thrombolyse.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> Le pronostic fonctionnel de l’AVC dépend directement de la rapidité de la prise en charge, qui constitue une urgence médicale.<\/li><li><b>B.<\/b> Chez ce patient présentant un AVC ischémique aigu sans transformation hémorragique et dans la fenêtre thérapeutique, une thrombolyse intraveineuse peut être envisagée.<\/li><li><b>C.<\/b> Une imagerie cérébrale est indispensable pour confirmer le diagnostic et éliminer une hémorragie avant toute décision thérapeutique.<\/li><li><b>D.<\/b> Un traitement antiagrégant plaquettaire ne doit pas être instauré immédiatement après la thrombolyse intraveineuse.<\/li><li><b>E.<\/b> L’hospitalisation en unité neurovasculaire est recommandée afin d’optimiser la prise en charge et le pronostic.<\/li><\/ul><\/details>",
+"retenir": "Moins de <b>4 h 30<\/b>, pas de saignement = thrombolyse."
+},
+{
+"type": "qrm",
+"q": "<p>Concernant la thrombectomie mécanique par voie endovasculaire, quelle(s) affirmation(s) est (sont) exacte(s) ?<\/p>",
+"opts": [
+"Elle consiste à extraire un thrombus intra-artériel",
+"Elle utilise un stent non implantable dit « retriever » et/ou une thromboaspiration",
+"Elle est proposée à tous les patients ayant un AVC ischémique",
+"Elle peut être réalisée en complément d’une thrombolyse intraveineuse",
+"Elle peut être proposée seule en cas de contre-indication à la thrombolyse"
+],
+"ok": [
+0,
+1,
+3,
+4
+],
+"expl": "<p>Thrombectomie : occlusion <b>proximale<\/b> (carotide interne terminale, M1, tronc basilaire), avec ou sans thrombolyse. Jusqu'à 6 h, voire 24 h sur critères d'imagerie.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> La thrombectomie mécanique consiste à extraire un thrombus situé à l’intérieur d’une artère intracrânienne.<\/li><li><b>B.<\/b> Elle repose sur l’utilisation d’un stent non implantable (« retriever ») et/ou d’une technique de thromboaspiration.<\/li><li><b>C.<\/b> La thrombectomie mécanique est proposée uniquement aux patients présentant une occlusion proximale d’une artère intracrânienne.<\/li><li><b>D.<\/b> Chez les patients éligibles à la thrombolyse intraveineuse, la thrombectomie mécanique peut être réalisée en complément de celle-ci.<\/li><li><b>E.<\/b> En cas de contre-indication à la thrombolyse intraveineuse, la thrombectomie mécanique peut être proposée seule.<\/li><\/ul><\/details>",
+"retenir": "<b>Gros vaisseau<\/b> bouché = thrombectomie."
+},
+{
+"type": "qrm",
+"q": "<p>Chez Monsieur L, quel(s) examen(s) fait (font) partie du bilan étiologique initial de l’AVC ischémique ?<\/p>",
+"opts": [
+"Un électrocardiogramme",
+"Une échographie des troncs supra-aortiques",
+"Une échocardiographie trans-thoracique",
+"Un électroencéphalogramme",
+"Une imagerie vasculaire cérébrale"
+],
+"ok": [
+0,
+1,
+2,
+4
+],
+"expl": "<p>ECG, imagerie des vaisseaux du cou et du cerveau, échocardiographie. L'EEG ne fait pas partie du bilan étiologique.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> Un électrocardiogramme est indispensable afin de rechercher une fibrillation atriale ou un autre trouble du rythme pouvant être à l’origine d’un AVC cardio-embolique.<\/li><li><b>B.<\/b> L’échographie des troncs supra-aortiques permet de rechercher une sténose carotidienne responsable d’un AVC ischémique du territoire antérieur.<\/li><li><b>C.<\/b> L’échocardiographie trans-thoracique permet de rechercher une source cardio-embolique, notamment en cas d’AVC sylvien.<\/li><li><b>D.<\/b> L’électroencéphalogramme n’a pas d’indication dans le bilan étiologique d’un AVC ischémique.<\/li><li><b>E.<\/b> Une imagerie vasculaire cérébrale est nécessaire pour identifier une éventuelle occlusion artérielle ou une sténose athéromateuse (angioscanner ou angioIRM).<\/li><\/ul><\/details>",
+"retenir": "Cœur + <b>carotides<\/b> + vaisseaux du cerveau."
+},
+{
+"type": "qru",
+"q": "<p>Les examens complémentaires montrent :<\/p><p>• ECG : fibrillation atriale non connue, sans autre anomalie.<\/p><p>• Échographie des troncs supra-aortiques avec doppler transcrânien : absence de sténose extra ou intracrânienne significative.<\/p><p>• Échocardiographie transthoracique : oreillette gauche dilatée, sans thrombus intracardiaque visible.<\/p><p>• Angioscanner cérébral : absence de dissection, pas de sténose extra ou intracrânienne significative.<\/p><p>Quel est le mécanisme le plus probable de l’AVC chez ce patient ?<\/p>",
+"opts": [
+"Athérothrombotique",
+"Cardio-embolique",
+"Lacunaire",
+"Hémodynamique",
+"Vascularitique"
+],
+"ok": [
+1
+],
+"expl": "<p>Fibrillation atriale, oreillette gauche dilatée, pas de sténose, infarctus cortical : <b>cardio-embolique<\/b>. Un infarctus lacunaire ne donne pas d'aphasie.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> L’absence de sténose significative rend un mécanisme athérothrombotique moins probable.<\/li><li><b>B.<\/b> La découverte d’une fibrillation atriale, associée à l’absence de sténose carotidienne significative et à un infarctus sylvien, est en faveur d’un mécanisme cardio-embolique.<\/li><li><b>C.<\/b> Les AVC lacunaires sont des infarctus profonds de petite taille, ne donnant pas d’atteinte corticale, et donc pas d’aphasie.<\/li><li><b>D.<\/b> Il n’existe pas d’argument pour une hypoperfusion cérébrale sur une sténose importante responsable d’un mécanisme hémodynamique.<\/li><li><b>E.<\/b> Il n’y a pas d’argument pour une vascularite cérébrale devant l’absence de sténose intracrânienne.<\/li><\/ul><\/details>",
+"retenir": "FA + infarctus cortical = <b>embolie<\/b>."
+},
+{
+"type": "qrm",
+"q": "<p>Monsieur L. a bénéficié d’une thrombolyse intraveineuse, puis d’une thrombectomie mécanique dans le cadre de son infarctus cérébral ischémique avec occlusion proximale de l’artère sylvienne gauche.<\/p><p>Chez ce patient, concernant les traitements antithrombotiques à instaurer après la thrombolyse, quelle(s) affirmation(s) est (sont) exacte(s) ?<\/p>",
+"opts": [
+"Les traitements antithrombotiques peuvent être prescrits immédiatement après la thrombolyse.",
+"Les traitements antithrombotiques doivent être instaurés selon le résultat de l’imagerie cérébrale de contrôle réalisée à 24 heures.",
+"Le traitement antithrombotique permet de prévenir une récidive précoce d’infarctus cérébral.",
+"Il est possible de réaliser une antagonisation de la thrombolyse pour instaurer un traitement antithrombotique plus tôt.",
+"L’antiagrégation plaquettaire permet de prévenir une complication à type de thrombose veineuse profonde en cas d’alitement."
+],
+"ok": [
+1,
+2
+],
+"expl": "<p>Après thrombolyse, on attend <b>24 heures et une imagerie de contrôle<\/b> avant tout antithrombotique. La thrombose veineuse se prévient par une héparine à dose préventive, pas par l'aspirine.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> En cas de thrombolyse, les traitements antithrombotiques ne sont pas prescrits immédiatement, mais différés.<\/li><li><b>B.<\/b> Après une thrombolyse, les traitements antithrombotiques sont instaurés au décours de l’imagerie cérébrale de contrôle effectuée à un délai de 24 heures.<\/li><li><b>C.<\/b> Le traitement antithrombotique, qu’il soit antiagrégant ou anticoagulant selon l’indication, permet de prévenir une récidive précoce d’infarctus cérébral.<\/li><li><b>D.<\/b> Il n’existe pas possible et il serait dangereux d’antagoniser une thrombolyse.<\/li><li><b>E.<\/b> Une héparine à dose isocoagulante, sous forme d’HBPM en l’absence d’insuffisance rénale chronique, permet de prévenir le risque thromboembolique veineux en cas d’alitement.<\/li><\/ul><\/details>",
+"retenir": "Thrombolyse = imagerie à <b>24 h<\/b>, puis antithrombotique."
+},
+{
+"type": "qrm",
+"q": "<p>Chez ce patient hospitalisé pour un AVC ischémique sylvien gauche, quelle(s) complication(s) précoce(s) doit (doivent) être recherchée(s) et surveillée(s) ?<\/p>",
+"opts": [
+"Une transformation hémorragique de l’infarctus.",
+"Un œdème cérébral avec aggravation neurologique.",
+"La survenue de crises d’épilepsie.",
+"Une infection dans le cadre d’une complication de décubitus.",
+"Une hypotension intracrânienne."
+],
+"ok": [
+0,
+1,
+2,
+3
+],
+"expl": "<p>Transformation hémorragique, œdème (infarctus sylvien malin), épilepsie, infections. On ajoute la <b>fausse route<\/b> : test de déglutition avant toute prise orale.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> Une transformation hémorragique peut compliquer un AVC ischémique, en particulier après une thrombolyse, et doit être recherchée devant toute aggravation clinique.<\/li><li><b>B.<\/b> L’œdème cérébral peut entraîner une aggravation neurologique et un effet de masse, notamment dans les infarctus sylviens étendus.<\/li><li><b>C.<\/b> Les infarctus corticaux exposent à un risque de crises d’épilepsie précoces.<\/li><li><b>D.<\/b> Les infections, notamment pulmonaires et urinaires, sont des complications fréquentes liées au décubitus.<\/li><li><b>E.<\/b> L’AVC ischémique étendu expose à une hypertension intracrânienne, et non à une hypotension intracrânienne.<\/li><\/ul><\/details>",
+"retenir": "Aggravation = <b>refaire une imagerie<\/b>."
+}
+],
+"cours": "<h3>AVC ischémique<\/h3><ul><li><b>Thrombolyse<\/b> avant 4 h 30, pression sous 185/110. <b>Thrombectomie<\/b> si occlusion proximale.<\/li><li>Sans thrombolyse, on tolère jusqu'à <b>220/120<\/b>.<\/li><li>Fibrillation atriale : anticoagulation au long cours, débutée à distance selon la taille de l'infarctus.<\/li><\/ul>"
+},
+{
+"id": "KFP1",
+"titre": "Déficit transitoire chez un homme de 61 ans",
+"items": "Item 340",
+"free": false,
+"intro": "<p>Un homme de 61 ans consulte après un déficit neurologique transitoire survenu la veille.<\/p><p>Les symptômes ont complètement régressé au moment de l’examen.<\/p><p>L’interrogatoire est le seul élément disponible pour l’instant.<\/p>",
+"qs": [
+{
+"type": "qrm",
+"q": "<p>Quels éléments cliniques orientent vers un accident ischémique transitoire (AIT) probable selon la définition clinique ? (plusieurs réponses possibles)<\/p>",
+"opts": [
+"Installation progressive des symptômes sur 20 minutes",
+"Installation brutale des symptômes en moins de 2 minutes",
+"Cécité monoculaire transitoire",
+"Aphasie transitoire",
+"Vertige isolé",
+"Faiblesse motrice unilatérale de la face et du membre supérieur",
+"Dysarthrie isolée",
+"Hémianopsie latérale homonyme transitoire",
+"Perte de l’équilibre isolée",
+"Troubles sensitifs unilatéraux touchant la face et les membres"
+],
+"ok": [
+1,
+2,
+3,
+5,
+7,
+9
+],
+"expl": "<p>AIT (accident ischémique transitoire) probable : début <b>brutal<\/b>, avec cécité monoculaire, aphasie, déficit moteur ou sensitif unilatéral, ou hémianopsie. Vertige, dysarthrie ou instabilité <b>isolés<\/b> : seulement « possible ».<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Une installation progressive oriente vers d’autres diagnostics.<\/p><p>Le vertige isolé, la dysarthrie isolée et la perte de l’équilibre isolée relèvent d’un AIT possible, pas probable.<\/p><\/details>",
+"retenir": "Signe <b>isolé<\/b> de vertige ou de dysarthrie = possible, pas probable."
+},
+{
+"type": "qrm",
+"q": "<p>Concernant l’accident ischémique transitoire, quelles propositions sont exactes ? (plusieurs réponses possibles)<\/p>",
+"opts": [
+"Les AIT et les infarctus cérébraux partagent les mêmes causes",
+"Le bilan étiologique d’un AIT diffère de celui d’un infarctus cérébral",
+"La progression lente et « en marche migraineuse » oriente vers un AIT",
+"Une crise épileptique focale peut mimer un AIT",
+"Une hypoglycémie fait partie des diagnostics différentiels d’un AIT",
+"Une lipothymie est un diagnostic différentiel possible de l’AIT",
+"Un trouble neurologique fonctionnel ne peut pas ressembler à un AIT",
+"Une pathologie rétinienne peut mimer un AIT en cas de trouble visuel"
+],
+"ok": [
+0,
+3,
+4,
+5,
+7
+],
+"expl": "<p>Mêmes causes et <b>même bilan<\/b> qu'un infarctus. La marche progressive en 20 à 30 minutes évoque une aura migraineuse. Hypoglycémie et crise focale sont les pièges à écarter.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Les AIT et les infarctus cérébraux ont les mêmes étiologies.<\/p><p>Le bilan étiologique doit donc être strictement identique dans les deux situations.<\/p><p>Les principaux diagnostics différentiels de l’AIT sont l’aura migraineuse, la crise épileptique focale et l’hypoglycémie.<\/p><p>De nombreuses autres pathologies peuvent correspondre à un diagnostic différentiel, d’où l’importance de l’interrogatoire minutieux : lipothymie, vertige paroxystique bénin ou maladie de Menière (en cas de vertige), glaucome ou pathologie rétinienne (en cas de trouble visuel), trouble neurologique fonctionnel, etc<\/p><\/details>",
+"retenir": "Progressif = <b>migraine<\/b>, brutal = AIT."
+},
+{
+"type": "qrm",
+"q": "<p>Quels éléments justifient de considérer l’AIT comme une situation d’urgence ? (plusieurs réponses possibles)<\/p>",
+"opts": [
+"L’AIT est un syndrome de menace",
+"L’AIT laisse toujours des séquelles neurologiques",
+"Environ 30 % des infarctus cérébraux sont précédés d’un AIT",
+"Le risque d’infarctus cérébral est maximal dans les premiers jours suivant un AIT",
+"Le risque d’infarctus est nul si les symptômes ont régressé",
+"Environ 10 % des patients feront un infarctus cérébral dans le mois sans traitement",
+"Le diagnostic d’AIT a des conséquences socioprofessionnelles importantes",
+"L’AIT ne nécessite aucun traitement spécifique"
+],
+"ok": [
+0,
+2,
+3,
+5,
+6
+],
+"expl": "<p>L'AIT est un syndrome de <b>menace<\/b> : le risque d'infarctus est maximal dans les premiers jours. Bilan et traitement antithrombotique le jour même.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><p>Environ 30 % des infarctus cérébraux sont précédés d’un AIT.<\/p><p>Le risque d’AVC constitué est maximal dans les premiers jours suivant l’épisode.<\/p><p>Environ 10 % des patients présentent un infarctus dans le mois en l’absence de traitement. La régression des symptômes ne doit pas être banalisée.<\/p><\/details>",
+"retenir": "AIT = <b>urgence<\/b>, même si tout a disparu."
+}
+],
+"cours": "<ul><li>Conduite devant un AIT : imagerie du cerveau et des vaisseaux, ECG, et <b>aspirine<\/b> dès l'hémorragie écartée, sauf cause emboligène.<\/li><\/ul>"
+},
+{
+"id": "SQI1",
+"titre": "16 questions isolées de neurologie",
+"items": "Items 98 à 106, 109, 118, 168",
+"free": true,
+"intro": "<p>16 questions isolées, sans lien entre elles.<\/p>",
+"qs": [
+{
+"type": "qru",
+"q": "<p>Un homme de 62 ans consulte pour une diplopie binoculaire apparue progressivement. À l’inspection, l’œil droit est dévié en convergence au repos. L’examen oculomoteur retrouve une limitation de l’abduction de l’œil droit. Une posture compensatrice avec une rotation de la tête vers la droite est notée.<\/p><p>Quel diagnostic est le plus probable ?<\/p>",
+"opts": [
+"Paralysie du nerf oculomoteur (III)",
+"Paralysie du nerf trochléaire (IV)",
+"Paralysie du nerf abducens (VI)",
+"Ophtalmoplégie internucléaire",
+"Astigmatisme unilatéral"
+],
+"ok": [
+2
+],
+"expl": "<p>Œil en dedans et abduction limitée : c'est le <b>VI<\/b>, nerf du droit latéral. La diplopie est horizontale, pire de loin et vers le côté atteint. Un VI n'a pas de valeur localisatrice : il peut révéler une <b>hypertension intracrânienne<\/b>.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> La paralysie du III associe classiquement un ptosis, une mydriase aréactive et une paralysie des mouvements d’élévation et d’abaissement de l’œil atteint, avec une divergence spontanée.<\/li><li><b>B.<\/b> La paralysie du IV se manifeste par une diplopie verticale, majorée dans le regard vers le bas.<\/li><li><b>C.<\/b> La paralysie du nerf abducens entraîne une diplopie binoculaire horizontale, une limitation de l’abduction de l’œil atteint et une possible déviation en convergence, avec parfois une rotation compensatrice de la tête du côté de la paralysie.<\/li><li><b>D.<\/b> L’ophtalmoplégie internucléaire associe une limitation de l’adduction en regard latéral avec un nystagmus de l’œil abducteur, l’adduction étant conservée en convergence.<\/li><li><b>E.<\/b> Un astigmatisme unilatéral peut entraîner une diplopie monoculaire, persistante à l’occlusion de l’œil controlatéral, sans déficit oculomoteur associé (distracteur).<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 102<\/span> · Abduction impossible = <b>VI<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Une femme de 30 ans consulte pour des céphalées récurrentes évoluant depuis plusieurs années. Les crises durent en moyenne 24 heures en l’absence de traitement. Les douleurs sont d’intensité modérée à sévère et l’obligent à interrompre ses activités quotidiennes. Lors des crises, elle présente une photophobie associée à des nausées. L’examen neurologique est normal entre les crises.<\/p><p>Quelle(s) caractéristique(s) de la céphalée est (sont) compatible(s) avec le diagnostic de migraine sans aura selon l’ICHD-3 ?<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"Une durée des crises comprise entre 4 et 72 heures",
+"Douleurs aggravées par l’activité physique de routine",
+"Céphalées exclusivement bilatérales",
+"Douleurs d’intensité légère sans retentissement fonctionnel",
+"Présence obligatoire de vomissements"
+],
+"ok": [
+0,
+1
+],
+"expl": "<p>Migraine sans aura : au moins 5 crises de <b>4 à 72 h<\/b>, 2 critères de douleur sur 4 (unilatérale, pulsatile, modérée à sévère, aggravée par l'effort), et nausées ou photo-phonophobie.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> La durée d’une crise de migraine sans aura est comprise entre 4 et 72 heures selon l’ICHD-3.<\/li><li><b>B.<\/b> L’aggravation par ou l’évitement des activités physiques de routine fait partie des caractéristiques possibles de la céphalée migraineuse.<\/li><li><b>C.<\/b> La migraine peut être unilatérale ou bilatérale ; la bilatéralité exclusive n’est pas un critère.<\/li><li><b>D.<\/b> L’intensité est classiquement modérée à sévère et entraîne un retentissement fonctionnel.<\/li><li><b>E.<\/b> Les vomissements ne sont pas obligatoires ; les nausées ou la photo-phonophobie suffisent.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 99<\/span> · 5 crises, <b>4 à 72 h<\/b>, effort qui aggrave."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Une femme de 38 ans consulte pour des céphalées survenant par épisodes depuis plusieurs années. Les crises durent en moyenne plusieurs heures. Les douleurs sont bilatérales, décrites comme une sensation de serrement, d’intensité faible à modérée. Elle ne présente ni nausées ni vomissements. Lors des crises, elle se plaint parfois d’une gêne à la lumière, sans autre signe associé. L’examen neurologique est normal.<\/p><p>Quelle(s) caractéristique(s) est (sont) compatible(s) avec le diagnostic de céphalée de tension épisodique selon l’ICHD-3 ?<\/p><p><b>3 réponses attendues.<\/b><\/p>",
+"opts": [
+"Durée des crises comprise entre 30 minutes et 7 jours",
+"Une absence de nausées et de vomissements",
+"L’existence de cinq épisodes antérieurs similaires suffit pour poser le diagnostic",
+"Intensité faible à modérée",
+"Céphalées strictement unilatérales"
+],
+"ok": [
+0,
+1,
+3
+],
+"expl": "<p>Céphalée de tension : l'inverse de la migraine. Bilatérale, en étau, non pulsatile, légère à modérée, <b>non aggravée par l'effort<\/b>, sans nausées. Il faut 10 épisodes.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> La durée des crises de céphalée de tension épisodique est comprise entre 30 minutes et 7 jours selon les critères ICHD-3.<\/li><li><b>B.<\/b> Les nausées et vomissements sont absents dans la céphalée de tension épisodique.<\/li><li><b>C.<\/b> Le diagnostic de céphalée de tension épisodique nécessite l’existence d’au moins 10 épisodes antérieurs similaires.<\/li><li><b>D.<\/b> L’intensité est faible à modérée dans la céphalée de tension épisodique.<\/li><li><b>E.<\/b> La céphalée de tension est habituellement bilatérale.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 99<\/span> · Tension = <b>10 épisodes<\/b>, 30 min à 7 jours."
+},
+{
+"type": "qru",
+"q": "<p>Un homme de 42 ans consulte pour des crises douloureuses de la face évoluant depuis plusieurs semaines. Les douleurs sont unilatérales, localisées en région orbitaire, durant environ une heure. Lors des crises, il présente un larmoiement homolatéral et une congestion nasale. Son entourage décrit une agitation marquée pendant les accès.<\/p><p>Quelle autre caractéristique est requise pour confirmer le diagnostic d’algie vasculaire de la face selon l’ICHD-3 ?<\/p>",
+"opts": [
+"Une durée des crises comprise entre 15 et 180 minutes",
+"Une photophobie associée à une phonophobie",
+"Une fréquence maximale d’une crise par semaine",
+"Une localisation bilatérale des douleurs",
+"Une douleur d’intensité modérée"
+],
+"ok": [
+0
+],
+"expl": "<p>Algie vasculaire de la face : douleur orbitaire atroce, <b>strictement unilatérale<\/b>, de 15 à 180 minutes, avec signes autonomiques du même côté et agitation. Crise : sumatriptan sous-cutané et oxygène à haut débit.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> La durée des crises d’algie vasculaire de la face est comprise entre 15 et 180 minutes en l’absence de traitement.<\/li><li><b>B.<\/b> La photophobie et la phonophobie ne font pas partie des critères diagnostiques de l’algie vasculaire de la face.<\/li><li><b>C.<\/b> La fréquence des crises peut aller jusqu’à 8 par jour en période active.<\/li><li><b>D.<\/b> Les douleurs de l’algie vasculaire de la face sont strictement unilatérales.<\/li><li><b>E.<\/b> La douleur est sévère à très sévère dans l’algie vasculaire de la face.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 99<\/span> · AVF = <b>15 à 180 min<\/b>, œil qui pleure, patient agité."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Un patient consulte pour une asymétrie faciale d’apparition récente. L’examen retrouve une chute de la commissure labiale droite avec effacement du pli nasogénien.<\/p><p>Quel(s) signe(s) clinique(s) oriente (orientent) en faveur d’une paralysie faciale périphérique plutôt que centrale ?<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"Une atteinte prédominante de la partie inférieure du visage",
+"Une absence de dissociation automatico-volontaire",
+"Une fermeture incomplète de l’œil homolatéral",
+"Une attraction de la bouche du côté sain lors du sourire",
+"Une hémiparésie associée homolatérale"
+],
+"ok": [
+1,
+2
+],
+"expl": "<p>Périphérique : tout l'hémivisage est touché, l'œil ne ferme pas (<b>signe de Charles Bell<\/b>), sans dissociation automatico-volontaire. Centrale : bas du visage surtout, avec dissociation.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> La prédominance sur la partie inférieure du visage est caractéristique d’une paralysie faciale centrale.<\/li><li><b>B.<\/b> La dissociation automatico-volontaire est typique d’une paralysie faciale centrale.<\/li><li><b>C.<\/b> L’atteinte équivalente des parties supérieure et inférieure du visage avec fermeture incomplète de l’œil est en faveur d’une paralysie faciale périphérique.<\/li><li><b>D.<\/b> L’attraction de la bouche du côté sain est observée dans les paralysies faciales centrales.<\/li><li><b>E.<\/b> L’association à une hémiparésie oriente vers une paralysie faciale centrale.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 101<\/span> · Œil qui ne ferme pas = <b>périphérique<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Une patiente suivie pour une sclérose en plaques consulte pour l’apparition de nouveaux symptômes neurologiques, d’installation progressive, avec une récupération partielle. Elle ne présente pas de fièvre ni de syndrome infectieux associé.<\/p><p>Laquelle (lesquelles) des propositions suivantes correspond (correspondent) à la définition de poussée de sclérose en plaques ?<\/p><p><b>3 réponses attendues.<\/b><\/p>",
+"opts": [
+"Une aggravation de symptômes durant au moins 24 heures",
+"Une fatigue isolée sans autre symptôme neurologique",
+"L’apparition ou l’aggravation de symptômes neurologiques de manière subaiguë",
+"Des symptômes survenant dans un contexte fébrile",
+"Deux épisodes neurologiques séparés d’au moins un mois"
+],
+"ok": [
+0,
+2,
+4
+],
+"expl": "<p>Poussée de SEP (sclérose en plaques) : signes neurologiques de <b>plus de 24 h<\/b>, hors fièvre, à plus de 30 jours de la précédente. Avec de la fièvre, on pense au phénomène d'Uhthoff.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> Une poussée doit durer au minimum 24 heures.<\/li><li><b>B.<\/b> Une fatigue isolée n’est pas considérée comme une poussée.<\/li><li><b>C.<\/b> Une poussée correspond à l’apparition, la réapparition ou l’aggravation de symptômes neurologiques s’installant de manière subaiguë.<\/li><li><b>D.<\/b> Des symptômes survenant dans un contexte de fièvre ne définissent pas une poussée.<\/li><li><b>E.<\/b> Deux poussées doivent être séparées d’au moins un mois.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 104<\/span> · <b>24 heures<\/b>, 30 jours d'écart, sans fièvre."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Un homme de 27 ans est hospitalisé après une première crise épileptique généralisée tonicoclonique. Le bilan initial ne met pas en évidence de facteur de gravité immédiat.<\/p><p>Quelle(s) affirmation(s) concernant l’indication d’un traitement antiépileptique de fond est (sont) correcte(s) ?<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"Un traitement antiépileptique doit être instauré systématiquement après toute première crise",
+"Un traitement antiépileptique temporaire par benzodiazépines est toujours recommandé en prévention des récidives",
+"L’absence de critères de risque élevé de récidive contre-indique tout traitement antiépileptique de fond",
+"Tout patient ayant présenté une crise isolée est à haut risque de récidive",
+"L’introduction du traitement doit se faire avec information préalable du patient"
+],
+"ok": [
+2,
+4
+],
+"expl": "<p>On traite dès la première crise seulement si le risque de récidive est élevé : lésion à l'imagerie ou anomalies épileptiques à l'EEG. L'information du patient est obligatoire.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> Un traitement antiépileptique ne doit pas être débuté de manière systématique devant une première crise.<\/li><li><b>B.<\/b> . En l’absence de critères de risque élevé de récidive, il n’existe aucune indication de traitement antiépileptique, même temporaire.<\/li><li><b>C.<\/b> Seuls les patients présentant un risque élevé de récidive à long terme doivent être traités ; en l’absence de tels critères, il n’y a pas d’indication de traitement antiépileptique.<\/li><li><b>D.<\/b> Une crise isolée n’implique pas par définition un haut risque de récidive.<\/li><li><b>E.<\/b> L’introduction d’un traitement doit se faire après une information claire et avec l’accord du patient.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 105<\/span> · Première crise sans facteur de risque = <b>pas de traitement<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Un homme de 28 ans présente une épilepsie nouvellement diagnostiquée. Il n’a pas présenté de nouvelle crise depuis le début de sa prise en charge et souhaite reprendre la conduite automobile.<\/p><p>Quelle(s) affirmation(s) est (sont) correcte(s) concernant la réglementation du permis de conduire ?<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"La reprise de la conduite peut être autorisée par tout neurologue",
+"Un délai d’un an sans crise est requis avant une première aptitude au permis B",
+"La décision d’aptitude repose notamment sur un certificat médical rédigé par le neurologue",
+"La déclaration auprès de la préfecture est effectuée par le médecin",
+"Le permis poids lourd peut être autorisé après 1 an sans crise sous traitement"
+],
+"ok": [
+1,
+2
+],
+"expl": "<p>Permis B : <b>un an sans crise<\/b>, avis d'un médecin agréé, démarche faite <b>par le patient<\/b>. Le médecin informe, il ne déclare pas (secret médical). Poids lourds : 10 ans sans crise et sans traitement.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> La décision d’aptitude à la conduite est prise par un médecin agréé auprès de la préfecture.<\/li><li><b>B.<\/b> En cas d’épilepsie nouvellement diagnostiquée, un délai d’un an sans crise est requis avant une première aptitude au permis B.<\/li><li><b>C.<\/b> La décision d’aptitude est prise par un médecin agréé, en s’appuyant sur le certificat médical fourni par le neurologue.<\/li><li><b>D.<\/b> La démarche administrative doit être effectuée par le patient lui-même ; le médecin a un devoir d’information.<\/li><li><b>E.<\/b> La conduite de véhicules poids lourds ou de transport en commun n’est autorisée qu’après 10 ans de guérison sans récidive et sans traitement.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 105<\/span> · Le médecin <b>informe<\/b>, le patient <b>déclare<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Un homme de 67 ans consulte pour un tremblement de la main droite évoluant depuis plusieurs mois.<\/p><p>Quelle(s) caractéristique(s) est (sont) compatible(s) avec un tremblement parkinsonien ?<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"Un tremblement de fréquence 4 à 6 Hz",
+"Un tremblement apparaissant uniquement lors du maintien postural",
+"Un tremblement prédominant en proximal",
+"Un tremblement bilatéral et symétrique d’emblée",
+"Un tremblement aggravé par le calcul mental"
+],
+"ok": [
+0,
+4
+],
+"expl": "<p>Tremblement de <b>repos<\/b>, 4 à 6 Hz, distal, asymétrique, augmenté par le calcul mental et disparaissant au mouvement.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> Le tremblement parkinsonien est relativement lent, mais moins que le tremblement d’action cérébelleux (3-4Hz).<\/li><li><b>B.<\/b> Le tremblement parkinsonien n’est pas un tremblement postural pur.<\/li><li><b>C.<\/b> Il est classiquement distal, touchant la main ou le pied.<\/li><li><b>D.<\/b> Il est unilatéral ou asymétrique au début.<\/li><li><b>E.<\/b> Le tremblement parkinsonien est aggravé par les émotions et le calcul mental.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 106<\/span> · Parkinson = <b>repos, lent, asymétrique<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Un homme de 60 ans consulte pour une raideur progressive du membre supérieur droit évoluant depuis plusieurs mois, associé à un ralentissement psychomoteur et une apathie. Il n’existe pas de tremblement de repos à l’examen.<\/p><p>Quelle(s) affirmation(s) est (sont) compatible(s) avec un début de maladie de Parkinson ?<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"Un syndrome parkinsonien peut exister en l’absence de tremblement de repos",
+"Un tableau rhumatologique isolé exclut une origine neurologique",
+"Une diminution de l’odorat peut constituer un signe inaugural",
+"Un ralentissement et une apathie éliminent un syndrome dépressif",
+"Les signes non moteurs apparaissent uniquement après les troubles moteurs"
+],
+"ok": [
+0,
+2
+],
+"expl": "<p>Le seul signe obligatoire est l'<b>akinésie<\/b> : le tremblement manque dans environ 30 % des cas. Anosmie, constipation et troubles du sommeil paradoxal peuvent précéder de plusieurs années.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> Un syndrome parkinsonien peut exister en l’absence de tremblement de repos.<\/li><li><b>B.<\/b> Un tableau d’allure rhumatologique n’exclut pas une origine neurologique.<\/li><li><b>C.<\/b> Un déficit de l’odorat peut être un signe de début de la maladie de Parkinson, par atteinte du noyau du nerf olfactif.<\/li><li><b>D.<\/b> Le ralentissement et l’apathie font partie des présentations trompeuses possibles et peuvent évoquer à tort une dépression.<\/li><li><b>E.<\/b> Certains signes non moteurs (anosmie, troubles du comportement en sommeil paradoxal, constipation) peuvent précéder les troubles moteurs de plusieurs années.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 106<\/span> · Pas de tremblement n'élimine <b>pas<\/b> un Parkinson."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Une patiente suivie pour une myasthénie auto-immune est hospitalisée pour une aggravation aiguë et sévère de sa symptomatologie.<\/p><p>Quelle(s) affirmation(s) concernant le traitement des poussées sévères de myasthénie est (sont) correcte(s) ?<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"Les échanges plasmatiques sont contre-indiqués en phase aiguë",
+"Les immunoglobulines intraveineuses et les échanges plasmatiques ont une efficacité comparable",
+"Les immunoglobulines intraveineuses permettent à elles seules un contrôle durable de la maladie",
+"Le choix du traitement est indépendant du contexte clinique et des antécédents",
+"Les traitements de la poussée doivent être associés à un traitement de fond"
+],
+"ok": [
+1,
+4
+],
+"expl": "<p>Crise myasthénique : réanimation, puis <b>immunoglobulines IV ou échanges plasmatiques<\/b>, d'efficacité comparable mais transitoire, à associer à un traitement de fond.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> Les échanges plasmatiques font partie des traitements efficaces des poussées sévères de myasthénie.<\/li><li><b>B.<\/b> Les immunoglobulines intraveineuses et les échanges plasmatiques ont une efficacité comparable dans les poussées sévères.<\/li><li><b>C.<\/b> Les Ig IV ont un effet transitoire et ne permettent pas à elles seules un contrôle durable de la maladie.<\/li><li><b>D.<\/b> Le choix entre Ig IV et échanges plasmatiques dépend des contre-indications, des possibilités de l’hôpital et de la réponse antérieure du patient.<\/li><li><b>E.<\/b> Les traitements des poussées doivent toujours être associés à un traitement de fond, en raison de leur effet transitoire.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 98<\/span> · Ig IV = échanges plasmatiques, <b>+ traitement de fond<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Un homme de 78 ans consulte pour une aggravation progressive de la marche évoluant depuis plusieurs mois. L’examen retrouve une marche lente à petits pas avec élargissement du polygone de sustentation, des troubles urinaires récents et un ralentissement cognitif.<\/p><p>Quelle(s) anomalie(s) attend-on à l’imagerie cérébrale en faveur d’une hydrocéphalie chronique de l’adulte ?<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"Une dilatation ventriculaire sans atrophie corticale diffuse marquée",
+"Une dilatation des quatre ventricules",
+"Une dilatation des quatre ventricules",
+"Une atrophie prédominante des noyaux gris centraux",
+"Une absence d’anomalie ventriculaire à l’IRM cérébrale"
+],
+"ok": [
+0,
+1
+],
+"expl": "<p>Triade de Hakim et Adams : <b>marche, urines, cognition<\/b>. IRM : dilatation des quatre ventricules sans atrophie corticale proportionnée. ⚠️ Deux propositions identiques (« dilatation des quatre ventricules ») sont notées l'une vraie, l'autre fausse : erreur de saisie du sujet.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> L’hydrocéphalie chronique de l’adulte s’accompagne de peu d’atrophie corticale.<\/li><li><b>B.<\/b> Le diagnostic repose sur l’IRM cérébrale montrant une dilatation tétraventriculaire.<\/li><li><b>C.<\/b> Il s’agit d’une hydrocéphalie communicante, sans mécanisme obstructif aigu.<\/li><li><b>D.<\/b> Il n’existe pas d’atrophie spécifique des noyaux gris centraux dans cette pathologie.<\/li><li><b>E.<\/b> L’IRM met en évidence des anomalies ventriculaires nécessaires au diagnostic.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 109<\/span> · Marche + urines + mémoire = <b>hydrocéphalie chronique<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Un patient présente un tableau neurologique évocateur de neuroborréliose. Une ponction lombaire est réalisée dans le cadre du bilan diagnostique.<\/p><p>Quel(s) résultat(s) du liquide céphalo-rachidien est (sont) compatible(s) avec une atteinte neurologique de la maladie de Lyme ?<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"Une hyperprotéinorachie",
+"Une pléiocytose à prédominance lymphocytaire",
+"Une hypoglycorachie marquée associée à une hyperprotéinorachie",
+"Une absence de cellules avec protéinorachie normale",
+"Une hyperglycorachie isolée"
+],
+"ok": [
+0,
+1
+],
+"expl": "<p>Neuroborréliose : méningo-radiculite avec LCS (liquide cérébrospinal) <b>clair, lymphocytaire, hyperprotéinorachique<\/b>, glycorachie normale. Le diagnostic s'appuie sur la synthèse intrathécale d'anticorps.<\/p><details class=\"offi\"><summary><b>Correction officielle<\/b><\/summary><ul><li><b>A.<\/b> La neuroborréliose se caractérise par un LCS clair avec une hyperprotéinorachie.<\/li><li><b>B.<\/b> La neuroborréliose se caractérise par un LCS clair avec pléiocytose lymphocytaire.<\/li><li><b>C.<\/b> La glycorachie est habituellement normale dans la maladie de Lyme.<\/li><li><b>D.<\/b> Une pléiocytose est attendue dans les formes neurologiques.<\/li><li><b>E.<\/b> La glycorachie n’est pas augmentée dans la neuroborréliose.<\/li><\/ul><\/details>",
+"retenir": "<span class=\"note\">Item 173<\/span> · Lyme neuro = <b>lymphocytes + protéines<\/b>, sucre normal."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Concernant les facteurs de risque d’escarres, quelles propositions sont vraies :<\/p><p><b>5 réponses attendues.<\/b><\/p>",
+"opts": [
+"la dénutrition est un facteur de risque",
+"l’obésité est un facteur de risque",
+"la macération de la peau est un facteur de risque",
+"l’incontinence urinaire est un facteur de risque",
+"une comorbidité telle que le diabète est un facteur de risque"
+],
+"ok": [
+0,
+1,
+2,
+3,
+4
+],
+"expl": "<p>Tout est vrai : pression, cisaillement, macération, dénutrition, immobilité, incontinence, diabète, et l'obésité autant que la maigreur.<\/p>",
+"retenir": "<span class=\"note\">Item 118<\/span> · Escarre = <b>pression + peau fragile<\/b>."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Le steppage :<\/p><p><b>2 réponses attendues.<\/b><\/p>",
+"opts": [
+"est lié à une atteinte neurologique centrale",
+"est lié à un défaut de flexion dorsale de la cheville",
+"est lié à une hypertonie des muscles fléchisseurs plantaires de la cheville",
+"est particulièrement visible lors de la phase d’appui",
+"s’accompagne généralement d’une majoration de la flexion de hanche et de genou"
+],
+"ok": [
+1,
+4
+],
+"expl": "<p>Le steppage vient d'un <b>déficit des releveurs<\/b> du pied (nerf fibulaire commun ou racine L5). Le pied tombe en phase <b>oscillante<\/b>, le patient lève le genou pour compenser.<\/p>",
+"retenir": "<span class=\"note\">Item 92<\/span> · Steppage = <b>L5 ou fibulaire<\/b>, atteinte périphérique."
+},
+{
+"type": "qrm",
+"label": "QRP",
+"q": "<p>Dans le cadre des complications de décubitus, les atteintes cutanées :<\/p><p><b>5 réponses attendues.<\/b><\/p>",
+"opts": [
+"peuvent survenir à partir de 3 à 4 heures d’appui",
+"sont plus fréquemment localisées au niveau du sacrum chez les patients alités",
+"sont plus fréquemment localisées au niveau du talon chez les patients alités",
+"contribuent une perte d’autonomie",
+"sont source de douleurs"
+],
+"ok": [
+0,
+1,
+2,
+3,
+4
+],
+"expl": "<p>Tout est vrai : l'escarre peut se constituer en <b>quelques heures<\/b>, surtout au sacrum et aux talons chez l'alité. On change de position toutes les 2 à 3 heures.<\/p>",
+"retenir": "<span class=\"note\">Item 118<\/span> · Sacrum et <b>talons<\/b>, en quelques heures."
+}
+],
+"cours": "<h3>Trois céphalées primaires<\/h3><ul><li><b>Migraine<\/b> : 4 à 72 h, le patient se couche.<\/li><li><b>Tension<\/b> : 30 min à 7 jours, il continue.<\/li><li><b>AVF<\/b> : 15 à 180 min, il s'agite.<\/li><\/ul>"
+},
+{
+"id": "TCS1",
+"titre": "Céphalées chez une femme de 34 ans",
+"items": "Item 100",
+"free": true,
+"intro": "<p>4 questions isolées, sans lien entre elles.<\/p>",
+"qs": [
+{
+"type": "tcs",
+"label": "TCS",
+"q": "<p>Une femme de 34 ans consulte pour des céphalées.<\/p><div class=\"tcs\"><p><b>Hypothèse :<\/b> une thrombose veineuse cérébrale<\/p><p><b>Nouvelle information :<\/b> La patiente est sous contraception orale oestroprogestative<\/p><\/div><p>Cette hypothèse devient :<\/p>",
+"w": [
+0,
+0,
+0,
+1,
+1
+],
+"opts": [
+"-2",
+"-1",
+"0",
+"+1",
+"+2"
+],
+"ok": [
+3,
+4
+],
+"expl": "<p>Les œstroprogestatifs favorisent la <b>thrombose veineuse cérébrale<\/b> : l'hypothèse se renforce. L'examen clé est l'angio-IRM ou l'angioscanner au temps veineux.<\/p>",
+"retenir": "Céphalée + pilule = penser <b>thrombose veineuse<\/b>."
+},
+{
+"type": "tcs",
+"label": "TCS",
+"q": "<p>Une femme de 34 ans consulte pour des céphalées.<\/p><div class=\"tcs\"><p><b>Hypothèse :<\/b> une hémorragie méningée<\/p><p><b>Nouvelle information :<\/b> Le scanner cérébral sans injection est normal<\/p><\/div><p>Cette hypothèse devient :<\/p>",
+"w": [
+1,
+1,
+0,
+0,
+0
+],
+"opts": [
+"-2",
+"-1",
+"0",
+"+1",
+"+2"
+],
+"ok": [
+0,
+1
+],
+"expl": "<p>Un scanner normal rend l'hémorragie méningée moins probable, surtout dans les 6 premières heures. Au-delà, sa sensibilité baisse et la <b>ponction lombaire<\/b> reste nécessaire.<\/p>",
+"retenir": "Scanner normal = moins probable, <b>pas éliminé<\/b>."
+},
+{
+"type": "tcs",
+"label": "TCS",
+"q": "<p>Une femme de 34 ans consulte pour des céphalées.<\/p><div class=\"tcs\"><p><b>Hypothèse :<\/b> un syndrome de vasoconstriction cérébrale réversible (SVCR)<\/p><p><b>Nouvelle information :<\/b> Elle vient d’accoucher<\/p><\/div><p>Cette hypothèse devient :<\/p>",
+"w": [
+0,
+0,
+0,
+1,
+1
+],
+"opts": [
+"-2",
+"-1",
+"0",
+"+1",
+"+2"
+],
+"ok": [
+3,
+4
+],
+"expl": "<p>Le SVCR se déclenche volontiers en <b>post-partum<\/b> ou avec des vasoconstricteurs (cannabis, décongestionnants, triptans). Il donne des céphalées en coup de tonnerre qui se répètent.<\/p>",
+"retenir": "Coups de tonnerre répétés + <b>post-partum<\/b> = SVCR."
+},
+{
+"type": "tcs",
+"label": "TCS",
+"q": "<p>Une femme de 34 ans consulte pour des céphalées.<\/p><div class=\"tcs\"><p><b>Hypothèse :<\/b> une dissection artérielle<\/p><p><b>Nouvelle information :<\/b> Elle a une douleur cervicale<\/p><\/div><p>Cette hypothèse devient :<\/p>",
+"w": [
+0,
+0,
+0,
+1,
+1
+],
+"opts": [
+"-2",
+"-1",
+"0",
+"+1",
+"+2"
+],
+"ok": [
+3,
+4
+],
+"expl": "<p>Une cervicalgie avec céphalée récente oriente vers une <b>dissection<\/b>. On cherche un signe de Claude Bernard-Horner et un traumatisme, même minime.<\/p>",
+"retenir": "Cou douloureux + <b>Horner<\/b> = dissection carotide."
+}
+],
+"cours": "<ul><li>Céphalée brutale : hémorragie méningée d'abord, puis thrombose veineuse, dissection, SVCR.<\/li><\/ul>"
+}
+]
+};
+
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const L="ABCDEFGHIJKLMNOPQRST";
+const KEY="annale-neuro-juil26-v1";
+const TOTAL=60*60;
+const SOURCES="corrigé officiel de l'épreuve (DFA1 UE4.1, rattrapage de juillet 2026) ; explications et points à retenir rédigés à partir de LiSA et du Collège de neurologie";
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const Q=[];EXAM.dps.forEach((dp,d)=>dp.qs.forEach((q,i)=>Q.push({d,i,q,dp})));
+let S=null,tick=null,paused=false;
+function fresh(mode){return{pos:0,ans:{},left:TOTAL,el:0,done:false,override:{},mode:mode||"exam"}}
+const TRAIN=()=>S&&S.mode==="train";
+function img(k,alt){return IMGS[k]?`<img src="${IMGS[k]}" alt="${alt||''}" data-zoom>`:""}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function fmt(t){t=Math.max(0,t|0);return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+function show(id){["vStart","vExam","vRes","vCorr"].forEach(v=>$("#"+v).hidden=v!==id);window.scrollTo(0,0);if(id!=="vExam"){$("#timer").hidden=true;$("#btnPause").hidden=true;$("#modePill").hidden=true}}
+function antibio(){const r=[["Amoxicilline","S"],["Imipénème","S"],["Gentamicine","S"],["Vancomycine","S"],["Cotrimoxazole","R"],["Teicoplanine","S"],["Linézolide","S"],["Lévofloxacine","R"],["Nitrofurantoïne","R"]];
+ return `<div class="tblwrap"><table class="abg"><tr><td colspan="2"><b>ECBU</b> · urines 2e jet</td></tr><tr><td>Hématies</td><td>50/mm³</td></tr><tr><td>Cellules épithéliales</td><td>absence</td></tr><tr><td>Leucocytes</td><td>150/mm³</td></tr><tr><td>CGP en courtes chaînettes</td><td>quelques</td></tr><tr><td>Culture : <i>Enterococcus faecalis</i></td><td>10⁵/mL</td></tr><tr><td colspan="2"><b>Antibiogramme</b></td></tr>${r.map(([a,b])=>`<tr><td>${a}</td><td class="${b}">${b}</td></tr>`).join("")}</table></div>`}
+const TYPE=q=>q.label||{qrm:"QRM",qru:"QRU",qroc:"QROC",qzone:"QZONE",info:"Neutralisée",tcs:"TCS",self:"Image"}[q.type]||q.type;
+
+/* accueil */
+$("#dpList").innerHTML=EXAM.dps.map((dp,d)=>`<li data-jd="${d}" title="Commencer par ce dossier"><span class="id">${dp.id}</span><span>${dp.titre}</span><span class="n">${dp.qs.length} Q</span></li>`).join("");
+const saved=store.get();
+if(saved&&!saved.done&&Object.keys(saved.ans).length){$("#btnResume").hidden=false;$("#btnResume").textContent="Reprendre ("+(saved.mode==="train"?"entraînement":"examen")+", "+Object.keys(saved.ans).length+"/"+Q.length+")"}
+if(saved&&saved.done){$("#btnResume").hidden=false;$("#btnResume").textContent="Voir mes derniers résultats"}
+$("#btnExam").onclick=()=>{S=fresh("exam");store.set(S);startExam()};
+$("#btnTrain").onclick=()=>{S=fresh("train");store.set(S);startExam()};
+$("#btnResume").onclick=()=>{S=saved;S.mode=S.mode||"exam";if(S.el==null)S.el=0;if(S.done)results();else startExam()};
+$("#btnDirect").onclick=()=>{S=S||saved||fresh();openCorr(0)};
+
+/* épreuve */
+function steps(){const el=$("#steps");if(!S||$("#vExam").hidden){el.innerHTML="";return}
+ const cur=Q[S.pos]?Q[S.pos].d:-1;
+ el.innerHTML=EXAM.dps.map((dp,d)=>{const qs=Q.filter(x=>x.d===d);const done=qs.every(x=>S.ans[x.d+"-"+x.i]!==undefined);return `<span data-jd="${d}" style="cursor:pointer" title="Aller à ${esc(dp.titre)}" class="${d===cur?'on':done?'done':''}">${dp.id}</span>`}).join("")}
+function startExam(){show("vExam");$("#timer").hidden=false;$("#btnPause").hidden=false;$("#modePill").hidden=false;$("#modePill").textContent=TRAIN()?"Entraînement":"Examen";$("#timer").classList.toggle("sw",TRAIN());paused=false;$("#btnPause").textContent="Pause";setBlur(false);renderQ();runTimer()}
+function runTimer(){clearInterval(tick);tick=setInterval(()=>{if(paused||!S||S.done||$("#vExam").hidden)return;if(TRAIN()){S.el++}else{S.left--}drawTimer();if((S.el+S.left)%5===0)store.set(S);if(!TRAIN()&&S.left<=0)finish()},1000);drawTimer()}
+function drawTimer(){const t=$("#timer");if(TRAIN()){t.textContent="⏱ "+fmt(S.el);t.classList.remove("low");t.title="Temps passé (indicatif)"}else{t.textContent=fmt(S.left);t.classList.toggle("low",S.left<=300);t.title="Temps restant"}}
+function setBlur(b){$("#qpanel").style.filter=b?"blur(7px)":"";$("#enonce").style.filter=b?"blur(7px)":""}
+$("#btnPause").onclick=()=>{paused=!paused;$("#btnPause").textContent=paused?"Reprendre":"Pause";setBlur(paused)};
+
+function enonceHTML(d,upto){const dp=EXAM.dps[d];let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items||""}</div>${dp.intro||""}`;
+ if(dp.introImg)h+=`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`;
+ dp.qs.forEach((q,i)=>{if(i<upto&&q.ctx){h+=`<div class="add"><div class="note">Ajouté en Q${i+1}</div>${q.ctx}${q.img?`<div class="imgs">${q.img.map(k=>img(k)).join("")}</div>`:""}${q.table==="antibio"?antibio():""}</div>`}});return h}
+function isFree(dp){return dp.free||/^(QI|SQI|TCS)/.test(dp.id)}
+function opened(n){if(n>=Q.length)return false;const {d,i,dp}=Q[n];if(isFree(dp))return true;for(let k=0;k<i;k++){if(S.ans[d+"-"+k]===undefined)return false}return true}
+function gcls(g){return g===1?"g1":g===0?"g0":"gp"}
+function navHTML(){return `<div class="qnav">`+EXAM.dps.map((dp,d)=>`<div class="qnav-dp"><span class="qnav-id">${dp.id}${isFree(dp)?"":" 🔒"}</span>`+Q.map((x,n)=>({x,n})).filter(o=>o.x.d===d).map(({x,n})=>{const k=x.d+"-"+x.i;const done=S.ans[k]!==undefined;const ok=opened(n);const c=done?(TRAIN()?" "+gcls(grade(x.d,x.i)):" done"):"";return `<button class="qn${n===S.pos?" cur":""}${c}" data-n="${n}" ${ok?"":"disabled"} title="${ok?"Question "+(x.i+1):"Valide d'abord les questions précédentes du dossier"}">${x.i+1}</button>`}).join("")+`</div>`).join("")+`</div>`}
+function renderQ(){
+ if(S.pos>=Q.length)S.pos=Q.length-1;
+ const {d,i,q,dp}=Q[S.pos];steps();
+ const k=d+"-"+i,prev=S.ans[k],answered=prev!==undefined,free=isFree(dp),locked=answered&&(!free||TRAIN());
+ $("#enonce").innerHTML=enonceHTML(d,i);
+ let h=navHTML();
+ h+=`<div class="qhead"><span class="qnum">${dp.id} · Q${i+1}/${dp.qs.length}</span><span class="tag">${TYPE(q)}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}<span class="spacer"></span><span class="note">${S.pos+1} / ${Q.length}</span></div>`;
+ if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+ if(q.img&&q.type!=="qzone"&&q.type!=="self")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+ if(q.table==="antibio")h+=antibio();
+ h+=`<div class="qtext">${q.q}</div>`;
+ const pa=Array.isArray(prev)?prev:[];
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const t=q.type==="qrm"?"checkbox":"radio";
+  h+=`<ul class="opts">${q.opts.map((o,j)=>`<li class="opt"><label for="o${j}"><input type="${t}" name="opt" id="o${j}" value="${j}" ${pa.includes(j)?"checked":""} ${locked?"disabled":""}><span class="L">${L[j]}</span><span class="ot">${o}</span></label></li>`).join("")}</ul>`}
+ else if(q.type==="qroc"){h+=`<div class="qroc"><label class="note" for="qroc">Réponse courte (quelques mots)</label><input id="qroc" autocomplete="off" placeholder="Ta réponse" value="${answered&&prev?esc(prev):""}" ${locked?"disabled":""}></div>`}
+ else if(q.type==="self"){h+=`<p class="note">Question d'image : l'image est donnée en correction. Réfléchis à ta réponse, puis valide ; tu t'auto-noteras en correction.</p>`}
+ else if(q.type==="info"){h+=`<p class="note">Question neutralisée à l'épreuve : valide pour continuer (1 point pour tous).</p>`}
+ if(TRAIN()&&answered){h+=`<div class="inline-corr">${verdict(d,i)}${cqBody(d,i,true)}</div>`}
+ else if(locked)h+=`<p class="lockmsg">🔒 Réponse validée : dans un dossier progressif, elle n'est plus modifiable. Tu peux la relire.</p>`;
+ else if(answered&&free)h+=`<p class="savedmsg">✓ Réponse enregistrée. Tu peux la modifier jusqu'à la fin de l'épreuve.</p>`;
+ else if(!free&&!TRAIN())h+=`<p class="note" style="margin:16px 0 0">Dossier progressif : une fois validée, la réponse ne pourra plus être modifiée.</p>`;
+ const nAns=Object.keys(S.ans).length;
+ const nextOk=S.pos<Q.length-1&&opened(S.pos+1);
+ const valLabel=TRAIN()?"Valider et voir la correction":answered?"Enregistrer la modification":"Valider";
+ h+=`<div class="actions"><button class="btn" id="bPrev" ${S.pos===0?"disabled":""}>◀ Précédente</button>${locked?"":`<button class="btn primary" id="btnVal">${valLabel}</button>`}<button class="btn${locked&&TRAIN()?" primary":""}" id="bNext" ${nextOk?"":"disabled"}>Suivante ▶</button><span class="spacer"></span><button class="btn ghost" id="bEnd">Terminer (${nAns}/${Q.length})</button></div>`;
+ h+=`<div class="confirm" id="conf" hidden><span id="confTxt"></span><button class="btn primary small" id="ok">Confirmer</button><button class="btn small" id="no">Annuler</button></div>`;
+ $("#qpanel").innerHTML=h;
+ $("#qpanel").querySelectorAll(".qn").forEach(b=>b.onclick=()=>go(+b.dataset.n));
+ $("#bPrev").onclick=()=>go(S.pos-1);
+ $("#bNext").onclick=()=>go(S.pos+1);
+ $("#bEnd").onclick=()=>{const left=Q.length-Object.keys(S.ans).length;ask((left?left+" question(s) sans réponse. ":"")+"Rendre la copie et voir la note ?",finish)};
+ $("#qpanel").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);renderQ()});
+ if(locked)return;
+ let a=null,empty=true;
+ const read=()=>{if(q.type==="qrm")a=[...document.querySelectorAll("input[name=opt]:checked")].map(x=>+x.value);
+  else if(q.type==="qru"||q.type==="tcs"){const c=document.querySelector("input[name=opt]:checked");a=c?[+c.value]:[]}
+  else if(q.type==="qroc")a=$("#qroc").value.trim();
+  else a=true;
+  empty=(Array.isArray(a)&&!a.length)||a===""||a==null};
+ const save=()=>{S.ans[k]=empty?null:a;if(!TRAIN()&&S.pos<Q.length-1&&opened(S.pos+1))S.pos++;store.set(S);renderQ();if(!TRAIN())window.scrollTo(0,0);else{const c=document.querySelector(".inline-corr");if(c)c.scrollIntoView({behavior:"smooth",block:"start"})}};
+ $("#btnVal").onclick=()=>{read();
+  if(TRAIN()){if(empty){ask("Aucune réponse cochée : la question vaudra 0. Voir quand même la correction ?",save)}else save();return}
+  if(free){save();return}
+  ask((empty?"Aucune réponse : la question vaudra 0. ":"")+"Réponse définitive (non modifiable ensuite) ?",save)};
+ const qr=$("#qroc");if(qr)qr.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#btnVal").click()}});
+}
+function ask(txt,fn){const box=$("#conf"),v=$("#btnVal");$("#confTxt").textContent=txt;box.hidden=false;if(v)v.hidden=true;$("#ok").onclick=()=>{box.hidden=true;fn()};$("#no").onclick=()=>{box.hidden=true;if(v)v.hidden=false};$("#ok").focus()}
+function go(n){if(n<0||n>=Q.length||!opened(n))return;S.pos=n;store.set(S);renderQ();window.scrollTo(0,0)}
+function jumpDp(d){const n=Q.findIndex(x=>x.d===d);if(n<0)return;let m=n;while(m+1<Q.length&&Q[m+1].d===d&&S.ans[Q[m].d+"-"+Q[m].i]!==undefined)m++;S.pos=m;store.set(S);if($("#vExam").hidden)startExam();else{renderQ();window.scrollTo(0,0)}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-jd]");if(!t)return;if(!S||S.done){S=fresh("exam");store.set(S)}jumpDp(+t.dataset.jd)});
+
+/* notation */
+function inPoly(x,y,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function grade(d,i){const q=EXAM.dps[d].qs[i];let a=S.ans[d+"-"+i];const k=d+"-"+i;
+ if(S.override&&S.override[k]!==undefined)return S.override[k];
+ if(q.type==="info")return 1;
+ if(a==null)return 0;
+ if(q.type==="qru")return a.length===1&&a[0]===q.ok[0]?1:0;
+ if(q.type==="tcs")return a.length===1?(q.w[a[0]]||0):0;
+ if(q.type==="qrm"){if(q.neut)a=a.filter(x=>!q.neut.includes(x));if(!a.length)return 0;
+  if((q.inacc||[]).some(x=>a.includes(x)))return 0;
+  if((q.indisp||[]).some(x=>!a.includes(x)))return 0;
+  if(/QRP/i.test((q.label||'')+' '+(q.tag||''))||q.qrp||q.opts.length>5){const g=a.filter(x=>q.ok.includes(x)).length;return Math.max(0,g/q.ok.length)}
+  let n=0;for(let k2=0;k2<q.opts.length;k2++){if(a.includes(k2)!==q.ok.includes(k2))n++}
+  return n===0?1:n===1?.5:n===2?.2:0}
+ if(q.type==="self")return 0;
+ if(q.type==="qroc"){const s=norm(a);if(q.kw){let m=0;q.kw.forEach(([kk,v])=>{if(s.includes(norm(kk)))m=Math.max(m,v)});return m}return (q.keys||[]).some(kk=>s.includes(norm(kk)))?1:0}
+ if(q.type==="qzone"){return a&&inPoly(a.x*q.zoneW,a.y*q.zoneH,q.zone)?1:0}
+ return 0}
+function f1(x){return (Math.round(x*100)/100).toString().replace(".",",")}
+function verdict(d,i){const g=grade(d,i);const t=g===1?"✓ Bonne réponse":g===0?"✗ Réponse fausse":"≈ Réponse partielle";return `<div class="verdict"><span class="pts ${g===1?'s1':g===0?'s0':'sp'}" style="margin:0">${f1(g)} pt</span>${t}</div>`}
+
+function finish(){clearInterval(tick);S.done=true;store.set(S);results()}
+function results(){show("vRes");let tot=0,max=Q.filter(x=>!x.q.skip).length;const byDp=EXAM.dps.map(()=>[0,0]),byR={A:[0,0],B:[0,0]};
+ Q.forEach(({d,i,q})=>{const g=grade(d,i);tot+=g;byDp[d][0]+=g;byDp[d][1]++;if(q.rang&&byR[q.rang]){byR[q.rang][0]+=g;byR[q.rang][1]++}});
+ $("#sBig").innerHTML=`${f1(tot/max*20)}<small> / 20</small>`;
+ try{localStorage.setItem("annD2score:"+KEY,JSON.stringify({s:Math.round(tot/max*200)/10,m:S.mode,d:Date.now()}))}catch(e){}
+ const used=S.mode==="train"?S.el:TOTAL-S.left;
+ $("#sSub").textContent=`${f1(tot)} points sur ${max} · ${S.mode==="train"?"mode entraînement":"mode examen"} · temps ${fmt(used)}`;
+ $("#sBars").innerHTML=EXAM.dps.map((dp,d)=>`<div class="barrow"><span class="mono">${dp.id}</span><div class="track"><div class="fill" style="width:${byDp[d][0]/byDp[d][1]*100}%"></div></div><span class="v">${f1(byDp[d][0])}/${byDp[d][1]}</span></div>`).join("")+
+  ["A","B"].filter(r=>byR[r][1]).map(r=>`<div class="barrow"><span><span class="rk ${r.toLowerCase()}">${r}</span></span><div class="track"><div class="fill" style="width:${byR[r][0]/byR[r][1]*100}%;background:var(--rk${r})"></div></div><span class="v">${f1(byR[r][0])}/${byR[r][1]}</span></div>`).join("");
+ $("#sGrid").innerHTML=Q.map(({d,i,dp})=>{const g=grade(d,i);return `<button class="${g===1?'s1':g===0?'s0':'sp'}" data-go="${d}-${i}">${dp.id}.${i+1} · ${f1(g)}</button>`}).join("");
+ $("#sGrid").querySelectorAll("button").forEach(b=>b.onclick=()=>{const[d,i]=b.dataset.go.split("-").map(Number);openCorr(d,i)});
+}
+$("#btnCorr").onclick=()=>openCorr(0);
+$("#btnAgain").onclick=()=>{store.clear();show("vStart");$("#btnResume").hidden=true};
+$("#btnBackRes").onclick=()=>{if(S&&S.done)results();else show("vStart")};
+$("#btnHome").onclick=()=>show("vStart");$("#btnHome2").onclick=()=>show("vStart");
+
+/* correction */
+function cqBody(d,i,inline){const q=EXAM.dps[d].qs[i];const k=d+"-"+i;const a=S?S.ans[k]:undefined;const has=a!==undefined;const g=has?grade(d,i):null;let h="";
+ if(q.type==="qrm"||q.type==="qru"||q.type==="tcs"){const mine=Array.isArray(a)?a:[];
+  q.opts.forEach((o,j)=>{const ok=q.type==="tcs"?(q.w&&q.w[j]===Math.max(...q.w)):q.ok.includes(j),me=mine.includes(j);
+   const cls=has?(ok&&me?"good":ok&&!me?"miss":!ok&&me?"bad":""):(ok?"good":"");
+   const tagx=(q.indisp||[]).includes(j)?" · indispensable":(q.inacc||[]).includes(j)?" · inacceptable":q.type==="tcs"&&q.w?" · "+f1(q.w[j])+" pt":"";
+   const ex=Array.isArray(q.expl)?q.expl[j]:"";
+   h+=`<div class="copt ${cls}"><span class="mk">${ok?"✓":"✗"}</span><span class="mk">${L[j]}</span><span class="tx">${o}${has&&me?` <span class="mine">· coché${tagx}</span>`:tagx?` <span class="mine">${tagx}</span>`:""}</span>${ex?`<div class="ex">${ex}</div>`:""}</div>`});
+  if(q.expl&&!Array.isArray(q.expl))h+=`<div style="margin-top:12px">${q.expl}</div>`;
+ } else if(q.type==="qroc"){
+  h+=`<div class="free ${has?(g===1?'s1':g?'sp':'s0'):''}" style="${has?'':'background:var(--soft)'}"><b>Ta réponse :</b> ${has&&a?esc(a):"<i>aucune</i>"}<br><b>Attendu :</b> ${q.attendu||""}</div>`;
+  if(has)h+=`<div class="row" style="margin-top:10px"><span class="note">Correction automatique par mots-clés.</span><button class="btn small" data-ov="${k}" data-v="${g?0:1}">${g?"Compter faux":"Ma réponse est juste"}</button></div>`;
+  if(q.expl)h+=`<div style="margin-top:12px">${q.expl}</div>`;
+ } else if(q.type==="self"){
+  h+=`${q.cimg?`<div class="imgs">${img(q.cimg)}</div>`:(q.img?`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`:"")}<p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;if(has)h+=`<div class="row" style="margin-top:10px"><span class="note">Auto-évaluation :</span><button class="btn small" data-ov="${k}" data-v="1">J'avais juste</button><button class="btn small" data-ov="${k}" data-v="0.5">À moitié</button><button class="btn small" data-ov="${k}" data-v="0">J'avais faux</button></div>`;
+ } else if(q.type==="info"){
+  h+=`<p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;
+ } else if(q.type==="qzone"){
+  const pts=q.zone.map(p=>`${p[0]/q.zoneW*100},${p[1]/q.zoneH*100}`).join(" ");
+  h+=`<div class="zonebox" style="cursor:default"><img src="${IMGS[q.img[0]]}" alt="Image de la question"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${pts}" fill="rgba(46,160,90,.35)" stroke="#2ea05a" stroke-width=".6"/></svg>${has&&a?`<div class="pin" style="left:${a.x*100}%;top:${a.y*100}%"></div>`:""}</div><p><b>Attendu :</b> ${q.attendu||""}</p>${q.expl||""}`;
+ }
+ if(q.fig)h+=`<div class="imgs" style="align-items:flex-end">${img(q.fig[0],q.fig[1])}<span class="note" style="max-width:260px">${q.fig[1]}</span></div>`;
+ if(q.retenir)h+=`<div class="retenir"><b class="h">À retenir</b>${q.retenir}</div>`;
+ return h}
+let curD=0;
+function openCorr(d,i){show("vCorr");curD=d;
+ $("#tabs").innerHTML=EXAM.dps.map((dp,k)=>`<button role="tab" aria-selected="${k===d}" data-d="${k}">${dp.id}</button>`).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>openCorr(+b.dataset.d));
+ drawCorr(d);
+ if(i!==undefined){const el=document.getElementById("cq-"+d+"-"+i);if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),30)}
+}
+function drawCorr(d){const dp=EXAM.dps[d];const answered=S&&Object.keys(S.ans).length>0;
+ let h=`<h2>${dp.id} · ${dp.titre}</h2><div class="meta">${dp.items||""}</div><details class="enon"><summary>Énoncé initial</summary>${dp.intro||""}${dp.introImg?`<div class="imgs">${dp.introImg.map(k=>img(k)).join("")}</div>`:""}</details>`;
+ if(!answered)h+=`<p class="note" style="margin-top:0">Mode correction seule : les bonnes réponses sont en vert.</p>`;
+ dp.qs.forEach((q,i)=>{const k=d+"-"+i;const has=S&&S.ans[k]!==undefined;const g=has?grade(d,i):null;
+  h+=`<div class="cq" id="cq-${k}"><div class="qhead"><span class="qnum">Q${i+1}</span><span class="tag">${TYPE(q)}</span>${q.rang?`<span class="rk ${q.rang.toLowerCase()}">${q.rang}</span>`:""}${has?`<span class="pts ${g===1?'s1':g===0?'s0':'sp'}">${f1(g)} pt</span>`:""}</div>`;
+  if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+  if(q.img&&q.type!=="qzone"&&q.type!=="self")h+=`<div class="imgs">${q.img.map(x=>img(x)).join("")}</div>`;
+  if(q.table==="antibio")h+=antibio();
+  h+=`<div class="qtext">${q.q}</div>`+cqBody(d,i)+`</div>`;
+ });
+ $("#corrMain").innerHTML=h;
+ $("#corrMain").querySelectorAll("[data-ov]").forEach(b=>b.onclick=()=>{S.override=S.override||{};S.override[b.dataset.ov]=+b.dataset.v;store.set(S);drawCorr(d)});
+ const c=$("#course"),grid=$("#corrGrid");
+ if(dp.cours){grid.classList.remove("solo");c.hidden=false;
+  c.innerHTML=`<div class="row"><h3>Cours résumé · ${dp.id}</h3><span class="spacer"></span><button class="btn small coursebtn" id="cToggle">Afficher</button></div><div class="cbody">${dp.cours.replace(/data-img="(\w+)"/g,(m,k)=>`src="${IMGS[k]}" data-zoom`)}</div>${SOURCES?`<p class="small" style="margin-top:16px">Sources : ${SOURCES}</p>`:""}`;
+  if(matchMedia("(max-width:900px)").matches){c.classList.add("collapsed");const t=$("#cToggle");t.onclick=()=>{c.classList.toggle("collapsed");t.textContent=c.classList.contains("collapsed")?"Afficher":"Masquer"}}
+ }else{c.hidden=true;grid.classList.add("solo");if(SOURCES)$("#corrMain").insertAdjacentHTML("beforeend",`<p class="small" style="margin-top:26px">Sources : ${SOURCES}</p>`)}
+}
+
+/* zoom */
+document.addEventListener("click",e=>{const t=e.target;if(t.matches&&t.matches("img[data-zoom]")){$("#zoomImg").src=t.src;$("#zoom").hidden=false}});
+$("#zoom").onclick=()=>{$("#zoom").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#zoom").hidden=true});
+})();
+</script>
+<script data-goatcounter="https://annalesddeux.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<div class="weng" style="position:fixed;right:10px;bottom:8px;font:600 11px/1 -apple-system,Segoe UI,sans-serif;color:#94a3b8;opacity:.75;letter-spacing:.5px;pointer-events:none;z-index:9999">L. Weng</div>
+</body></html>
